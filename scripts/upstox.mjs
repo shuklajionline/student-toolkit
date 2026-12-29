@@ -66,18 +66,24 @@ export async function status() {
   return state;
 }
 
-let names; // instrument key -> NSE symbol
+let names; const lots = new Map(); // instrument key -> NSE symbol
 export function instruments() {
   names ||= (async () => {
     const r = await fetch(INSTRUMENTS, { signal: AbortSignal.timeout(60000) });
     if (!r.ok) throw new Error(`instrument list ${r.status}`);
     const want = new Set(SYMBOLS), map = new Map();
-    for (const x of JSON.parse(zlib.gunzipSync(Buffer.from(await r.arrayBuffer())))) if (x.segment === 'NSE_EQ' && x.instrument_type === 'EQ' && want.has(x.trading_symbol)) map.set(x.instrument_key, x.trading_symbol);
+    for (const x of JSON.parse(zlib.gunzipSync(Buffer.from(await r.arrayBuffer())))) if (x.segment === 'NSE_FO' && x.instrument_type === 'FUT' && want.has(x.underlying_symbol)) {
+      const c = lots.get(x.underlying_symbol) || { key: x.underlying_key, futures: {} }; lots.set(x.underlying_symbol, c);
+      c.futures[new Date(x.expiry + 19800e3).toISOString().slice(0, 10)] = { key: x.instrument_key, lot: x.lot_size };
+    } else if (x.segment === 'NSE_EQ' && x.instrument_type === 'EQ' && want.has(x.trading_symbol)) map.set(x.instrument_key, x.trading_symbol);
     if (map.size < 150) throw new Error('instrument list looks wrong');
     return map;
   })().catch((e) => { names = null; throw e; });
   return names;
 }
+
+// NSE symbol -> { key, futures: { expiry: { key, lot } } }
+export async function contracts() { await instruments(); return lots; }
 
 // One Upstox connection shared by every open tab, since Upstox allows two per user.
 const listeners = new Set(), last = new Map();

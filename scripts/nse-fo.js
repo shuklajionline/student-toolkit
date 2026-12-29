@@ -22,16 +22,17 @@ async function openInterest(day) {
   if (!r.ok) throw new Error(`NSE bhavcopy ${day}: HTTP ${r.status}`);
   const [head, ...rows] = unzipFirst(Buffer.from(await r.arrayBuffer())).trim().split(/\r?\n/).map((l) => l.split(','));
   const col = (n) => { const i = head.indexOf(n); if (i < 0) throw new Error(`bhavcopy column missing: ${n}`); return i; };
-  const type = col('FinInstrmTp'), sym = col('TckrSymb'), oi = col('OpnIntrst'), ch = col('ChngInOpnIntrst'), exp = col('XpryDt');
-  const stocks = {};
+  const type = col('FinInstrmTp'), sym = col('TckrSymb'), oi = col('OpnIntrst'), ch = col('ChngInOpnIntrst'), exp = col('XpryDt'), lot = col('NewBrdLotQty');
+  const stocks = {}, dates = new Set();
   let expiry = false;
   for (const x of rows) {
     if (x[type] !== 'STF') continue;
     const o = (stocks[x[sym]] ||= { oi: 0, change: 0 });
     o.oi += +x[oi]; o.change += +x[ch];
     if (x[exp] === day) expiry = true;
+    else { dates.add(x[exp]); o.lot = +x[lot]; }
   }
-  return { stocks, expiry };
+  return { stocks, expiry, dates: [...dates].sort() };
 }
 
 

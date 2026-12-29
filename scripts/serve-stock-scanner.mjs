@@ -7,6 +7,8 @@ import { execFile } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { stream } from './price-stream.mjs';
 import { status } from './upstox.mjs';
+import { fno } from './fno.mjs';
+import SYMBOLS from '../workers/market-proxy/symbols.js';
 import { handle } from '../workers/market-proxy/worker.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -21,7 +23,12 @@ http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://localhost');
     if (url.pathname === '/api/stream') return await stream(url, req, res);
     if (url.pathname === '/api/broker') { res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); return res.end(JSON.stringify({ upstox: await status() })); }
-    if (url.pathname === '/api/market') {
+    if (url.pathname === '/api/fno') {
+      const s = url.searchParams.get('stock'); let code = 200, body;
+      if (!SYMBOLS.includes(s)) [code, body] = [400, { error: 'unknown stock' }]; else try { body = await fno(s); } catch (e) { [code, body] = [502, { error: e.message }]; }
+      res.writeHead(code, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); return res.end(JSON.stringify(body));
+    }
+    if (url.pathname === '/api/market' || url.pathname === '/api/news' || url.pathname === '/api/gift') {
       const r = await handle(new Request(url, { method: req.method }));
       res.writeHead(r.status, Object.fromEntries(r.headers));
       return res.end(Buffer.from(await r.arrayBuffer()));

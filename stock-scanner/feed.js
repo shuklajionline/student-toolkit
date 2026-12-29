@@ -1,7 +1,10 @@
 // Live data for one market: loads prices, merges refreshes, and works out every stock at any minute of the day.
 import { analyse } from './analysis.js';
+import { scan, RULES } from './setups.js';
 // The deployed workers/market-proxy.
 const MARKET_API = 'https://student-toolkit-market.rs2584328.workers.dev/';
+export const NEWS_API = ['localhost', '127.0.0.1'].includes(location.hostname) ? '/api/news' : MARKET_API + 'news';
+export const GIFT_API = NEWS_API.replace(/news$/, 'gift');
 const API = ['localhost', '127.0.0.1'].includes(location.hostname) ? '/api/market' : MARKET_API;
 
 export const MARKETS = {
@@ -31,7 +34,7 @@ export class Feed {
   }
   isOpen() { const n = this.local(Date.now() / 1000); return !/^S/.test(n.wd) && n.min >= this.m.open && n.min <= this.m.close + 5; }
   isLive() { return this.isOpen() && Date.now() / 1000 - this.latest < 1200; }
-  money(n) { return this.m.sign + n.toLocaleString(this.m.locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  money(n, digits = 2) { return this.m.sign + n.toLocaleString(this.m.locale, { minimumFractionDigits: digits, maximumFractionDigits: digits }); }
   clock(min) { return `${((Math.floor(min / 60) + 11) % 12) + 1}:${String(min % 60).padStart(2, '0')} ${min < 720 ? 'am' : 'pm'}`; }
 
   async batch(i, range) {
@@ -125,6 +128,26 @@ export class Feed {
     const l = this.local(t0);
     this.t0 = t0 - (l.min - this.m.open) * 60; // exact opening bell
     this.end = Math.max(1, Math.min(this.slots, Math.ceil((this.latest - this.t0) / 300)));
+  }
+
+  // Trade setups of the session, newest first. Stocks without one are only checked again when a new candle closes.
+  setups(slot) {
+    const cut = slot === null ? Infinity : this.t0 + slot * 300, now = Math.min(cut, this.latest), day = `${this.day}:${slot}`;
+    if (this.seen?.day !== day) this.seen = { day, map: new Map() };
+    const sums = new Map();
+    for (const { x, from } of this.items) for (let k = from; k < x.bars.length; k++) { const b = x.bars[k], m = sums.get(b.t) || [0, 0]; m[0] += b.c / x.prev - 1; m[1]++; sums.set(b.t, m); }
+    const agree = (d, t) => { const m = sums.get(t); return d * (m[0] / m[1]) * 1e4 > RULES.market; };
+    const over = !this.isOpen() && slot === null, out = [];
+    for (const { s, x, from, sector } of this.items) {
+      let to = x.bars.length; while (to > from && x.bars[to - 1].t >= cut) to--;
+      let closed = to; while (closed > from && x.bars[closed - 1].t + 300 > now && !over) closed--;
+      const key = `${closed}:${x.bars[closed - 1]?.v}`, old = this.seen.map.get(s);
+      if (old === key) continue;
+      const found = closed > from ? scan(x.bars, from, x.prev, this.slots, { closed, to, over, agree }) : [];
+      if (!found.length) this.seen.map.set(s, key); else this.seen.map.delete(s);
+      for (const q of found) out.push({ s, name: x.name, sector, price: slot === null ? x.price : x.bars[to - 1].c, ...q });
+    }
+    return out.sort((a, b) => b.t - a.t);
   }
 
   // Everything as it stood after `slot` five-minute candles. slot = null means the latest price.

@@ -1,5 +1,7 @@
-import { Feed, MARKETS } from './feed.js';
+import { Feed, MARKETS, GIFT_API } from './feed.js';
 import { readChart, WEIGHTS } from './analysis.js';
+import { TESTED } from './setups.js';
+import { pickExpiry, perLot, table } from './fno.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -14,6 +16,7 @@ const dayName = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-IN', { 
 const feeds = { in: new Feed(MARKETS.in), us: new Feed(MARKETS.us) };
 const views = { in: { sector: '', slot: null }, us: { sector: '', slot: null } };
 let id = location.hash === '#us' ? 'us' : 'in', snap = null, picks = { up: [], down: [] }, hover = '', open = '', tf = 5;
+let deals = [], asked = new URLSearchParams(location.search).get('s') || '';
 let G = null, base = document.createElement('canvas'), links = [], playing = 0, listTimer = 0, chartTimer = 0, note = '';
 const F = () => feeds[id], V = () => views[id];
 
@@ -219,9 +222,37 @@ function placeSectors() {
   [...$('sectors').children].forEach((b, i) => { b.style.top = ys[i] + 'px'; });
 }
 
+// GIFT Nifty trades about 21 hours a day, so it has its own timer and shows the time of its last trade.
+// Every 2 seconds here. Every 5 online, to stay inside the free service's daily limit.
+const GIFT_MS = STREAM ? 2000 : 5000;
+let gift = null, giftTimer = 0, giftBusy = false;
+async function readGift() {
+  clearTimeout(giftTimer);
+  let wait = GIFT_MS;
+  if (id === 'in' && !document.hidden && !giftBusy) {
+    giftBusy = true;
+    try {
+      const r = await fetch(GIFT_API, { signal: AbortSignal.timeout(12000) }); if (!r.ok) throw new Error(r.status);
+      const old = gift; gift = await r.json();
+      if (Date.now() - gift.t > 1200e3) wait = 30000; // no trade for 20 minutes: the exchange is closed
+      if (id === 'in' && F().ready) {
+        const box = $('gift'); if (box) box.innerHTML = giftText(); else showFlow();
+        if (old && old.price !== gift.price && !calm.matches) $('gift')?.querySelector('b').animate([{ color: gift.price > old.price ? UP : DOWN }, { color: '#f3f5f7' }], 900);
+      }
+    } catch { wait = 15000; /* keep the last price; its time is shown */ }
+    giftBusy = false;
+  }
+  clearTimeout(giftTimer); giftTimer = setTimeout(readGift, wait);
+}
+document.addEventListener('visibilitychange', readGift); addEventListener('hashchange', () => setTimeout(readGift)); setTimeout(readGift);
+function giftText() {
+  const l = F().local(gift.t / 1000), old = Date.now() - gift.t > 43200e3, sec = String(new Date(gift.t).getUTCSeconds()).padStart(2, '0');
+  return `<span>GIFT Nifty, ${old ? dayName(l.day) + ' ' : ''}${gift.slow ? F().clock(l.min) : F().clock(l.min).replace(' ', `:${sec} `)}</span><b>${gift.price.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</b> <small class="${ud(gift.pct)}">${pct(gift.pct)}${gift.slow ? ', delayed' : ''}</small>`;
+}
 function showFlow() {
   const f = F(), b = f.base, out = [];
   for (const [n, x] of Object.entries(f.indices || {})) { const c = (x.price / x.prev - 1) * 100; out.push(`<div><span>${esc(n)}</span><b>${x.price.toLocaleString(f.m.locale, { maximumFractionDigits: 2 })}</b> <small class="${ud(c)}">${pct(c)}</small></div>`); }
+  if (id === 'in' && gift) out.splice(1, 0, `<div id="gift">${giftText()}</div>`);
   const cr = (n) => `<b class="${ud(n)}">${n >= 0 ? '+' : '−'}₹${Math.abs(Math.round(n)).toLocaleString('en-IN')} cr</b>`;
   if (b.cash) out.push(`<div><span>FII net cash, ${dayName(b.cash.day)}</span>${cr(b.cash.fii)}</div>`, `<div><span>DII net cash, ${dayName(b.cash.day)}</span>${cr(b.cash.dii)}</div>`);
   const p = b.positions?.[0], old = b.positions?.[1];
@@ -249,9 +280,9 @@ function render() {
   for (const b of $('markets').children) b.setAttribute('aria-pressed', b.dataset.m === id);
   const inMarket = f.ready;
   $('msg').hidden = inMarket; $('walls').style.visibility = $('sectors').style.visibility = inMarket ? '' : 'hidden';
-  if (!inMarket) { snap = null; links = []; $('counts').textContent = ''; $('flow').innerHTML = '<div><span>Loading market data</span><b>…</b></div>'; const c = $('loom'); c.getContext('2d').setTransform(1, 0, 0, 1, 0, 0); c.getContext('2d').clearRect(0, 0, c.width, c.height); return; }
+  if (!inMarket) { snap = null; deals = []; $('setups').hidden = $('jump').hidden = true; links = []; $('counts').textContent = ''; $('flow').innerHTML = '<div><span>Loading market data</span><b>…</b></div>'; const c = $('loom'); c.getContext('2d').setTransform(1, 0, 0, 1, 0, 0); c.getContext('2d').clearRect(0, 0, c.width, c.height); return; }
   if (v.slot !== null && v.slot >= f.end && !playing) v.slot = null;
-  snap = f.at(v.slot);
+  snap = f.at(v.slot); deals = f.setups(v.slot);
   const by = (a, b) => b.score - a.score || Math.abs(b.chg) - Math.abs(a.chg), inS = (r) => !v.sector || r.sector === v.sector;
   const up = snap.rows.filter((r) => r.chg > 0), dn = snap.rows.filter((r) => r.chg < 0);
   picks = { up: up.filter(inS).sort(by).slice(0, 20), down: dn.filter(inS).sort(by).slice(0, 20) };
@@ -259,8 +290,48 @@ function render() {
   if ($('names').dataset.m !== id) { $('names').dataset.m = id; $('names').innerHTML = snap.rows.map((r) => `<option value="${esc(r.s)}">${esc(r.name)}</option>`).join(''); }
   $('time').max = f.end; $('time').value = v.slot ?? f.end;
   $('at').textContent = f.clock(v.slot === null ? f.local(f.latest).min : f.m.open + v.slot * 5);
-  showFlow(); fillWalls(); layout(); drawBase(); placeSectors(); paint(performance.now()); status(); about(); watch();
+  showSetups(); showFlow(); fillWalls(); layout(); drawBase(); placeSectors(); paint(performance.now()); status(); about(); watch();
   if (open) popup();
+  else if (asked) { const s = asked; asked = ''; if (snap.rows.some((r) => r.s === s)) openStock(s); }
+}
+
+/* ---------- trade setups ---------- */
+const running = (q) => q.out === undefined;
+function stage(q) {
+  if (q.state === 'target') return ['Reached target 2', 'u'];
+  if (q.state === 'half') return ['Reached target 1, then back to entry', 'u'];
+  if (q.state === 'stop') return ['Stop loss hit', 'd'];
+  if (q.state === 'time') return [q.t1hit ? 'Reached target 1, closed at day end' : 'Closed at day end', q.r > 0 ? 'u' : 'd'];
+  if (q.t1hit) return ['Target 1 reached, stop now at entry', 'u'];
+  const gone = (q.d * (q.price - q.entry)) / q.risk;
+  if (gone > 0.5) return ['Price has already moved away from entry', ''];
+  if (gone < -0.5) return ['Price is close to the stop', 'd'];
+  return ['Price is near entry', ''];
+}
+const because = (q, m) => `${q.kind === 'sweep' ? `Price swept the ${q.d > 0 ? 'low' : 'high'} at ${m(q.zone.level)} and closed back ${q.d > 0 ? 'above' : 'below'} it` : `Price bounced ${q.d > 0 ? 'up' : 'down'} from the order block at ${m(q.zone.level)}`}, ${q.d > 0 ? 'above' : 'below'} VWAP, on ${q.vol.toFixed(1)} times recent volume.`;
+const planRows = (q, m) => [['Entry', q.entry, ''], ['Stop loss', q.stop, 'd'], ['Target 1', q.t1, 'u'], ['Target 2', q.t2, 'u']].map(([n, p, c]) => `<div><dt>${n}</dt><dd class="${c}">${m(p)}${n === 'Entry' ? '' : ` <small>${pct((p / q.entry - 1) * 100)}</small>`}</dd></div>`).join('');
+// Futures and options exist here for Indian stocks only. Live prices need Upstox, so they show on this computer; lot sizes show everywhere.
+const live = {};
+const lotOf = (s) => (id === 'in' && F().base.stocks[s]?.[4]) || 0, expiryNow = () => pickExpiry(F().base.expiries || [], F().day);
+const lotLine = (q, m) => { const n = lotOf(q.s); return n ? `<span class="sw">One futures lot (${n.toLocaleString('en-IN')} shares) loses about ${m(Math.abs(Math.round(perLot(q, q.stop, n))), 0)} at the stop.</span>` : ''; };
+const foPlan = (q, m) => { const n = lotOf(q.s), e = expiryNow(), x = V().slot === null && live[q.s]; return n && e ? table(q, n, x?.expiry || e, x || null, { money: m, day: dayName }) : ''; };
+async function readFno() {
+  const s = open, q = deals.find((z) => z.s === s);
+  if (!STREAM || id !== 'in' || !q || !running(q) || V().slot !== null || document.hidden) return;
+  try { const r = await fetch(`/api/fno?stock=${encodeURIComponent(s)}`); if (r.ok) live[s] = await r.json(); else delete live[s]; } catch { delete live[s]; }
+  if (open === s) popup();
+}
+const when = (q) => F().clock(F().local(q.t + 300).min);
+function showSetups() {
+  const f = F(), m = f.money.bind(f), on = deals.filter(running), done = deals.filter((q) => !running(q)), t = TESTED[id];
+  $('setups').hidden = $('jump').hidden = false;
+  $('jump').textContent = `Setups ${on.length || deals.length}`;
+  $('sn').textContent = V().slot !== null ? `As they stood at ${f.clock(f.m.open + V().slot * 5)}` : f.isOpen() ? `${on.length} running, ${done.length} finished today` : `Market closed. These are from ${dayName(f.day)}`;
+  $('tested').innerHTML = `<b>Read this first.</b> Tested on the last 60 trading days, these rules won ${t.won}% of ${t.trades} trades and ${t.avg > 0 ? 'made' : 'lost'} on average ${Math.abs(t.avg).toFixed(2)} times the risk per trade after costs. ${t.verdict} Use this to learn, not as advice to trade.`;
+  const card = (q) => { const [say, c] = stage(q); return `<button type="button" class="setup ${q.d > 0 ? 'long' : 'short'}${running(q) ? '' : ' done'}" data-s="${esc(q.s)}"><span class="st"><b>${esc(q.s)}</b><i>${q.d > 0 ? 'Buy side' : 'Sell side'}</i><span>${m(q.price)}</span></span><span class="sg ${c}">${say}${running(q) ? '' : `, ${q.r > 0 ? '+' : q.r < 0 ? '−' : ''}${Math.abs(q.r).toFixed(1)}× risk`}</span><dl>${planRows(q, m)}</dl><span class="sw">Found at ${when(q)}. ${esc(because(q, m))}</span>${lotLine(q, m)}</button>`; };
+  const had = document.activeElement?.closest?.('.setup')?.dataset.s;
+  const html = [...on, ...done].map(card).join('') || `<p class="none">${f.isOpen() ? 'No setup passes every rule right now. That is normal: most of the time there is nothing to do.' : 'No setup passed every rule in this session.'}</p>`;
+  if ($('slist').dataset.h !== html) { $('slist').innerHTML = html; $('slist').dataset.h = html; if (had) $('slist').querySelector(`[data-s="${CSS.escape(had)}"]`)?.focus({ preventScroll: true }); }
 }
 
 const LABEL = { move: 'size of move', vwap: 'side of VWAP', block: 'order block', sweep: 'liquidity sweep', volume: 'volume above normal', flow: 'FII + DII net cash', oi: 'open interest', delivery: 'delivery above usual', sector: 'sector' };
@@ -287,6 +358,9 @@ function popup() {
   const lines = readChart(r, m);
   if (r.oiPct !== null) lines.push(`Futures open interest changed ${pct(r.oiPct)} on ${dayName(f.base.oiDay)}${r.label ? `: ${r.label.toLowerCase()}` : ''}.`);
   if (r.deliv) lines.push(`Delivery was ${r.deliv.now.toFixed(1)}% on ${dayName(f.base.oiDay)}, against a usual ${r.deliv.usual.toFixed(1)}%.`);
+  const q = deals.find((z) => z.s === r.s);
+  $('plan').hidden = !q;
+  if (q) { const [say, c] = stage(q); $('plan').innerHTML = `<p><b>Possible ${q.d > 0 ? 'buy' : 'sell'} setup, ${when(q)}</b> <span class="${c}">${say}</span></p><dl>${planRows(q, m)}</dl><p>${esc(because(q, m))} The idea is wrong if price reaches ${m(q.stop)}.</p>${foPlan(q, m)}`; }
   $('read').innerHTML = lines.map((l) => `<li>${esc(l)}</li>`).join('');
   $('why').textContent = `${r.dir > 0 ? 'Bullish' : 'Bearish'} score ${r.score} of 100`;
   $('parts').innerHTML = Object.keys(LABEL).filter((k) => r.parts[k] !== null).map((k) => `<div class="${r.parts[k] ? '' : 'no'}"><span>${LABEL[k][0].toUpperCase() + LABEL[k].slice(1)}</span><span>${r.parts[k]} / ${WEIGHTS[k]}</span></div>`).join('');
@@ -303,7 +377,8 @@ function chart(r) {
   const n = sec === 60 ? Math.max(60, (bars[bars.length - 1].t - t0) / sec + 4) : f.slots, step = right / n, x = (t) => ((t - t0) / sec + 0.5) * step;
   let lo = Math.min(...bars.map((b) => b.l)), hi = Math.max(...bars.map((b) => b.h)); const span = hi - lo || hi * 0.01, near = (p) => p > lo - span * 0.35 && p < hi + span * 0.35;
   const lv = [...r.sup.map((p, i) => [p, 'S' + (i + 1), UP]), ...r.res.map((p, i) => [p, 'R' + (i + 1), DOWN])].filter((q) => near(q[0])), ob = r.ob && near(r.ob.lo) && near(r.ob.hi) ? r.ob : null;
-  const ext = [...lv.map((q) => q[0]), ...(ob ? [ob.lo, ob.hi] : []), r.price]; lo = Math.min(lo, ...ext) - span * 0.05; hi = Math.max(hi, ...ext) + span * 0.05;
+  const deal = deals.find((z) => z.s === r.s), dl = deal ? [[deal.entry, 'Entry', '#fff'], [deal.stop, 'Stop', DOWN], [deal.t1, 'T1', UP], [deal.t2, 'T2', UP]] : [];
+  const ext = [...dl.map((q) => q[0]), ...lv.map((q) => q[0]), ...(ob ? [ob.lo, ob.hi] : []), r.price]; lo = Math.min(lo, ...ext) - span * 0.05; hi = Math.max(hi, ...ext) + span * 0.05;
   const y = (p) => bot - ((p - lo) / (hi - lo)) * (bot - top);
   g.font = '12px "JetBrains Mono",monospace'; g.textBaseline = 'middle';
   const raw = (hi - lo) / 5, mag = 10 ** Math.floor(Math.log10(raw)), gr = [1, 2, 5, 10].map((q) => q * mag).find((q) => q >= raw), fmt = (p) => p.toLocaleString(f.m.locale, { maximumFractionDigits: 2 });
@@ -313,6 +388,7 @@ function chart(r) {
   for (let m = Math.ceil((m0 + 1) / ev) * ev; m < m0 + (n * sec) / 60; m += ev) { const X = x(t0 + (m - m0) * 60); if (X > 24 && X < right - 20 && (W > 520 || sec === 60 || m % 120 === 0)) g.fillText(f.clock(m).replace(':00', ''), X, H - 8); }
   g.textAlign = 'left';
   if (ob) { const X = Math.max(0, x(ob.t)); g.fillStyle = r.dir > 0 ? '#3fe07f38' : '#ff476038'; g.fillRect(X, y(ob.hi), right - X, Math.max(3, y(ob.lo) - y(ob.hi))); g.fillStyle = '#fff'; g.fillText('Order block', Math.min(X + 5, right - 90), y(ob.hi) - 8); }
+  for (const [p, name, col] of dl) { const X = Math.max(0, x(deal.t)); g.strokeStyle = g.fillStyle = col; g.lineWidth = 1.6; g.beginPath(); g.moveTo(X, y(p)); g.lineTo(right, y(p)); g.stroke(); g.lineWidth = 1; g.textAlign = 'right'; g.fillText(name, right - 3, y(p) - 8); g.textAlign = 'left'; }
   g.setLineDash([2, 4]); for (const [p, name, col] of lv) { g.strokeStyle = g.fillStyle = col; g.beginPath(); g.moveTo(0, y(p)); g.lineTo(right, y(p)); g.stroke(); g.fillText(name, 2, y(p) - 8); } g.setLineDash([]);
   candles(g, bars, (b) => x(b.t), y, Math.max(1.5, step * 0.64), UP, DOWN);
   g.strokeStyle = '#5b93ff'; g.lineWidth = 1.8; g.beginPath(); bars.forEach((b, i) => { const q = Math.max(top, Math.min(bot, y(vw.get(b.t)))); i ? g.lineTo(x(b.t), q) : g.moveTo(x(b.t), q); }); g.stroke(); g.lineWidth = 1;
@@ -325,6 +401,7 @@ function chart(r) {
 async function pollChart() {
   clearTimeout(chartTimer); const s = open, f = F(); if (!s) return;
   try { await f.loadStock(s); if (open === s && f === F()) { snap = f.at(V().slot); popup(); } } catch { if (open === s) $('pl').textContent += '. Chart did not refresh'; }
+  if (open === s) readFno();
   if (open === s) chartTimer = setTimeout(pollChart, f.isOpen() ? CHART_MS : 60000);
 }
 function openStock(s) { open = s; popup(); if (!$('pop').open) $('pop').showModal(); popup(); $('pop').scrollTop = 0; pollChart(); watch(); }
@@ -374,6 +451,8 @@ function market(m) { if (m === id) return; stop(); id = m; hover = ''; open = ''
 
 $('markets').onclick = (e) => { const m = e.target.dataset.m; if (m) { history.replaceState(null, '', '#' + (m === 'us' ? 'us' : 'india')); market(m); } };
 addEventListener('hashchange', () => market(location.hash === '#us' ? 'us' : 'in'));
+$('jump').onclick = (e) => { e.preventDefault(); $('setups').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); };
+$('slist').onclick = (e) => { const s = e.target.closest('button')?.dataset.s; if (s) openStock(s); };
 $('play').onclick = () => { if (playing) return stop(); if (!F().ready) return; V().slot = 0; $('play').textContent = 'Stop'; step(); };
 $('time').oninput = () => { stop(); V().slot = +$('time').value >= F().end ? null : +$('time').value; if (F().ready) render(); };
 $('live').onclick = () => { stop(); V().slot = null; if (F().ready) render(); };

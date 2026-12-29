@@ -4,6 +4,8 @@
 // market is in (NSE F&O stocks) or us (large US stocks). Only those fixed lists can be requested, and batch answers are shared for 45 seconds.
 import INDIA from './symbols.js';
 import US from './symbols-us.js';
+import { news } from './news.js';
+import { gift } from './gift.js';
 
 const ALLOWED_ORIGINS = new Set(['https://studenttoolkit.online', 'https://www.studenttoolkit.online']);
 const SIZE = 40; // Cloudflare's free plan allows 50 outgoing requests per call.
@@ -45,7 +47,12 @@ export async function handle(request) {
   const headers = { 'Content-Type': 'application/json', Vary: 'Origin' };
   if (ALLOWED_ORIGINS.has(origin)) headers['Access-Control-Allow-Origin'] = origin;
   if (request.method !== 'GET') return new Response('{"error":"GET only"}', { status: 405, headers });
-  const q = new URL(request.url).searchParams;
+  const url = new URL(request.url), q = url.searchParams;
+  if (url.pathname.endsWith('/news')) return new Response(await news(), { headers: { ...headers, 'Cache-Control': 'public, max-age=10' } });
+  if (url.pathname.endsWith('/gift')) {
+    try { return new Response(await gift(), { headers: { ...headers, 'Cache-Control': 'no-store' } }); }
+    catch (e) { return new Response(JSON.stringify({ error: e.message }), { status: 502, headers }); }
+  }
   const market = q.get('market') || 'in', m = Object.hasOwn(MARKETS, market) ? MARKETS[market] : null;
   const batch = Number(q.get('batch') ?? 0), range = q.get('range') || '1d';
   if (!m || !Number.isInteger(batch) || batch < 0 || batch * SIZE >= m.list.length || !['1d', '5d'].includes(range)) {

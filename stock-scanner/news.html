@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breaking market news: Time loom</title>
+<meta name="description" content="The newest market and world headlines, with the Indian and US stocks each one names or could affect.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/logo-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="loom.css">
+</head>
+<body>
+<header>
+  <b class="brand">Time loom</b>
+  <nav class="pages" aria-label="Pages"><a href="./">Loom</a><a href="news.html" aria-current="page">News</a></nav>
+  <span id="status" role="status">Loading headlines</span>
+</header>
+<main class="news">
+  <div class="pick">
+    <div id="what" role="group" aria-label="Kind of news"><button type="button" data-v="all">All</button><button type="button" data-v="in">India</button><button type="button" data-v="us">US</button><button type="button" data-v="world">World events</button></div>
+    <div id="age" role="group" aria-label="How recent"><button type="button" data-v="1">Last hour</button><button type="button" data-v="3">3 hours</button><button type="button" data-v="24">24 hours</button></div>
+    <div><button type="button" id="sound" aria-pressed="false">Sound for breaking news</button></div>
+  </div>
+  <ul class="nl" id="list" aria-label="Headlines, newest first"></ul>
+  <p class="empty" id="none" hidden></p>
+  <p class="fine">Headlines are checked every 20 seconds and link to the publisher. A story appears here only after its publisher adds it to a public feed, which can take minutes. Stocks with a bright border are named in the headline. The others are ones that kind of news usually moves; the link is made by fixed word rules and can be wrong. The percentage is today's move in that stock, not a prediction. Not investment advice.</p>
+</main>
+<script type="module" src="news.js"></script>
+</body>
+</html>
