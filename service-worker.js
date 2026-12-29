@@ -75,6 +75,9 @@ self.addEventListener('fetch', event => {
   // Skip cross-origin (fonts, APIs etc.)
   if (url.origin !== location.origin) return;
 
+  // Live market pages must never come from the cache
+  if (url.pathname.startsWith('/stock-scanner/') || url.pathname.startsWith('/api/')) return;
+
   const isHTML = event.request.headers.get('Accept')?.includes('text/html')
               || url.pathname.endsWith('.html')
               || url.pathname === '/';

@@ -1,0 +1,403 @@
+import { Feed, MARKETS } from './feed.js';
+import { readChart, WEIGHTS } from './analysis.js';
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const pct = (n) => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toFixed(2) + '%';
+const ud = (n) => (n >= 0 ? 'u' : 'd');
+const UP = '#3fe07f', DOWN = '#ff4760';
+const wideMq = matchMedia('(min-width:820px)'), bigMq = matchMedia('(min-width:1100px)'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+const LIST_MS = 60000, CHART_MS = 15000, LOOM_MS = 1000;
+const STREAM = ['localhost', '127.0.0.1'].includes(location.hostname) ? '/api/stream' : ''; // empty: refresh by polling only
+const dayName = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+
+const feeds = { in: new Feed(MARKETS.in), us: new Feed(MARKETS.us) };
+const views = { in: { sector: '', slot: null }, us: { sector: '', slot: null } };
+let id = location.hash === '#us' ? 'us' : 'in', snap = null, picks = { up: [], down: [] }, hover = '', open = '', tf = 5;
+let G = null, base = document.createElement('canvas'), links = [], playing = 0, listTimer = 0, chartTimer = 0, note = '';
+const F = () => feeds[id], V = () => views[id];
+
+/* ---------- tiles ---------- */
+const COLS = [['c3', 12, 20], ['c2', 7, 12], ['c1', 3, 7], ['c0', 0, 3], ['cd', 0, 3]];
+for (const w of [$('wu'), $('wd')]) {
+  w.innerHTML = COLS.map(([c, a, b]) => `<div class="col ${c}">${Array.from({ length: b - a }, (_, i) => (c === 'cd'
+    ? `<button type="button" class="card" data-r="${i}" hidden><canvas></canvas><span class="nm"></span><span class="sc"></span><span class="chg"></span><span class="lv"></span></button>`
+    : `<button type="button" class="tile" data-r="${a + i}" hidden><canvas></canvas><span class="t"></span><span class="k"></span></button>`)).join('')}</div>`).join('') + '<p class="empty" hidden></p>';
+}
+
+function fit(c) {
+  const w = c.clientWidth, h = c.clientHeight, k = Math.min(2, devicePixelRatio || 1);
+  if (c.width !== Math.round(w * k) || c.height !== Math.round(h * k)) { c.width = Math.round(w * k); c.height = Math.round(h * k); }
+  const g = c.getContext('2d'); g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, w, h);
+  return [g, w, h];
+}
+
+function profile(bars, n) {
+  const lo = Math.min(...bars.map((b) => b.l)), hi = Math.max(...bars.map((b) => b.h)), bin = (hi - lo) / n || 1;
+  const buy = Array(n).fill(0), sell = Array(n).fill(0);
+  for (const b of bars) {
+    const i0 = Math.min(n - 1, Math.floor((b.l - lo) / bin)), i1 = Math.min(n - 1, Math.floor((b.h - lo) / bin));
+    for (let i = i0; i <= i1; i++) (b.c >= b.o ? buy : sell)[i] += b.v / (i1 - i0 + 1);
+  }
+  return { lo, hi, bin, buy, sell, max: Math.max(1, ...buy.map((v, i) => v + sell[i])) };
+}
+
+function tileArt(c, r) {
+  const [g, w, h] = fit(c);
+  if (!w || !h) return;
+  const n = Math.max(6, Math.floor(h / 4)), p = profile(r.bars.slice(r.from), n), bh = h / n;
+  for (let i = 0; i < n; i++) {
+    const y = h - (i + 1) * bh, a = (p.buy[i] / p.max) * w, b = (p.sell[i] / p.max) * w;
+    g.globalAlpha = 0.72; g.fillStyle = r.dir > 0 ? UP : DOWN; g.fillRect(0, y, r.dir > 0 ? a : b, bh - 1.4);
+    g.globalAlpha = 0.42; g.fillStyle = r.dir > 0 ? DOWN : UP; const o = r.dir > 0 ? b : a; g.fillRect(w - o, y, o, bh - 1.4);
+  }
+  g.globalAlpha = 1;
+  const y = Math.min(h - 1, Math.max(1, h - ((r.price - p.lo) / (p.hi - p.lo || 1)) * h));
+  g.strokeStyle = '#fff'; g.setLineDash([3, 3]); g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); g.setLineDash([]);
+}
+
+function candles(g, bars, x, y, bw, up, down) {
+  for (const b of bars) {
+    g.strokeStyle = g.fillStyle = b.c >= b.o ? up : down;
+    const X = x(b); g.beginPath(); g.moveTo(X, y(b.h)); g.lineTo(X, y(b.l)); g.stroke();
+    g.fillRect(X - bw / 2, Math.min(y(b.o), y(b.c)), bw, Math.max(1, Math.abs(y(b.o) - y(b.c))));
+  }
+}
+
+function cardArt(c, r) {
+  const [g, w, h] = fit(c), bars = r.bars.slice(r.from);
+  if (!w || !h) return;
+  const lo = Math.min(...bars.map((b) => b.l)), hi = Math.max(...bars.map((b) => b.h));
+  const y = (p) => h - 5 - ((p - lo) / (hi - lo || 1)) * (h - 10), st = (w - 6) / bars.length;
+  if (r.ob && r.ob.hi > lo && r.ob.lo < hi) { g.fillStyle = '#ffffff30'; g.fillRect(0, y(Math.min(hi, r.ob.hi)), w, Math.max(3, y(Math.max(lo, r.ob.lo)) - y(Math.min(hi, r.ob.hi)))); }
+  candles(g, bars, (b) => (bars.indexOf(b) + 0.5) * st, y, Math.max(1, st * 0.6), r.dir > 0 ? '#b9ffd3' : '#7d8894', r.dir > 0 ? '#7d8894' : '#ffc2ca');
+}
+
+function fillWalls() {
+  for (const [k, w] of [['up', $('wu')], ['down', $('wd')]]) {
+    const list = picks[k];
+    for (const b of w.querySelectorAll('button')) {
+      const r = list[+b.dataset.r]; b.hidden = !r;
+      if (!r) { delete b.dataset.s; continue; }
+      b.dataset.s = r.s;
+      const m = F().money.bind(F());
+      if (b.className.startsWith('card')) {
+        const [n, sc, ch, lv] = b.querySelectorAll('span');
+        n.textContent = r.s; sc.textContent = `${k === 'up' ? 'Bullish' : 'Bearish'} ${r.score}`; ch.textContent = pct(r.chg);
+        lv.innerHTML = `${m(r.price)}<br>${r.sup[0] ? `S ${m(r.sup[0])}` : 'No support'}<br>${r.res[0] ? `R ${m(r.res[0])}` : 'No resistance'}`;
+        cardArt(b.querySelector('canvas'), r);
+      } else {
+        b.querySelector('.t').innerHTML = `${esc(r.s)}<span>${pct(r.chg)}</span>`;
+        b.querySelector('.k').textContent = r.score;
+        b.setAttribute('aria-label', `${r.s}, ${pct(r.chg)}, score ${r.score}`);
+        tileArt(b.querySelector('canvas'), r);
+      }
+    }
+    const e = w.querySelector('.empty'); e.hidden = list.length > 0; e.textContent = `No ${k === 'up' ? 'bullish' : 'bearish'} stocks${V().sector ? ' in ' + V().sector : ''} right now.`;
+  }
+}
+
+/* ---------- loom ---------- */
+function layout() {
+  const wide = wideMq.matches, st = $('stage').getBoundingClientRect(), f = $('fan').getBoundingClientRect();
+  const W = wide ? st.width : f.width, H = f.height, big = bigMq.matches, k = Math.min(2, devicePixelRatio || 1);
+  for (const c of [$('loom'), base]) { c.width = Math.round(W * k); c.height = Math.round(H * k); }
+  $('loom').style.width = W + 'px'; $('loom').style.height = H + 'px';
+  const gap = big ? 86 : wide ? 58 : 14, colW = big ? 76 : 50, x0 = 50, xe = f.width - gap - colW;
+  G = { wide, big, W, H, k, x0, xe, colW, xt: xe - 30, top: 82, bot: H - 28, st };
+}
+
+function drawBase() {
+  if (!G || !snap) return;
+  const { W, H, k, x0, xe, xt, colW, top, bot, wide } = G, g = base.getContext('2d'), rows = snap.rows, sec = V().sector;
+  g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, W, H);
+  const ups = rows.filter((r) => r.chg > 0).sort((a, b) => a.chg - b.chg), dns = rows.filter((r) => r.chg < 0).sort((a, b) => b.chg - a.chg);
+  const share = ups.length / Math.max(1, ups.length + dns.length), zy = top + (bot - top) * Math.min(0.78, Math.max(0.22, share));
+  const sizes = rows.map((r) => Math.abs(r.chg)).sort((a, b) => a - b), mx = Math.max(0.5, sizes[Math.floor(sizes.length * 0.985)] || 1);
+  const y = (v) => (v >= 0 ? zy - Math.sqrt(Math.min(1, v / mx)) * (zy - top) : zy + Math.sqrt(Math.min(1, -v / mx)) * (bot - zy));
+  const n = V().slot ?? F().end, x = (t) => x0 + Math.min(1, (t + 300 - F().t0) / 300 / n) * (xt - x0);
+  G.y = y; G.x = x; G.zy = zy; G.slot = {}; G.path = {};
+  ups.forEach((r, i) => { G.slot[r.s] = zy - 3 - ((i + 0.5) / ups.length) * (zy - top - 3); });
+  dns.forEach((r, i) => { G.slot[r.s] = zy + 3 + ((i + 0.5) / dns.length) * (bot - zy - 3); });
+  const sums = {};
+  for (const r of rows) {
+    const p = new Path2D(), sy = G.slot[r.s] ?? zy; p.moveTo(x0, zy);
+    for (let i = r.from; i < r.bars.length; i++) {
+      const b = r.bars[i], v = (b.c / r.prev - 1) * 100, X = x(b.t); p.lineTo(X, y(v));
+      const q = ((sums[r.sector] ||= {})[b.t - (b.t % 300)] ||= [0, 0]); q[0] += v; q[1]++;
+    }
+    const ly = y(r.chg); p.lineTo(xt, ly); p.bezierCurveTo(xt + 15, ly, xe - 15, sy, xe, sy); G.path[r.s] = p;
+  }
+  // Threads: green above the previous close, red below it.
+  g.lineWidth = 1;
+  for (const [col, y0, y1] of [[UP, 0, zy], [DOWN, zy, H]]) {
+    g.save(); g.beginPath(); g.rect(0, y0, xe + 1, y1 - y0); g.clip(); g.strokeStyle = col;
+    for (const r of rows) { g.globalAlpha = sec ? (r.sector === sec ? 0.95 : 0.07) : 0.5; g.stroke(G.path[r.s]); }
+    g.restore();
+  }
+  // Blue: average of each sector.
+  g.strokeStyle = '#4d86ff';
+  for (const s in sums) {
+    g.globalAlpha = sec ? (s === sec ? 1 : 0) : 0.75; g.lineWidth = s === sec ? 3 : 1.5; g.beginPath(); g.moveTo(x0, zy);
+    for (const t of Object.keys(sums[s]).map(Number).sort((a, b) => a - b)) if (sums[s][t][1] > 1) g.lineTo(x(t), y(sums[s][t][0] / sums[s][t][1]));
+    g.stroke();
+  }
+  g.globalAlpha = 1; g.lineWidth = 1;
+  // Column: one bar per stock, as long as its score.
+  g.fillStyle = '#ffffff0d'; g.fillRect(xe, top, colW, bot - top);
+  for (const [list, col, hgt] of [[ups, UP, zy - top], [dns, DOWN, bot - zy]]) {
+    const bh = Math.max(1, Math.min(5, hgt / Math.max(1, list.length) - 0.8)); g.fillStyle = col;
+    for (const r of list) { g.globalAlpha = sec && r.sector !== sec ? 0.12 : 0.85; g.fillRect(xe, G.slot[r.s] - bh / 2, (r.score / 100) * colW, bh); }
+  }
+  g.globalAlpha = 1; g.strokeStyle = '#ffffffa0'; g.strokeRect(xe + 0.5, top + 0.5, colW, bot - top);
+  // Scale
+  g.fillStyle = UP; g.fillRect(6, top, 4, zy - top); g.fillStyle = DOWN; g.fillRect(6, zy, 4, bot - zy);
+  g.font = '12px "JetBrains Mono",monospace'; g.textBaseline = 'middle'; g.fillStyle = '#9aa3ae';
+  let last = [zy];
+  for (const v of [5, 4, 3, 2, 1, 0.5, 0.25]) for (const d of [1, -1]) {
+    if (v > mx) continue;
+    const yy = y(v * d); if (last.some((q) => Math.abs(q - yy) < 17)) continue;
+    last.push(yy); g.fillText((d > 0 ? '+' : '−') + v, 14, yy);
+  }
+  g.fillText('0', 14, zy);
+  // Time
+  g.textAlign = 'center';
+  const every = n > 40 ? 60 : n > 15 ? 30 : 15;
+  for (let m = Math.ceil((F().m.open + 1) / every) * every; m < F().m.open + n * 5; m += every) {
+    const X = x0 + ((m - F().m.open) / 5 / n) * (xt - x0); if (X < xt - 30 && (G.big || m % 120 === 0 || n < 40)) g.fillText(F().clock(m).replace(':00', ''), X, H - 12);
+  }
+  // Every stock's move and volume along one line
+  const mid = 42, sx0 = 16, sx1 = G.big ? xe - 20 : xe - 40, cx = (sx0 + sx1) / 2;
+  g.strokeStyle = '#ffffff45'; g.beginPath(); g.moveTo(sx0, mid); g.lineTo(sx1, mid); g.moveTo(cx, mid - 14); g.lineTo(cx, mid + 14); g.stroke();
+  for (const r of rows) {
+    const X = cx + Math.max(-1, Math.min(1, r.chg / mx)) * (sx1 - cx), h = Math.min(26, 5 + 7 * (r.relVol || 1));
+    g.globalAlpha = 0.75; g.fillStyle = r.chg >= 0 ? UP : DOWN; g.fillRect(X, r.chg >= 0 ? mid - h : mid, 2, h);
+  }
+  g.globalAlpha = 1; g.textAlign = 'left';
+  // Zero line, and links into the walls
+  links = []; g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.moveTo(x0, zy); g.lineTo(xe + colW, zy);
+  if (wide) {
+    const xs = xe + colW, wl = $('walls').getBoundingClientRect(), xw = wl.left - G.st.left, div = ($('wu').getBoundingClientRect().bottom + $('wd').getBoundingClientRect().top) / 2 - G.st.top;
+    g.bezierCurveTo(xs + 46, zy, xw - 40, div, xw, div); g.lineTo(W - 14, div); g.stroke(); g.lineWidth = 1;
+    for (const [w, col] of [[$('wu'), UP], [$('wd'), DOWN]]) for (const b of w.querySelectorAll('.tile:not([hidden])')) {
+      if (!b.offsetWidth) continue;
+      const q = b.getBoundingClientRect(), a = G.slot[b.dataset.s]; if (a === undefined) continue;
+      const l = { s: b.dataset.s, col, p: [xs, a, xs + 40, a, xw - 40, q.top + q.height / 2 - G.st.top, xw, q.top + q.height / 2 - G.st.top], o: Math.random() };
+      links.push(l); g.strokeStyle = col; g.globalAlpha = 0.45; g.beginPath(); g.moveTo(l.p[0], l.p[1]); g.bezierCurveTo(...l.p.slice(2)); g.stroke();
+    }
+    g.globalAlpha = 1;
+  } else g.stroke();
+}
+
+function paint(now = 0) {
+  if (!G || !snap) return;
+  const g = $('loom').getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, base.width, base.height);
+  g.globalAlpha = hover ? 0.35 : 1; g.drawImage(base, 0, 0); g.globalAlpha = 1; g.setTransform(G.k, 0, 0, G.k, 0, 0);
+  if (!calm.matches) for (const l of links) {
+    const t = (now / 2600 + l.o) % 1, u = 1 - t, p = l.p, c = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t];
+    g.fillStyle = l.col; g.beginPath(); g.arc(c[0] * p[0] + c[1] * p[2] + c[2] * p[4] + c[3] * p[6], c[0] * p[1] + c[1] * p[3] + c[2] * p[5] + c[3] * p[7], 2.2, 0, 7); g.fill();
+  }
+  if (hover && G.path[hover]) {
+    g.strokeStyle = '#fff'; g.lineWidth = 2.4; g.stroke(G.path[hover]); g.lineWidth = 1;
+    if (G.slot[hover] !== undefined) { g.fillStyle = '#fff'; g.fillRect(G.xe, G.slot[hover] - 1.5, G.colW, 3); }
+    const l = links.find((q) => q.s === hover);
+    if (l) { g.lineWidth = 2.4; g.beginPath(); g.moveTo(l.p[0], l.p[1]); g.bezierCurveTo(...l.p.slice(2)); g.stroke(); }
+  }
+}
+let lastFrame = 0;
+function frame(t) { requestAnimationFrame(frame); if (t - lastFrame > 32 && links.length && !calm.matches) { lastFrame = t; paint(t); } }
+requestAnimationFrame(frame);
+
+function placeSectors() {
+  const list = Object.entries(snap.sectors).sort((a, b) => b[1] - a[1]), had = document.activeElement?.dataset?.k;
+  $('sectors').innerHTML = list.map(([k, v]) => `<button type="button" data-k="${esc(k)}" aria-pressed="${V().sector === k}">${esc(k)}<span class="${ud(v)}">${pct(v)}</span></button>`).join('');
+  if (had) $('sectors').querySelector(`[data-k="${CSS.escape(had)}"]`)?.focus({ preventScroll: true });
+  if (!G.big) return;
+  const step = Math.min(24, (G.bot - G.top) / list.length), ys = list.map(([, v]) => G.y(v) - 10);
+  for (let i = 0; i < ys.length; i++) ys[i] = Math.max(ys[i], i ? ys[i - 1] + step : G.top);
+  for (let i = ys.length - 1; i >= 0; i--) ys[i] = Math.min(ys[i], i === ys.length - 1 ? G.bot - 21 : ys[i + 1] - step);
+  [...$('sectors').children].forEach((b, i) => { b.style.top = ys[i] + 'px'; });
+}
+
+function showFlow() {
+  const f = F(), b = f.base, out = [];
+  for (const [n, x] of Object.entries(f.indices || {})) { const c = (x.price / x.prev - 1) * 100; out.push(`<div><span>${esc(n)}</span><b>${x.price.toLocaleString(f.m.locale, { maximumFractionDigits: 2 })}</b> <small class="${ud(c)}">${pct(c)}</small></div>`); }
+  const cr = (n) => `<b class="${ud(n)}">${n >= 0 ? '+' : '−'}₹${Math.abs(Math.round(n)).toLocaleString('en-IN')} cr</b>`;
+  if (b.cash) out.push(`<div><span>FII net cash, ${dayName(b.cash.day)}</span>${cr(b.cash.fii)}</div>`, `<div><span>DII net cash, ${dayName(b.cash.day)}</span>${cr(b.cash.dii)}</div>`);
+  const p = b.positions?.[0], old = b.positions?.[1];
+  if (p) for (const [k, who] of [['FII', p.FII], ['DII', p.DII]]) {
+    const share = (z) => (100 * z.indexLong) / (z.indexLong + z.indexShort), a = share(who);
+    out.push(`<div><span>${k} index futures, ${dayName(p.day)}</span><b>${a.toFixed(0)}% long</b> <small>${old ? `was ${share(old[k]).toFixed(0)}%` : ''}</small><i style="--w:${a}%"></i></div>`);
+  }
+  if (id === 'us') out.push('<div><span>FII and DII</span><small>India only. US exchanges publish no daily equivalent.</small></div>');
+  if (STREAM) {
+    const say = { ok: ['Upstox', 'connected, all stocks'], missing: ['Yahoo', 'no Upstox token added yet'], rejected: ['Yahoo', 'Upstox did not accept the token'], unreachable: ['Yahoo', 'Upstox could not be reached'] }[id === 'in' ? broker : ''] || (id === 'us' && usFeed !== 'Yahoo' ? [usFeed, 'fastest prices for up to 50 stocks'] : ['Yahoo', '']);
+    out.push(`<div><span>Price feed</span><b>${say[0]}</b> <small>${say[1]}</small></div>`);
+  }
+  $('flow').innerHTML = out.join('');
+}
+
+function status() {
+  const f = F(); if (!f.ready) return;
+  const l = f.local(f.latest), live = f.isLive();
+  $('status').className = live ? 'on' : '';
+  $('status').innerHTML = `<b>${live ? 'Live' : f.isOpen() ? 'Not live' : 'Market closed'}</b>, prices at ${f.clock(l.min)} ${f.m.zone}, ${dayName(f.day)}${es && live && rate ? `, ${rate} price changes a second` : ''}${esc(note)}`;
+}
+
+function render() {
+  const f = F(), v = V();
+  for (const b of $('markets').children) b.setAttribute('aria-pressed', b.dataset.m === id);
+  const inMarket = f.ready;
+  $('msg').hidden = inMarket; $('walls').style.visibility = $('sectors').style.visibility = inMarket ? '' : 'hidden';
+  if (!inMarket) { snap = null; links = []; $('counts').textContent = ''; $('flow').innerHTML = '<div><span>Loading market data</span><b>…</b></div>'; const c = $('loom'); c.getContext('2d').setTransform(1, 0, 0, 1, 0, 0); c.getContext('2d').clearRect(0, 0, c.width, c.height); return; }
+  if (v.slot !== null && v.slot >= f.end && !playing) v.slot = null;
+  snap = f.at(v.slot);
+  const by = (a, b) => b.score - a.score || Math.abs(b.chg) - Math.abs(a.chg), inS = (r) => !v.sector || r.sector === v.sector;
+  const up = snap.rows.filter((r) => r.chg > 0), dn = snap.rows.filter((r) => r.chg < 0);
+  picks = { up: up.filter(inS).sort(by).slice(0, 20), down: dn.filter(inS).sort(by).slice(0, 20) };
+  $('counts').innerHTML = `<span class="u">Bullish<b>${up.length}</b></span><span class="d">Bearish<b>${dn.length}</b></span>`;
+  if ($('names').dataset.m !== id) { $('names').dataset.m = id; $('names').innerHTML = snap.rows.map((r) => `<option value="${esc(r.s)}">${esc(r.name)}</option>`).join(''); }
+  $('time').max = f.end; $('time').value = v.slot ?? f.end;
+  $('at').textContent = f.clock(v.slot === null ? f.local(f.latest).min : f.m.open + v.slot * 5);
+  showFlow(); fillWalls(); layout(); drawBase(); placeSectors(); paint(performance.now()); status(); about(); watch();
+  if (open) popup();
+}
+
+const LABEL = { move: 'size of move', vwap: 'side of VWAP', block: 'order block', sweep: 'liquidity sweep', volume: 'volume above normal', flow: 'FII + DII net cash', oi: 'open interest', delivery: 'delivery above usual', sector: 'sector' };
+function about() {
+  const r = snap.rows[0]; if (!r) return;
+  const used = Object.keys(LABEL).filter((k) => r.parts[k] !== null), off = Object.keys(LABEL).filter((k) => r.parts[k] === null);
+  $('uses').textContent = `Points out of 100: ${used.map((k) => `${LABEL[k]} ${WEIGHTS[k]}`).join(', ')}.` + (off.length ? ` Not counted right now: ${off.map((k) => LABEL[k]).join(', ')}; the rest is scaled up to 100.` : '');
+  const liveText = STREAM && id === 'in' && broker === 'ok' ? 'While the market is open, prices and volume for all Indian stocks stream in from Upstox trade by trade. The loom and scores redraw every second.' : STREAM ? 'While the market is open, prices for 100 stocks stream in trade by trade: every tile, the open chart and the most traded names. The loom and scores redraw every second. Other stocks and all volumes refresh every minute.' : 'Prices, volume, order blocks and sweeps refresh every minute, and the open chart every 15 seconds.';
+  $('fresh').textContent = id === 'in'
+    ? liveText + ' FII/DII, open interest and delivery are published by NSE only once a day after the close. FII/DII is one figure for the whole market, so it lifts all bullish or all bearish stocks equally.'
+    : liveText + ' There is no daily FII/DII, delivery or stock futures data for US stocks, so the score leaves them out.';
+}
+
+/* ---------- pop-up chart ---------- */
+function popup() {
+  const r = snap?.rows.find((q) => q.s === open); if (!r) return;
+  const f = F(), m = f.money.bind(f);
+  $('pn').textContent = r.s; $('ps').textContent = `${r.name}, ${r.sector}`;
+  $('pp').textContent = m(r.price); $('pc').textContent = pct(r.chg); $('pc').className = ud(r.chg);
+  const live = f.isLive() && V().slot === null, t = new Date(f.raw[r.s].time * 1000).toLocaleTimeString('en-IN', { timeZone: f.m.tz, hour: 'numeric', minute: '2-digit', second: '2-digit' });
+  $('pl').className = live ? 'on' : '';
+  $('pl').textContent = V().slot !== null ? `Replay at ${$('at').textContent}` : `${live ? 'Live' : 'Last price'}, ${t} ${f.m.zone}`;
+  for (const b of document.querySelectorAll('.tf button')) b.setAttribute('aria-pressed', +b.dataset.tf === tf);
+  const lines = readChart(r, m);
+  if (r.oiPct !== null) lines.push(`Futures open interest changed ${pct(r.oiPct)} on ${dayName(f.base.oiDay)}${r.label ? `: ${r.label.toLowerCase()}` : ''}.`);
+  if (r.deliv) lines.push(`Delivery was ${r.deliv.now.toFixed(1)}% on ${dayName(f.base.oiDay)}, against a usual ${r.deliv.usual.toFixed(1)}%.`);
+  $('read').innerHTML = lines.map((l) => `<li>${esc(l)}</li>`).join('');
+  $('why').textContent = `${r.dir > 0 ? 'Bullish' : 'Bearish'} score ${r.score} of 100`;
+  $('parts').innerHTML = Object.keys(LABEL).filter((k) => r.parts[k] !== null).map((k) => `<div class="${r.parts[k] ? '' : 'no'}"><span>${LABEL[k][0].toUpperCase() + LABEL[k].slice(1)}</span><span>${r.parts[k]} / ${WEIGHTS[k]}</span></div>`).join('');
+  chart(r);
+}
+
+function chart(r) {
+  const [g, W, H] = fit($('chart')), f = F(), cut = V().slot === null ? Infinity : f.t0 + V().slot * 300;
+  let bars = tf === 1 && f.minute[r.s] ? f.minute[r.s].filter((b) => b.t < cut) : r.bars.slice(r.from), sec = tf === 1 && f.minute[r.s] ? 60 : 300;
+  if (!bars.length || !W) return;
+  let pv = 0, vol = 0; const vw = new Map(bars.map((b) => { pv += ((b.h + b.l + b.c) / 3) * b.v; vol += b.v; return [b.t, vol ? pv / vol : b.c]; }));
+  if (sec === 60) bars = bars.slice(-120);
+  const t0 = bars[0].t, axis = 78, prof = Math.min(100, W * 0.16), right = W - axis - prof - 8, bot = H - 22, top = 8;
+  const n = sec === 60 ? Math.max(60, (bars[bars.length - 1].t - t0) / sec + 4) : f.slots, step = right / n, x = (t) => ((t - t0) / sec + 0.5) * step;
+  let lo = Math.min(...bars.map((b) => b.l)), hi = Math.max(...bars.map((b) => b.h)); const span = hi - lo || hi * 0.01, near = (p) => p > lo - span * 0.35 && p < hi + span * 0.35;
+  const lv = [...r.sup.map((p, i) => [p, 'S' + (i + 1), UP]), ...r.res.map((p, i) => [p, 'R' + (i + 1), DOWN])].filter((q) => near(q[0])), ob = r.ob && near(r.ob.lo) && near(r.ob.hi) ? r.ob : null;
+  const ext = [...lv.map((q) => q[0]), ...(ob ? [ob.lo, ob.hi] : []), r.price]; lo = Math.min(lo, ...ext) - span * 0.05; hi = Math.max(hi, ...ext) + span * 0.05;
+  const y = (p) => bot - ((p - lo) / (hi - lo)) * (bot - top);
+  g.font = '12px "JetBrains Mono",monospace'; g.textBaseline = 'middle';
+  const raw = (hi - lo) / 5, mag = 10 ** Math.floor(Math.log10(raw)), gr = [1, 2, 5, 10].map((q) => q * mag).find((q) => q >= raw), fmt = (p) => p.toLocaleString(f.m.locale, { maximumFractionDigits: 2 });
+  for (let p = Math.ceil(lo / gr) * gr; p < hi; p += gr) { g.strokeStyle = '#1b1f29'; g.beginPath(); g.moveTo(0, y(p)); g.lineTo(W - axis, y(p)); g.stroke(); g.fillStyle = '#9aa3ae'; if (Math.abs(y(p) - y(r.price)) > 16) g.fillText(fmt(p), W - axis + 5, y(p)); }
+  g.textAlign = 'center'; const ev = sec === 60 ? 30 : 60;
+  const m0 = f.m.open + Math.round((t0 - f.t0) / 60);
+  for (let m = Math.ceil((m0 + 1) / ev) * ev; m < m0 + (n * sec) / 60; m += ev) { const X = x(t0 + (m - m0) * 60); if (X > 24 && X < right - 20 && (W > 520 || sec === 60 || m % 120 === 0)) g.fillText(f.clock(m).replace(':00', ''), X, H - 8); }
+  g.textAlign = 'left';
+  if (ob) { const X = Math.max(0, x(ob.t)); g.fillStyle = r.dir > 0 ? '#3fe07f38' : '#ff476038'; g.fillRect(X, y(ob.hi), right - X, Math.max(3, y(ob.lo) - y(ob.hi))); g.fillStyle = '#fff'; g.fillText('Order block', Math.min(X + 5, right - 90), y(ob.hi) - 8); }
+  g.setLineDash([2, 4]); for (const [p, name, col] of lv) { g.strokeStyle = g.fillStyle = col; g.beginPath(); g.moveTo(0, y(p)); g.lineTo(right, y(p)); g.stroke(); g.fillText(name, 2, y(p) - 8); } g.setLineDash([]);
+  candles(g, bars, (b) => x(b.t), y, Math.max(1.5, step * 0.64), UP, DOWN);
+  g.strokeStyle = '#5b93ff'; g.lineWidth = 1.8; g.beginPath(); bars.forEach((b, i) => { const q = Math.max(top, Math.min(bot, y(vw.get(b.t)))); i ? g.lineTo(x(b.t), q) : g.moveTo(x(b.t), q); }); g.stroke(); g.lineWidth = 1;
+  if (r.sweep && r.sweep.t >= t0) { const d = r.dir, b = bars.filter((q) => q.t >= r.sweep.t && q.t < r.sweep.t + 300).sort((p, q) => (d > 0 ? p.l - q.l : q.h - p.h))[0]; if (b) { const Y = y(d > 0 ? b.l : b.h) + d * 5, X = x(b.t); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(X, Y); g.lineTo(X - 6, Y + d * 10); g.lineTo(X + 6, Y + d * 10); g.fill(); } }
+  const N = 26, p = profile(bars, N);
+  for (let i = 0; i < N; i++) { const Y = y(p.lo + (i + 1) * p.bin), h = Math.max(1, y(p.lo + i * p.bin) - Y - 1), a = (p.buy[i] / p.max) * prof, b = (p.sell[i] / p.max) * prof; g.fillStyle = '#2c9c5a'; g.fillRect(right + 8, Y, a, h); g.fillStyle = '#b23446'; g.fillRect(right + 8 + a, Y, b, h); }
+  g.fillStyle = r.dir > 0 ? UP : DOWN; g.fillRect(W - axis, y(r.price) - 10, axis, 20); g.fillStyle = '#06070b'; g.fillText(fmt(r.price), W - axis + 5, y(r.price) + 1);
+}
+
+async function pollChart() {
+  clearTimeout(chartTimer); const s = open, f = F(); if (!s) return;
+  try { await f.loadStock(s); if (open === s && f === F()) { snap = f.at(V().slot); popup(); } } catch { if (open === s) $('pl').textContent += '. Chart did not refresh'; }
+  if (open === s) chartTimer = setTimeout(pollChart, f.isOpen() ? CHART_MS : 60000);
+}
+function openStock(s) { open = s; popup(); if (!$('pop').open) $('pop').showModal(); popup(); $('pop').scrollTop = 0; pollChart(); watch(); }
+
+/* ---------- live updates and controls ---------- */
+async function refresh() {
+  clearTimeout(listTimer); const f = F(), mine = id;
+  if (!document.hidden || !f.ready) {
+    try { if (STREAM && mine === 'in') fetch('/api/broker').then((r) => r.json()).then((d) => { broker = d.upstox; if (id === 'in' && f.ready) { showFlow(); about(); } }).catch(() => {}); const lost = await f.load(); note = lost ? `. ${lost} stocks did not refresh` : ''; if (mine === id && !playing) render(); }
+    catch (e) { note = `. Could not refresh: ${e.message}`; if (mine === id && !f.ready) { $('msg').textContent = `Prices could not be loaded: ${e.message}. Trying again in a minute.`; $('status').textContent = 'Not connected'; } else status(); }
+  }
+  if (mine === id) { clearTimeout(listTimer); listTimer = setTimeout(tick, LIST_MS); }
+}
+function tick() { if (F().isOpen() || !F().ready) refresh(); else { status(); listTimer = setTimeout(tick, LIST_MS); } }
+function stop() { clearTimeout(playing); playing = 0; $('play').textContent = 'Replay the day'; }
+
+/* ---------- streamed prices ---------- */
+let es = null, watching = '', source = '', broker = '', usFeed = 'Yahoo', ticks = 0, rate = 0, dirty = false, chartDue = false;
+function watch() {
+  const f = F();
+  if (!STREAM || !f.ready || !f.isOpen() || document.hidden) { es?.close(); es = null; watching = ''; rate = 0; return; }
+  const must = [open, ...picks.up.map((r) => r.s), ...picks.down.map((r) => r.s)].filter(Boolean), have = new Set(watching.split(':')[1]?.split(','));
+  if (es && watching.startsWith(id + ':') && (source === 'Upstox' || must.every((s) => have.has(s)))) return;
+  const busy = [...(snap?.rows || [])].sort((a, b) => b.vol * b.price - a.vol * a.price).map((r) => r.s);
+  const list = [...new Set([...must, ...busy])].slice(0, 100), mine = id;
+  es?.close(); source = ''; watching = `${mine}:${list.join()}`;
+  es = new EventSource(`${STREAM}?market=${mine}&stocks=${encodeURIComponent(list.join())}`);
+  es.addEventListener('source', (e) => { if (mine !== id) return; const d = JSON.parse(e.data); source = d.name; if (mine === 'in' && d.why) broker = d.why; if (mine === 'us' && !(d.why && usFeed !== 'Yahoo')) usFeed = d.name; showFlow(); });
+  es.onmessage = (e) => { if (mine === id) for (const [s, p, ms, n, vol] of JSON.parse(e.data)) { ticks += n; if (f.tick(s, p, ms, vol)) show(s); } };
+}
+// Numbers change the moment a trade arrives; the threads and scores follow once a second.
+function show(s) {
+  dirty = true;
+  if (V().slot !== null) return;
+  const x = F().raw[s], c = pct((x.price / x.prev - 1) * 100);
+  for (const b of document.querySelectorAll(`#walls [data-s="${CSS.escape(s)}"]`)) {
+    const n = b.querySelector('.t span') || b.querySelector('.chg');
+    if (n.textContent !== c) { n.textContent = c; if (!calm.matches) n.animate([{ background: '#ffffff80' }, { background: 'transparent' }], 450); }
+    const lv = b.querySelector('.lv'); if (lv?.firstChild) lv.firstChild.textContent = F().money(x.price);
+  }
+  if (s === open && !chartDue) { chartDue = true; requestAnimationFrame(() => { chartDue = false; if (s !== open || !snap) return; const r = snap.rows.find((q) => q.s === s); if (r) { r.price = x.price; r.chg = (x.price / x.prev - 1) * 100; r.bars = x.bars; popup(); } }); }
+}
+setInterval(() => { rate = Math.round(rate * 0.6 + ticks * 0.4); ticks = 0; if (dirty && V().slot === null && !playing && F().ready) { dirty = false; render(); } else status(); }, LOOM_MS);
+
+function step() { const v = V(); v.slot = (v.slot ?? 0) + 1; const end = v.slot >= F().end; if (end) { stop(); v.slot = null; } render(); if (!end) playing = setTimeout(step, 260); }
+function market(m) { if (m === id) return; stop(); id = m; hover = ''; open = ''; note = ''; if ($('pop').open) $('pop').close(); $('msg').textContent = 'Loading live prices'; $('status').textContent = 'Loading live prices'; render(); refresh(); }
+
+$('markets').onclick = (e) => { const m = e.target.dataset.m; if (m) { history.replaceState(null, '', '#' + (m === 'us' ? 'us' : 'india')); market(m); } };
+addEventListener('hashchange', () => market(location.hash === '#us' ? 'us' : 'in'));
+$('play').onclick = () => { if (playing) return stop(); if (!F().ready) return; V().slot = 0; $('play').textContent = 'Stop'; step(); };
+$('time').oninput = () => { stop(); V().slot = +$('time').value >= F().end ? null : +$('time').value; if (F().ready) render(); };
+$('live').onclick = () => { stop(); V().slot = null; if (F().ready) render(); };
+$('sectors').onclick = (e) => { const k = e.target.closest('button')?.dataset.k; if (k) { V().sector = V().sector === k ? '' : k; render(); } };
+$('find').onsubmit = (e) => { e.preventDefault(); pick(true); };
+$('q').onchange = () => pick(false);
+function pick(loose) { const q = $('q').value.trim().toUpperCase(); if (!q || !snap) return; const r = snap.rows.find((x) => x.s === q) || (loose && snap.rows.find((x) => x.s.startsWith(q) || x.name.toUpperCase().includes(q))); if (r) { $('q').value = ''; $('q').blur(); openStock(r.s); } }
+const setHover = (s) => { if (s === hover) return; hover = s; for (const b of document.querySelectorAll('.hot')) b.classList.remove('hot'); if (s) for (const b of document.querySelectorAll(`#walls [data-s="${CSS.escape(s)}"]`)) b.classList.add('hot'); paint(performance.now()); };
+$('walls').onpointerover = (e) => e.pointerType === 'mouse' && setHover(e.target.closest('button')?.dataset.s || '');
+$('walls').onpointerleave = () => setHover('');
+$('walls').onclick = (e) => { const s = e.target.closest('button')?.dataset.s; if (s) openStock(s); };
+function nearest(e) {
+  if (!snap || !G) return null; const b = $('fan').getBoundingClientRect(), px = e.clientX - b.left, py = e.clientY - b.top; if (py < G.top - 8 || px < G.x0) return null;
+  let best = null, d = 14; for (const r of snap.rows) { let y; if (px >= G.xe) y = G.slot[r.s]; else { let i = r.from; while (i < r.bars.length - 1 && G.x(r.bars[i].t) < px) i++; y = G.y((r.bars[i].c / r.prev - 1) * 100); } const q = Math.abs(y - py); if (q < d) { d = q; best = r; } }
+  return best && { r: best, px, py, w: b.width };
+}
+$('fan').onpointermove = (e) => { if (e.pointerType !== 'mouse') return; const n = nearest(e); setHover(n?.r.s || ''); $('tip').hidden = !n; if (n) { $('tip').textContent = `${n.r.s} ${pct(n.r.chg)}`; $('tip').style.left = Math.min(n.px + 14, n.w - 150) + 'px'; $('tip').style.top = n.py - 34 + 'px'; } };
+$('fan').onpointerleave = () => { $('tip').hidden = true; setHover(''); };
+$('fan').onclick = (e) => { const n = nearest(e); if (n) openStock(n.r.s); };
+$('close').onclick = () => $('pop').close();
+$('pop').onclick = (e) => { if (e.target === $('pop')) $('pop').close(); };
+$('pop').onclose = () => { open = ''; clearTimeout(chartTimer); };
+document.querySelector('.tf').onclick = (e) => { if (e.target.dataset.tf) { tf = +e.target.dataset.tf; popup(); } };
+document.addEventListener('visibilitychange', () => { watch(); if (!document.hidden && F().isOpen() && Date.now() / 1000 - F().latest > 60) refresh(); });
+let sizeTimer; addEventListener('resize', () => { clearTimeout(sizeTimer); sizeTimer = setTimeout(() => F().ready && render(), 120); });
+document.fonts?.ready.then(() => F().ready && render());
+render(); refresh();

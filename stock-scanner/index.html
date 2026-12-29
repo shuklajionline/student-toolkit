@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time loom: live stock scanner</title>
+<meta name="description" content="Live stock scanner for Indian and US markets: every stock woven through the day, with order blocks, liquidity, FII and DII activity and volume.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/logo-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="loom.css">
+</head>
+<body>
+<header>
+  <b class="brand">Time loom</b>
+  <nav id="markets" aria-label="Market"><button type="button" data-m="in">Indian market</button><button type="button" data-m="us">US market</button></nav>
+  <form id="find"><input id="q" list="names" placeholder="Search a stock" aria-label="Search a stock" autocomplete="off"><datalist id="names"></datalist></form>
+  <span id="status" role="status">Loading live prices</span>
+</header>
+<section id="flow" aria-label="Market activity"></section>
+<main id="stage">
+  <canvas id="loom" aria-hidden="true"></canvas>
+  <div class="fan" id="fan"><div id="counts"></div><div id="tip" hidden></div><p id="msg">Loading live prices</p></div>
+  <div id="sectors" aria-label="Filter by sector"></div>
+  <div class="walls" id="walls"><section class="wall up" id="wu" aria-label="Bullish stocks"></section><section class="wall down" id="wd" aria-label="Bearish stocks"></section></div>
+</main>
+<div class="replay"><button type="button" id="play">Replay the day</button><input id="time" type="range" min="1" max="75" value="75" aria-label="Time of day"><output id="at"></output><button type="button" id="live">Latest</button></div>
+<section class="how">
+  <div><h2>How to read it</h2><p>Each thread is one stock's move from the previous close. Threads end in the column, ranked by move. The strongest scores flow into the green and red walls. Tap any tile for its live chart.</p></div>
+  <div><h2>What the score uses</h2><p id="uses"></p></div>
+  <div><h2>What is live</h2><p id="fresh"></p></div>
+  <p class="fine">Prices come from Yahoo Finance, or from Upstox (Indian stocks) and Finnhub (US stocks) when they are connected, and can be delayed. The score is a fixed formula that has not been tested for profit. This page is for learning and is not investment advice.</p>
+</section>
+<dialog id="pop" aria-labelledby="pn"><div class="in">
+  <div class="ph"><div><h2 id="pn"></h2><p id="ps"></p></div><div class="px"><b id="pp"></b><span id="pc"></span></div><button type="button" id="close" aria-label="Close">×</button></div>
+  <div class="pt"><span id="pl"></span><span class="tf"><button type="button" data-tf="1">1 min</button><button type="button" data-tf="5">5 min</button></span></div>
+  <canvas id="chart" role="img" aria-label="Live candle chart"></canvas>
+  <div class="pg"><div><h3>What the chart shows</h3><ul id="read"></ul></div><div><h3 id="why"></h3><div id="parts"></div></div></div>
+</div></dialog>
+<script type="module" src="loom.js"></script>
+</body>
+</html>
