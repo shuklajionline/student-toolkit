@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market events calendar: Time loom</title>
+<meta name="description" content="Company results, RBI and US Fed decisions, expiry days, ex-dates and market holidays for Indian and US stocks.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/logo-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="loom.css">
+</head>
+<body>
+<header>
+  <b class="brand">Time loom</b>
+  <nav class="pages" aria-label="Pages"><a href="./">Loom</a><a href="news.html">News</a><a href="events.html" aria-current="page">Events</a></nav>
+  <span id="status" role="status">Loading dates</span>
+</header>
+<main class="news">
+  <div class="pick">
+    <div id="where" role="group" aria-label="Market"><button type="button" data-v="all">All</button><button type="button" data-v="in">India</button><button type="button" data-v="us">US</button></div>
+    <div id="far" role="group" aria-label="How far ahead"><button type="button" data-v="7">7 days</button><button type="button" data-v="30">30 days</button><button type="button" data-v="60">60 days</button></div>
+    <input id="q" type="search" placeholder="Find a stock" aria-label="Find a stock" autocomplete="off">
+  </div>
+  <ul class="nl" id="list" aria-label="Events by day"></ul>
+  <p class="empty" id="none" hidden></p>
+  <p class="fine">All times are Indian time. Indian results, ex-dates and holidays come from NSE. US results dates come from Nasdaq, and some are estimates until the company confirms. RBI, US Fed and US data dates come from their official yearly schedules. Dates are refreshed once a day and can change, so check with the company or exchange before you rely on one. Not investment advice.</p>
+</main>
+<script type="module" src="calendar.js"></script>
+</body>
+</html>

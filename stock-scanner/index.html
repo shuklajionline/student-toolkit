@@ -14,7 +14,7 @@
 <body>
 <header>
   <b class="brand">Time loom</b>
-  <nav class="pages" aria-label="Pages"><a href="./" aria-current="page">Loom</a><a href="news.html">News</a></nav>
+  <nav class="pages" aria-label="Pages"><a href="./" aria-current="page">Loom</a><a href="news.html">News</a><a href="events.html">Events</a></nav>
   <nav id="markets" aria-label="Market"><button type="button" data-m="in">Indian market</button><button type="button" data-m="us">US market</button></nav>
   <form id="find"><input id="q" list="names" placeholder="Search a stock" aria-label="Search a stock" autocomplete="off"><datalist id="names"></datalist></form>
   <a id="jump" href="#setups">Setups</a>
@@ -29,6 +29,7 @@
 </main>
 <section id="setups" aria-labelledby="sh">
   <div class="sh"><h2 id="sh">Possible setups</h2><p id="sn"></p></div>
+  <p id="ahead" hidden></p>
   <p id="tested"></p>
   <div id="slist"></div>
 </section>

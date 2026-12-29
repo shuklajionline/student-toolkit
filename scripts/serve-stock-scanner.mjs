@@ -16,7 +16,8 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
 
 // FII/DII, open interest and delivery change once a day: check at start and every 3 hours.
 const daily = () => execFile(process.execPath, [path.join(root, 'scripts', 'build-market.js')], (e, out, err) => console.log(e ? `Daily NSE data not updated: ${err.trim()}` : out.trim()));
-daily(); setInterval(daily, 3 * 3600e3);
+const events = () => execFile(process.execPath, [path.join(root, 'scripts', 'build-events.mjs')], (e, out, err) => console.log(e ? `Event dates not updated: ${err.trim()}` : out.trim()));
+daily(); setInterval(daily, 3 * 3600e3); events(); setInterval(events, 12 * 3600e3);
 
 http.createServer(async (req, res) => {
   try {

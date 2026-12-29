@@ -1,6 +1,7 @@
 import { Feed, MARKETS, GIFT_API } from './feed.js';
 import { readChart, WEIGHTS } from './analysis.js';
 import { TESTED } from './setups.js';
+import { loadEvents, nextResults, warnings, soon } from './events.js';
 import { pickExpiry, perLot, table } from './fno.js';
 
 const $ = (id) => document.getElementById(id);
@@ -310,6 +311,16 @@ function stage(q) {
 }
 const because = (q, m) => `${q.kind === 'sweep' ? `Price swept the ${q.d > 0 ? 'low' : 'high'} at ${m(q.zone.level)} and closed back ${q.d > 0 ? 'above' : 'below'} it` : `Price bounced ${q.d > 0 ? 'up' : 'down'} from the order block at ${m(q.zone.level)}`}, ${q.d > 0 ? 'above' : 'below'} VWAP, on ${q.vol.toFixed(1)} times recent volume.`;
 const planRows = (q, m) => [['Entry', q.entry, ''], ['Stop loss', q.stop, 'd'], ['Target 1', q.t1, 'u'], ['Target 2', q.t2, 'u']].map(([n, p, c]) => `<div><dt>${n}</dt><dd class="${c}">${m(p)}${n === 'Entry' ? '' : ` <small>${pct((p / q.entry - 1) * 100)}</small>`}</dd></div>`).join('');
+// Known dates that can upset a trade. Without them the page still works, only without warnings.
+let events = null;
+const readEvents = () => loadEvents().then((e) => { events = e; if (snap) { showSetups(); if (open) popup(); } }).catch(() => {});
+readEvents(); setInterval(readEvents, 6 * 3600e3);
+const careful = (s) => warnings(events, id, s, F().day, F().base.expiries);
+function ahead() {
+  const list = V().slot === null ? soon(events, id, Date.now()) : [];
+  $('ahead').hidden = !list.length;
+  $('ahead').innerHTML = list.map((x) => `<b>${esc(x.name)}</b>, ${new Date(x.t).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', weekday: 'long', hour: 'numeric', minute: '2-digit' })} IST. ${esc(x.why)}`).join('<br>') + ' <a href="events.html">All events</a>';
+}
 // Futures and options exist here for Indian stocks only. Live prices need Upstox, so they show on this computer; lot sizes show everywhere.
 const live = {};
 const lotOf = (s) => (id === 'in' && F().base.stocks[s]?.[4]) || 0, expiryNow = () => pickExpiry(F().base.expiries || [], F().day);
@@ -328,7 +339,8 @@ function showSetups() {
   $('jump').textContent = `Setups ${on.length || deals.length}`;
   $('sn').textContent = V().slot !== null ? `As they stood at ${f.clock(f.m.open + V().slot * 5)}` : f.isOpen() ? `${on.length} running, ${done.length} finished today` : `Market closed. These are from ${dayName(f.day)}`;
   $('tested').innerHTML = `<b>Read this first.</b> Tested on the last 60 trading days, these rules won ${t.won}% of ${t.trades} trades and ${t.avg > 0 ? 'made' : 'lost'} on average ${Math.abs(t.avg).toFixed(2)} times the risk per trade after costs. ${t.verdict} Use this to learn, not as advice to trade.`;
-  const card = (q) => { const [say, c] = stage(q); return `<button type="button" class="setup ${q.d > 0 ? 'long' : 'short'}${running(q) ? '' : ' done'}" data-s="${esc(q.s)}"><span class="st"><b>${esc(q.s)}</b><i>${q.d > 0 ? 'Buy side' : 'Sell side'}</i><span>${m(q.price)}</span></span><span class="sg ${c}">${say}${running(q) ? '' : `, ${q.r > 0 ? '+' : q.r < 0 ? '−' : ''}${Math.abs(q.r).toFixed(1)}× risk`}</span><dl>${planRows(q, m)}</dl><span class="sw">Found at ${when(q)}. ${esc(because(q, m))}</span>${lotLine(q, m)}</button>`; };
+  const card = (q) => { const [say, c] = stage(q); return `<button type="button" class="setup ${q.d > 0 ? 'long' : 'short'}${running(q) ? '' : ' done'}" data-s="${esc(q.s)}"><span class="st"><b>${esc(q.s)}</b><i>${q.d > 0 ? 'Buy side' : 'Sell side'}</i><span>${m(q.price)}</span></span><span class="sg ${c}">${say}${running(q) ? '' : `, ${q.r > 0 ? '+' : q.r < 0 ? '−' : ''}${Math.abs(q.r).toFixed(1)}× risk`}</span><dl>${planRows(q, m)}</dl><span class="sw">Found at ${when(q)}. ${esc(because(q, m))}</span>${lotLine(q, m)}${careful(q.s).map((w) => `<span class="care">${esc(w)}</span>`).join('')}</button>`; };
+  ahead();
   const had = document.activeElement?.closest?.('.setup')?.dataset.s;
   const html = [...on, ...done].map(card).join('') || `<p class="none">${f.isOpen() ? 'No setup passes every rule right now. That is normal: most of the time there is nothing to do.' : 'No setup passed every rule in this session.'}</p>`;
   if ($('slist').dataset.h !== html) { $('slist').innerHTML = html; $('slist').dataset.h = html; if (had) $('slist').querySelector(`[data-s="${CSS.escape(had)}"]`)?.focus({ preventScroll: true }); }
@@ -360,7 +372,9 @@ function popup() {
   if (r.deliv) lines.push(`Delivery was ${r.deliv.now.toFixed(1)}% on ${dayName(f.base.oiDay)}, against a usual ${r.deliv.usual.toFixed(1)}%.`);
   const q = deals.find((z) => z.s === r.s);
   $('plan').hidden = !q;
-  if (q) { const [say, c] = stage(q); $('plan').innerHTML = `<p><b>Possible ${q.d > 0 ? 'buy' : 'sell'} setup, ${when(q)}</b> <span class="${c}">${say}</span></p><dl>${planRows(q, m)}</dl><p>${esc(because(q, m))} The idea is wrong if price reaches ${m(q.stop)}.</p>${foPlan(q, m)}`; }
+  if (q) { const [say, c] = stage(q); $('plan').innerHTML = `<p><b>Possible ${q.d > 0 ? 'buy' : 'sell'} setup, ${when(q)}</b> <span class="${c}">${say}</span></p><dl>${planRows(q, m)}</dl><p>${esc(because(q, m))} The idea is wrong if price reaches ${m(q.stop)}.</p>${careful(r.s).map((w) => `<p class="care">${esc(w)}</p>`).join('')}${foPlan(q, m)}`; }
+  else lines.push(...careful(r.s));
+  const due = nextResults(events, id, r.s, f.day); if (due) lines.push(`Next results: ${dayName(due.d)}${due.note ? ` (${due.note.toLowerCase()})` : ''}.`);
   $('read').innerHTML = lines.map((l) => `<li>${esc(l)}</li>`).join('');
   $('why').textContent = `${r.dir > 0 ? 'Bullish' : 'Bearish'} score ${r.score} of 100`;
   $('parts').innerHTML = Object.keys(LABEL).filter((k) => r.parts[k] !== null).map((k) => `<div class="${r.parts[k] ? '' : 'no'}"><span>${LABEL[k][0].toUpperCase() + LABEL[k].slice(1)}</span><span>${r.parts[k]} / ${WEIGHTS[k]}</span></div>`).join('');
