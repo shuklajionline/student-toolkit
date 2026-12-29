@@ -28,6 +28,6 @@ This Worker only answers refreshes. Trade-by-trade streaming works on the local 
 
 ## Daily NSE data
 
-NSE publishes FII/DII activity, open interest and delivery once a day, after the close. Run `node scripts/build-market.js` each trading evening. If the stock list changed, deploy the Worker again.
+NSE publishes FII/DII activity, open interest and delivery once a day, after the close. The GitHub job `.github/workflows/market-data.yml` runs `scripts/build-market.js` each trading evening and publishes the result. It only replaces the data once all of NSE's files for the day are out. If it warns that the stock list changed, deploy the Worker again.
 
 Yahoo Finance is an unofficial source: it can be delayed, change or block requests. A busy public site should use a licensed data feed.
