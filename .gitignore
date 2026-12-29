@@ -1,2 +1,5 @@
 # Broker API keys: never commit
 /private/
+
+# Cloudflare tool cache
+.wrangler/

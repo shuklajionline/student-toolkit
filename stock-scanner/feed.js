@@ -1,7 +1,7 @@
 // Live data for one market: loads prices, merges refreshes, and works out every stock at any minute of the day.
 import { analyse } from './analysis.js';
-// After deploying workers/market-proxy, paste its URL here.
-const MARKET_API = '';
+// The deployed workers/market-proxy.
+const MARKET_API = 'https://student-toolkit-market.rs2584328.workers.dev/';
 const API = ['localhost', '127.0.0.1'].includes(location.hostname) ? '/api/market' : MARKET_API;
 
 export const MARKETS = {
