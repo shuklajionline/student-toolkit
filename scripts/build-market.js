@@ -58,7 +58,7 @@ async function main() {
   }
   const now = recent[0].delivery, past = recent.slice(1).map((r) => r.delivery).filter(Boolean);
   let cash = before.cash || null;
-  try { cash = await cashFlows(); } catch (e) { console.log(`FII/DII cash not updated, keeping ${cash?.day || 'nothing'}: ${e.message}`); }
+  try { cash = await cashFlows(); } catch (e) { console.log(`${process.env.GITHUB_ACTIONS ? '::warning::' : ''}FII/DII cash not updated, keeping ${cash?.day || 'nothing'}: ${e.message}`); }
   const stocks = {};
   for (const s of symbols) {
     const { oi, change } = fo.stocks[s];
