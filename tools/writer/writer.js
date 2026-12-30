@@ -11,7 +11,7 @@
   };
   const esc = s => String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
   const track = (n, p) => { try { window.gtag && gtag('event', n, p || {}); } catch {} };
-  const PROFILE_KEYS = ['name', 'roll', 'course', 'college', 'city', 'phone', 'email', 'link'];
+  const PROFILE_KEYS = ['name', 'roll', 'course', 'college', 'city', 'phone', 'email', 'link', 'gender'];
 
   let cur = null;          // current template
   let cat = 'all';
@@ -30,12 +30,15 @@
   function renderGrid() {
     const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
     const list = L.TEMPLATES.filter(t => (cat === 'all' || t.cat === cat) && words.every(w => (t.title + ' ' + t.desc + ' ' + t.id).toLowerCase().includes(w)));
-    grid.innerHTML = list.length ? list.map(t => `<button class="tcard" data-id="${t.id}" aria-pressed="${cur && cur.id === t.id}"><span class="ic">${t.icon}</span><span><b>${esc(t.title)}</b><small>${esc(t.desc)}</small></span></button>`).join('')
+    $$('#popular [data-id]').forEach(b => b.setAttribute('aria-pressed', String(!!cur && cur.id === b.dataset.id)));
+    grid.innerHTML = list.length ? list.map(t => `<button class="tcard" data-id="${t.id}" aria-pressed="${cur && cur.id === t.id}"><b>${esc(t.title)}</b><small>${esc(t.desc)}</small></button>`).join('')
       : `<p class="empty">No template matches “${esc(q.value)}”. Try “leave”, “fee”, “internship”, “hindi”…</p>`;
   }
   q.addEventListener('input', renderGrid);
   $$('.cat').forEach(b => b.addEventListener('click', () => { cat = b.dataset.cat; $$('.cat').forEach(x => x.setAttribute('aria-pressed', String(x === b))); renderGrid(); }));
-  grid.addEventListener('click', e => { const b = e.target.closest('.tcard'); if (b) { select(b.dataset.id, true); if (innerWidth < 960) $('#workspace').scrollIntoView({ behavior: 'smooth' }); } });
+  grid.addEventListener('click', e => { const b = e.target.closest('.tcard'); if (b) { select(b.dataset.id, true); $('#all').open = false; $('#workspace').scrollIntoView({ behavior: 'smooth' }); } });
+  $('#popular').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) select(b.dataset.id, true); });
+  $('#see').addEventListener('click', () => $('#letter').scrollIntoView({ behavior: 'smooth' }));
   document.addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !document.activeElement.isContentEditable) { e.preventDefault(); q.focus(); } });
 
   // ── Panel tabs ──
@@ -57,7 +60,7 @@
     // default selects to their first option so the letter reads well
     t.fields.forEach(f => { if (f.type === 'select' && !v[f.k]) v[f.k] = f.opts[0]; });
     vals[id] = v;
-    $('#tplHead').innerHTML = `<span class="ic">${t.icon}</span><span><b>${esc(t.title)}</b><small>${t.kind === 'email' ? 'Email' : 'Formal letter'}${t.lang === 'hi' ? ' · हिंदी' : ''} · ${esc(t.desc)}</small></span>`;
+    $('#tplHead').innerHTML = `<span><b>${esc(t.title)}</b><small>${t.kind === 'email' ? 'Email' : 'Formal letter'}${t.lang === 'hi' ? ' · हिंदी' : ''} · ${esc(t.desc)}</small></span>`;
     $('#fields').innerHTML = t.fields.map(f => fieldHTML(f, v)).join('');
     $('#tips').innerHTML = t.tips && t.tips.length ? `<b>Tips</b><ul>${t.tips.map(x => `<li>${linkify(x)}</li>`).join('')}</ul>` : '';
     // recipient presets
@@ -93,9 +96,9 @@
   });
   $('#fillEx').addEventListener('click', () => {
     if (!cur) return;
-    vals[cur.id] = Object.assign({}, cur.sample); store.set('vals', vals);
+    vals[cur.id] = L.exampleSample(cur); store.set('vals', vals);
     const needProfile = !profile.name;
-    if (needProfile) Object.assign(profile, L.PROFILE_SAMPLE);
+    if (needProfile) Object.assign(profile, L.PROFILE_SAMPLE, { gender: profile.gender || '' });
     select(cur.id); fillProfileInputs();
     toast(needProfile ? 'Example filled — replace with your details' : 'Example filled');
   });
@@ -103,7 +106,7 @@
 
   // ── Profile ──
   function fillProfileInputs() { PROFILE_KEYS.forEach(k => { const el = $('#pf-' + k); if (el) el.value = profile[k] || ''; }); }
-  PROFILE_KEYS.forEach(k => { const el = $('#pf-' + k); if (el) el.addEventListener('input', () => { profile[k] = el.value.trim(); store.set('profile', profile); if (!edited) generate(); else showStale(); }); });
+  PROFILE_KEYS.forEach(k => { const el = $('#pf-' + k); if (el) el.addEventListener('input', () => { profile[k] = el.value.trim(); el.classList.remove('miss'); store.set('profile', profile); if (!edited) generate(); else showStale(); }); if (el && el.tagName === 'SELECT') el.addEventListener('change', () => { profile[k] = el.value; store.set('profile', profile); edited = false; generate(); }); });
   $('#clearProfile').addEventListener('click', () => { PROFILE_KEYS.forEach(k => delete profile[k]); store.set('profile', profile); fillProfileInputs(); generate(); toast('Profile cleared from this device'); });
 
   // ── Style ──
@@ -135,15 +138,22 @@
   }
   function generate() {
     if (!cur) return;
-    const v = Object.assign({}, profile, vals[cur.id] || {});
+    let v = Object.assign({}, profile, vals[cur.id] || {});
+    if (isExample()) v = Object.assign({}, L.PROFILE_SAMPLE, L.exampleSample(cur), { gender: profile.gender || '' });
     last = L.compose(cur, v, opts());
     paper.textContent = last.text;
+    $('#example').hidden = !isExample();
     paper.classList.toggle('mail', last.format === 'email');
     paper.classList.toggle('hi', cur.lang === 'hi');
     subjLine.classList.toggle('on', last.format === 'email');
     $('#subjText').textContent = last.subject;
     edited = false; $('#edited').classList.remove('on'); $('#stale').style.display = 'none';
     quality();
+  }
+  // Nothing typed yet: show a finished example. Drop-downs have defaults, so they do not count.
+  function isExample() {
+    const v = vals[cur.id] || {};
+    return !PROFILE_KEYS.some(k => k !== 'gender' && profile[k]) && !cur.fields.some(f => f.type !== 'select' && v[f.k]);
   }
   function showStale() { $('#stale').style.display = ''; }
   paper.addEventListener('input', () => { edited = true; $('#edited').classList.add('on'); quality(); });
@@ -155,13 +165,18 @@
     const words = text.split(/\s+/).filter(Boolean).length;
     const ph = (text.match(/\[[^\]\n]{1,40}\]/g) || []).length;
     const missing = cur ? cur.fields.filter(f => f.req && !(vals[cur.id] || {})[f.k]).map(f => f.label) : [];
-    const noProfile = !profile.name;
-    $$('#fields [data-k]').forEach(el => { const f = cur.fields.find(x => x.k === el.dataset.k); el.classList.toggle('miss', !!(f && f.req && !el.value)); });
+    const example = !edited && isExample();
+    const noProfile = !profile.name && !example;
+    $$('#fields [data-k]').forEach(el => { const f = cur.fields.find(x => x.k === el.dataset.k); el.classList.toggle('miss', !!(!example && f && f.req && !el.value)); });
+    const vv = vals[cur.id] || {};
+    const backwards = vv.from && vv.till && vv.till < vv.from;
     const bits = [`<span><b>${words}</b> words</span>`, `<span><b>${Math.max(1, Math.round(words / 200))}</b> min read</span>`];
-    if (noProfile) bits.push(`<span class="warn">Add your name in “My profile”</span>`);
-    if (missing.length) bits.push(`<span class="warn">Missing: ${esc(missing.slice(0, 3).join(', '))}${missing.length > 3 ? '…' : ''}</span>`);
+    if (backwards) bits.push('<span class="warn">The end date is before the start date</span>');
+    if (noProfile) bits.push(`<span class="warn">Add your name under “About you”</span>`);
+    if (missing.length && !example) bits.push(`<span class="warn">Missing: ${esc(missing.slice(0, 3).join(', '))}${missing.length > 3 ? '…' : ''}</span>`);
     if (ph) bits.push(`<span class="warn">${ph} placeholder${ph > 1 ? 's' : ''} like [this] left</span>`);
-    if (!noProfile && !missing.length && !ph) bits.push('<span class="ok">✓ Ready to send</span>');
+    if (example) bits.push('<span class="warn">Example, not yet your letter</span>');
+    else if (!noProfile && !missing.length && !ph && !backwards) bits.push('<span class="ok">Ready to send</span>');
     if (cur && cur.kind === 'email' && words > 220) bits.push('<span class="warn">Long for an email — try “Short”</span>');
     $('#quality').innerHTML = bits.join('');
   }
@@ -192,6 +207,8 @@
     track('lw_export', { how: 'doc', template: cur.id });
   });
   $('#print').addEventListener('click', () => { saveHistory(); track('lw_export', { how: 'print', template: cur.id }); window.print(); });
+
+  $('#whatsapp').addEventListener('click', () => { open(`https://wa.me/?text=${enc(bodyOnly())}`, '_blank', 'noopener'); saveHistory(); track('lw_export', { how: 'whatsapp', template: cur.id }); });
 
   // ── History (last 10, this device only) ──
   function saveHistory() {

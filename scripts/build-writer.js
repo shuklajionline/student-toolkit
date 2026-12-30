@@ -10,7 +10,9 @@ const ROOT = path.join(__dirname, '..');
 const L = require(path.join(ROOT, 'tools', 'writer', 'templates.js'));
 const SITE = 'https://studenttoolkit.online';
 const URL = `${SITE}/tools/letter-writer.html`;
-const UPDATED = '2026-11-07';
+const UPDATED = '2026-12-30';
+const CHECKED = '30 December 2026';
+const IMG = `${SITE}/images/tools/formal-application-format.webp`;
 const V = UPDATED.replace(/-/g, '');
 const esc = s => String(s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
 const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
@@ -18,36 +20,43 @@ const N = L.TEMPLATES.length;
 const EN = L.TEMPLATES.filter(t => t.lang !== 'hi').length;
 const HI = N - EN;
 
-const title = `Student Application & Letter Writer: ${N} Free Formats`;
-const desc = 'Write leave applications, bonafide & TC requests, fee letters, professor emails, internship and job emails in English or Hindi. Free, no sign-up.';
+const title = `Leave Application Writer for Students: ${N} Free Formats`;
+const desc = 'Write a leave application to your principal or HOD, plus bonafide, TC, fee and internship letters, in English or Hindi. Edit, copy or send on WhatsApp.';
 
 const faqs = [
-  ['How do I write a leave application for college?', 'Address it to the Principal or HOD with “To,” and the college name, add the date and a clear subject line (for example “Application for sick leave from 10 to 12 November”), greet with “Respected Sir/Madam,”, state who you are (name, course, roll number), the reason and exact dates, mention any medical certificate, request leave, and close with “Thanking you, Yours obediently,” followed by your name, roll number and course. The sick leave template above fills all of this for you.'],
+  ['How do I write a leave application for college?', 'Address it to the Principal or HOD with “To,” and the college name, add the date and a clear subject line (for example “Application for sick leave from 10 to 12 November”), greet with “Respected Sir/Madam,”, state who you are (name, course, roll number), the reason and exact dates, mention any medical certificate, request leave, and close with “Thanking you, Yours obediently,” followed by your name, roll number and course. The sick leave format on this page fills all of this for you.'],
+  ['How do I ask for half-day leave?', 'Name the date and which half you need, give the reason in one or two lines, say when you will leave or arrive, and hand it to your class teacher or HOD before you go. Choose “Half-day leave application” and the writer lays it out.'],
+  ['How do I ask my class teacher for leave on WhatsApp?', 'Keep it to a few lines: greet them, give your name and roll number, say which dates you will miss and why, and ask for leave. Under “Tone, length and recipient” choose the “Message” format, then press WhatsApp. If your college needs a signed application, submit that too.'],
   ['What is the format of a formal letter to a principal in India?', 'To, → The Principal, → College name, → City. Then Date, Subject, salutation (Respected Sir/Madam), body paragraphs, “Thanking you,”, “Yours obediently,” (or “Yours sincerely,”), your name, roll number, course and phone, and Place.'],
   ['How should I write an email to a professor?', 'Use a specific subject line, greet them by title and name (Dear Dr. Iyer), introduce yourself in one line with your course and roll number, make one clear request with dates, keep it under 150–200 words, and close politely with your full name and course.'],
-  ['Can I write applications in Hindi?', `Yes. The writer includes ${HI} Hindi formats — sick leave, family function leave, fee concession, transfer certificate and bonafide certificate — with the standard “सेवा में” layout.`],
+  ['Can I write applications in Hindi?', `Yes. The writer includes ${HI} Hindi formats — sick leave, family function leave, fee concession, transfer certificate and bonafide certificate — with the standard “सेवा में” layout. Choose छात्र or छात्रा under “About you” and the letter uses that form throughout.`],
   ['Is my information saved or sent anywhere?', 'No. Everything runs in your browser. Your profile, drafts and history are saved only on your own device (local storage), and nothing is sent to our servers or to any AI service.'],
   ['Can I download the letter as Word or PDF?', 'Yes. Use “Word (.doc)” to download an editable Word file, “Print / PDF” to print or save as PDF from your browser, or open it directly in Gmail or Outlook with the subject and body filled in.']
 ];
 
 const cats = L.CATS.map(([id, ic, name]) => [id, ic, name, L.TEMPLATES.filter(t => t.cat === id).length]);
 
-const samples = L.TEMPLATES.map(t => {
-  const r = L.compose(t, Object.assign({}, L.PROFILE_SAMPLE, t.sample), {});
+const sample = t => {
+  const r = L.compose(t, Object.assign({}, L.PROFILE_SAMPLE, L.exampleSample(t, UPDATED)), { date: UPDATED });
   const text = r.format === 'email' ? `Subject: ${r.subject}\n\n${r.text}` : r.text;
-  return `<article class="sample" id="s-${t.id}"${t.lang === 'hi' ? ' lang="hi"' : ''}>
-  <h3>${t.icon} ${esc(t.title)}</h3><p class="d">${esc(t.desc)}</p>
-  <pre>${esc(text)}</pre>
-  <div class="a"><a class="btn sm" href="#${t.id}" data-use="${t.id}">Use this format →</a></div>
-</article>`;
-}).join('\n');
+  return `<details class="sample" id="s-${t.id}"${t.lang === 'hi' ? ' lang="hi"' : ''}>
+<summary><h3>${esc(t.title)}</h3><span>${esc(t.desc)}</span></summary>
+<pre>${esc(text)}</pre>
+<a class="btn" href="#${t.id}" data-use="${t.id}">Use this format</a>
+</details>`;
+};
+const groups = L.CATS.map(([id, , name]) => `<h3 class="group">${esc(name)}</h3>\n${L.TEMPLATES.filter(t => t.cat === id).map(sample).join('\n')}`).join('\n');
 
 const schema = [
-  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Student Application & Letter Writer', url: URL, description: desc, applicationCategory: 'EducationalApplication', operatingSystem: 'Any (web browser)', inLanguage: ['en-IN', 'hi-IN'], isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' }, dateModified: UPDATED, publisher: { '@type': 'Organization', name: 'Student Toolkit', url: SITE + '/' }, featureList: [`${N} templates (${HI} in Hindi)`, 'Formal letter and email formats', 'Tone and length control', 'Saved student profile', 'Editable live preview', 'Copy, Gmail, Outlook, Word, PDF and TXT export', 'Letter history on your device', 'No AI, no sign-up'] },
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Student Application & Letter Writer', url: URL, description: desc, applicationCategory: 'EducationalApplication', operatingSystem: 'Any (web browser)', inLanguage: ['en-IN', 'hi-IN'], isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' }, image: IMG, dateModified: UPDATED, publisher: { '@type': 'Organization', name: 'Student Toolkit', url: SITE + '/' }, featureList: [`${N} templates (${HI} in Hindi)`, 'Formal letter and email formats', 'Tone and length control', 'Saved student profile', 'Editable live preview', 'Copy, Gmail, Outlook, Word, PDF and TXT export', 'Letter history on your device', 'WhatsApp message format', 'No AI, no sign-up'] },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: 'Tools', item: SITE + '/tools/' }, { '@type': 'ListItem', position: 3, name: 'Letter Writer', item: URL }] },
   { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Student application and email formats', itemListElement: L.TEMPLATES.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.title, url: `${URL}#s-${t.id}` })) }
 ];
+
+const popular = ['sick-leave', 'urgent-leave', 'half-day-leave', 'bonafide', 'tc', 'internship-application', 'hi-sick-leave'];
+const short = { 'sick-leave': 'Sick leave', 'urgent-leave': 'Family function leave', 'half-day-leave': 'Half day', 'bonafide': 'Bonafide', 'tc': 'TC', 'internship-application': 'Internship email', 'hi-sick-leave': 'हिंदी अवकाश पत्र' };
+popular.forEach(id => { if (!L.TEMPLATES.some(t => t.id === id)) throw new Error('unknown template ' + id); });
 
 const html = `<!DOCTYPE html>
 <html lang="en-IN">
@@ -55,146 +64,161 @@ const html = `<!DOCTYPE html>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-J60HJ54DY0"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-J60HJ54DY0');</script>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}"/>
-<meta name="keywords" content="letter writer for students, leave application for college, sick leave application, application for bonafide certificate, transfer certificate application, fee concession application, email to professor, internship email format, leave application in hindi, formal letter format india"/>
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"/>
 <link rel="canonical" href="${URL}"/>
+<meta name="theme-color" content="#010614"/>
 <meta property="og:title" content="${esc(title)}"/>
 <meta property="og:description" content="${esc(desc)}"/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="${URL}"/>
 <meta property="og:site_name" content="Student Toolkit"/>
 <meta property="og:locale" content="en_IN"/>
-<meta property="og:image" content="${SITE}/og-image.png"/>
+<meta property="og:image" content="${IMG}"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:site" content="@StudentToolkitIN"/>
 <meta name="twitter:title" content="${esc(title)}"/>
 <meta name="twitter:description" content="${esc(desc)}"/>
-<meta name="twitter:image" content="${SITE}/og-image.png"/>
-<meta name="theme-color" content="#09090b"/>
+<meta name="twitter:image" content="${IMG}"/>
 <link rel="icon" href="/logo-icon.png"/>
-<link rel="manifest" href="/manifest.json"/>
+<link rel="apple-touch-icon" href="/logo-icon.png"/>
+<link rel="manifest" href="/manifest.json?v=4"/>
 ${schema.map(ld).join('\n')}
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1248976636881567');fbq('track','PageView');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..150,400..900&family=Hanken+Grotesk:wght@400;600;700&display=swap"/>
+<link rel="stylesheet" href="/ui.css?v=1"/>
 <link rel="stylesheet" href="/tools/writer/writer.css?v=${V}"/>
 </head>
 <body>
-<nav class="top" aria-label="Main">
-  <a href="/" class="nav-logo">Student<span>Toolkit</span></a>
-  <div class="nav-links"><a href="/tools/">Tools</a><a href="/colleges/">Colleges</a><a href="/study-abroad/">Study Abroad</a><a href="/blog/">Blog</a><a href="#workspace" class="nav-cta">Write a letter →</a></div>
-</nav>
+<a class="skip" href="#workspace">Skip to the letter writer</a>
+<header class="top solid" id="top">
+<a class="logo" href="/">Student Toolkit</a>
+<nav aria-label="Main"><a href="/colleges/">Colleges</a><a href="/study-abroad/">Study abroad</a><a href="/blog/">Guides</a></nav>
+<a class="btn" href="/tools/">All tools</a>
+<details class="menu"><summary>Menu</summary><div><a href="/tools/">All tools</a><a href="/tools/college-predictor.html">College predictor</a><a href="/colleges/">College reviews</a><a href="/study-abroad/">Study abroad</a><a href="/blog/">Guides</a><a href="#faq">Questions</a></div></details>
+</header>
 <main>
-<div class="wrap">
-  <div class="crumbs"><a href="/">Home</a> › <a href="/tools/">Tools</a> › Letter Writer</div>
-  <header class="hero">
-    <div class="badge">✍️ ${N} formats · English &amp; हिंदी · No AI · No sign-up</div>
-    <h1>Student <span>Application &amp; Letter</span> Writer</h1>
-    <p>Leave applications, certificate requests, fee and hostel letters, professor emails, internship and job emails — in the exact format Indian colleges and recruiters expect. Edit live, then copy, email, or download as Word/PDF.</p>
-    <div class="stats"><span><b>${EN}</b> English formats</span><span><b>${HI}</b> Hindi formats</span><span><b>3</b> tones × <b>3</b> lengths</span><span><b>0</b> data sent anywhere</span></div>
-  </header>
+<section class="band first"><div class="in">
+<h1>Leave application and letter writer for students</h1>
+<p class="lead">Pick what you need, type your details, and send it. ${N} formats in English and Hindi.</p>
+<div id="popular" class="chips" aria-label="Most used formats">${popular.map(id => '<button type="button" class="chip" data-id="' + id + '" aria-pressed="' + (id === 'sick-leave') + '"' + (id.startsWith('hi-') ? ' lang="hi"' : '') + '>' + short[id] + '</button>').join('')}</div>
+<details class="box" id="all"><summary>All ${N} formats</summary>
+<label for="q">Search formats</label><input id="q" type="search" placeholder="leave, bonafide, fee, internship, hindi" autocomplete="off"/>
+<div class="chips cats" role="toolbar" aria-label="Categories"><button type="button" class="chip cat" data-cat="all" aria-pressed="true">All</button>${cats.map(([id, , name]) => '<button type="button" class="chip cat" data-cat="' + id + '" aria-pressed="false">' + esc(name) + '</button>').join('')}</div>
+<div id="tgrid"></div>
+</details>
+<noscript><p class="lead">Turn on JavaScript to use the writer, or copy a sample from the formats lower on this page.</p></noscript>
 
-  <section class="picker" aria-label="Choose a template">
-    <div class="pk-top">
-      <div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label for="q" class="sr">Search templates</label><input id="q" type="search" placeholder="Search: leave, bonafide, fee, internship, hindi… (press /)" autocomplete="off"></div>
-    </div>
-    <div class="cats" role="toolbar" aria-label="Categories"><button class="cat" data-cat="all" aria-pressed="true">All ${N}</button>${cats.map(([id, ic, name, n]) => `<button class="cat" data-cat="${id}" aria-pressed="false">${ic} ${esc(name)} <span style="opacity:.6">${n}</span></button>`).join('')}</div>
-    <div class="tgrid" id="tgrid" style="margin-top:10px"><noscript><p class="empty">Turn on JavaScript to use the writer, or copy a sample format below.</p></noscript></div>
-  </section>
-
-  <div class="ws" id="workspace">
-    <section class="panel" aria-label="Letter details">
-      <div class="ptabs" role="tablist"><button class="ptab" role="tab" data-p="details" aria-selected="true">1 · Details</button><button class="ptab" role="tab" data-p="profile" aria-selected="false">2 · My profile</button><button class="ptab" role="tab" data-p="style" aria-selected="false">3 · Style</button></div>
-      <div class="pbody">
-        <div class="ppanel on" id="p-details">
-          <div class="tpl-head" id="tplHead"></div>
-          <div id="fields"></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px"><button class="btn g sm" id="fillEx" type="button">Fill example</button><button class="btn g sm" id="clearF" type="button">Clear fields</button></div>
-          <div class="tips" id="tips"></div>
-        </div>
-        <div class="ppanel" id="p-profile">
-          <p class="hint" style="margin:0 0 12px">Saved on this device and used in every letter. Nothing is uploaded.</p>
-          <div class="field"><label class="l" for="pf-name">Full name <em>*</em></label><input class="i" id="pf-name" placeholder="e.g. Ananya Sharma" autocomplete="name"></div>
-          <div class="row2"><div class="field"><label class="l" for="pf-roll">Roll / enrolment no.</label><input class="i" id="pf-roll" placeholder="e.g. 22CS1047"></div><div class="field"><label class="l" for="pf-phone">Phone</label><input class="i" id="pf-phone" placeholder="+91 …" autocomplete="tel"></div></div>
-          <div class="field"><label class="l" for="pf-course">Course &amp; year</label><input class="i" id="pf-course" placeholder="e.g. B.Tech Computer Science, 3rd Year"></div>
-          <div class="field"><label class="l" for="pf-college">College / university</label><input class="i" id="pf-college" placeholder="e.g. Ramaiah Institute of Technology"></div>
-          <div class="row2"><div class="field"><label class="l" for="pf-city">City</label><input class="i" id="pf-city" placeholder="e.g. Bengaluru"></div><div class="field"><label class="l" for="pf-email">Email</label><input class="i" id="pf-email" placeholder="you@example.com" autocomplete="email"></div></div>
-          <div class="field"><label class="l" for="pf-link">Portfolio / LinkedIn / GitHub (for job emails)</label><input class="i" id="pf-link" placeholder="linkedin.com/in/…"></div>
-          <button class="btn g sm" id="clearProfile" type="button">Clear my profile</button>
-        </div>
-        <div class="ppanel" id="p-style">
-          <div class="field"><label class="l">Format</label><div class="seg" id="fmt"><button data-v="auto" type="button">Auto</button><button data-v="letter" type="button">Letter</button><button data-v="email" type="button">Email</button></div></div>
-          <div class="field"><label class="l">Tone</label><div class="seg" id="tone"><button data-v="formal" type="button">Formal</button><button data-v="polite" type="button">Polite</button><button data-v="confident" type="button">Confident</button></div></div>
-          <div class="field"><label class="l">Length</label><div class="seg" id="len"><button data-v="short" type="button">Short</button><button data-v="standard" type="button">Standard</button><button data-v="detailed" type="button">Detailed</button></div></div>
-          <div class="field" id="toWrap"><label class="l" for="to">Addressed to (letters)</label><select class="i" id="to"></select><input class="i" id="toCustom" placeholder="e.g. The Dean of Student Welfare" style="margin-top:6px;display:none"></div>
-          <div class="field"><label class="l" for="toName">Recipient name (optional)</label><input class="i" id="toName" placeholder="e.g. Dr. R. K. Sharma"></div>
-          <div class="row2">
-            <div class="field" id="saluteWrap"><label class="l" for="salute">Salutation</label><select class="i" id="salute"><option value="Sir/Madam">Respected Sir/Madam</option><option value="Sir">Respected Sir</option><option value="Madam">Respected Madam</option><option value="Dear">Dear Sir/Madam</option></select></div>
-            <div class="field"><label class="l" for="closing">Closing</label><select class="i" id="closing"><option value="auto">Auto</option><option value="traditional">Traditional (Yours obediently)</option><option value="modern">Modern (Yours sincerely)</option></select></div>
-          </div>
-          <div class="field"><label class="l" for="ldate">Letter date</label><input class="i" type="date" id="ldate"></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="out" aria-label="Your letter">
-      <div class="bar">
-        <button class="btn" id="copyAll" type="button">📋 Copy</button>
-        <button class="btn g" id="gmail" type="button">Gmail</button>
-        <button class="btn g" id="outlook" type="button">Outlook</button>
-        <button class="btn g" id="mailto" type="button">Mail app</button>
-        <button class="btn g" id="dlDoc" type="button">Word (.doc)</button>
-        <button class="btn g" id="print" type="button">Print / PDF</button>
-        <button class="btn g" id="dlTxt" type="button">.txt</button>
-        <span class="sp"></span><span class="edited" id="edited">✎ edited</span>
-      </div>
-      <div class="quality" id="quality" aria-live="polite"></div>
-      <div class="paper-wrap">
-        <div class="tips" id="stale" style="display:none;margin:0 0 10px">You’ve edited the letter by hand, so field changes aren’t applied. <button class="btn sm" id="regen" type="button">Regenerate from details</button></div>
-        <div class="subj" id="subjLine"><span>Subject:</span> <b id="subjText"></b> <button class="btn g sm" id="copySubj" type="button" style="float:right;padding:2px 8px">Copy</button></div>
-        <div class="paper" id="paper" contenteditable="true" spellcheck="true" aria-label="Letter preview — click to edit"></div>
-      </div>
-      <details class="hist"><summary>🕘 Recent letters <span id="histCount"></span></summary><ul id="histList"></ul></details>
-    </section>
-  </div>
+<div class="ws" id="workspace">
+<div class="form">
+<div id="tplHead" class="tplhead"><span><b>Sick leave application</b><small>Formal letter</small></span></div>
+<div id="fields"></div>
+<div class="row"><button class="btn alt" id="fillEx" type="button">Fill example</button><button class="btn alt" id="clearF" type="button">Clear fields</button><button class="btn" id="see" type="button">See my letter</button></div>
+<h2 class="small">About you</h2>
+<div class="two">
+<div><label for="pf-name">Full name</label><input id="pf-name" autocomplete="name" placeholder="Ananya Sharma"/></div>
+<div><label for="pf-roll">Roll number</label><input id="pf-roll" placeholder="22CS1047"/></div>
+<div><label for="pf-course">Course and year</label><input id="pf-course" placeholder="B.Com, 2nd Year"/></div>
+<div><label for="pf-college">College</label><input id="pf-college" placeholder="College name"/></div>
+<div><label for="pf-city">City</label><input id="pf-city" placeholder="Bengaluru"/></div>
+<div><label for="pf-gender">Hindi letters: write as</label><select id="pf-gender"><option value="">छात्र/छात्रा (both)</option><option value="m">छात्र</option><option value="f">छात्रा</option></select></div>
+</div>
+<details class="box"><summary>Phone, email and portfolio link</summary>
+<label for="pf-phone">Phone</label><input id="pf-phone" autocomplete="tel" placeholder="+91"/>
+<label for="pf-email">Email</label><input id="pf-email" type="email" autocomplete="email" placeholder="you@example.com"/>
+<label for="pf-link">Portfolio, LinkedIn or GitHub (for job emails)</label><input id="pf-link" placeholder="linkedin.com/in/your-name"/>
+</details>
+<details class="box"><summary>Tone, length and recipient</summary>
+<p class="lab">Format</p><div class="seg" id="fmt"><button data-v="auto" type="button">Auto</button><button data-v="letter" type="button">Letter</button><button data-v="email" type="button">Email</button><button data-v="message" type="button">Message</button></div>
+<p class="lab">Tone</p><div class="seg" id="tone"><button data-v="formal" type="button">Formal</button><button data-v="polite" type="button">Polite</button><button data-v="confident" type="button">Confident</button></div>
+<p class="lab">Length</p><div class="seg" id="len"><button data-v="short" type="button">Short</button><button data-v="standard" type="button">Standard</button><button data-v="detailed" type="button">Detailed</button></div>
+<div id="toWrap"><label for="to">Addressed to (letters)</label><select id="to"></select><input id="toCustom" aria-label="Custom recipient" placeholder="The Dean of Student Welfare" style="display:none"/></div>
+<label for="toName">Recipient name (optional)</label><input id="toName" placeholder="Dr. R. K. Sharma"/>
+<div id="saluteWrap"><label for="salute">Salutation</label><select id="salute"><option value="Sir/Madam">Respected Sir/Madam</option><option value="Sir">Respected Sir</option><option value="Madam">Respected Madam</option><option value="Dear">Dear Sir/Madam</option></select></div>
+<label for="closing">Closing</label><select id="closing"><option value="auto">Auto</option><option value="traditional">Yours obediently</option><option value="modern">Yours sincerely</option></select>
+<label for="ldate">Letter date</label><input type="date" id="ldate"/>
+</details>
+<div class="tips" id="tips"></div>
+<button class="btn alt" id="clearProfile" type="button">Clear my saved details</button>
+<p class="note">Your details stay in this browser. They are not sent to us or to any AI service.</p>
 </div>
 
-<section class="c" id="formats" aria-labelledby="fh"><div class="wrap">
-  <h2 id="fh">All ${N} application &amp; email formats (with samples)</h2>
-  <p>Every format below follows the layout Indian colleges, universities, banks and recruiters expect. Click “Use this format” to fill it with your own details, or copy the sample and edit it.</p>
-  <div class="samples">
-${samples}
-  </div>
+<section class="out" id="letter" aria-label="Your letter">
+<p id="example" class="flag">This is an example. Type your own details and it becomes your letter.</p>
+<div class="paper-wrap">
+<div id="stale" style="display:none">You have edited the letter by hand, so field changes are not applied. <button class="btn" id="regen" type="button">Write it again from the fields</button></div>
+<div class="subj" id="subjLine"><span>Subject:</span> <b id="subjText"></b> <button type="button" id="copySubj">Copy subject</button></div>
+<div class="paper" id="paper" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-label="Letter preview, click to edit"></div>
+</div>
+<div class="quality" id="quality" aria-live="polite"></div>
+<div class="bar">
+<button class="btn" id="copyAll" type="button">Copy</button>
+<button class="btn" id="whatsapp" type="button">WhatsApp</button>
+<button class="btn alt" id="gmail" type="button">Gmail</button>
+<button class="btn alt" id="outlook" type="button">Outlook</button>
+<button class="btn alt" id="mailto" type="button">Mail app</button>
+<button class="btn alt" id="dlDoc" type="button">Word (.doc)</button>
+<button class="btn alt" id="print" type="button">Print / PDF</button>
+<button class="btn alt" id="dlTxt" type="button">Text file</button>
+<span id="edited" class="edited">Edited by you</span>
+</div>
+<details class="box hist"><summary>Recent letters <span id="histCount"></span></summary><ul id="histList"></ul></details>
+</section>
+</div>
 </div></section>
 
-<section class="c" aria-labelledby="gh"><div class="wrap">
-  <h2 id="gh">How to write a formal application (Indian format)</h2>
-  <div class="guide">
-    <div><h3>1. Address block</h3><p>Start with “To,” then the designation (“The Principal,”), institution and city, each on its own line. In Hindi, start with “सेवा में,”.</p></div>
-    <div><h3>2. Date &amp; subject</h3><p>Write the date in full (7 November 2026). The subject should say exactly what you want: “Application for sick leave from 10 to 12 November 2026”.</p></div>
-    <div><h3>3. Salutation</h3><p>“Respected Sir/Madam,” for principals and HODs. “Dear Dr. Iyer,” for emails to professors. “Dear Hiring Team,” when you don’t know the recruiter’s name.</p></div>
-    <div><h3>4. Body</h3><p>Who you are (name, course, roll number) → the situation and dates → your request → what you’ll do (submit certificate, cover syllabus). Three short paragraphs is ideal.</p></div>
-    <div><h3>5. Closing</h3><p>“Thanking you,” then “Yours obediently,” (traditional, for college authorities) or “Yours sincerely,” (modern, for offices and companies). Sign with name, roll number, course and phone.</p></div>
-    <div><h3>6. Email etiquette</h3><ul><li>Specific subject line</li><li>Under 150–200 words</li><li>One clear request with a date</li><li>Send from a professional email ID</li><li>Follow up once after 5–7 days</li></ul></div>
-  </div>
-  <p style="margin-top:16px">Applying for internships or jobs? Make your resume ATS-friendly with our <a href="/blog/ats-resume-for-freshers-india.html">fresher resume guide</a>, read <a href="/blog/ctc-vs-in-hand-salary-freshers.html">how to read a job offer</a>, and check attendance before asking for leave with the <a href="/tools/attendance.html">Bunk Meter</a>.</p>
-</div></section>
+<section class="band read"><div class="in">
+<h2>How to write a formal application</h2>
+<p>A college application has the same parts every time. Keep it to one page and ask for one thing.</p>
+<figure><img src="/images/tools/formal-application-format.webp" width="1200" height="1764" loading="lazy" alt="Parts of a college leave application in order: To and the Principal’s address, date, subject, salutation, body with dates and reason, Thanking you, Yours obediently, name, roll number and course, place"/><figcaption>The order of a formal application, with an example sick leave letter.</figcaption></figure>
+<ol>
+<li><strong>Address:</strong> “To,” then the designation, college and city, each on its own line. In Hindi, start with “सेवा में,”.</li>
+<li><strong>Date and subject:</strong> write the date in full. The subject says exactly what you want, for example “Application for sick leave from 12 to 14 January 2027”.</li>
+<li><strong>Salutation:</strong> “Respected Sir/Madam,” for the Principal or HOD. “Dear Dr. Iyer,” in an email to a professor.</li>
+<li><strong>Body:</strong> who you are (name, course, roll number), what happened and on which dates, what you request, and what you attach.</li>
+<li><strong>Closing:</strong> “Thanking you,” then “Yours obediently,” for college authorities or “Yours sincerely,” for offices and companies, followed by your name, roll number, course and place.</li>
+</ol>
+<p>These are the usual conventions. If your college has its own form or format, use that.</p>
 
-<section class="c" aria-labelledby="qh"><div class="wrap">
-  <h2 id="qh">Frequently asked questions</h2>
-  ${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n  ')}
+<h2>Before you hand it in</h2>
+<ul>
+<li>Attach what the letter mentions: medical certificate, invitation, offer letter or fee receipt.</li>
+<li>Keep a photo of the signed copy and note the date you gave it.</li>
+<li>Short of attendance? Work out your numbers first with the <a href="/tools/attendance.html">attendance calculator</a>.</li>
+</ul>
+
+<h2>Fees, certificates and ragging: check the official rule</h2>
+<ul>
+<li>UGC’s <a href="https://www.ugc.gov.in/pdfnews/1857727_Fee-Refund-Policy-2025-26.pdf" rel="noopener">fee refund notice for 2025-26</a> (October 2025) asks institutions to refund within 15 days of a written application and not to keep original certificates. Refund cut-off dates change by year, so ask for those of your batch.</li>
+<li>Ragging: call the national anti-ragging helpline 1800-180-5522, listed on <a href="https://samadhaan.ugc.ac.in/" rel="noopener">UGC e-Samadhaan</a> and in <a href="https://www.ugc.gov.in/oldpdf/ragging/public_noitce_ragging110711.pdf" rel="noopener">UGC’s public notice</a>, or write to helpline@antiragging.in. In immediate danger, call 112.</li>
+</ul>
+<p>Last checked: ${CHECKED}.</p>
+
+<h2 id="formats">All ${N} application and email formats, with samples</h2>
+<p>The names, dates and figures in these samples are made up. Open one to read it, then use it with your own details.</p>
+${groups}
+
+<h2 id="faq">Questions students ask</h2>
+${faqs.map(([q, a]) => '<details class="faq"><summary>' + esc(q) + '</summary><p>' + esc(a) + '</p></details>').join('\n')}
+
+<h2>Related guides</h2>
+<ul>
+<li><a href="/blog/ats-resume-for-freshers-india.html">ATS-friendly resume for freshers: format, examples, checklist</a></li>
+<li><a href="/blog/ctc-vs-in-hand-salary-freshers.html">CTC vs in-hand salary: how to read your first job offer</a></li>
+<li><a href="/blog/how-to-check-college-is-genuine.html">Is your college genuine? 21-point check before paying fees</a></li>
+</ul>
 </div></section>
 </main>
-
-<section data-related-guides style="max-width:900px;margin:32px auto;padding:0 16px"><h2 style="font-size:20px;margin-bottom:8px">Related guides</h2><ul style="line-height:1.9;padding-left:18px"><li><a href="/blog/ats-resume-for-freshers-india.html">ATS-friendly resume for freshers: format, examples, checklist</a></li><li><a href="/blog/ctc-vs-in-hand-salary-freshers.html">CTC vs in-hand salary: how to read your first job offer</a></li><li><a href="/blog/how-to-check-college-is-genuine.html">Is your college genuine? 21-point check before paying fees</a></li></ul></section>
-<footer class="site">
-  <div class="flinks"><a href="/tools/attendance.html">Attendance Calculator</a><a href="/tools/cgpa.html">CGPA Calculator</a><a href="/tools/college-predictor.html">College Predictor</a><a href="/tools/salary-calculator.html">Salary Calculator</a><a href="/tools/career-path-finder.html">Career Path Finder</a><a href="/tools/study-abroad-finder.html">Study Abroad Finder</a><a href="/tools/letter-writer.html">Letter Writer</a></div>
-  <div class="flinks"><a href="/tools/">All Tools</a><a href="/colleges/">Colleges</a><a href="/study-abroad/">Study Abroad</a><a href="/blog/">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/editorial-policy.html">Editorial Policy</a><a href="/privacy.html">Privacy</a></div>
-  <p>© 2026 Student Toolkit · Free tools for Indian students · Templates are starting points — check your institution’s own format if it has one.</p>
-</footer>
+<footer class="foot"><div class="in"><div class="cols">
+<div><a class="logo" href="/" style="color:var(--ink)">Student Toolkit</a><p style="margin:12px 0 18px;max-width:22em">Free tools and honest college reviews for students in India.</p><button class="btn alt" id="installBtn" type="button" hidden>Install the app</button></div>
+<div><h3>Tools</h3><ul><li><a href="/tools/attendance.html">Attendance</a></li><li><a href="/tools/cgpa.html">CGPA</a></li><li><a href="/tools/college-predictor.html">College predictor</a></li><li><a href="/tools/salary-calculator.html">Salary</a></li><li><a href="/stock-scanner/">Stock scanner</a></li><li><a href="/tools/">All tools</a></li></ul></div>
+<div><h3>Colleges</h3><ul><li><a href="/colleges/">BBA and MBA reviews</a></li><li><a href="/colleges/directory/">College directory</a></li><li><a href="/study-abroad/">Study abroad guides</a></li></ul></div>
+<div><h3>Guides</h3><ul><li><a href="/blog/career-path-finder-india.html">Career paths by stream</a></li><li><a href="/blog/cgpa-vs-percentage-india.html">CGPA vs percentage</a></li><li><a href="/blog/mba-scam-colleges-india-2026.html">MBA scam colleges</a></li><li><a href="/blog/fraud-bba-colleges-india-2026.html">Fraud BBA colleges</a></li><li><a href="/blog/earn-with-ai-before-its-too-late.html">Earn with AI</a></li></ul></div>
+<div><h3>About</h3><ul><li><a href="/about.html">About us</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/editorial-policy.html">Editorial policy</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="https://instagram.com/studenttoolkit" rel="noopener">Instagram</a></li><li><a href="https://twitter.com/StudentToolkitIN" rel="noopener">X</a></li></ul></div>
+</div><div class="end"><span>© 2026 Student Toolkit</span><span>3D student: Microsoft Rocketbox, <a href="/home/student-license.txt"><u>MIT licence</u></a></span></div></div></footer>
 <div class="toast" id="toast" role="status"></div>
 <script src="/tools/writer/templates.js?v=${V}"></script>
 <script src="/tools/writer/writer.js?v=${V}"></script>
