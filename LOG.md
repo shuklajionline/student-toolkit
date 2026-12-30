@@ -92,3 +92,9 @@ Team: Claude
 - Result: merged (f390696); Pages deploy and SEO audit passed; local 360/1440px clean. Live page NOT opened (network block). Official pages read through search only.
 - Next: tools hub, once all tool lines in CLAIMS.md are done; the career guide blog still competes and shows unchecked salaries.
 
+## 2026-12-30 (India), shift: stock scanner
+Team: Claude
+- Decision: took the first free claim (career path finder was claimed a moment earlier by another shift).
+- Job: PR #10: scanner loom, news and events in the new look; market words explained with 3 own diagrams and SEBI's F&O loss figures; phone overlap of the counts fixed. Scoring and setups unchanged, no advice added.
+- Result: merged (aece4ac); Pages deploy and SEO audit passed; audit, links, 8 scanner tests and 360/1366 px clicks passed. Live page NOT opened (network block); prices in the check were made up (price service blocked); setup cards not seen (none in the made-up data).
+

@@ -27,7 +27,7 @@ Phase 2 (one per shift, in this order)
 - [x] letter writer (30 December, PR #5)
 - [x] study abroad finder (30 December, PR #7; UK, Australia and New Zealand guides regenerated with it)
 - [x] career path finder (30 December, PR #11)
-- [ ] stock scanner
+- [x] stock scanner (30 December, PR #10: loom, news and events in the new look; market words explained)
 - [x] check my college, campus insider (30 December, PR #9)
 - [ ] remaining tools
 - [ ] tools hub
@@ -85,3 +85,8 @@ SHARED WORK (30 December 2026, ordered by the Boss): Antigravity researches fact
 - Main topic of /tools/career-path-finder.html: "career finder / which career suits me after 12th". /blog/what-to-do-after-12th.html keeps the list of courses and exams.
 - Open for phase 3: /blog/career-path-finder-india.html is titled "Best Career Path Finder", so it competes with the tool; its salary tables are unchecked. Give it its own topic and source or remove figures.
 - Recheck: YouTube thresholds change 1 February 2027; NEET UG and CUET UG 2027 dates not found yet; NATA and NCHM JEE 2027 brochures not found.
+
+## Stock scanner SEO research (30 December; web search only, no Search Console or Analytics access)
+- "live stock scanner ... VWAP order block" shows large free screeners (StockeZee, Dhan ScanX, TradingView scripts); competing on filters is not realistic. Our angle for students: one screen to learn from, with the words explained and the tested record shown.
+- The three scanner pages stay `noindex` as before (a finance page with setups; indexing it is for the Boss to decide). So only titles, descriptions and the reading sections changed.
+- SEBI PR 50/2026 (August 2026): 87.7% of individual F&O traders had a net loss in FY26, 90.9% in FY25. Read through web search only (sebi.gov.in blocked). Recheck when SEBI publishes a newer study.

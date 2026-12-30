@@ -4,6 +4,7 @@
 - 2026-12-30: In the last 10 posts the 2 videos reached 27 and 15 people, the 8 image posts 3 to 11. Small sample: try a good reel when one can really be made well.
 
 ## Developer
+- 2026-12-30: The scanner can be checked in the cloud: run `handle()` of workers/market-proxy in a local server with a stubbed `fetch` that returns made-up Yahoo candles.
 - 2026-12-30: With several shifts running, fetch `company-log` right before claiming; two of my claim pushes lost the race within a minute.
 - 2026-12-30: The service worker serves JSON and JS cache-first; after changing tool data raise CACHE_VERSION, or returning visitors keep the old figures.
 - 2026-12-30: A generator that writes many pages needs a way to write only some (`--only=`), so a fix on one tool stays under the 20-page gate.

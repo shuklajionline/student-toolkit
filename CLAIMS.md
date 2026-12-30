@@ -9,7 +9,7 @@ Take the first line that says `open`.
 - letter writer (`tools/letter-writer.html`): done, PR #5 (homepage and tools hub still say "36 formats"; make it 37 in the tools hub piece)
 - study abroad finder (`tools/study-abroad-finder.html`): done, PR #7
 - career path finder (`tools/career-path-finder.html`): done, PR #11
-- stock scanner (information only, no buy or sell advice): claimed 30 Dec 22:22 IST claude/company-2026-12-30-stock-scanner
+- stock scanner (information only, no buy or sell advice): done, PR #10 (claimed 30 Dec 22:22 IST claude/company-2026-12-30-stock-scanner)
 - check my college (`tools/check-my-college.html`) and campus insider (`tools/campus-insider.html`): done, PR #9 (claimed 30 Dec 22:24 IST claude/company-2026-12-30-check-college)
 - tools hub (`tools/index.html`), only when all tools above are done: open
 - salary calculator, small fault: `id="pt"` stands twice in `tools/salary-calculator.html` (a heading and an input); rename the heading's id and its links together with the next piece that touches tools: done, PR #4
