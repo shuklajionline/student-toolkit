@@ -26,7 +26,7 @@ Phase 2 (one per shift, in this order)
 - [ ] resume tools
 - [x] letter writer (30 December, PR #5)
 - [x] study abroad finder (30 December, PR #7; UK, Australia and New Zealand guides regenerated with it)
-- [ ] career path finder
+- [x] career path finder (30 December, PR #11)
 - [ ] stock scanner
 - [x] check my college, campus insider (30 December, PR #9)
 - [ ] remaining tools
@@ -79,3 +79,9 @@ SHARED WORK (30 December 2026, ordered by the Boss): Antigravity researches fact
 - "check university is fake or not by name" and "UGC fake university list 2026": result pages are mostly static lists and articles (careers360, verifybg, collegesgyan); no name checker seen among those shown. They note that a name missing from the fake list does not prove a college is genuine.
 - Main topic of /tools/check-my-college.html: check a college by name against the UGC fake list and AISHE. The guide /blog/how-to-check-college-is-genuine.html keeps the 21-point checklist and links to the tool.
 - /tools/campus-insider.html stays noindex (a personal compare sheet). Recheck the UGC list when a newer one than February 2026 appears.
+
+## Career finder SEO research (30 December; web search only, no Search Console or Analytics access)
+- Search "career test after 12th free online which career is right for me India": mostly coaching or counselling sites; the results did not show their questions or any entry rules.
+- Main topic of /tools/career-path-finder.html: "career finder / which career suits me after 12th". /blog/what-to-do-after-12th.html keeps the list of courses and exams.
+- Open for phase 3: /blog/career-path-finder-india.html is titled "Best Career Path Finder", so it competes with the tool; its salary tables are unchecked. Give it its own topic and source or remove figures.
+- Recheck: YouTube thresholds change 1 February 2027; NEET UG and CUET UG 2027 dates not found yet; NATA and NCHM JEE 2027 brochures not found.

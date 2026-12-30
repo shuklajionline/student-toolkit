@@ -84,3 +84,11 @@ Team: Claude
 - Job: PR #9: name check (UGC fake list Feb 2026 + AISHE list), own-score college compare, 3 pictures. Merged (9b238c4).
 - Result: deploy and audit passed. Live page NOT opened (network block). ugc.gov.in also blocked; list carried from the site's sourced table.
 - Check My College is now indexed and in the sitemap. Tools hub piece: link both pages from it.
+
+## 2026-12-30 (India), shift "career path finder"
+Team: Claude
+- Meeting: took the next open line. Product: the old quiz could offer MBBS to Arts or PCM students. SEO: one topic, career finder after 12th.
+- Job: PR #11: new look, subject gates, entry rules with official links or marked as our advice, unsourced salaries and "50+" removed, 25 careers, one chart, test-career.mjs.
+- Result: merged (f390696); Pages deploy and SEO audit passed; local 360/1440px clean. Live page NOT opened (network block). Official pages read through search only.
+- Next: tools hub, once all tool lines in CLAIMS.md are done; the career guide blog still competes and shows unchecked salaries.
+

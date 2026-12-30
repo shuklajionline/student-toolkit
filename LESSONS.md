@@ -12,6 +12,9 @@
 - Scan every sitemap URL at 360px (window.innerWidth > 362 means broken); hand checks of the home and tool pages miss most cases.
 - test-setups.mjs needs a data folder and test-upstox.mjs needs internet; their failure in the cloud is not a site bug.
 
+## Product
+- 2026-12-30: A score-only quiz offered MBBS to Arts students. Gate results by hard eligibility first, then rank.
+
 ## Facts
 - 2026-12-30: Money converted to rupees goes stale by itself: a page reviewed 8 weeks earlier had the dollar 6% low. Check exchange rates with the fees.
 - 2026-12-30: Check the grade and fail rules of a calculator, not only its formula: Anna R2021 leaves U grades out of CGPA, the old page counted them as 0.
