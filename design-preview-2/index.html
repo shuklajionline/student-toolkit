@@ -1,0 +1,1936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Toolkit — Free Tools &amp; Checked College Facts for India</title>
+<meta name="description" content="Free salary, attendance, and CGPA calculators alongside checked college fees, placements, and student guides for India. No sign-up, no sponsored rankings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #040608;
+  --bg-deep: #020304;
+  --surface: rgba(12, 18, 23, 0.72);
+  --surface-solid: #0a1015;
+  --line: rgba(212, 232, 245, 0.12);
+  --line-strong: rgba(212, 232, 245, 0.24);
+  --ink: #f3f7fa;
+  --ink-soft: #b2c1cc;
+  --ink-dim: #7f92a0;
+  --cyan: #2ee8ff;
+  --emerald: #2af5a3;
+  --blue: #7ab8ff;
+  --coral: #ff5d7a;
+  --radius-lg: 22px;
+  --radius-md: 14px;
+  --max-w: 1220px;
+  --pad-x: clamp(20px, 4.5vw, 56px);
+  --scroll-p: 0;
+  --mx: 0.5;
+  --my: 0.5;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: clip;
+  min-height: 100vh;
+  position: relative;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+/* Ambient optical depth field behind entire page */
+.ambient-field {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(68vw 54vw at calc(var(--mx) * 100%) calc(var(--my) * 65%), rgba(46, 232, 255, 0.09), transparent 62%),
+    radial-gradient(50vw 42vw at 86% 18%, rgba(42, 245, 163, 0.055), transparent 60%),
+    radial-gradient(58vw 58vw at 12% 88%, rgba(122, 184, 255, 0.04), transparent 62%);
+}
+
+/* Subtle perspective floor horizon grid (pure spatial depth, subtle) */
+.horizon-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.22;
+  background-image:
+    linear-gradient(to right, rgba(212, 232, 245, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 232, 245, 0.06) 1px, transparent 1px);
+  background-size: 96px 96px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 24%, #000 0%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 24%, #000 0%, transparent 78%);
+  transform: translateY(calc(var(--scroll-p) * -48px));
+}
+
+.page-shell {
+  position: relative;
+  z-index: 1;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding-inline: var(--pad-x);
+}
+
+/* HEADER */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  background: rgba(4, 6, 8, 0.72);
+  border-bottom: 1px solid rgba(212, 232, 245, 0.08);
+}
+
+.topbar-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 16px var(--pad-x);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 1.02rem;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.brand-mark {
+  width: 24px;
+  height: 24px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.nav-links a {
+  transition: color 0.18s ease;
+  white-space: nowrap;
+}
+
+.nav-links a:hover {
+  color: var(--ink);
+}
+
+.nav-cta {
+  color: var(--bg);
+  background: var(--ink);
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.nav-cta:hover {
+  background: var(--cyan);
+  transform: translateY(-1px);
+}
+
+/* HERO */
+.hero {
+  position: relative;
+  min-height: min(92vh, 840px);
+  display: flex;
+  align-items: center;
+  padding: clamp(28px, 4.5vw, 52px) 0 clamp(44px, 5.5vw, 68px);
+  overflow: clip;
+}
+
+#prism-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(46% 62% at 22% 48%, rgba(4, 6, 8, 0.78) 0%, rgba(4, 6, 8, 0.36) 58%, transparent 100%);
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  gap: clamp(32px, 5vw, 88px);
+  align-items: center;
+}
+
+.hero-copy {
+  transform: translate3d(0, calc(var(--scroll-p) * -26px), 0);
+  max-width: 520px;
+}
+
+.hero-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: clamp(2.55rem, 5.1vw, 4.45rem);
+  line-height: 0.98;
+  letter-spacing: -0.042em;
+  color: var(--ink);
+}
+
+.hero-title .accent {
+  color: var(--cyan);
+  text-shadow: 0 0 38px rgba(46, 232, 255, 0.34);
+}
+
+.hero-sub {
+  margin-top: 22px;
+  font-size: clamp(1rem, 1.28vw, 1.12rem);
+  line-height: 1.56;
+  color: #cbd8e2;
+  max-width: 41ch;
+}
+
+.hero-actions {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--emerald);
+  color: #03150e;
+  font-weight: 700;
+  font-size: 0.96rem;
+  padding: 14px 24px;
+  border-radius: 999px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 0 28px rgba(42, 245, 163, 0.22);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 38px rgba(42, 245, 163, 0.36);
+}
+
+.link-quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: var(--ink);
+  border-bottom: 1px solid rgba(243, 247, 250, 0.32);
+  padding-bottom: 3px;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.link-quiet:hover {
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+
+/* OPTICAL CONSOLE (Working CTC-to-In-Hand Spectacle) */
+.prism-console {
+  position: relative;
+  background: linear-gradient(155deg, rgba(14, 22, 29, 0.82), rgba(6, 10, 14, 0.90));
+  border: 1px solid rgba(212, 232, 245, 0.16);
+  border-radius: var(--radius-lg);
+  padding: clamp(22px, 3vw, 32px);
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+  box-shadow:
+    0 32px 84px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  transform:
+    perspective(1200px)
+    rotateY(calc((var(--mx) - 0.5) * -5deg))
+    rotateX(calc((var(--my) - 0.5) * 4deg));
+  transition: transform 0.22s ease-out;
+  overflow: hidden;
+}
+
+.prism-console::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(46, 232, 255, 0.85), rgba(42, 245, 163, 0.72), transparent);
+  pointer-events: none;
+}
+
+.console-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.console-label {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+.console-ctc-readout {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 600;
+  color: var(--cyan);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+}
+
+.range-wrap {
+  margin-top: 16px;
+}
+
+input[type="range"].optical-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--cyan) var(--fill, 24%), rgba(212, 232, 245, 0.16) var(--fill, 24%));
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].optical-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 3px solid var(--cyan);
+  box-shadow: 0 0 18px rgba(46, 232, 255, 0.55);
+  cursor: grab;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].optical-slider::-webkit-slider-thumb:active {
+  transform: scale(1.12);
+  cursor: grabbing;
+}
+
+input[type="range"].optical-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 3px solid var(--cyan);
+  box-shadow: 0 0 18px rgba(46, 232, 255, 0.55);
+  cursor: grab;
+}
+
+.preset-row {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.preset-btn {
+  background: rgba(212, 232, 245, 0.05);
+  border: 1px solid rgba(212, 232, 245, 0.14);
+  color: var(--ink-soft);
+  padding: 7px 4px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.preset-btn:hover,
+.preset-btn.active {
+  background: rgba(46, 232, 255, 0.14);
+  border-color: var(--cyan);
+  color: var(--ink);
+}
+
+.inhand-hero {
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.inhand-title {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.inhand-amount {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2.15rem, 4vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--emerald);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 32px rgba(42, 245, 163, 0.22);
+}
+
+.inhand-suffix {
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+  margin-left: 4px;
+}
+
+/* Spectral proportional bar */
+.spectrum-bar {
+  margin-top: 16px;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  display: flex;
+  background: rgba(255, 255, 255, 0.06);
+  gap: 2px;
+}
+
+.seg {
+  height: 100%;
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.seg-inhand { background: var(--emerald); }
+.seg-epf { background: var(--cyan); }
+.seg-employer { background: var(--blue); }
+.seg-tax { background: var(--coral); }
+
+.breakdown-rows {
+  margin-top: 18px;
+  display: grid;
+  gap: 10px;
+}
+
+.b-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.b-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.b-val {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.console-options {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(212, 232, 245, 0.09);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+}
+
+.toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 1px solid rgba(212, 232, 245, 0.18);
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  color: var(--ink);
+  font-size: 0.82rem;
+  transition: border-color 0.2s ease;
+}
+
+.toggle-btn:hover {
+  border-color: var(--cyan);
+}
+
+.console-foot {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  color: var(--ink-dim);
+}
+
+.console-foot a {
+  color: var(--cyan);
+  font-weight: 500;
+}
+
+.console-foot a:hover {
+  text-decoration: underline;
+}
+
+/* SECTIONS */
+section.band {
+  position: relative;
+  padding: clamp(64px, 9vw, 120px) 0;
+  border-top: 1px solid rgba(212, 232, 245, 0.08);
+}
+
+.band-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(32px, 5vw, 56px);
+}
+
+.band-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.95rem, 3.8vw, 3.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  max-width: 16ch;
+}
+
+.band-desc {
+  max-width: 42ch;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.58;
+}
+
+/* TOOLS — Asymmetric spatial showcase (NOT equal bordered cards) */
+.tools-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(28px, 5vw, 68px);
+  align-items: start;
+}
+
+.tool-feature {
+  position: relative;
+  padding: clamp(26px, 3.6vw, 40px);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(145deg, rgba(16, 30, 36, 0.68), rgba(6, 10, 13, 0.85));
+  border: 1px solid rgba(46, 232, 255, 0.22);
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.tool-feature::after {
+  content: '';
+  position: absolute;
+  top: -40%;
+  right: -25%;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(46, 232, 255, 0.16), transparent 68%);
+  pointer-events: none;
+}
+
+.tool-feature:hover {
+  transform: translateY(-3px);
+  border-color: rgba(46, 232, 255, 0.45);
+}
+
+.tool-feature h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+
+.tool-feature p {
+  margin-top: 14px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  max-width: 36ch;
+}
+
+.tool-feature-links {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+}
+
+.mini-visual {
+  position: relative;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  height: 98px;
+}
+
+.mini-visual::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 56px;
+  border-top: 1px dashed rgba(243, 247, 250, 0.42);
+  pointer-events: none;
+}
+
+.mini-bar {
+  flex: 1;
+  border-radius: 6px 6px 2px 2px;
+  background: linear-gradient(to top, rgba(46, 232, 255, 0.12), rgba(46, 232, 255, 0.72));
+  position: relative;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.tool-feature:hover .mini-bar {
+  filter: brightness(1.14);
+}
+
+.mini-bar.safe {
+  background: linear-gradient(to top, rgba(42, 245, 163, 0.14), rgba(42, 245, 163, 0.85));
+}
+
+.mini-bar.warn {
+  background: linear-gradient(to top, rgba(255, 93, 122, 0.16), rgba(255, 93, 122, 0.85));
+}
+
+.tool-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.tool-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px 24px;
+  align-items: center;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+  transition: padding-left 0.22s ease, border-color 0.22s ease;
+}
+
+.tool-item:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.tool-item:hover {
+  padding-left: 12px;
+  border-bottom-color: rgba(46, 232, 255, 0.42);
+}
+
+.tool-item h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.18rem, 1.8vw, 1.48rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.tool-item p {
+  margin-top: 5px;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  line-height: 1.48;
+  max-width: 52ch;
+}
+
+.tool-arrow {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.35rem;
+  color: var(--cyan);
+  transition: transform 0.2s ease;
+}
+
+.tool-item:hover .tool-arrow {
+  transform: translateX(5px);
+}
+
+/* COLLEGE REALITY — Optical comparison ledger */
+.college-ledger {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.ledger-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.1fr) minmax(100px, 0.55fr) minmax(120px, 0.7fr) minmax(160px, 1.2fr) auto;
+  gap: 14px 24px;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.2s ease, padding-inline 0.2s ease;
+}
+
+.ledger-head {
+  font-size: 0.84rem;
+  color: var(--ink-dim);
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.ledger-row:not(.ledger-head):hover {
+  background: rgba(46, 232, 255, 0.045);
+  padding-inline: 12px;
+  border-bottom-color: rgba(46, 232, 255, 0.35);
+}
+
+.college-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.college-note {
+  display: block;
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 400;
+  color: var(--ink-dim);
+  margin-top: 2px;
+}
+
+.metric-num {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.98rem;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.metric-num.em {
+  color: var(--emerald);
+}
+
+.ratio-track {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(212, 232, 245, 0.09);
+  overflow: hidden;
+}
+
+.ratio-fill-fee,
+.ratio-fill-pay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: 999px;
+}
+
+.ratio-fill-pay {
+  background: linear-gradient(to right, var(--cyan), var(--emerald));
+}
+
+.ratio-fill-fee {
+  background: var(--coral);
+  opacity: 0.85;
+  height: 3px;
+  top: auto;
+  bottom: 0;
+}
+
+.ratio-caption {
+  margin-top: 5px;
+  font-size: 0.78rem;
+  color: var(--ink-dim);
+}
+
+.directory-callout {
+  margin-top: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.directory-callout p {
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  color: var(--ink-soft);
+  max-width: 62ch;
+  line-height: 1.55;
+}
+
+.directory-callout strong {
+  color: var(--ink);
+}
+
+.quick-college-links {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.quick-college-links a:hover {
+  color: var(--cyan);
+}
+
+/* GUIDES — Editorial asymmetric split */
+.guides-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.guide-lead {
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.guide-lead h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.032em;
+  font-weight: 600;
+}
+
+.guide-lead p {
+  margin-top: 16px;
+  font-size: 1.04rem;
+  line-height: 1.62;
+  color: var(--ink-soft);
+  max-width: 44ch;
+}
+
+.guide-lead .link-quiet {
+  margin-top: 24px;
+}
+
+.guide-index {
+  display: flex;
+  flex-direction: column;
+}
+
+.guide-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  transition: padding-left 0.2s ease, border-color 0.2s ease;
+}
+
+.guide-row:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.guide-row:hover {
+  padding-left: 10px;
+  border-bottom-color: rgba(42, 245, 163, 0.4);
+}
+
+.guide-row span.g-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.08rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.guide-row span.g-arrow {
+  color: var(--emerald);
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+/* FOOTER */
+.footer {
+  border-top: 1px solid var(--line);
+  padding: clamp(44px, 6vw, 72px) 0 40px;
+  background: var(--bg-deep);
+}
+
+.footer-grid {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.footer-brand {
+  max-width: 42ch;
+}
+
+.footer-brand p {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  line-height: 1.58;
+  color: var(--ink-dim);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.footer-links a:hover {
+  color: var(--ink);
+}
+
+.footer-bottom {
+  margin-top: 38px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(212, 232, 245, 0.08);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+  color: var(--ink-dim);
+}
+
+/* RESPONSIVE */
+@media (max-width: 960px) {
+  .hero-grid,
+  .tools-split,
+  .guides-split {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: auto;
+    padding-top: 34px;
+    padding-bottom: 52px;
+  }
+
+  .hero-copy {
+    transform: none;
+  }
+
+  .prism-console {
+    transform: none;
+  }
+
+  .ledger-head {
+    display: none;
+  }
+
+  .ledger-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 16px;
+  }
+
+  .ledger-row .col-name {
+    grid-column: 1 / -1;
+  }
+
+  .ledger-row .col-bar {
+    grid-column: 1 / -1;
+  }
+
+  .ledger-row .col-arrow {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .nav-links {
+    display: none;
+  }
+
+  .topbar-inner {
+    padding-block: 14px;
+  }
+
+  .hero-title {
+    font-size: clamp(2.35rem, 11vw, 3.2rem);
+    max-width: none;
+  }
+
+  .inhand-hero {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .band {
+    padding: 52px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .horizon-grid,
+  .hero-copy,
+  .prism-console,
+  .seg,
+  .tool-item,
+  .guide-row,
+  .tool-feature,
+  .btn-primary {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="ambient-field" aria-hidden="true"></div>
+<div class="horizon-grid" aria-hidden="true"></div>
+
+<div class="page-shell">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">
+        <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <polygon points="14,2 26,24 2,24" stroke="#2ee8ff" stroke-width="2" fill="rgba(46,232,255,0.12)"/>
+          <line x1="14" y1="2" x2="18" y2="24" stroke="#2af5a3" stroke-width="1.4" opacity="0.8"/>
+        </svg>
+        <span>studenttoolkit.online</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#tools">Tools</a>
+        <a href="#colleges">Colleges</a>
+        <a href="#guides">Guides</a>
+        <a href="/colleges/directory/">Directory</a>
+      </nav>
+      <a class="nav-cta" href="/tools/salary-calculator.html">Full Calculator</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <canvas id="prism-canvas" aria-hidden="true"></canvas>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 class="hero-title">See what you <span class="accent">really</span> keep.</h1>
+            <p class="hero-sub">Free calculators and checked college facts for students in India. Slide your offer CTC to split every rupee into monthly in-hand pay, PF, gratuity, and tax—live in your browser with no sign-up.</p>
+            <div class="hero-actions">
+              <a class="btn-primary" href="/tools/college-predictor.html">Predict your colleges →</a>
+              <a class="link-quiet" href="#colleges">Compare real fees &amp; pay</a>
+            </div>
+          </div>
+
+          <div class="prism-console" id="salary-console" aria-label="Interactive CTC to in-hand salary calculator">
+            <div class="console-head">
+              <label class="console-label" for="ctc-slider">Annual CTC offer</label>
+              <output class="console-ctc-readout" id="ctc-readout" for="ctc-slider">₹12,00,000</output>
+            </div>
+
+            <div class="range-wrap">
+              <input class="optical-slider" id="ctc-slider" type="range" min="300000" max="4000000" step="50000" value="1200000" aria-label="Annual CTC in rupees">
+            </div>
+
+            <div class="preset-row" role="group" aria-label="Preset CTC values">
+              <button type="button" class="preset-btn" data-ctc="600000">₹6L</button>
+              <button type="button" class="preset-btn active" data-ctc="1200000">₹12L</button>
+              <button type="button" class="preset-btn" data-ctc="1800000">₹18L</button>
+              <button type="button" class="preset-btn" data-ctc="2400000">₹24L</button>
+              <button type="button" class="preset-btn" data-ctc="3200000">₹32L</button>
+            </div>
+
+            <div class="inhand-hero">
+              <span class="inhand-title">Estimated monthly in-hand</span>
+              <div>
+                <span class="inhand-amount" id="inhand-monthly">₹94,276</span><span class="inhand-suffix">/mo</span>
+              </div>
+            </div>
+
+            <div class="spectrum-bar" aria-hidden="true">
+              <div class="seg seg-inhand" id="seg-inhand" style="width:94.28%"></div>
+              <div class="seg seg-epf" id="seg-epf" style="width:1.8%"></div>
+              <div class="seg seg-employer" id="seg-employer" style="width:3.72%"></div>
+              <div class="seg seg-tax" id="seg-tax" style="width:0.2%"></div>
+            </div>
+
+            <div class="breakdown-rows">
+              <div class="b-row">
+                <span class="b-key"><span class="dot" style="background:var(--emerald)"></span>Take-home (yearly)</span>
+                <span class="b-val" id="val-inhand-yr">₹11,31,312</span>
+              </div>
+              <div class="b-row">
+                <span class="b-key"><span class="dot" style="background:var(--cyan)"></span>Your EPF contribution</span>
+                <span class="b-val" id="val-epf">₹21,600</span>
+              </div>
+              <div class="b-row">
+                <span class="b-key"><span class="dot" style="background:var(--blue)"></span>Employer PF + gratuity</span>
+                <span class="b-val" id="val-employer">₹44,688</span>
+              </div>
+              <div class="b-row">
+                <span class="b-key"><span class="dot" style="background:var(--coral)"></span>Income tax, cess &amp; PT</span>
+                <span class="b-val" id="val-tax">₹2,400</span>
+              </div>
+            </div>
+
+            <div class="console-options">
+              <button type="button" class="toggle-btn" id="pf-toggle" aria-pressed="true">PF: Capped ₹1,800/mo</button>
+              <button type="button" class="toggle-btn" id="basic-toggle" aria-pressed="false">Basic: 40% of CTC</button>
+            </div>
+
+            <div class="console-foot">
+              <span>New tax regime · FY 2025-26 · ₹75K std deduction · ₹200/mo est. PT</span>
+              <a href="/tools/salary-calculator.html">Old vs New regime →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="tools">
+      <div class="container">
+        <div class="band-head">
+          <h2 class="band-title">Built to solve the semester, not waste it.</h2>
+          <p class="band-desc">Every calculator runs directly in your browser. No login walls, no hidden PDF exports, and no data leaves your device.</p>
+        </div>
+
+        <div class="tools-split">
+          <div class="tool-feature">
+            <h3>Attendance &amp; CGPA, without the panic math.</h3>
+            <p>Check how many lectures you can safely miss under the 75% rule, plan absences ahead, or convert your CGPA using the exact formula for VTU, Anna University, VIT, KTU, Mumbai University, and 10-point systems.</p>
+            <div class="mini-visual" aria-hidden="true">
+              <div class="mini-bar warn" style="height:42%"></div>
+              <div class="mini-bar warn" style="height:58%"></div>
+              <div class="mini-bar" style="height:71%"></div>
+              <div class="mini-bar safe" style="height:78%"></div>
+              <div class="mini-bar safe" style="height:86%"></div>
+              <div class="mini-bar safe" style="height:92%"></div>
+              <div class="mini-bar safe" style="height:80%"></div>
+            </div>
+            <div class="tool-feature-links">
+              <a class="link-quiet" href="/tools/attendance.html">Open Attendance Calculator →</a>
+              <a class="link-quiet" href="/tools/cgpa.html">Open CGPA Calculator →</a>
+            </div>
+          </div>
+
+          <div class="tool-list">
+            <a class="tool-item" href="/tools/college-predictor.html">
+              <div>
+                <h3>College Predictor</h3>
+                <p>Enter your CUET, CAT, JEE Mains, IPMAT, XAT, MH-CET, NMAT, CLAT, or NIFT percentile to filter 110+ colleges by category, fees, and cutoffs.</p>
+              </div>
+              <span class="tool-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="tool-item" href="/tools/study-abroad-finder.html">
+              <div>
+                <h3>Study Abroad Finder</h3>
+                <p>Compare 24 countries and 4 MBBS destinations by total cost in rupees, proof of funds, visa fees, post-study work rules, and loan EMI.</p>
+              </div>
+              <span class="tool-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="tool-item" href="/tools/career-path-finder.html">
+              <div>
+                <h3>Career Path Finder</h3>
+                <p>Map your stream, subjects, and interests across PCM, PCB, Commerce, and Arts to Indian entrance exams, roles, and step-by-step roadmaps.</p>
+              </div>
+              <span class="tool-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="tool-item" href="/tools/letter-writer.html">
+              <div>
+                <h3>Letter &amp; Email Writer</h3>
+                <p>Generate 36 student applications and emails—including attendance condonation, bonafide, LOR requests, and 5 Hindi formats—directly in your browser.</p>
+              </div>
+              <span class="tool-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="tool-item" href="/tools/salary-calculator.html">
+              <div>
+                <h3>Salary Calculator</h3>
+                <p>Full CTC-to-in-hand comparison between New and Old tax regimes with HRA, 80C, NPS, state professional tax, and variable bonus splits.</p>
+              </div>
+              <span class="tool-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="colleges">
+      <div class="container">
+        <div class="band-head">
+          <h2 class="band-title">Checked fees beside real pay.</h2>
+          <p class="band-desc">Each row links directly to its full review page with public sources and batch years. Confirm final fees with the college before paying.</p>
+        </div>
+
+        <div class="college-ledger">
+          <div class="ledger-row ledger-head" aria-hidden="true">
+            <span>Institution</span>
+            <span>Fee</span>
+            <span>Reported pay</span>
+            <span>Pay vs fee visual</span>
+            <span></span>
+          </div>
+
+          <a class="ledger-row" href="/colleges/mba/fms-delhi.html">
+            <div class="col-name">
+              <span class="college-name">FMS Delhi</span>
+              <span class="college-note">2026–28 batch · Top domestic ₹1.1 Cr</span>
+            </div>
+            <span class="metric-num">₹2.43 L</span>
+            <span class="metric-num em">₹32.27 L avg</span>
+            <div class="col-bar">
+              <div class="ratio-track">
+                <div class="ratio-fill-pay" style="width:92%"></div>
+                <div class="ratio-fill-fee" style="width:7%"></div>
+              </div>
+              <span class="ratio-caption">Avg CTC (2026) vs total fee</span>
+            </div>
+            <span class="tool-arrow col-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="ledger-row" href="/colleges/mba/iim-ahmedabad.html">
+            <div class="col-name">
+              <span class="college-name">IIM Ahmedabad</span>
+              <span class="college-note">NIRF #1 (2025) · ₹25.32 L fixed median</span>
+            </div>
+            <span class="metric-num">₹27.50 L</span>
+            <span class="metric-num em">₹34.60 L med</span>
+            <div class="col-bar">
+              <div class="ratio-track">
+                <div class="ratio-fill-pay" style="width:99%"></div>
+                <div class="ratio-fill-fee" style="width:79%"></div>
+              </div>
+              <span class="ratio-caption">Audited 2025 median vs 2025–27 fee</span>
+            </div>
+            <span class="tool-arrow col-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="ledger-row" href="/colleges/mba/iim-bangalore.html">
+            <div class="col-name">
+              <span class="college-name">IIM Bangalore</span>
+              <span class="college-note">NIRF #2 (2025) · CAT 99 percentile</span>
+            </div>
+            <span class="metric-num">₹26.5 L</span>
+            <span class="metric-num em">₹34.88 L avg</span>
+            <div class="col-bar">
+              <div class="ratio-track">
+                <div class="ratio-fill-pay" style="width:100%"></div>
+                <div class="ratio-fill-fee" style="width:76%"></div>
+              </div>
+              <span class="ratio-caption">Reported average vs fee</span>
+            </div>
+            <span class="tool-arrow col-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="ledger-row" href="/colleges/mba/xlri-jamshedpur.html">
+            <div class="col-name">
+              <span class="college-name">XLRI Jamshedpur</span>
+              <span class="college-note">NIRF #10 (2025) · XAT · ₹29 L median</span>
+            </div>
+            <span class="metric-num">~₹30.6 L</span>
+            <span class="metric-num em">₹31.4 L avg</span>
+            <div class="col-bar">
+              <div class="ratio-track">
+                <div class="ratio-fill-pay" style="width:90%"></div>
+                <div class="ratio-fill-fee" style="width:88%"></div>
+              </div>
+              <span class="ratio-caption">2026 average vs two-year fee</span>
+            </div>
+            <span class="tool-arrow col-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="ledger-row" href="/colleges/mba/iim-calcutta.html">
+            <div class="col-name">
+              <span class="college-name">IIM Calcutta</span>
+              <span class="college-note">NIRF #7 (2025) · Finance focus</span>
+            </div>
+            <span class="metric-num">₹33.5 L</span>
+            <span class="metric-num">See review</span>
+            <div class="col-bar">
+              <div class="ratio-track">
+                <div class="ratio-fill-fee" style="width:96%"></div>
+              </div>
+              <span class="ratio-caption">Two-year fee noted on review page</span>
+            </div>
+            <span class="tool-arrow col-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="ledger-row" href="/colleges/bba/symbiosis-scms-pune.html">
+            <div class="col-name">
+              <span class="college-name">Symbiosis SCMS Pune</span>
+              <span class="college-note">BBA · NAAC A+ · SET entrance</span>
+            </div>
+            <span class="metric-num">₹9.1 L</span>
+            <span class="metric-num em">₹6–7 L avg</span>
+            <div class="col-bar">
+              <div class="ratio-track">
+                <div class="ratio-fill-pay" style="width:20%"></div>
+                <div class="ratio-fill-fee" style="width:26%"></div>
+              </div>
+              <span class="ratio-caption">Reported BBA range vs total fee</span>
+            </div>
+            <span class="tool-arrow col-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="ledger-row" href="/colleges/bba/christ-university-bba.html">
+            <div class="col-name">
+              <span class="college-name">Christ University</span>
+              <span class="college-note">BBA Bangalore · NAAC A+</span>
+            </div>
+            <span class="metric-num">₹8.74 L</span>
+            <span class="metric-num em">₹5.5–6.5 L avg</span>
+            <div class="col-bar">
+              <div class="ratio-track">
+                <div class="ratio-fill-pay" style="width:18%"></div>
+                <div class="ratio-fill-fee" style="width:25%"></div>
+              </div>
+              <span class="ratio-caption">Reported BBA range vs total fee</span>
+            </div>
+            <span class="tool-arrow col-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="ledger-row" href="/colleges/bba/sscbs-delhi.html">
+            <div class="col-name">
+              <span class="college-name">SSCBS Delhi</span>
+              <span class="college-note">BBA · University of Delhi</span>
+            </div>
+            <span class="metric-num">~₹72,000</span>
+            <span class="metric-num">See review</span>
+            <div class="col-bar">
+              <div class="ratio-track">
+                <div class="ratio-fill-fee" style="width:4%"></div>
+              </div>
+              <span class="ratio-caption">3-year tuition &amp; fees noted on review</span>
+            </div>
+            <span class="tool-arrow col-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="directory-callout">
+          <p>Search <strong>70,542 Indian institutions</strong> from the Ministry of Education's AISHE directory: 1,362 universities, 52,509 colleges, and 16,671 standalone institutions—plus 326 detailed profiles.</p>
+          <a class="link-quiet" href="/colleges/directory/">Search the directory →</a>
+        </div>
+
+        <div class="quick-college-links">
+          <a href="/colleges/mba/isb-hyderabad.html">ISB Hyderabad review →</a>
+          <a href="/colleges/bba/nmims-bba.html">NMIMS BBA review →</a>
+          <a href="/colleges/">All BBA &amp; MBA reviews →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="guides">
+      <div class="container">
+        <div class="band-head">
+          <h2 class="band-title">Guides written to protect your time and money.</h2>
+          <a class="link-quiet" href="/blog/index.html">Browse all articles →</a>
+        </div>
+
+        <div class="guides-split">
+          <article class="guide-lead">
+            <h3>CTC vs In-Hand Salary: Read Your First Job Offer</h3>
+            <p>A breakdown of basic pay, HRA, PF, gratuity, variable bonuses, and the new tax regime—with worked examples for ₹6, ₹12, and ₹18 LPA offers and the questions to ask HR before signing.</p>
+            <a class="link-quiet" href="/blog/ctc-vs-in-hand-salary-freshers.html">Read the salary guide →</a>
+          </article>
+
+          <div class="guide-index">
+            <a class="guide-row" href="/blog/cuet-ug-2026-complete-guide.html">
+              <span class="g-title">CUET UG 2027 Guide: Dates, Syllabus &amp; 5-Year Data</span>
+              <span class="g-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="guide-row" href="/blog/how-to-check-college-is-genuine.html">
+              <span class="g-title">Is Your College Genuine? 21-Point Check Before Paying Fees</span>
+              <span class="g-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="guide-row" href="/blog/mba-scam-colleges-india-2026.html">
+              <span class="g-title">MBA Scam Colleges in India: Fake Degrees &amp; ROI Traps</span>
+              <span class="g-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="guide-row" href="/blog/fraud-bba-colleges-india-2026.html">
+              <span class="g-title">Fraud BBA Colleges in India: Red Flags &amp; Reality</span>
+              <span class="g-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="guide-row" href="/blog/attendance-guide-india.html">
+              <span class="g-title">How to Never Get Detained: 75% Attendance Guide</span>
+              <span class="g-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="guide-row" href="/blog/cgpa-vs-percentage-india.html">
+              <span class="g-title">CGPA vs Percentage: What Recruiters Actually Check</span>
+              <span class="g-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="guide-row" href="/blog/what-to-do-after-12th.html">
+              <span class="g-title">What to Do After 12th: Courses &amp; Exams by Stream</span>
+              <span class="g-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="guide-row" href="/blog/first-internship-zero-experience.html">
+              <span class="g-title">Internship With No Experience: 30-Day Plan &amp; Scripts</span>
+              <span class="g-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="guide-row" href="/blog/bba-mba-colleges-india.html">
+              <span class="g-title">Best BBA &amp; MBA Colleges India: Tier List &amp; Ones to Avoid</span>
+              <span class="g-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="guide-row" href="/study-abroad/">
+              <span class="g-title">Study Abroad Country Guides &amp; Official Visa Sources</span>
+              <span class="g-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <polygon points="14,2 26,24 2,24" stroke="#2ee8ff" stroke-width="2" fill="rgba(46,232,255,0.12)"/>
+              <line x1="14" y1="2" x2="18" y2="24" stroke="#2af5a3" stroke-width="1.4" opacity="0.8"/>
+            </svg>
+            <span>studenttoolkit.online</span>
+          </a>
+          <p>Free tools and independent college research for students in India. Not affiliated with NIRF, UGC, AICTE, or any government body.</p>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer">
+          <a href="/tools/">All Tools</a>
+          <a href="/colleges/">Colleges</a>
+          <a href="/colleges/directory/">Directory</a>
+          <a href="/blog/">Blog</a>
+          <a href="/about.html">About</a>
+          <a href="/editorial-policy.html">Editorial Policy</a>
+          <a href="/contact.html">Contact</a>
+          <a href="/privacy.html">Privacy</a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Fees, cutoffs, and placement figures come from public sources cited on each page and may change.</span>
+        <span>© 2026 Student Toolkit</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.documentElement;
+
+  /* ---------- 1. Live FY 2025-26 New Tax Regime Salary Engine ---------- */
+  const slider = document.getElementById('ctc-slider');
+  const ctcReadout = document.getElementById('ctc-readout');
+  const inhandMonthly = document.getElementById('inhand-monthly');
+  const valInhandYr = document.getElementById('val-inhand-yr');
+  const valEpf = document.getElementById('val-epf');
+  const valEmployer = document.getElementById('val-employer');
+  const valTax = document.getElementById('val-tax');
+  const segInhand = document.getElementById('seg-inhand');
+  const segEpf = document.getElementById('seg-epf');
+  const segEmployer = document.getElementById('seg-employer');
+  const segTax = document.getElementById('seg-tax');
+  const pfToggle = document.getElementById('pf-toggle');
+  const basicToggle = document.getElementById('basic-toggle');
+  const presetBtns = Array.from(document.querySelectorAll('.preset-btn'));
+
+  let state = {
+    ctc: 1200000,
+    pfCapped: true,
+    basicPct: 40,
+    shares: { inhand: 0.88, epf: 0.02, employer: 0.04, tax: 0.06 }
+  };
+
+  const inr = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
+
+  function calcNewRegimeTax(taxable) {
+    if (taxable <= 1200000) return 0; // Section 87A rebate
+    const slabs = [
+      [0, 400000, 0],
+      [400000, 800000, 0.05],
+      [800000, 1200000, 0.10],
+      [1200000, 1600000, 0.15],
+      [1600000, 2000000, 0.20],
+      [2000000, 2400000, 0.25],
+      [2400000, Infinity, 0.30]
+    ];
+    let tax = 0;
+    for (const [lo, hi, rate] of slabs) {
+      if (taxable > lo) {
+        tax += (Math.min(taxable, hi) - lo) * rate;
+      }
+    }
+    return Math.round(tax);
+  }
+
+  function updateSalary() {
+    const ctc = Number(slider.value);
+    state.ctc = ctc;
+
+    const pct = ((ctc - Number(slider.min)) / (Number(slider.max) - Number(slider.min))) * 100;
+    slider.style.setProperty('--fill', pct.toFixed(1) + '%');
+
+    const basic = Math.round(ctc * state.basicPct / 100);
+    const pfMonthlyBasic = state.pfCapped ? Math.min(basic / 12, 15000) : basic / 12;
+    const employerPF = Math.round(pfMonthlyBasic * 12 * 0.12);
+    const employeePF = employerPF;
+    const gratuity = Math.round(basic * 0.0481);
+
+    const grossSalary = Math.max(0, ctc - employerPF - gratuity);
+    const taxable = Math.max(0, grossSalary - 75000); // New regime std deduction
+    const incomeTax = calcNewRegimeTax(taxable);
+    const cess = Math.round(incomeTax * 0.04);
+    const pt = 2400; // ₹200/month typical estimate
+    const totalTaxAndPt = incomeTax + cess + pt;
+
+    const annualInHand = Math.max(0, grossSalary - employeePF - totalTaxAndPt);
+    const monthlyInHand = Math.round(annualInHand / 12);
+
+    ctcReadout.textContent = inr(ctc);
+    inhandMonthly.textContent = inr(monthlyInHand);
+    valInhandYr.textContent = inr(annualInHand);
+    valEpf.textContent = inr(employeePF);
+    valEmployer.textContent = inr(employerPF + gratuity);
+    valTax.textContent = inr(totalTaxAndPt);
+
+    const total = Math.max(1, ctc);
+    const sIn = annualInHand / total;
+    const sEpf = employeePF / total;
+    const sEmp = (employerPF + gratuity) / total;
+    const sTax = totalTaxAndPt / total;
+    state.shares = { inhand: sIn, epf: sEpf, employer: sEmp, tax: sTax };
+
+    segInhand.style.width = (sIn * 100).toFixed(2) + '%';
+    segEpf.style.width = (sEpf * 100).toFixed(2) + '%';
+    segEmployer.style.width = (sEmp * 100).toFixed(2) + '%';
+    segTax.style.width = (sTax * 100).toFixed(2) + '%';
+
+    for (const btn of presetBtns) {
+      btn.classList.toggle('active', Number(btn.dataset.ctc) === ctc);
+    }
+
+    if (prefersReduced) drawPrism(0);
+  }
+
+  slider.addEventListener('input', updateSalary);
+  for (const btn of presetBtns) {
+    btn.addEventListener('click', () => {
+      slider.value = btn.dataset.ctc;
+      updateSalary();
+    });
+  }
+
+  pfToggle.addEventListener('click', () => {
+    state.pfCapped = !state.pfCapped;
+    pfToggle.setAttribute('aria-pressed', String(state.pfCapped));
+    pfToggle.textContent = state.pfCapped ? 'PF: Capped ₹1,800/mo' : 'PF: 12% of basic';
+    updateSalary();
+  });
+
+  basicToggle.addEventListener('click', () => {
+    state.basicPct = state.basicPct === 40 ? 50 : 40;
+    basicToggle.setAttribute('aria-pressed', String(state.basicPct === 50));
+    basicToggle.textContent = `Basic: ${state.basicPct}% of CTC`;
+    updateSalary();
+  });
+
+  /* ---------- 2. Pointer, Touch & Scroll Spatial Tracking ---------- */
+  let pointer = { x: 0.5, y: 0.45, tx: 0.5, ty: 0.45 };
+  let scrollP = 0;
+
+  function onPointerMove(e) {
+    const x = Math.min(1, Math.max(0, e.clientX / window.innerWidth));
+    const y = Math.min(1, Math.max(0, e.clientY / window.innerHeight));
+    pointer.tx = x;
+    pointer.ty = y;
+    root.style.setProperty('--mx', x.toFixed(3));
+    root.style.setProperty('--my', y.toFixed(3));
+  }
+
+  function onScroll() {
+    const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    scrollP = Math.min(1, Math.max(0, window.scrollY / docH));
+    root.style.setProperty('--scroll-p', scrollP.toFixed(4));
+  }
+
+  window.addEventListener('pointermove', onPointerMove, { passive: true });
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- 3. Real-Time 3D Optical Refraction Prism (Canvas) ---------- */
+  const canvas = document.getElementById('prism-canvas');
+  const ctx = canvas.getContext('2d', { alpha: true });
+  let width = 1280, height = 720, dpr = 1;
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    width = Math.max(300, rect.width);
+    height = Math.max(300, rect.height);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (prefersReduced) drawPrism(0);
+  }
+
+  // 3D triangular prism vertices
+  const baseR = 1.05;
+  const halfZ = 0.72;
+  const rawVerts = [];
+  for (let i = 0; i < 3; i++) {
+    const a = (i * Math.PI * 2) / 3 - Math.PI / 2;
+    rawVerts.push([Math.cos(a) * baseR, Math.sin(a) * baseR, -halfZ]);
+  }
+  for (let i = 0; i < 3; i++) {
+    const a = (i * Math.PI * 2) / 3 - Math.PI / 2;
+    rawVerts.push([Math.cos(a) * baseR, Math.sin(a) * baseR, halfZ]);
+  }
+
+  const faces = [
+    [0, 1, 2],       // back cap
+    [3, 5, 4],       // front cap
+    [0, 3, 4, 1],    // side 1
+    [1, 4, 5, 2],    // side 2
+    [2, 5, 3, 0]     // side 3
+  ];
+
+  const edges = [
+    [0,1],[1,2],[2,0],
+    [3,4],[4,5],[5,3],
+    [0,3],[1,4],[2,5]
+  ];
+
+  function project(v, rx, ry, rz, cx, cy, scale) {
+    let [x, y, z] = v;
+    // Rotate X
+    let c = Math.cos(rx), s = Math.sin(rx);
+    let y1 = y * c - z * s, z1 = y * s + z * c;
+    y = y1; z = z1;
+    // Rotate Y
+    c = Math.cos(ry); s = Math.sin(ry);
+    let x1 = x * c + z * s; z1 = -x * s + z * c;
+    x = x1; z = z1;
+    // Rotate Z
+    c = Math.cos(rz); s = Math.sin(rz);
+    x1 = x * c - y * s; y1 = x * s + y * c;
+    x = x1; y = y1;
+
+    const fov = 4.2;
+    const persp = fov / (fov + z + 1.4);
+    return {
+      x: cx + x * scale * persp,
+      y: cy + y * scale * persp,
+      z
+    };
+  }
+
+  function drawBeam(x1, y1, x2, y2, w1, w2, colorStart, colorEnd, alpha) {
+    const grad = ctx.createLinearGradient(x1, y1, x2, y2);
+    grad.addColorStop(0, colorStart);
+    grad.addColorStop(1, colorEnd);
+
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const len = Math.hypot(dx, dy) || 1;
+    const nx = -dy / len;
+    const ny = dx / len;
+
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.moveTo(x1 + nx * w1, y1 + ny * w1);
+    ctx.lineTo(x2 + nx * w2, y2 + ny * w2);
+    ctx.lineTo(x2 - nx * w2, y2 - ny * w2);
+    ctx.lineTo(x1 - nx * w1, y1 - ny * w1);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // Optical motes drifting in the refraction beam
+  const motes = Array.from({ length: 24 }, (_, i) => ({
+    x: (i * 0.043 + 0.07) % 1,
+    y: (Math.sin(i * 12.9898) * 0.5 + 0.5),
+    r: 0.9 + (i % 3) * 0.65,
+    s: 0.014 + (i % 5) * 0.004,
+    phase: i * 1.7
+  }));
+
+  function drawPrism(time) {
+    ctx.clearRect(0, 0, width, height);
+
+    const isMobile = width < 900;
+    const cx = isMobile ? width * 0.84 : width * 0.495;
+    const cy = isMobile ? 76 : height * 0.50;
+    const scale = isMobile ? 54 : Math.min(width * 0.118, height * 0.198);
+
+    // Gentle orbital motion + pointer tilt + CTC rotation
+    const ctcBias = ((state.ctc - 300000) / 3700000) * 0.62;
+    const rx = 0.28 + Math.sin(time * 0.00045) * 0.14 + (pointer.y - 0.5) * 0.42 + scrollP * 0.4;
+    const ry = -0.38 + Math.cos(time * 0.00038) * 0.2 + (pointer.x - 0.5) * 0.58 + ctcBias;
+    const rz = 0.16 + Math.sin(time * 0.00028) * 0.05;
+
+    // Incoming optical CTC beam
+    const beamInY = cy + (isMobile ? 22 : (pointer.y - 0.5) * -18);
+    drawBeam(
+      -20, beamInY + (isMobile ? 28 : 12),
+      cx - scale * 0.25, cy,
+      isMobile ? 6 : 8, isMobile ? 2.5 : 3.5,
+      'rgba(46, 232, 255, 0.0)',
+      'rgba(243, 247, 250, 0.52)',
+      isMobile ? 0.55 : 0.9
+    );
+    drawBeam(
+      -20, beamInY + (isMobile ? 28 : 12),
+      cx - scale * 0.18, cy,
+      isMobile ? 16 : 26, isMobile ? 8 : 14,
+      'rgba(46, 232, 255, 0.0)',
+      'rgba(46, 232, 255, 0.20)',
+      isMobile ? 0.5 : 0.92
+    );
+
+    // Refracted spectral fan proportional to LIVE CTC split
+    const s = state.shares;
+    const outStartX = cx + scale * 0.20;
+    const outEndX = width + 40;
+    const spreadBase = isMobile ? height * 0.16 : height * 0.42;
+
+    drawBeam(
+      outStartX, cy - 8,
+      outEndX, cy - spreadBase * 0.72,
+      5, Math.max(16, 118 * s.inhand),
+      'rgba(42, 245, 163, 0.52)',
+      'rgba(42, 245, 163, 0.015)',
+      isMobile ? 0.55 : 0.9
+    );
+    drawBeam(
+      outStartX, cy + 1,
+      outEndX, cy - spreadBase * 0.12,
+      4, Math.max(12, 110 * s.epf + 26),
+      'rgba(46, 232, 255, 0.44)',
+      'rgba(46, 232, 255, 0.015)',
+      isMobile ? 0.5 : 0.88
+    );
+    drawBeam(
+      outStartX, cy + 7,
+      outEndX, cy + spreadBase * 0.30,
+      4, Math.max(10, 100 * s.employer + 20),
+      'rgba(122, 184, 255, 0.34)',
+      'rgba(122, 184, 255, 0.01)',
+      isMobile ? 0.45 : 0.82
+    );
+    drawBeam(
+      outStartX, cy + 13,
+      outEndX, cy + spreadBase * 0.78,
+      4, Math.max(14, 150 * s.tax + 18),
+      'rgba(255, 93, 122, 0.48)',
+      'rgba(255, 93, 122, 0.012)',
+      isMobile ? 0.5 : 0.88
+    );
+
+    // Core ambient halo
+    const halo = ctx.createRadialGradient(cx, cy, 2, cx, cy, scale * 1.45);
+    halo.addColorStop(0, 'rgba(46, 232, 255, 0.24)');
+    halo.addColorStop(0.45, 'rgba(42, 245, 163, 0.08)');
+    halo.addColorStop(1, 'rgba(4, 6, 8, 0)');
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(cx, cy, scale * 1.45, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Floating optical dust motes inside the field
+    if (!prefersReduced) {
+      ctx.save();
+      for (const m of motes) {
+        const px = ((m.x + time * m.s * 0.00004) % 1) * width;
+        const py = cy + (m.y - 0.5) * (isMobile ? height * 0.28 : height * 0.62) + Math.sin(time * 0.0006 + m.phase) * 8;
+        const dist = Math.hypot(px - cx, py - cy);
+        const alpha = Math.max(0.04, 0.32 - dist / (width * 0.9));
+        ctx.fillStyle = dist < scale * 1.5 ? `rgba(220, 252, 255, ${alpha})` : `rgba(46, 232, 255, ${alpha * 0.6})`;
+        ctx.beginPath();
+        ctx.arc(px, py, m.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // Project vertices
+    const pts = rawVerts.map(v => project(v, rx, ry, rz, cx, cy, scale));
+
+    // Depth-sort faces
+    const sortedFaces = faces.map((f, idx) => {
+      const avgZ = f.reduce((acc, i) => acc + pts[i].z, 0) / f.length;
+      return { f, avgZ, idx };
+    }).sort((a, b) => b.avgZ - a.avgZ);
+
+    // Draw translucent crystalline faces
+    for (const { f, avgZ, idx } of sortedFaces) {
+      ctx.beginPath();
+      ctx.moveTo(pts[f[0]].x, pts[f[0]].y);
+      for (let i = 1; i < f.length; i++) {
+        ctx.lineTo(pts[f[i]].x, pts[f[i]].y);
+      }
+      ctx.closePath();
+
+      const depthShade = Math.max(0.05, Math.min(0.24, 0.16 - avgZ * 0.08));
+      const g = ctx.createLinearGradient(pts[f[0]].x, pts[f[0]].y, pts[f[2]].x, pts[f[2]].y);
+      if (idx % 2 === 0) {
+        g.addColorStop(0, `rgba(232, 250, 255, ${depthShade * (isMobile ? 0.65 : 1)})`);
+        g.addColorStop(1, `rgba(46, 232, 255, ${depthShade * 0.42})`);
+      } else {
+        g.addColorStop(0, `rgba(42, 245, 163, ${depthShade * 0.48})`);
+        g.addColorStop(1, `rgba(10, 20, 28, ${depthShade * 0.85})`);
+      }
+      ctx.fillStyle = g;
+      ctx.fill();
+    }
+
+    // Draw crisp specular edges + subtle chromatic dispersion offset
+    ctx.save();
+    for (const [a, b] of edges) {
+      const p1 = pts[a], p2 = pts[b];
+      const front = (p1.z + p2.z) < 0.25;
+      if (front) {
+        // Chromatic cyan split
+        ctx.beginPath();
+        ctx.moveTo(p1.x - 1.2, p1.y);
+        ctx.lineTo(p2.x - 1.2, p2.y);
+        ctx.lineWidth = 1.0;
+        ctx.strokeStyle = 'rgba(46, 232, 255, 0.34)';
+        ctx.stroke();
+        // Chromatic emerald split
+        ctx.beginPath();
+        ctx.moveTo(p1.x + 1.2, p1.y + 0.6);
+        ctx.lineTo(p2.x + 1.2, p2.y + 0.6);
+        ctx.lineWidth = 0.9;
+        ctx.strokeStyle = 'rgba(42, 245, 163, 0.28)';
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(p2.x, p2.y);
+      ctx.lineWidth = front ? 1.5 : 0.8;
+      ctx.strokeStyle = front
+        ? `rgba(240, 252, 255, ${isMobile ? 0.52 : 0.78})`
+        : `rgba(130, 190, 215, ${isMobile ? 0.16 : 0.26})`;
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Bright internal refraction node
+    const node = ctx.createRadialGradient(cx - 2, cy - 1, 1, cx - 2, cy - 1, isMobile ? 14 : 20);
+    node.addColorStop(0, 'rgba(255, 255, 255, 0.96)');
+    node.addColorStop(0.32, 'rgba(46, 232, 255, 0.58)');
+    node.addColorStop(1, 'rgba(46, 232, 255, 0)');
+    ctx.fillStyle = node;
+    ctx.beginPath();
+    ctx.arc(cx - 2, cy - 1, isMobile ? 14 : 20, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  let rafId = null;
+  function loop(t) {
+    pointer.x += (pointer.tx - pointer.x) * 0.08;
+    pointer.y += (pointer.ty - pointer.y) * 0.08;
+    drawPrism(t);
+    rafId = requestAnimationFrame(loop);
+  }
+
+  resize();
+  updateSalary();
+  window.addEventListener('resize', resize, { passive: true });
+
+  if (!prefersReduced) {
+    rafId = requestAnimationFrame(loop);
+  } else {
+    drawPrism(0);
+  }
+})();
+</script>
+</body>
+</html>
