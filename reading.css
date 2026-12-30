@@ -48,6 +48,7 @@ hr.sep{border:0;border-top:1px solid var(--rule);margin:40px 0}
 .tool-cta em{font-style:normal;font-weight:700;background:var(--blue);color:#fff;padding:11px 18px;border-radius:12px}.sheet a.tool-cta:hover em{background:var(--blue-hi)}
 .tbl{overflow-x:auto;margin:20px 0 28px}
 .sheet table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.5;min-width:540px}
+.sheet table:has(tr>:nth-child(2):last-child){min-width:0}
 .sheet th,.sheet td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
 .sheet th{background:var(--tint);color:var(--text-d);font-size:14.5px}.sheet tr:last-child td{border-bottom:0}
 .sheet td.n{font-variant-numeric:tabular-nums}
