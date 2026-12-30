@@ -53,7 +53,7 @@
   const budgetEl = $('#mBudget'), budgetOut = $('#mBudgetOut');
   if (budgetEl) budgetEl.addEventListener('input', () => { budgetOut.textContent = budgetEl.value >= 80 ? '₹80 lakh+' : '₹' + budgetEl.value + ' lakh'; });
 
-  function match() {
+  function match(silent) {
     const level = $('#mLevel').value, field = $('#mField').value;
     const budget = +budgetEl.value * 1e5, noLimit = +budgetEl.value >= 80;
     const ielts = $('#mIelts').value; // '', 'none', '5.5'…
@@ -113,7 +113,7 @@
     fit.sort((a, b) => b.score - a.score);
     over.sort((a, b) => a.lowCost - b.lowCost);
     renderMatches(fit, over, level);
-    track('sa_match', { level, field, budget: budgetEl.value, priorities: pri.join(',') });
+    if (!silent) track('sa_match', { level, field, budget: budgetEl.value, priorities: pri.join(',') });
   }
   function renderMatches(fit, over, level) {
     const out = $('#matchOut');
@@ -121,8 +121,9 @@
       out.innerHTML = `<div class="note warn">No country fits that budget at typical costs. Try raising the budget, choosing Germany/Italy/Poland-type low-tuition options, or count scholarships. Closest options:</div>` + over.slice(0, 5).map(r => item(r, level)).join('');
       return;
     }
-    out.innerHTML = `<p class="meta-line">${fit.length} countries fit · ranked by how well they match your priorities · costs include tuition, living and insurance per year at today’s approximate rates</p>` +
-      fit.map(r => item(r, level)).join('') +
+    out.innerHTML = `<p class="meta-line">${fit.length} countries fit · ranked by how well they match your priorities · costs include tuition, living and insurance per year, at exchange rates of 29 December 2026</p>` +
+      fit.slice(0, 4).map(r => item(r, level)).join('') +
+      (fit.length > 4 ? `<details><summary>Show ${fit.length - 4} more</summary>${fit.slice(4).map(r => item(r, level)).join('')}</details>` : '') +
       (over.length ? `<details><summary>Over your budget (${over.length})</summary><p>${over.map(r => `${esc(r.c.short)} from ${lakh(r.lowCost)}/yr`).join(' · ')}</p></details>` : '');
   }
   function item(r, level) {
@@ -131,14 +132,19 @@
       <h3><a href="/study-abroad/${c.page}">${esc(c.name)}</a></h3>
       <div><span class="pill o">${lakh(r.lowCost)} – ${lakh(yearly(c, level, 'max'))} / yr</span><span class="pill b">Work after study: ${c.psw.months ? c.psw.months + ' mo' : 'none'}</span><span class="pill">${esc(c.work.hours ? c.work.hours + ' hrs/wk' : 'limited work')}</span></div>
       <ul>${r.why.map(x => `<li>${esc(x)}</li>`).join('')}${r.warn.map(x => `<li style="color:var(--red)">${esc(x)}</li>`).join('')}</ul></div>
-      <div class="cc-a" style="flex-direction:column"><button class="btn sm ghost" data-calc="${c.slug}">Cost</button><button class="btn sm ghost" data-cmp="${c.slug}">Compare</button></div></div>`;
+      <div class="cc-a" style="flex-direction:column"><button type="button" class="btn sm ghost" data-calc="${c.slug}">Cost</button><button type="button" class="btn sm ghost" data-cmp="${c.slug}">Compare</button></div></div>`;
   }
-  if (mForm) mForm.addEventListener('submit', e => { e.preventDefault(); match(); $('#matchOut').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  if (mForm) {
+    mForm.addEventListener('submit', e => { e.preventDefault(); match(); $('#matchOut').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    budgetEl.dispatchEvent(new Event('input'));
+    match(true); // results are on screen from the start
+  }
 
   // ── 2. COST + LOAN CALCULATOR ─────────────────────────
   const cc = { c: $('#cCountry'), lvl: $('#cLevel'), city: $('#cCity'), yrs: $('#cYears'), tui: $('#cTuition'), liv: $('#cLiving'), rate: $('#cRate'), sch: $('#cSchol'), own: $('#cOwn'), int: $('#cInt'), ten: $('#cTenure'), sal: $('#cSalary'), apps: $('#cApps') };
   function prefill() {
     const c = BY[cc.c.value]; if (!c) return;
+    if (c.mbbs) cc.lvl.value = 'ug';
     const lvl = cc.lvl.value, li = lvlKey(lvl);
     const pick = cc.city.value === 'budget' ? 0 : cc.city.value === 'expensive' ? 1 : null;
     cc.tui.value = Math.round(pick === null ? mid(c.tuition[li]) : c.tuition[li][pick]);
@@ -157,13 +163,13 @@
     const livY = (+cc.liv.value || 0) * 12 * rate;
     const insY = (c.insurance.amount || 0) * rate;
     const schY = (+cc.sch.value || 0) * 100000;
-    const visa = (c.visa.fee || 0) * rate + (c.slug === 'usa' ? 350 * rate : 0);
+    const visa = ((c.visa.fee || 0) + (c.visa.extra || 0)) * rate;
     const flights = mid(c.flightInr) * 2;
     const tests = c.mbbs ? 0 : 18000;
     const apps = (+cc.apps.value || 0) * 8000;
     const setup = (+cc.liv.value || 0) * rate * 1.5; // deposit + first-month setup
     const oneTime = visa + flights + tests + apps + setup;
-    const perYear = tuiY + livY + insY - schY;
+    const perYear = Math.max(0, tuiY + livY + insY - schY);
     const total = perYear * yrs + oneTime;
     // Loan
     const own = (+cc.own.value || 0) * 100000;
@@ -179,7 +185,9 @@
     const sal = (+cc.sal.value || 0) * rate;
     const emiShare = sal ? emi / sal * 100 : 0;
     // Proof of funds
-    const pof = c.funds.amount ? c.funds.amount * rate + (c.slug === 'uk' || c.slug === 'canada' || c.slug === 'australia' || c.slug === 'ireland' ? tuiY : 0) : null;
+    // UK asks more for London; the "Big city" choice is treated as London
+    const living = cc.city.value === 'expensive' && c.funds.amountHigh ? c.funds.amountHigh : c.funds.amount;
+    const pof = living ? living * rate + (['uk', 'canada', 'australia', 'ireland', 'new-zealand'].includes(c.slug) ? tuiY : 0) : null;
 
     $('#calcOut').innerHTML = `
       <div class="out">
@@ -193,7 +201,7 @@
         <tr><td>Living × ${yrs} yrs</td><td class="num">${lakh(livY * yrs)}</td></tr>
         <tr><td>Health insurance × ${yrs} yrs</td><td class="num">${lakh(insY * yrs)}</td></tr>
         ${schY ? `<tr><td>Scholarship × ${yrs} yrs</td><td class="num" style="color:var(--green)">−${lakh(schY * yrs)}</td></tr>` : ''}
-        <tr><td>Visa fees${c.slug === 'usa' ? ' + SEVIS' : ''}</td><td class="num">${inr(visa)}</td></tr>
+        <tr><td>Visa fees${c.visa.extraName ? ' + ' + c.visa.extraName : ''}</td><td class="num">${c.visa.fee ? inr(visa) : 'not counted, check the embassy'}</td></tr>
         <tr><td>Flights (return, approx.)</td><td class="num">${inr(flights)}</td></tr>
         <tr><td>English test + ${+cc.apps.value || 0} applications</td><td class="num">${inr(tests + apps)}</td></tr>
         <tr><td>Arrival setup (deposit, first month)</td><td class="num">${inr(setup)}</td></tr>
@@ -205,7 +213,7 @@
         <div class="card"><small>Total interest</small><b>${lakh(totalPay - P)}</b><div class="meta-line">incl. ~${lakh(accrued)} accrued while studying</div></div>
         <div class="card"><small>EMI vs salary</small><b>${sal ? emiShare.toFixed(0) + '%' : '—'}</b><div class="bar"><i style="width:${Math.min(100, emiShare)}%;background:${emiShare > 40 ? 'var(--red)' : emiShare > 25 ? 'var(--gold)' : 'var(--green)'}"></i></div><div class="meta-line">${sal ? (emiShare > 40 ? 'Risky — over 40% of take-home' : emiShare > 25 ? 'Manageable but tight' : 'Comfortable') : 'enter expected salary'}</div></div>
       </div>
-      <p class="note">Estimate only. Exchange rate used: 1 ${c.cur} = ₹${rate}. Moratorium assumed as course length + 6 months with simple interest accruing on money already disbursed. Interest paid is deductible under Section 80E. <a href="/study-abroad/${c.page}">Full ${esc(c.short)} guide →</a></p>`;
+      <p class="note">Estimate only. Exchange rate used: 1 ${c.cur} = ₹${rate}. Moratorium assumed as course length + 6 months with simple interest accruing on money already disbursed. Loan interest is deductible only in the old tax regime (Section 129 of the Income-tax Act, 2025; earlier 80E). <a href="/study-abroad/${c.page}">Full ${esc(c.short)} guide →</a></p>`;
     store.set('calc', { c: cc.c.value, lvl: cc.lvl.value });
   }
   if (cc.c) {
@@ -302,7 +310,7 @@
   function addMonths(d, m) { const x = new Date(d); x.setMonth(x.getMonth() + m); return x; }
   const fmtM = d => d.toLocaleString('en-IN', { month: 'short', year: 'numeric' });
   const EXTRA = {
-    germany: [[-11, 'Apply for the APS certificate (APS India, New Delhi) — needed before the visa'], [-4, 'Open and fund the blocked account (€11,904 for 2026)'], [-4, 'Book your German visa appointment — slots fill fast']],
+    germany: [[-11, 'Apply for the APS certificate (APS India, New Delhi) — needed before the visa'], [-4, 'Open and fund the blocked account (€11,904 now; confirm the amount for your intake)'], [-4, 'Book your German visa appointment — slots fill fast']],
     uk: [[-6, 'Apply via UCAS (bachelor’s, deadline usually late January) or directly (master’s)'], [-3, 'Keep funds in your account for 28 consecutive days'], [-2, 'Receive CAS, pay IHS and apply for the Student visa']],
     usa: [[-10, 'Take GRE/GMAT/SAT if your programs need them'], [-4, 'Receive I-20, pay the $350 SEVIS fee'], [-4, 'Book the F-1 visa interview immediately']],
     canada: [[-5, 'Get your Provincial Attestation Letter (PAL) from the institution'], [-4, 'Arrange proof of funds (C$23,448 + tuition) and apply for the study permit']],
@@ -339,10 +347,13 @@
     track('sa_timeline', { country: c.slug });
   }
   if (tC) {
-    const y = new Date().getFullYear() + 1;
-    tStart.innerHTML = [[y, 1, 'January'], [y, 2, 'February'], [y, 4, 'April'], [y, 7, 'July'], [y, 9, 'September'], [y, 10, 'October'], [y + 1, 1, 'January'], [y + 1, 9, 'September']]
-      .map(([yy, m, n]) => `<option value="${yy}-${String(m).padStart(2, '0')}">${n} ${yy}</option>`).join('');
-    tStart.value = y + '-09';
+    const now = new Date(), y = now.getFullYear();
+    const soon = y * 12 + now.getMonth() + 2; // at least two months ahead
+    const list = [];
+    for (let yy = y; yy <= y + 2; yy++) [[1, 'January'], [2, 'February'], [4, 'April'], [7, 'July'], [9, 'September'], [10, 'October']]
+      .forEach(([m, n]) => { if (yy * 12 + m - 1 >= soon && list.length < 10) list.push([`${yy}-${String(m).padStart(2, '0')}`, `${n} ${yy}`]); });
+    tStart.innerHTML = list.map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
+    tStart.value = (list.find(([v], i) => v.endsWith('-09') && i >= 2) || list[0])[0];
     tC.value = 'germany';
     tC.addEventListener('change', plan); tStart.addEventListener('change', plan); plan();
   }
