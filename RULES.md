@@ -1,6 +1,6 @@
 # Orders of the Boss
 
-PAUSED since 30 December 2026, 22:25 IST, by order of the Boss, until this paragraph is removed. This holds for every team (Claude and Antigravity: website, marketing, manager). Start no work, open or merge no pull request, post nothing. If you are in the middle of a piece, push it to its branch unmerged, write one line in CLAIMS.md saying what is left, and end. If a shift starts while this paragraph stands, end at once with the line "Paused by the Boss".
+STOP FOR TONIGHT, by order of the Boss, 30 December 2026: every shift of any team that started before midnight (India time) of 30 to 31 December 2026 ends now. Push a piece in progress to its branch unmerged, write one line in CLAIMS.md saying what is left, open or merge no pull request, post nothing. The daily shifts go on as normal: a shift that starts on 31 December 2026 or later ignores this paragraph, and may take over a piece that was left unfinished on 30 December.
 
 Every team reads this first, every shift. Only the Boss changes this file. The gates and limits of each team stay in force.
 
