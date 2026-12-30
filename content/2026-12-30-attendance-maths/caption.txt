@@ -1,0 +1,14 @@
+Kitni class bunk kar sakte ho? Don't guess, calculate. 🧮
+
+Swipe for the simple maths:
+✅ Your attendance % today
+✅ Classes you need if you are below 75%
+✅ Classes you can miss if you are above it
+
+75% is only the example target here. Apne college ka rule zaroor confirm karo.
+
+Free Attendance Calculator: studenttoolkit.online → Tools → Attendance
+
+Save it, aur us dost ko bhejo jo har bunk se pehle poochta hai.
+
+#attendance #collegelife #studytips #indianstudents #studenttoolkit
