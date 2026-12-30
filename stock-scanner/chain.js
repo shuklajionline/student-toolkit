@@ -31,7 +31,7 @@ export function panel(box, opts) {
   function useClose() {
     const o = opts.saved()?.[ix]; if (!o) { data = null; return draw(); }
     const dates = trading(Object.keys(o.exp)), d = dates.includes(expiry) ? expiry : dates[0];
-    data = d ? { ix, day: d, dates: dates.map((x) => [x, o.exp[x].lot]), spot: opts.spot(ix) || o.spot, closed: o.day, rows: fromClose(o, d) } : null;
+    data = d ? { ix, day: d, dates: dates.map((x) => [x, o.exp[x].lot]), spot: o.spot, closed: o.day, rows: fromClose(o, d) } : null;
     draw();
   }
   function connect() {
@@ -62,11 +62,11 @@ export function panel(box, opts) {
     const had = document.activeElement?.dataset?.d;
     el('ce').innerHTML = data.dates.map(([d]) => `<button type="button" data-d="${d}" aria-pressed="${d === data.day}">${opts.day(d)}</button>`).join('');
     if (had) el('ce').querySelector(`[data-d="${had}"]`)?.focus({ preventScroll: true });
-    const spot = (data.closed && opts.spot(ix)) || data.spot, s = summary(data.rows, spot), whole = (n) => (n === null ? '–' : n.toLocaleString('en-IN'));
+    const spot = (data.closed && opts.spot(ix)) || data.spot, s = summary(data.rows, spot), move = summary(data.rows, data.spot).move, whole = (n) => (n === null ? '–' : n.toLocaleString('en-IN'));
     el('cf').innerHTML = [
       ['Most open calls above', whole(s.ceiling), 'often acts as a ceiling'], ['Most open puts below', whole(s.floor), 'often acts as a floor'],
       ['Puts for each call', s.pcr === null ? '–' : s.pcr.toFixed(2), 'open contracts'], ['Max pain', whole(s.pain), 'buyers lose most here at expiry'],
-      ['Move priced in', s.move === null ? '–' : `±${num(s.move, 0)}`, `points by ${opts.day(data.day)}`],
+      ['Move priced in', move === null ? '–' : `±${num(move, 0)}`, `points by ${opts.day(data.day)}`],
     ].map(([a, b, c]) => `<div><dt>${a}</dt><dd>${b}<small>${c}</small></dd></div>`).join('');
     const rows = around(data.rows, spot), want = `${ix}:${data.day}:${rows.map((r) => r.k)}`, most = Math.max(1, ...rows.flatMap((r) => [r.c.o, r.p.o]));
     if (want !== shape) { shape = want; el('cb').innerHTML = rows.map((r) => `<tr data-k="${r.k}"><td class="cz"></td><td class="co"><span></span></td><td class="cp"></td><th scope="row">${r.k.toLocaleString('en-IN')}</th><td class="pp"></td><td class="po"><span></span></td><td class="pz"></td></tr>`).join(''); }
