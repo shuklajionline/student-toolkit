@@ -4,14 +4,14 @@
  *   colleges/directory/<state>/index.html        — state overview (36 pages)
  *   colleges/directory/<state>/<district>.html   — every institution in the district, grouped and sorted A–Z
  *   colleges/directory/search-index.json         — compact index for the hub search
- * District pages with fewer than MIN_INDEX institutions are noindex (too thin to rank on their own).
+ * District pages are always noindex,follow and stay out of sitemap.xml: they only list names from the AISHE file,
+ * and Google left about 750 of them uncrawled (Search Console, December 2026). They stay open for visitors and the hub search.
  */
 'use strict';
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
-const MIN_INDEX = 10;
 const slug = s => String(s).toLowerCase().replace(/&/g, 'and').replace(/['’.()]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'na';
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
 const fmt = n => n.toLocaleString('en-IN');
@@ -120,8 +120,6 @@ table.lt td small{font-size:11.5px}table.lt td:first-child{min-width:240px}tr.hl
       const list = dmap.get(d), ds = slug(d), k = counts(list);
       keep.add(ds + '.html');
       const url = `${SITE}/colleges/directory/${ss}/${ds}.html`;
-      const indexable = list.length >= MIN_INDEX && d !== 'Not specified';
-      if (indexable) written.indexable.push(url);
       const title = `Colleges in ${d}, ${st}: List of ${fmt(list.length)}`;
       const desc = `All ${fmt(list.length)} colleges, universities and institutes in ${d} district, ${st}, sorted A–Z — type, management, year, affiliating university and website (AISHE data).`;
       const body = `${STYLE}
@@ -143,7 +141,7 @@ table.lt td small{font-size:11.5px}table.lt td:first-child{min-width:240px}tr.hl
         { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `Colleges in ${d}, ${st}`, url, description: desc, inLanguage: 'en-IN', dateModified: UPD, isBasedOn: 'https://aishe.gov.in/' },
         { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'College Directory', item: SITE + '/colleges/directory/' }, { '@type': 'ListItem', position: 2, name: st, item: `${SITE}/colleges/directory/${ss}/` }, { '@type': 'ListItem', position: 3, name: d, item: url }] }
       ];
-      fs.writeFileSync(path.join(dir, ds + '.html'), shell({ title, desc, url, robots: indexable ? 'index,follow' : 'noindex,follow', schema, body, crumbs: `<a href="/">Home</a> › <a href="/colleges/directory/">College Directory</a> › <a href="/colleges/directory/${ss}/">${esc(st)}</a> › ${esc(d)}` }));
+      fs.writeFileSync(path.join(dir, ds + '.html'), shell({ title, desc, url, robots: 'noindex,follow', schema, body, crumbs: `<a href="/">Home</a> › <a href="/colleges/directory/">College Directory</a> › <a href="/colleges/directory/${ss}/">${esc(st)}</a> › ${esc(d)}` }));
       written.districts++;
     });
 
