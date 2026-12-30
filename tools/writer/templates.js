@@ -78,17 +78,41 @@
     }
   });
   add({
+    id: 'half-day-leave', cat: 'leave', icon: '🕐', kind: 'letter', title: 'Half-day leave application',
+    desc: 'Leave after the lunch break or for the first half of one day.',
+    to: 'The Class Teacher / Class Coordinator', toPresets: COLLEGE_TO,
+    fields: [
+      { k: 'from', label: 'Date', type: 'date', req: 1 },
+      { k: 'half', label: 'Which half', type: 'select', opts: ['second half', 'first half'], req: 1 },
+      { k: 'time', label: 'Leaving or arriving at (optional)', ph: '1 pm' },
+      { k: 'reason', label: 'Reason', ph: 'I have a dentist appointment', req: 1 }
+    ],
+    sample: { from: '2027-01-12', half: 'second half', time: '1 pm', reason: 'I have a dentist appointment that could not be fixed outside class hours.' },
+    tips: ['Hand it in before you leave, and ask whether attendance is marked for the half you attend.'],
+    render(v, x) {
+      const second = v.half !== 'first half';
+      return {
+        subject: `Application for half-day leave on ${x.date(v.from)}`,
+        paras: [
+          `${x.t('With due respect, I', 'I', 'I')} ${x.intro()}. ${x.sentence(v.reason || '[reason]')}`,
+          `${x.t('Kindly grant me leave for', 'I would be grateful if you could grant me leave for', 'Please grant me leave for')} the ${v.half || 'second half'} of ${x.date(v.from)}.${v.time ? ` I will ${second ? 'leave at' : 'reach by'} ${v.time}.` : ''}`,
+          x.long(`I will collect the notes and complete the work covered in the classes I miss.`)
+        ]
+      };
+    }
+  });
+  add({
     id: 'event-leave', cat: 'leave', icon: '🏆', kind: 'letter', title: 'Duty leave for event / competition',
     desc: 'On-duty (OD) leave for hackathons, sports, NCC/NSS camps, fests or conferences.',
     to: 'The Head of Department', toPresets: COLLEGE_TO,
     fields: [
-      { k: 'event', label: 'Event name', ph: 'Smart India Hackathon 2026 Grand Finale', req: 1 },
+      { k: 'event', label: 'Event name', ph: 'Smart India Hackathon Grand Finale', req: 1 },
       { k: 'org', label: 'Organised by / venue', ph: 'AICTE, at IIT Gandhinagar' },
       { k: 'from', label: 'From', type: 'date', req: 1 },
       { k: 'till', label: 'Till', type: 'date', req: 1 },
       { k: 'role', label: 'Your role', ph: 'team leader of a 6-member team' }
     ],
-    sample: { event: 'Smart India Hackathon 2026 Grand Finale', org: 'AICTE, at IIT Gandhinagar', from: '2026-12-08', till: '2026-12-10', role: 'team leader of a 6-member team' },
+    sample: { event: 'National Level Hackathon Final', org: 'the host institute in Pune', from: '2026-12-08', till: '2026-12-10', role: 'team leader of a 6-member team' },
     tips: ['Attach the selection email or invitation letter.', 'Ask the HOD to mark it as On Duty (OD) so it doesn’t reduce your attendance.'],
     render(v, x) {
       const span = x.span(v.from, v.till);
@@ -104,22 +128,23 @@
   });
   add({
     id: 'attendance-condonation', cat: 'leave', icon: '📊', kind: 'letter', title: 'Attendance shortage condonation',
-    desc: 'Request to allow you to sit for exams despite attendance below 75%.',
+    desc: 'Request to allow you to sit for exams despite short attendance.',
     to: 'The Principal', toPresets: COLLEGE_TO,
     fields: [
       { k: 'pct', label: 'Your current attendance (%)', ph: '68', req: 1 },
+      { k: 'need', label: 'Attendance your college requires (%)', ph: '75' },
       { k: 'subj', label: 'Subject(s) affected (optional)', ph: 'Engineering Mathematics III and Data Structures' },
       { k: 'reason', label: 'Genuine reason for shortage', type: 'textarea', ph: 'I was hospitalised for dengue from 3 to 18 September and could not attend classes.', req: 1 },
       { k: 'docs', label: 'Supporting documents', ph: 'discharge summary and medical certificate' },
-      { k: 'exam', label: 'Upcoming exam', ph: 'end-semester examinations starting 1 December 2026' }
+      { k: 'exam', label: 'Upcoming exam', ph: 'end-semester examinations starting 3 May 2027' }
     ],
-    sample: { pct: '68', subj: 'Engineering Mathematics III and Data Structures', reason: 'I was hospitalised for dengue from 3 to 18 September 2026 and was on bed rest for another week after discharge.', docs: 'discharge summary and medical certificate', exam: 'end-semester examinations starting 1 December 2026' },
-    tips: ['Only genuine, documented reasons (medical, family emergency, college duty) are usually condoned.', 'Most universities allow condonation only down to a limit (often 65%) — check your rules.', 'Promise to attend every class until the exam — and do it.'],
+    sample: { pct: '68', need: '75', subj: 'Engineering Mathematics III and Data Structures', reason: 'I was hospitalised for dengue from 3 to 18 September 2026 and was on bed rest for another week after discharge.', docs: 'discharge summary and medical certificate', exam: 'end-semester examinations starting 3 May 2027' },
+    tips: ['Only genuine, documented reasons (medical, family emergency, college duty) are usually condoned.', 'The lowest attendance that can be condoned differs between universities, so read your own rules first.', 'Promise to attend every class until the exam — and do it.'],
     render(v, x) {
       return {
         subject: `Request for condonation of attendance shortage${v.exam ? ` for ${v.exam}` : ''}`,
         paras: [
-          `${x.t('With due respect, I', 'I', 'I')} ${x.intro()}. ${x.t('I beg to state', 'I would like to bring to your notice', 'I am writing to inform you')} that my attendance is currently ${v.pct || '[__]'}%${v.subj ? ` in ${v.subj}` : ''}, which is below the required 75%.`,
+          `${x.t('With due respect, I', 'I', 'I')} ${x.intro()}. ${x.t('I beg to state', 'I would like to bring to your notice', 'I am writing to inform you')} that my attendance is currently ${v.pct || '[__]'}%${v.subj ? ` in ${v.subj}` : ''}, which is below the required ${v.need || '75'}%.`,
           `This shortage is due to a genuine reason: ${x.sentence(v.reason || '[reason]')}${v.docs ? ` I have attached the ${v.docs} as proof.` : ''}`,
           x.long(`I understand the importance of regular attendance and the rules of the institution. I have been studying regularly to cover the syllabus and have completed all assignments and lab work.`),
           `I humbly request you to condone the shortage and allow me to appear in the ${v.exam || 'upcoming examinations'}. I assure you that I will attend all classes regularly from now on.`
@@ -161,7 +186,7 @@
       { k: 'dues', label: 'Dues status', type: 'select', opts: ['I have cleared all dues and returned library books', 'I will clear any pending dues'] }
     ],
     sample: { docType: 'Transfer Certificate and Migration Certificate', reason: 'I have secured admission at NIT Tiruchirappalli through JoSAA counselling', originals: 'Yes — also return my original mark sheets and certificates', dues: 'I have cleared all dues and returned library books' },
-    tips: ['Get a “No Dues” form signed by the library, hostel, accounts and department first.', 'Colleges should not hold your original documents — ask politely and escalate if needed.'],
+    tips: ['Get a “No Dues” form signed by the library, hostel, accounts and department first.', 'UGC rules say institutions must not keep your original certificates. Ask politely and escalate if needed.'],
     render(v, x) {
       return {
         subject: `Application for ${v.docType}`,
@@ -249,9 +274,9 @@
       { k: 'ask', label: 'Request', type: 'select', opts: ['a fee concession', 'permission to pay the fee in instalments', 'an extension of the fee payment deadline'], req: 1 },
       { k: 'amount', label: 'Fee amount (optional)', ph: '₹68,500 for the 5th semester' },
       { k: 'reason', label: 'Financial situation', type: 'textarea', ph: 'My father is a farmer and this year’s crop was damaged by unseasonal rain.', req: 1 },
-      { k: 'plan', label: 'Proposed plan (optional)', ph: 'pay ₹35,000 by 30 November and the balance by 15 January' }
+      { k: 'plan', label: 'Proposed plan (optional)', ph: 'pay ₹35,000 by 31 January and the balance by 15 March' }
     ],
-    sample: { ask: 'permission to pay the fee in instalments', amount: '₹68,500 for the 5th semester', reason: 'My father is a farmer and this year’s crop was badly damaged by unseasonal rain, which has affected our family income.', plan: 'pay ₹35,000 by 30 November 2026 and the balance by 15 January 2027' },
+    sample: { ask: 'permission to pay the fee in instalments', amount: '₹68,500 for the 5th semester', reason: 'My father is a farmer and this year’s crop was badly damaged by unseasonal rain, which has affected our family income.', plan: 'pay ₹35,000 by 31 January 2027 and the balance by 15 March 2027' },
     tips: ['Attach an income certificate if you are asking for a concession.', 'A specific instalment plan is approved more often than an open-ended request.'],
     render(v, x) {
       return {
@@ -276,7 +301,7 @@
       { k: 'bank', label: 'Bank details for refund (optional)', ph: 'A/c 1234567890, IFSC SBIN0001234' }
     ],
     sample: { course: 'B.Com (Hons), 2026–27 batch', paid: '₹85,000 paid on 12 July 2026 (receipt no. 4471)', cancel: '2026-08-20', reason: 'I have taken admission at another university', bank: '' },
-    tips: ['UGC’s fee refund policy requires a full refund (minus a small processing fee) if you withdraw before its notified cut-off date.', 'Keep copies of the receipt and your cancellation request.', 'Read our guide on checking whether a college is genuine before paying any fee.'],
+    tips: ['UGC fee refund cut-off dates change every year. Ask your institution for the dates of your batch and apply in writing.', 'UGC’s 2025-26 refund notice asks institutions to refund within 15 days of a written application and not to keep original certificates.', 'Keep copies of the receipt and your cancellation request.', 'Read our guide on checking whether a college is genuine before paying any fee.'],
     render(v, x) {
       return {
         subject: `Request for refund of fees and return of original documents`,
@@ -300,7 +325,7 @@
       { k: 'reason', label: 'Reason', ph: 'Diwali vacation' },
       { k: 'contact', label: 'Parent contact', ph: 'Mr. Suresh Patil, 98xxxxxx21' }
     ],
-    sample: { room: 'Room 214, Kaveri Hostel', dest: 'my home in Nagpur', from: '2026-11-07', till: '2026-11-11', reason: 'Diwali vacation', contact: 'Mr. Suresh Patil (father), +91 98xxxxxx21' },
+    sample: { room: 'Room 214, Kaveri Hostel', dest: 'my home in Nagpur', from: '2026-11-07', till: '2026-11-11', reason: 'a family function', contact: 'Mr. Suresh Patil (father), +91 98xxxxxx21' },
     tips: ['Most hostels need parental consent by call or email — inform your parents first.'],
     render(v, x) {
       const span = x.span(v.from, v.till);
@@ -449,7 +474,7 @@
       { k: 'marks', label: 'Marks obtained / expected (optional)', ph: 'I scored 31/100 but expected above 55' }
     ],
     sample: { ask: 're-evaluation', subject: 'Engineering Mechanics (ME201)', exam: 'end-semester examination, May 2026', marks: 'I scored 31/100 but expected above 55 based on my answers' },
-    tips: ['Revaluation windows are short (often 7–15 days after results) — apply immediately.', 'Pay the fee and keep the receipt.'],
+    tips: ['Revaluation windows are short. Check the last date in your result notice and apply at once.', 'Pay the fee and keep the receipt.'],
     render(v, x) {
       return {
         subject: `Application for ${v.ask} — ${v.subject}`,
@@ -497,7 +522,7 @@
       { k: 'period', label: 'Availability', ph: 'January–June 2027, full-time remote' }
     ],
     sample: { person: 'Ms. Priya Nair', company: 'Razorpay', role: 'Product Analyst Intern', why: 'I use Razorpay payment links for our college fest and admire how simple the onboarding is', proof: 'I built a SQL + Power BI dashboard analysing 50,000 UPI transactions and found a 12% drop-off at OTP entry.', period: 'January–June 2027, full-time remote' },
-    tips: ['Under 150 words wins. Link your work instead of describing it.', 'Send Tuesday–Thursday mornings.', 'Make your resume ATS-friendly first — see our fresher resume guide.'],
+    tips: ['Keep it under 150 words. Link your work instead of describing it.', 'Make your resume ATS-friendly first — see our fresher resume guide.'],
     render(v, x) {
       return {
         subject: `${v.role || 'Internship'} application — ${x.v.name || '[name]'}, ${x.v.course || '[course]'}`,
@@ -924,11 +949,11 @@
   /** Build the final text. v = profile + template fields; opts = {tone, length, format, closing, salute, to, toName, date} */
   function compose(tpl, v, opts) {
     opts = opts || {};
-    const x = helpers(v, opts);
+    const format = opts.format || tpl.kind;
+    const x = helpers(v, format === 'message' ? Object.assign({}, opts, { length: 'short' }) : opts);
     const r = tpl.render(v, x);
     const hi = tpl.lang === 'hi';
     const paras = r.paras.filter(p => p && p.trim()).map(p => p.trim());
-    const format = opts.format || tpl.kind;
     const dateStr = hi ? fmtHi(opts.date || todayISO()) : fmt(opts.date || todayISO());
     const lines = [];
     const sign = [v.name || (hi ? '[नाम]' : '[Your name]')];
@@ -939,6 +964,13 @@
     if (v.phone) sign.push(hi ? `मोबाइल: ${v.phone}` : `Phone: ${v.phone}`);
     if (format === 'email' && v.email) sign.push(v.email);
 
+    if (format === 'message') {
+      // A short chat message, for example to a class teacher on WhatsApp.
+      const who = [v.name || (hi ? '[नाम]' : '[Your name]'), v.roll ? (hi ? `अनुक्रमांक ${v.roll}` : `Roll No. ${v.roll}`) : ''].filter(Boolean).join(', ');
+      const hello = r.greet || (hi ? (r.sal || 'महोदय/महोदया,') : (opts.salute === 'Sir' ? 'Respected Sir,' : opts.salute === 'Madam' ? 'Respected Madam,' : 'Respected Sir/Madam,'));
+      const text = [hello, ...paras, `${hi ? 'धन्यवाद' : 'Thank you'},\n${who}`].join('\n\n');
+      return { subject: r.subject, text: hi ? genderHi(text, v.gender) : text, format };
+    }
     if (format === 'letter') {
       const toBlock = (opts.to || tpl.to || 'The Principal');
       const addr = toBlock.split('\n');
@@ -971,7 +1003,8 @@
         lines.push('');
         lines.push(`Place: ${v.city || '[City]'}`);
       }
-      return { subject: r.subject, text: lines.join('\n').replace(/\n{3,}/g, '\n\n').trim(), format };
+      const text = lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+      return { subject: r.subject, text: hi ? genderHi(text, v.gender) : text, format };
     }
     // email
     const greet = r.greet || (opts.toName ? `Dear ${opts.toName},` : 'Dear Sir/Madam,');
@@ -982,9 +1015,26 @@
     return { subject: r.subject, text: lines.join('\n').replace(/\n{3,}/g, '\n\n').trim(), format };
   }
 
+  /* Hindi formats are written with both forms; keep only the one the writer chose. */
+  const HI_FORMS = [['का छात्र/छात्रा', 'का छात्र', 'की छात्रा'], ['का नियमित छात्र/छात्रा', 'का नियमित छात्र', 'की नियमित छात्रा'], ['छात्र/छात्रा', 'छात्र', 'छात्रा'], ['सकूँगा/सकूँगी', 'सकूँगा', 'सकूँगी'], ['करूँगा/करूँगी', 'करूँगा', 'करूँगी'], ['लूँगा/लूँगी', 'लूँगा', 'लूँगी'], ['आपका आज्ञाकारी शिष्य / आपकी आज्ञाकारिणी शिष्या', 'आपका आज्ञाकारी शिष्य', 'आपकी आज्ञाकारिणी शिष्या']];
+  const genderHi = (s, g) => (g === 'm' || g === 'f') ? HI_FORMS.reduce((out, f) => out.split(f[0]).join(f[g === 'm' ? 1 : 2]), s) : s;
+
+  /* Example dates move with the day they are shown, so an example is never in the past. */
+  const SHIFT = { from: 1, till: 3, join: 30, last: 30, deadline: 30, date: -8, cancel: -20 };
+  function exampleSample(tpl, base) {
+    const out = Object.assign({}, tpl.sample);
+    const d0 = parse(base || todayISO());
+    tpl.fields.forEach(f => {
+      if (f.type !== 'date' || !(f.k in SHIFT)) return;
+      const d = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + SHIFT[f.k]);
+      out[f.k] = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    });
+    return out;
+  }
+
   const PROFILE_SAMPLE = { name: 'Ananya Sharma', roll: '22CS1047', course: 'B.Tech Computer Science, 3rd Year', college: 'Ramaiah Institute of Technology', city: 'Bengaluru', phone: '+91 98xxxxxx10', email: 'ananya.sharma@example.com', link: '' };
 
-  const API = { CATS, TEMPLATES: T, compose, PROFILE_SAMPLE, fmt };
+  const API = { CATS, TEMPLATES: T, compose, exampleSample, PROFILE_SAMPLE, fmt };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   else root.LW = API;
 })(typeof window !== 'undefined' ? window : this);
