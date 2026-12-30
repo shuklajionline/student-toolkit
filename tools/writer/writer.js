@@ -80,7 +80,7 @@
   }
   function linkify(s) {
     return esc(s)
-      .replace('Bunk Meter', '<a href="/tools/attendance.html">Bunk Meter</a>')
+      .replace('attendance calculator', '<a href="/tools/attendance.html">attendance calculator</a>')
       .replace('salary calculator', '<a href="/tools/salary-calculator.html">salary calculator</a>')
       .replace('CTC vs in-hand salary', '<a href="/blog/ctc-vs-in-hand-salary-freshers.html">CTC vs in-hand salary</a>')
       .replace('fresher resume guide', '<a href="/blog/ats-resume-for-freshers-india.html">fresher resume guide</a>')
