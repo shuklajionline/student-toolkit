@@ -6,7 +6,7 @@ Take the first line that says `open`.
 - CGPA calculator (`tools/cgpa.html`): claimed 2026-12-30 22:18 IST claude/company-2026-12-30-cgpa
 - college predictor (`tools/college-predictor.html`, with the NLU Delhi and DU score mistakes): claimed 30 Dec 22:17 IST claude/company-2026-12-30-college-predictor
 - resume tools (`tools/ai-resume-checker.html`, `tools/ai-resume-generator.html`): claimed 30 Dec 22:17 IST claude/company-2026-12-30-resume-tools
-- letter writer (`tools/letter-writer.html`): open
+- letter writer (`tools/letter-writer.html`): claimed 2026-12-30 22:17 IST claude/company-2026-12-30-letter-writer-b7
 - study abroad finder (`tools/study-abroad-finder.html`): open
 - career path finder (`tools/career-path-finder.html`): open
 - stock scanner (information only, no buy or sell advice): open
