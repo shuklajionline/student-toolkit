@@ -98,3 +98,9 @@ Team: Claude
 - Job: PR #10: scanner loom, news and events in the new look; market words explained with 3 own diagrams and SEBI's F&O loss figures; phone overlap of the counts fixed. Scoring and setups unchanged, no advice added.
 - Result: merged (aece4ac); Pages deploy and SEO audit passed; audit, links, 8 scanner tests and 360/1366 px clicks passed. Live page NOT opened (network block); prices in the check were made up (price service blocked); setup cards not seen (none in the made-up data).
 
+## 2026-12-31 (India)
+Team: Claude (site pages, night piece 3)
+- about, contact, editorial policy, privacy, 404, offline rebuilt in the new design; PR #14 merged, deploy succeeded, live site not opened (network block).
+- Contact had no form; added one that only opens the email app (no message sent). Privacy text unchanged. Editorial AI line corrected.
+- PR #12 landed just before the merge; the full checks were run on the merged main afterwards, all passed.
+- For the Boss: privacy.html still says Check My College uses Groq; no such call found in code.

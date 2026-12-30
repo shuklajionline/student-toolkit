@@ -37,6 +37,8 @@ Phase 3
 - [ ] hubs
 Phase 4
 - [ ] generated directory pages
+Site pages
+- [x] about, contact, editorial policy, privacy, 404, offline (31 December, PR #14)
 
 SHARED WORK (30 December 2026, ordered by the Boss): Antigravity researches facts and photos page by page, see `FACTS-JOB.md`; results are in `facts/` on branch `antigravity/company-facts`. Before a page is rebuilt, read its file there if there is one, open the sources once more, and use it. Claude teams do not repeat that research. `facts/` is never merged to `main`.
 
@@ -90,3 +92,9 @@ SHARED WORK (30 December 2026, ordered by the Boss): Antigravity researches fact
 - "live stock scanner ... VWAP order block" shows large free screeners (StockeZee, Dhan ScanX, TradingView scripts); competing on filters is not realistic. Our angle for students: one screen to learn from, with the words explained and the tested record shown.
 - The three scanner pages stay `noindex` as before (a finance page with setups; indexing it is for the Boss to decide). So only titles, descriptions and the reading sections changed.
 - SEBI PR 50/2026 (August 2026): 87.7% of individual F&O traders had a net loss in FY26, 90.9% in FY25. Read through web search only (sebi.gov.in blocked). Recheck when SEBI publishes a newer study.
+
+## Site pages SEO research (31 December; web search only, no Search Console or Analytics access)
+- Search "Student Toolkit studenttoolkit.online about contact" showed the homepage, not the about or contact page, among other sites with similar names (saimistary/studenttoolkitindia, free-student-toolkit.netlify.app). The homepage text seen looked older than the live code.
+- These pages are trust pages: one topic each (who we are, how to reach us, how we check), no keyword target.
+- contact.html had no form before; it now has one that only opens the visitor's email app. 404, offline and privacy have no FAQ; privacy has no picture, so that its text stays word for word.
+- For the Boss: privacy.html says Check My College text goes to Groq; no such call was found in the code on 31 December.
