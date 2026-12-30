@@ -188,6 +188,9 @@ footer{background:#050507;border-top:1px solid var(--fog);padding:36px 40px 20px
 .fc{max-width:1200px;margin:18px auto 0;padding-top:16px;border-top:1px solid var(--fog);font-family:'Fira Code',monospace;font-size:10px;color:rgba(242,237,230,.18);text-align:center;letter-spacing:.06em}
 @media(max-width:640px){footer{padding:32px 24px 18px}}
 </style>
+<style>/* phone: wide tables scroll inside themselves instead of widening the page */
+article,section,aside{min-width:0}
+@media(max-width:700px){table{display:block;max-width:100%;overflow-x:auto}}</style>
 </head>
 <body>
 
@@ -268,8 +271,8 @@ footer{background:#050507;border-top:1px solid var(--fog);padding:36px 40px 20px
     <table class="dt">
       <thead><tr><th>Program</th><th>Duration</th><th>Total Fees</th><th>Avg Placement</th><th>ROI</th></tr></thead>
       <tbody>
-        <tr><td class="tr">PGDM (1-year)</span></td><td class="ta">1 year</span><td><td class="ta">~₹18 L</span></td><td class="ta">₹16 LPA</span><td><td class="ta">1.13 yr</span></td>
-        <tr><td class="tr">PGDM (2-year)</span></td><td class="ta">2 years</span></td><td class="ta">~₹20 L</span></td><td class="ta">₹14 LPA</span></td><td class="ta">1.43 yr</span></td>
+        <tr><td class="tr">PGDM (1-year)</td><td class="ta">1 year</td><td class="ta">~₹18 L</td><td class="ta">₹16 LPA</td><td class="ta">1.13 yr</td>
+        <tr><td class="tr">PGDM (2-year)</td><td class="ta">2 years</td><td class="ta">~₹20 L</td><td class="ta">₹14 LPA</td><td class="ta">1.43 yr</td>
       </tbody>
     </table>
   </div>
@@ -284,14 +287,14 @@ footer{background:#050507;border-top:1px solid var(--fog);padding:36px 40px 20px
     <table class="dt">
       <thead><tr><th>Metric</th><th>1-year PGDM</th><th>2-year PGDM</th><th>Context</th></tr></thead>
       <tbody>
-        <tr><td class="tr">Average Package</span></td><td class="tg">₹16 LPA</span><td><td class="ta">₹14 LPA</span><td><td class="ta">1-year program significantly better</span></td>
-        <tr><td class="tr">Median Package</span></td><td class="tg">₹15 LPA</span><td><td class="ta">₹12-13 LPA</span></td><td class="ta">Wide variation in outcomes</span></td>
-        <tr><td class="tr">Highest Domestic</span></td><td class="tg">₹28+ LPA</span><td><td class="ta">₹20+ LPA</span></td><td class="ta">Analytics roles pay well</span></td>
-        <tr><td class="tr">Placement Rate</span></td><td class="tg">95+%</span><td><td class="ta">90+%</span></td><td class="ta">Decent placement record</span></td>
-        <tr><td class="tr">Top Recruiting Sector</span></td><td class="tg">Analytics/Data Science</span></td><td class="tg">Analytics/Data Science</span></td><td class="ta">Unique specialization</span></td>
-        <tr><td class="tr">Second Sector</span></td><td class="tg">BFSI</span><td><td class="tg">BFSI</span></td><td class="ta">Banking and finance</span></td>
+        <tr><td class="tr">Average Package</td><td class="tg">₹16 LPA</td><td class="ta">₹14 LPA</td><td class="ta">1-year program significantly better</td>
+        <tr><td class="tr">Median Package</td><td class="tg">₹15 LPA</td><td class="ta">₹12-13 LPA</td><td class="ta">Wide variation in outcomes</td>
+        <tr><td class="tr">Highest Domestic</td><td class="tg">₹28+ LPA</td><td class="ta">₹20+ LPA</td><td class="ta">Analytics roles pay well</td>
+        <tr><td class="tr">Placement Rate</td><td class="tg">95+%</td><td class="ta">90+%</td><td class="ta">Decent placement record</td>
+        <tr><td class="tr">Top Recruiting Sector</td><td class="tg">Analytics/Data Science</td><td class="tg">Analytics/Data Science</td><td class="ta">Unique specialization</td>
+        <tr><td class="tr">Second Sector</td><td class="tg">BFSI</td><td class="tg">BFSI</td><td class="ta">Banking and finance</td>
       </tbody>
-    <td>
+    </table>
   </div>
 
   <h3>🏢 Top Recruiters (Real, Verified from Placement Reports 2024-2025)</h3>
@@ -325,10 +328,10 @@ footer{background:#050507;border-top:1px solid var(--fog);padding:36px 40px 20px
     <table class="dt">
       <thead><tr><th>Program</th><th>Exam</th><th>Cutoff (Call)</th><th>Work Experience</th><th>Notes</th></tr></thead>
       <tbody>
-        <tr><td rowspan="2">1-year PGDM</span></td><td class="tr">GMAT</span></td><td class="tr">600+</span></td><td class="ta">2+ years preferred</span><td><td class="ta">GMAT 650+ for scholarship</span></td>
-        <tr><td class="tr">CAT</span></td><td class="tr">85+ %ile</span></td><td class="ta">2+ years preferred</span><td><td class="ta">CAT accepted for experienced</span></td>
-        <tr><td rowspan="2">2-year PGDM</span></td><td class="tr">CAT</span></td><td class="tr">80-85+ %ile</span></td><td class="ta">Freshers OK</span><td><td class="ta">Lower ROI, not recommended</span></td>
-        <tr><td class="tr">XAT</span></td><td class="tr">80-85+ %ile</span></td><td class="ta">Freshers OK</span><td><td class="ta">Lower ROI, not recommended</span></tr>
+        <tr><td rowspan="2">1-year PGDM</td><td class="tr">GMAT</td><td class="tr">600+</td><td class="ta">2+ years preferred</td><td class="ta">GMAT 650+ for scholarship</td>
+        <tr><td class="tr">CAT</td><td class="tr">85+ %ile</td><td class="ta">2+ years preferred</td><td class="ta">CAT accepted for experienced</td>
+        <tr><td rowspan="2">2-year PGDM</td><td class="tr">CAT</td><td class="tr">80-85+ %ile</td><td class="ta">Freshers OK</td><td class="ta">Lower ROI, not recommended</td>
+        <tr><td class="tr">XAT</td><td class="tr">80-85+ %ile</td><td class="ta">Freshers OK</td><td class="ta">Lower ROI, not recommended</tr>
       </tbody>
     </table>
   </div>
@@ -393,11 +396,11 @@ footer{background:#050507;border-top:1px solid var(--fog);padding:36px 40px 20px
     <table class="dt">
       <thead><tr><th>College</th><th>Program</th><th>Fees</th><th>Avg Pkg</th><th>ROI</th><th>Best For</th></tr></thead>
       <tbody>
-        <tr><td class="tg"><strong>Great Lakes (1-yr)</strong></span></td><td class="ta">1-year</span></td><td class="ta">₹18L</span></td><td class="tg">₹16L</span></td><td class="ta">1.13 yr</span><td><td class="ta">Analytics, Experienced</span></tr>
-        <tr><td class="tr">Great Lakes (2-yr)</span></td><td class="ta">2-year</span></td><td class="ta">₹20L</span></td><td class="ta">₹14L</span><td><td class="ta">1.43 yr</span><td><td class="tr">❌ Avoid for freshers</span></td>
-        <tr><td class="tr">IMT Ghaziabad</span></td><td class="ta">2-year</span></td><td class="ta">₹19L</span></td><td class="ta">₹18L</span><td><td class="ta">1.06 yr</span><td><td class="ta">Marketing, Sales</span></td>
-        <tr><td class="tr">TAPMI Manipal</span></td><td class="ta">2-year</span><td><td class="ta">₹17L</span><td><td class="ta">₹15L</span><td><td class="ta">1.13 yr</span><td><td class="ta">Finance, Banking</span></td>
-        <tr><td class="tr">NMIMS Mumbai</span></td><td class="ta">2-year</span></td><td class="ta">₹24L</span><td><td class="ta">₹19L</span><td><td class="ta">1.26 yr</span><td><td class="ta">Pharma, Mumbai</span></tr>
+        <tr><td class="tg"><strong>Great Lakes (1-yr)</strong></td><td class="ta">1-year</td><td class="ta">₹18L</td><td class="tg">₹16L</td><td class="ta">1.13 yr</td><td class="ta">Analytics, Experienced</tr>
+        <tr><td class="tr">Great Lakes (2-yr)</td><td class="ta">2-year</td><td class="ta">₹20L</td><td class="ta">₹14L</td><td class="ta">1.43 yr</td><td class="tr">❌ Avoid for freshers</td>
+        <tr><td class="tr">IMT Ghaziabad</td><td class="ta">2-year</td><td class="ta">₹19L</td><td class="ta">₹18L</td><td class="ta">1.06 yr</td><td class="ta">Marketing, Sales</td>
+        <tr><td class="tr">TAPMI Manipal</td><td class="ta">2-year</td><td class="ta">₹17L</td><td class="ta">₹15L</td><td class="ta">1.13 yr</td><td class="ta">Finance, Banking</td>
+        <tr><td class="tr">NMIMS Mumbai</td><td class="ta">2-year</td><td class="ta">₹24L</td><td class="ta">₹19L</td><td class="ta">1.26 yr</td><td class="ta">Pharma, Mumbai</tr>
       </tbody>
     </table>
   </div>

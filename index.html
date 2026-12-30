@@ -1434,8 +1434,8 @@ ul, ol { list-style: none; }
       <p>What student problem should we solve next? We build what students actually need.</p>
       <label for="suggestion" class="sr-only">Your suggestion</label>
       <textarea id="suggestion" placeholder="e.g. Pomodoro timer, deadline tracker, GPA converter..."></textarea>
-      <button class="sug-btn" onclick="submitSug()">Submit Suggestion</button>
-      <p class="sug-thanks" id="thanksMsg">✓ Thank you! We'll consider it for our next build.</p>
+      <button class="sug-btn" onclick="submitSug()">Send by email</button>
+      <p class="sug-thanks" id="thanksMsg" role="status">Your email app should open with the message. Press send there. If nothing opens, write to hello@studenttoolkit.online.</p>
     </div>
   </div>
 </section>
@@ -1547,10 +1547,8 @@ document.querySelectorAll('.anim').forEach(el => obs.observe(el));
 function submitSug() {
   const v = document.getElementById('suggestion').value.trim();
   if (!v) return;
-  document.getElementById('suggestion').value = '';
-  const m = document.getElementById('thanksMsg');
-  m.style.display = 'block';
-  setTimeout(() => { m.style.display = 'none'; }, 4500);
+  document.getElementById('thanksMsg').style.display = 'block';
+  location.href = 'mailto:hello@studenttoolkit.online?subject=' + encodeURIComponent('Tool suggestion') + '&body=' + encodeURIComponent(v);
 }
 
 /* ── SMOOTH SCROLL ── */
