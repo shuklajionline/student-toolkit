@@ -35,7 +35,7 @@ export function decodeFeed(buf) {
   const ticks = [];
   for (const entry of fields(buf)[2] || []) {
     const e = fields(entry), feed = fields(e[2][0]);
-    const market = feed[2] && fields(feed[2][0])[1];
+    const both = feed[2] && fields(feed[2][0]), market = both && (both[1] || both[2]); // a stock or an index
     const full = market && fields(market[0]);
     const ltpc = full ? full[1]?.[0] : feed[1]?.[0];
     if (!ltpc) continue;
@@ -85,6 +85,9 @@ export function instruments() {
 // NSE symbol -> { key, futures: { expiry: { key, lot } } }
 export async function contracts() { await instruments(); return lots; }
 
+// Indices are passed on under the names the page shows, marked with ^.
+const INDEX = [['NSE_INDEX|Nifty 50', '^Nifty 50'], ['NSE_INDEX|Nifty Bank', '^Bank Nifty'], ['NSE_INDEX|India VIX', '^India VIX']];
+
 // One Upstox connection shared by every open tab, since Upstox allows two per user.
 const listeners = new Set(), last = new Map();
 let ws = null, starting = false, retry;
@@ -92,7 +95,7 @@ async function start() {
   if (ws || starting || !listeners.size) return;
   starting = true;
   try {
-    const [map, url] = [await instruments(), await authorize(await readToken())];
+    const [map, url] = [new Map([...await instruments(), ...INDEX]), await authorize(await readToken())];
     if (!listeners.size) return;
     const sock = ws = new WebSocket(url);
     sock.binaryType = 'arraybuffer';

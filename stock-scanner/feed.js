@@ -8,8 +8,8 @@ export const GIFT_API = NEWS_API.replace(/news$/, 'gift'), INDEX_API = NEWS_API.
 const API = ['localhost', '127.0.0.1'].includes(location.hostname) ? '/api/market' : MARKET_API;
 
 export const MARKETS = {
-  in: { id: 'in', name: 'India', base: 'base.json', sign: '₹', locale: 'en-IN', tz: 'Asia/Kolkata', zone: 'IST', open: 555, close: 930, what: 'NSE F&O stocks' },
-  us: { id: 'us', name: 'US', base: 'base-us.json', sign: '$', locale: 'en-US', tz: 'America/New_York', zone: 'New York', open: 570, close: 960, what: 'large US stocks' },
+  in: { id: 'in', name: 'India', base: 'base.json', sign: '₹', locale: 'en-IN', tz: 'Asia/Kolkata', zone: 'IST', suffix: '.NS', index: { '^NSEI': 'Nifty 50', '^NSEBANK': 'Bank Nifty', '^INDIAVIX': 'India VIX' }, open: 555, close: 930, what: 'NSE F&O stocks' },
+  us: { id: 'us', name: 'US', base: 'base-us.json', sign: '$', locale: 'en-US', tz: 'America/New_York', zone: 'New York', suffix: '', index: { '^GSPC': 'S&P 500', '^IXIC': 'Nasdaq', '^VIX': 'VIX' }, open: 570, close: 960, what: 'large US stocks' },
 };
 
 // Yahoo chart answer -> { name, price, prev, time, bars: [{ t, o, h, l, c, v }] }, or null if it has no price.
@@ -52,7 +52,10 @@ export class Feed {
       const x = readYahoo(y, s); if (!x) { lost++; continue; }
       const old = this.raw[s], first = x.bars[0]?.t ?? Infinity;
       const kept = old && range === '1d' ? old.bars.filter((b) => b.t < first) : [];
-      this.raw[s] = { ...x, dayVolume: old?.dayVolume, bars: [...kept, ...x.bars] };
+      const bars = [...kept, ...x.bars], late = old?.time > x.time ? old.bars.filter((b) => b.t >= x.bars.at(-1)?.t) : [];
+      // The stream can be ahead of this answer: keep its price and newest candles.
+      for (const b of late) { const same = bars.at(-1); if (b.t > same.t) bars.push(b); else Object.assign(same, { c: b.c, h: Math.max(same.h, b.h), l: Math.min(same.l, b.l), v: Math.max(same.v, b.v) }); }
+      this.raw[s] = { ...x, dayVolume: old?.dayVolume, bars, ...(late.length && { price: old.price, time: old.time }) };
     }
     return lost;
   }

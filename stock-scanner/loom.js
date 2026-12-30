@@ -1,6 +1,7 @@
 import { Feed, MARKETS, GIFT_API, INDEX_API } from './feed.js';
 import { readChart, WEIGHTS } from './analysis.js';
 import { TESTED } from './setups.js';
+import { yahooStream } from './stream.js';
 import { loadEvents, nextResults, warnings, soon } from './events.js';
 import { pickExpiry, perLot, table } from './fno.js';
 
@@ -247,7 +248,7 @@ async function readGift() {
 }
 document.addEventListener('visibilitychange', readGift); addEventListener('hashchange', () => setTimeout(readGift)); setTimeout(readGift);
 // Nifty, S&P 500 and the others move every few seconds, starting with the pre-open session.
-const INDEX_MS = STREAM ? 5000 : 10000;
+const INDEX_MS = 10000; // a safety net: the streams are much faster
 async function readIndex() {
   const f = F(), mine = id;
   if (!document.hidden && f.ready && (f.isOpen() || f.isEarly())) {
@@ -265,7 +266,7 @@ function giftText() {
 }
 function showFlow() {
   const f = F(), b = f.base, out = [], early = id === 'in' && f.isEarly();
-  for (const [n, x] of Object.entries(f.indices || {})) { const c = (x.price / x.prev - 1) * 100; out.push(`<div><span>${esc(n)}${early && f.local(x.time).day === f.local(Date.now() / 1000).day ? ', pre-open' : ''}</span><b>${x.price.toLocaleString(f.m.locale, { maximumFractionDigits: 2 })}</b> <small class="${ud(c)}">${pct(c)}</small></div>`); }
+  for (const [n, x] of Object.entries(f.indices || {})) { const c = (x.price / x.prev - 1) * 100; out.push(`<div data-i="${esc(n)}"><span>${esc(n)}${early && f.local(x.time).day === f.local(Date.now() / 1000).day ? ', pre-open' : ''}</span><b>${x.price.toLocaleString(f.m.locale, { maximumFractionDigits: 2 })}</b> <small class="${ud(c)}">${pct(c)}</small></div>`); }
   if (id === 'in' && gift) out.splice(1, 0, `<div id="gift">${giftText()}</div>`);
   const cr = (n) => `<b class="${ud(n)}">${n >= 0 ? '+' : '−'}₹${Math.abs(Math.round(n)).toLocaleString('en-IN')} cr</b>`;
   if (b.cash) out.push(`<div><span>FII net cash, ${dayName(b.cash.day)}</span>${cr(b.cash.fii)}</div>`, `<div><span>DII net cash, ${dayName(b.cash.day)}</span>${cr(b.cash.dii)}</div>`);
@@ -286,7 +287,7 @@ function status() {
   const f = F(); if (!f.ready) return;
   const l = f.local(f.latest), live = f.isLive();
   $('status').className = live ? 'on' : '';
-  $('status').innerHTML = `<b>${live ? 'Live' : f.isOpen() ? 'Not live' : f.isEarly() ? `Opens at ${f.clock(f.m.open)}` : 'Market closed'}</b>, prices at ${f.clock(l.min)} ${f.m.zone}, ${dayName(f.day)}${es && live && rate ? `, ${rate} price changes a second` : ''}${esc(note)}`;
+  $('status').innerHTML = `<b>${live ? 'Live' : f.isOpen() ? 'Not live' : f.isEarly() ? `Opens at ${f.clock(f.m.open)}` : 'Market closed'}</b>, prices at ${f.clock(l.min)} ${f.m.zone}, ${dayName(f.day)}${live && rate ? `, ${rate} price changes a second` : ''}${esc(note)}`;
 }
 
 function render() {
@@ -364,7 +365,7 @@ function about() {
   const r = snap.rows[0]; if (!r) return;
   const used = Object.keys(LABEL).filter((k) => r.parts[k] !== null), off = Object.keys(LABEL).filter((k) => r.parts[k] === null);
   $('uses').textContent = `Points out of 100: ${used.map((k) => `${LABEL[k]} ${WEIGHTS[k]}`).join(', ')}.` + (off.length ? ` Not counted right now: ${off.map((k) => LABEL[k]).join(', ')}; the rest is scaled up to 100.` : '');
-  const liveText = STREAM && id === 'in' && broker === 'ok' ? 'While the market is open, prices and volume for all Indian stocks stream in from Upstox trade by trade. The loom and scores redraw every second.' : STREAM ? 'While the market is open, prices for 100 stocks stream in trade by trade: every tile, the open chart and the most traded names. The loom and scores redraw every second. Other stocks and all volumes refresh every minute.' : 'Prices, volume, order blocks and sweeps refresh every minute, and the open chart every 15 seconds.';
+  const liveText = STREAM && id === 'in' && broker === 'ok' ? 'While the market is open, prices and volume for all Indian stocks stream in from Upstox trade by trade. The loom and scores redraw every second.' : 'While the market is open, prices for up to 100 stocks stream in trade by trade: every tile, the open chart and the most traded names. The loom and scores redraw every second. Other stocks and all volumes refresh every minute.';
   $('fresh').textContent = id === 'in'
     ? liveText + ' FII/DII, open interest and delivery are published by NSE only once a day after the close. FII/DII is one figure for the whole market, so it lifts all bullish or all bearish stocks equally.'
     : liveText + ' There is no daily FII/DII, delivery or stock futures data for US stocks, so the score leaves them out.';
@@ -442,22 +443,47 @@ async function refresh() {
   }
   if (mine === id) { clearTimeout(listTimer); listTimer = setTimeout(tick, f.ready ? LIST_MS : 8000); }
 }
-function tick() { if (F().isOpen() || !F().ready) refresh(); else { status(); listTimer = setTimeout(tick, LIST_MS); } }
+function tick() { if (F().isOpen() || !F().ready) refresh(); else { status(); listTimer = setTimeout(tick, F().isEarly() ? 10000 : LIST_MS); } }
 function stop() { clearTimeout(playing); playing = 0; $('play').textContent = 'Replay the day'; }
 
 /* ---------- streamed prices ---------- */
 let es = null, watching = '', source = '', broker = '', usFeed = 'Yahoo', ticks = 0, rate = 0, dirty = false, chartDue = false;
+let stopYahoo = null, yahooList = '';
 function watch() {
-  const f = F();
-  if (!STREAM || !f.ready || !f.isOpen() || document.hidden) { es?.close(); es = null; watching = ''; rate = 0; return; }
+  const f = F(), on = f.ready && !document.hidden && (f.isOpen() || f.isEarly());
+  if (!on) { es?.close(); es = null; stopYahoo?.(); stopYahoo = null; yahooList = ''; watching = ''; rate = 0; return; }
   const must = [open, ...picks.up.map((r) => r.s), ...picks.down.map((r) => r.s)].filter(Boolean), have = new Set(watching.split(':')[1]?.split(','));
-  if (es && watching.startsWith(id + ':') && (source === 'Upstox' || must.every((s) => have.has(s)))) return;
-  const busy = [...(snap?.rows || [])].sort((a, b) => b.vol * b.price - a.vol * a.price).map((r) => r.s);
-  const list = [...new Set([...must, ...busy])].slice(0, 100), mine = id;
-  es?.close(); source = ''; watching = `${mine}:${list.join()}`;
-  es = new EventSource(`${STREAM}?market=${mine}&stocks=${encodeURIComponent(list.join())}`);
-  es.addEventListener('source', (e) => { if (mine !== id) return; const d = JSON.parse(e.data); source = d.name; if (mine === 'in' && d.why) broker = d.why; if (mine === 'us' && !(d.why && usFeed !== 'Yahoo')) usFeed = d.name; showFlow(); });
-  es.onmessage = (e) => { if (mine === id) for (const [s, p, ms, n, vol] of JSON.parse(e.data)) { ticks += n; if (f.tick(s, p, ms, vol)) show(s); } };
+  const fine = watching.startsWith(id + ':') && (source === 'Upstox' || must.every((s) => have.has(s)));
+  if (!fine) {
+    const busy = [...(snap?.rows || [])].sort((a, b) => b.vol * b.price - a.vol * a.price).map((r) => r.s);
+    const list = [...new Set([...must, ...busy])].slice(0, STREAM ? 100 : 97), mine = id;
+    watching = `${mine}:${list.join()}`;
+    if (STREAM) {
+      es?.close(); source = '';
+      es = new EventSource(`${STREAM}?market=${mine}&stocks=${encodeURIComponent(list.join())}`);
+      es.addEventListener('source', (e) => { if (mine !== id) return; const d = JSON.parse(e.data); source = d.name; if (mine === 'in' && d.why) broker = d.why; if (mine === 'us' && !(d.why && usFeed !== 'Yahoo')) usFeed = d.name; showFlow(); });
+      es.onmessage = (e) => { if (mine === id) for (const [s, p, ms, n, vol] of JSON.parse(e.data)) { ticks += n; if (s[0] === '^') showIndex(s.slice(1), p, ms); else if (f.tick(s, p, ms, vol)) show(s); } };
+    }
+  }
+  // Yahoo's own stream: indices on this computer unless Upstox sends them, indices and stocks online.
+  const list = STREAM ? (id === 'in' && (source === 'Upstox' || !source) ? [] : Object.keys(f.m.index)) : [...Object.keys(f.m.index), ...watching.split(':')[1].split(',').filter(Boolean).map((s) => s + f.m.suffix)];
+  if (yahooList === list.join()) return;
+  yahooList = list.join(); stopYahoo?.(); stopYahoo = null;
+  const mine = id;
+  if (list.length) stopYahoo = yahooStream(list, (y, p, ms, regular) => {
+    if (mine !== id) return;
+    ticks++;
+    const name = f.m.index[y]; if (name) return showIndex(name, p, ms);
+    const s = f.m.suffix ? y.slice(0, -f.m.suffix.length) : y; if (regular && f.tick(s, p, ms)) show(s);
+  });
+}
+// Indices change on screen at once, without redrawing the rest of the bar.
+function showIndex(name, price, ms) {
+  const f = F(), x = f.indices?.[name], t = Math.floor(ms / 1000); if (!x || t < x.time) return;
+  x.price = price; x.time = t;
+  const box = $('flow').querySelector(`[data-i="${CSS.escape(name)}"]`); if (!box) return;
+  const c = (price / x.prev - 1) * 100, small = box.querySelector('small');
+  box.querySelector('b').textContent = price.toLocaleString(f.m.locale, { maximumFractionDigits: 2 }); small.textContent = pct(c); small.className = ud(c);
 }
 // Numbers change the moment a trade arrives; the threads and scores follow once a second.
 function show(s) {
