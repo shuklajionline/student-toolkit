@@ -79,4 +79,4 @@ async function cashFlows() {
   return { day: `${yy}-${mm}-${dd}`, fii: +f.netValue, dii: +i.netValue };
 }
 
-module.exports = { openInterest, positions, delivery, cashFlows };
+module.exports = { unzipFirst, openInterest, positions, delivery, cashFlows };

@@ -2,6 +2,7 @@ import { Feed, MARKETS, GIFT_API, INDEX_API } from './feed.js';
 import { readChart, WEIGHTS } from './analysis.js';
 import { TESTED } from './setups.js';
 import { yahooStream } from './stream.js';
+import { panel } from './chain.js';
 import { loadEvents, nextResults, warnings, soon } from './events.js';
 import { pickExpiry, perLot, table } from './fno.js';
 
@@ -16,11 +17,29 @@ const STREAM = ['localhost', '127.0.0.1'].includes(location.hostname) ? '/api/st
 const dayName = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 
 const feeds = { in: new Feed(MARKETS.in), us: new Feed(MARKETS.us) };
-const views = { in: { sector: '', slot: null }, us: { sector: '', slot: null } };
-let id = location.hash === '#us' ? 'us' : 'in', snap = null, picks = { up: [], down: [] }, hover = '', open = '', tf = 5;
+// Each loom: its market, address, and for an index the name of its price. Its stocks come from indexes.json.
+const LOOMS = { in: { m: 'in', hash: 'india' }, n50: { m: 'in', hash: 'nifty50', index: 'Nifty 50' }, sensex: { m: 'in', hash: 'sensex', index: 'Sensex' }, bank: { m: 'in', hash: 'banknifty', index: 'Bank Nifty' }, us: { m: 'us', hash: 'us' } };
+const views = Object.fromEntries(Object.keys(LOOMS).map((k) => [k, { sector: '', slot: null }]));
+const fromHash = () => Object.keys(LOOMS).find((k) => '#' + LOOMS[k].hash === location.hash) || 'in';
+let vk = fromHash(), id = LOOMS[vk].m, idx = null, snap = null, picks = { up: [], down: [] }, hover = '', open = '', tf = 5;
 let deals = [], asked = new URLSearchParams(location.search).get('s') || '';
 let G = null, base = document.createElement('canvas'), links = [], playing = 0, listTimer = 0, chartTimer = 0, note = '';
-const F = () => feeds[id], V = () => views[id];
+const F = () => feeds[id], V = () => views[vk], main = () => LOOMS[vk].index;
+const own = () => (main() ? idx?.members[vk] || [] : null); // the stocks of this index, or null for the whole market
+// The market as it stood, cut down to the stocks of this loom.
+function view(slot) {
+  const all = F().at(slot), list = own(); if (!list) return all;
+  const mine = new Set(list), rows = all.rows.filter((r) => mine.has(r.s)), sums = {};
+  for (const r of rows) (sums[r.sector] ||= []).push(r.chg);
+  return { rows, sectors: Object.fromEntries(Object.entries(sums).map(([k, v]) => [k, v.reduce((a, b) => a + b, 0) / v.length])) };
+}
+// An index as shown now. A Sensex that is more than a minute late is worked out from its members instead.
+function indexNow(name) {
+  const f = F(), x = f.indices?.[name]; if (!x) return null;
+  if (name === 'Sensex' && f.isLive() && Date.now() / 1000 - x.time > 60) { const e = f.sensex(idx?.live); return e ? { ...x, price: e.price, bars: [...x.bars, ...e.extra], est: true } : { ...x, late: true }; }
+  return x;
+}
+const loadIndexes = () => fetch('indexes.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => { idx = d; if (F().ready) render(); chain.refresh(); }).catch(() => { setTimeout(loadIndexes, 5000); });
 
 /* ---------- tiles ---------- */
 const COLS = [['c3', 12, 20], ['c2', 7, 12], ['c1', 3, 7], ['c0', 0, 3], ['cd', 0, 3]];
@@ -142,7 +161,9 @@ function drawBase() {
   }
   // Blue: average of each sector.
   g.strokeStyle = '#4d86ff';
+  const many = {}; for (const r of rows) many[r.sector] = (many[r.sector] || 0) + 1;
   for (const s in sums) {
+    if (many[s] < 2) continue; // one stock is not an average
     g.globalAlpha = sec ? (s === sec ? 1 : 0) : 0.75; g.lineWidth = s === sec ? 3 : 1.5; g.beginPath(); g.moveTo(x0, zy);
     for (const t of Object.keys(sums[s]).map(Number).sort((a, b) => a - b)) if (sums[s][t][1] > 1) g.lineTo(x(t), y(sums[s][t][0] / sums[s][t][1]));
     g.stroke();
@@ -151,8 +172,14 @@ function drawBase() {
   // Column: one bar per stock, as long as its score.
   g.fillStyle = '#ffffff0d'; g.fillRect(xe, top, colW, bot - top);
   for (const [list, col, hgt] of [[ups, UP, zy - top], [dns, DOWN, bot - zy]]) {
-    const bh = Math.max(1, Math.min(5, hgt / Math.max(1, list.length) - 0.8)); g.fillStyle = col;
+    const bh = Math.max(1, Math.min(main() ? 20 : 5, hgt / Math.max(1, list.length) - (main() ? 2 : 0.8))); g.fillStyle = col;
     for (const r of list) { g.globalAlpha = sec && r.sector !== sec ? 0.12 : 0.85; g.fillRect(xe, G.slot[r.s] - bh / 2, (r.score / 100) * colW, bh); }
+  }
+  // With few stocks there is room to name each one.
+  if (main() && Math.min((zy - top) / Math.max(1, ups.length), (bot - zy) / Math.max(1, dns.length)) >= 13) {
+    g.font = `600 ${G.big ? 13 : 11}px "Barlow Condensed",sans-serif`; g.textBaseline = 'middle'; g.fillStyle = '#fff'; g.shadowColor = '#000'; g.shadowBlur = 4;
+    for (const r of [...ups, ...dns]) { g.globalAlpha = sec && r.sector !== sec ? 0.2 : 1; g.fillText(r.s, xe + 4, G.slot[r.s] + 0.5, colW - 6); }
+    g.shadowBlur = 0;
   }
   g.globalAlpha = 1; g.strokeStyle = '#ffffffa0'; g.strokeRect(xe + 0.5, top + 0.5, colW, bot - top);
   // Scale
@@ -170,6 +197,16 @@ function drawBase() {
   const every = n > 40 ? 60 : n > 15 ? 30 : 15;
   for (let m = Math.ceil((F().m.open + 1) / every) * every; m < F().m.open + n * 5; m += every) {
     const X = x0 + ((m - F().m.open) / 5 / n) * (xt - x0); if (X < xt - 30 && (G.big || m % 120 === 0 || n < 40)) g.fillText(F().clock(m).replace(':00', ''), X, H - 12);
+  }
+  // The index itself, in white over its stocks
+  const X0 = main() && indexNow(main());
+  if (X0?.bars?.length) {
+    const cut = V().slot === null ? Infinity : F().t0 + V().slot * 300, line = X0.bars.filter((b) => b.t >= F().t0 && b.t < cut), v = (p) => y((p / X0.prev - 1) * 100);
+    if (line.length) {
+      const end = V().slot === null ? X0.price : line[line.length - 1].c;
+      const path = () => { g.beginPath(); g.moveTo(x0, zy); for (const b of line) g.lineTo(x(b.t), v(b.c)); g.lineTo(xt, v(end)); g.stroke(); };
+      g.textAlign = 'left'; g.lineJoin = 'round'; g.strokeStyle = '#06070b'; g.lineWidth = 7; path(); g.strokeStyle = '#fff'; g.lineWidth = 3; path(); g.lineWidth = 1;
+    }
   }
   // Every stock's move and volume along one line
   const mid = 42, sx0 = 16, sx1 = G.big ? xe - 20 : xe - 40, cx = (sx0 + sx1) / 2;
@@ -266,7 +303,9 @@ function giftText() {
 }
 function showFlow() {
   const f = F(), b = f.base, out = [], early = id === 'in' && f.isEarly();
-  for (const [n, x] of Object.entries(f.indices || {})) { const c = (x.price / x.prev - 1) * 100; out.push(`<div data-i="${esc(n)}"><span>${esc(n)}${early && f.local(x.time).day === f.local(Date.now() / 1000).day ? ', pre-open' : ''}</span><b>${x.price.toLocaleString(f.m.locale, { maximumFractionDigits: 2 })}</b> <small class="${ud(c)}">${pct(c)}</small></div>`); }
+  // The index of this loom comes first.
+  const names = Object.keys(f.indices || {}).sort((a, b) => (b === main()) - (a === main()));
+  for (const n of names) { const x = indexNow(n), c = (x.price / x.prev - 1) * 100; out.push(`<div data-i="${esc(n)}"${n === main() ? ' class="main"' : ''}><span>${esc(n)}${x.est ? ', calculated live' : x.late ? ', 15 min late' : ''}${early && f.local(x.time).day === f.local(Date.now() / 1000).day ? ', pre-open' : ''}</span><b>${x.price.toLocaleString(f.m.locale, { maximumFractionDigits: 2 })}</b> <small class="${ud(c)}">${pct(c)}</small></div>`); }
   if (id === 'in' && gift) out.splice(1, 0, `<div id="gift">${giftText()}</div>`);
   const cr = (n) => `<b class="${ud(n)}">${n >= 0 ? '+' : '−'}₹${Math.abs(Math.round(n)).toLocaleString('en-IN')} cr</b>`;
   if (b.cash) out.push(`<div><span>FII net cash, ${dayName(b.cash.day)}</span>${cr(b.cash.fii)}</div>`, `<div><span>DII net cash, ${dayName(b.cash.day)}</span>${cr(b.cash.dii)}</div>`);
@@ -292,17 +331,19 @@ function status() {
 
 function render() {
   const f = F(), v = V();
-  for (const b of $('markets').children) b.setAttribute('aria-pressed', b.dataset.m === id);
-  const inMarket = f.ready;
+  for (const b of $('markets').children) b.setAttribute('aria-pressed', b.dataset.m === vk);
+  document.title = `${main() || (id === 'us' ? 'US market' : 'Indian market')}: Time loom`;
+  const inMarket = f.ready && (!main() || !!idx);
+  chain.show(inMarket && main() && v.slot === null ? vk : '');
   $('msg').hidden = inMarket; $('walls').style.visibility = $('sectors').style.visibility = inMarket ? '' : 'hidden';
   if (!inMarket) { snap = null; deals = []; $('setups').hidden = $('jump').hidden = true; links = []; $('counts').textContent = ''; $('flow').innerHTML = '<div><span>Loading market data</span><b>…</b></div>'; const c = $('loom'); c.getContext('2d').setTransform(1, 0, 0, 1, 0, 0); c.getContext('2d').clearRect(0, 0, c.width, c.height); return; }
   if (v.slot !== null && v.slot >= f.end && !playing) v.slot = null;
-  snap = f.at(v.slot); deals = f.setups(v.slot);
+  snap = view(v.slot); deals = f.setups(v.slot).filter((q) => !main() || own().includes(q.s));
   const by = (a, b) => b.score - a.score || Math.abs(b.chg) - Math.abs(a.chg), inS = (r) => !v.sector || r.sector === v.sector;
   const up = snap.rows.filter((r) => r.chg > 0), dn = snap.rows.filter((r) => r.chg < 0);
   picks = { up: up.filter(inS).sort(by).slice(0, 20), down: dn.filter(inS).sort(by).slice(0, 20) };
   $('counts').innerHTML = `<span class="u">Bullish<b>${up.length}</b></span><span class="d">Bearish<b>${dn.length}</b></span>`;
-  if ($('names').dataset.m !== id) { $('names').dataset.m = id; $('names').innerHTML = snap.rows.map((r) => `<option value="${esc(r.s)}">${esc(r.name)}</option>`).join(''); }
+  if ($('names').dataset.m !== vk) { $('names').dataset.m = vk; $('names').innerHTML = snap.rows.map((r) => `<option value="${esc(r.s)}">${esc(r.name)}</option>`).join(''); }
   $('time').max = f.end; $('time').value = v.slot ?? f.end;
   $('at').textContent = f.clock(v.slot === null ? f.local(f.latest).min : f.m.open + v.slot * 5);
   showSetups(); showFlow(); fillWalls(); layout(); drawBase(); placeSectors(); paint(performance.now()); status(); about(); watch();
@@ -367,7 +408,7 @@ function about() {
   $('uses').textContent = `Points out of 100: ${used.map((k) => `${LABEL[k]} ${WEIGHTS[k]}`).join(', ')}.` + (off.length ? ` Not counted right now: ${off.map((k) => LABEL[k]).join(', ')}; the rest is scaled up to 100.` : '');
   const liveText = STREAM && id === 'in' && broker === 'ok' ? 'While the market is open, prices and volume for all Indian stocks stream in from Upstox trade by trade. The loom and scores redraw every second.' : 'While the market is open, prices for up to 100 stocks stream in trade by trade: every tile, the open chart and the most traded names. The loom and scores redraw every second. Other stocks and all volumes refresh every minute.';
   $('fresh').textContent = id === 'in'
-    ? liveText + ' FII/DII, open interest and delivery are published by NSE only once a day after the close. FII/DII is one figure for the whole market, so it lifts all bullish or all bearish stocks equally.'
+    ? (main() ? `This loom shows only the ${snap.rows.length} stocks in the ${main()}. The white thread is the index itself. ` : '') + (vk === 'sensex' ? 'The stock prices are from NSE. ' : '') + (indexNow('Sensex')?.est ? `The free Sensex price is 15 minutes late, so the live one is calculated from its 30 stocks. In a test, 95% of values were within ${idx.live.err}%. ` : '') + liveText + ' FII/DII, open interest and delivery are published by NSE only once a day after the close. FII/DII is one figure for the whole market, so it lifts all bullish or all bearish stocks equally.'
     : liveText + ' There is no daily FII/DII, delivery or stock futures data for US stocks, so the score leaves them out.';
 }
 
@@ -428,7 +469,7 @@ function chart(r) {
 
 async function pollChart() {
   clearTimeout(chartTimer); const s = open, f = F(); if (!s) return;
-  try { await f.loadStock(s); if (open === s && f === F()) { snap = f.at(V().slot); popup(); } } catch { if (open === s) $('pl').textContent += '. Chart did not refresh'; }
+  try { await f.loadStock(s); if (open === s && f === F()) { snap = view(V().slot); popup(); } } catch { if (open === s) $('pl').textContent += '. Chart did not refresh'; }
   if (open === s) readFno();
   if (open === s) chartTimer = setTimeout(pollChart, f.isOpen() ? CHART_MS : 60000);
 }
@@ -456,7 +497,9 @@ function watch() {
   const fine = watching.startsWith(id + ':') && (source === 'Upstox' || must.every((s) => have.has(s)));
   if (!fine) {
     const busy = [...(snap?.rows || [])].sort((a, b) => b.vol * b.price - a.vol * a.price).map((r) => r.s);
-    const list = [...new Set([...must, ...busy])].slice(0, STREAM ? 100 : 97), mine = id;
+    // An index loom, and the calculated Sensex, need every one of their stocks.
+    const need = id === 'in' ? [...(own() || []), ...(idx?.members.sensex || [])] : [];
+    const list = [...new Set([...must, ...need, ...busy])].slice(0, STREAM ? 100 : 96), mine = id;
     watching = `${mine}:${list.join()}`;
     if (STREAM) {
       es?.close(); source = '';
@@ -481,6 +524,11 @@ function watch() {
 function showIndex(name, price, ms) {
   const f = F(), x = f.indices?.[name], t = Math.floor(ms / 1000); if (!x || t < x.time) return;
   x.price = price; x.time = t;
+  if (name === 'Sensex' && Date.now() / 1000 - t > 60) return;
+  paintIndex(name);
+}
+function paintIndex(name) {
+  const f = F(), x = indexNow(name); if (!x) return; const price = x.price;
   const box = $('flow').querySelector(`[data-i="${CSS.escape(name)}"]`); if (!box) return;
   const c = (price / x.prev - 1) * 100, small = box.querySelector('small');
   box.querySelector('b').textContent = price.toLocaleString(f.m.locale, { maximumFractionDigits: 2 }); small.textContent = pct(c); small.className = ud(c);
@@ -497,13 +545,18 @@ function show(s) {
   }
   if (s === open && !chartDue) { chartDue = true; requestAnimationFrame(() => { chartDue = false; if (s !== open || !snap) return; const r = snap.rows.find((q) => q.s === s); if (r) { r.price = x.price; r.chg = (x.price / x.prev - 1) * 100; r.bars = x.bars; popup(); } }); }
 }
+setInterval(() => { if (id === 'in' && F().ready && idx && !document.hidden) { const x = indexNow('Sensex'); if (x?.est) paintIndex('Sensex'); } }, 250);
 setInterval(() => { rate = Math.round(rate * 0.6 + ticks * 0.4); ticks = 0; if (dirty && V().slot === null && !playing && F().ready) { dirty = false; render(); } else status(); }, LOOM_MS);
 
 function step() { const v = V(); v.slot = (v.slot ?? 0) + 1; const end = v.slot >= F().end; if (end) { stop(); v.slot = null; } render(); if (!end) playing = setTimeout(step, 260); }
-function market(m) { if (m === id) return; stop(); id = m; hover = ''; open = ''; note = ''; if ($('pop').open) $('pop').close(); $('msg').textContent = 'Loading live prices'; $('status').textContent = 'Loading live prices'; render(); refresh(); }
+function market(k) {
+  if (k === vk) return; const same = LOOMS[k].m === id;
+  stop(); vk = k; id = LOOMS[k].m; hover = ''; open = ''; if ($('pop').open) $('pop').close(); $('markets').querySelector(`[data-m="${k}"]`).scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  if (same && F().ready) return render(); // the prices are already here
+  note = ''; $('msg').textContent = 'Loading live prices'; $('status').textContent = 'Loading live prices'; render(); refresh(); }
 
-$('markets').onclick = (e) => { const m = e.target.dataset.m; if (m) { history.replaceState(null, '', '#' + (m === 'us' ? 'us' : 'india')); market(m); } };
-addEventListener('hashchange', () => market(location.hash === '#us' ? 'us' : 'in'));
+$('markets').onclick = (e) => { const m = e.target.dataset.m; if (m) { history.pushState(null, '', '#' + LOOMS[m].hash); market(m); } };
+addEventListener('hashchange', () => market(fromHash())); addEventListener('popstate', () => market(fromHash()));
 $('jump').onclick = (e) => { e.preventDefault(); $('setups').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); };
 $('slist').onclick = (e) => { const s = e.target.closest('button')?.dataset.s; if (s) openStock(s); };
 $('play').onclick = () => { if (playing) return stop(); if (!F().ready) return; V().slot = 0; $('play').textContent = 'Stop'; step(); };
@@ -532,4 +585,6 @@ document.querySelector('.tf').onclick = (e) => { if (e.target.dataset.tf) { tf =
 document.addEventListener('visibilitychange', () => { watch(); if (!document.hidden && F().isOpen() && Date.now() / 1000 - F().latest > 60) refresh(); });
 let sizeTimer; addEventListener('resize', () => { clearTimeout(sizeTimer); sizeTimer = setTimeout(() => F().ready && render(), 120); });
 document.fonts?.ready.then(() => F().ready && render());
+const chain = panel($('chain'), { live: STREAM && '/api/chain', saved: () => idx?.options, name: (k) => LOOMS[k].index, spot: (k) => F().ready && indexNow(LOOMS[k].index)?.price, day: dayName, still: calm });
+loadIndexes(); setInterval(() => chain.refresh(), 10000);
 render(); refresh();

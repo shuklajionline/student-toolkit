@@ -10,7 +10,7 @@ import { gift } from './gift.js';
 const ALLOWED_ORIGINS = new Set(['https://studenttoolkit.online', 'https://www.studenttoolkit.online']);
 const SIZE = 40; // Cloudflare's free plan allows 50 outgoing requests per call.
 const TTL = 45000, STOCK_TTL = 8000;
-const MARKETS = { in: { list: INDIA, suffix: '.NS', index: { 'Nifty 50': '^NSEI', 'Bank Nifty': '^NSEBANK', 'India VIX': '^INDIAVIX' } }, us: { list: US, suffix: '', index: { 'S&P 500': '^GSPC', Nasdaq: '^IXIC', VIX: '^VIX' } } };
+const MARKETS = { in: { list: INDIA, suffix: '.NS', index: { 'Nifty 50': '^NSEI', 'Bank Nifty': '^NSEBANK', Sensex: '^BSESN', 'India VIX': '^INDIAVIX' } }, us: { list: US, suffix: '', index: { 'S&P 500': '^GSPC', Nasdaq: '^IXIC', VIX: '^VIX' } } };
 const memory = new Map();
 const encode = (t) => new TextEncoder().encode(t);
 const HEAD = '{"chart":{"result":[{';

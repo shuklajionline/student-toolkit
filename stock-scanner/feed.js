@@ -8,7 +8,7 @@ export const GIFT_API = NEWS_API.replace(/news$/, 'gift'), INDEX_API = NEWS_API.
 const API = ['localhost', '127.0.0.1'].includes(location.hostname) ? '/api/market' : MARKET_API;
 
 export const MARKETS = {
-  in: { id: 'in', name: 'India', base: 'base.json', sign: '₹', locale: 'en-IN', tz: 'Asia/Kolkata', zone: 'IST', suffix: '.NS', index: { '^NSEI': 'Nifty 50', '^NSEBANK': 'Bank Nifty', '^INDIAVIX': 'India VIX' }, open: 555, close: 930, what: 'NSE F&O stocks' },
+  in: { id: 'in', name: 'India', base: 'base.json', sign: '₹', locale: 'en-IN', tz: 'Asia/Kolkata', zone: 'IST', suffix: '.NS', index: { '^NSEI': 'Nifty 50', '^NSEBANK': 'Bank Nifty', '^BSESN': 'Sensex', '^INDIAVIX': 'India VIX' }, open: 555, close: 930, what: 'NSE F&O stocks' },
   us: { id: 'us', name: 'US', base: 'base-us.json', sign: '$', locale: 'en-US', tz: 'America/New_York', zone: 'New York', suffix: '', index: { '^GSPC': 'S&P 500', '^IXIC': 'Nasdaq', '^VIX': 'VIX' }, open: 570, close: 960, what: 'large US stocks' },
 };
 
@@ -139,6 +139,21 @@ export class Feed {
     const l = this.local(t0);
     this.t0 = t0 - (l.min - this.m.open) * 60; // exact opening bell
     this.end = Math.max(1, Math.min(this.slots, Math.ceil((this.latest - this.t0) / 300)));
+  }
+
+  // Yahoo's free Sensex is 15 minutes late. The index is a fixed sum of its members' prices, so it can be worked out from their live ones.
+  // live = { sum: { SYMBOL: factor } } from indexes.json. Any small difference is corrected with the late Sensex itself.
+  sensex(live) {
+    const x = this.indices?.Sensex, list = live && Object.entries(live.sum);
+    if (!x?.bars.length || !list?.every(([s]) => this.raw[s]?.bars.length)) return null;
+    const maps = list.map(([s, k]) => [new Map(this.raw[s].bars.map((b) => [b.t - (b.t % 300), b.c])), k]);
+    const sumAt = (t) => { let n = 0; for (const [m, k] of maps) { const c = m.get(t); if (!c) return null; n += c * k; } return n; };
+    const now = Math.min(x.time, this.latest), gaps = [];
+    for (const b of x.bars.filter((q) => q.t % 300 === 0 && q.t + 300 <= now).slice(-6)) { const n = sumAt(b.t); if (n) gaps.push(b.c - n); }
+    if (gaps.length < 2) return null; // too early in the day to be sure
+    gaps.sort((a, b) => a - b); const gap = gaps[gaps.length >> 1], from = x.bars[x.bars.length - 1].t, extra = [];
+    for (const b of this.raw[list[0][0]].bars) if (b.t % 300 === 0 && b.t > from) { const n = sumAt(b.t); if (n) extra.push({ t: b.t, c: n + gap }); }
+    return { price: list.reduce((n, [s, k]) => n + this.raw[s].price * k, gap), extra };
   }
 
   // Trade setups of the session, newest first. Stocks without one are only checked again when a new candle closes.

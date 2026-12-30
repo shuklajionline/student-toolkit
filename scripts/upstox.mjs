@@ -40,7 +40,7 @@ export function decodeFeed(buf) {
     const ltpc = full ? full[1]?.[0] : feed[1]?.[0];
     if (!ltpc) continue;
     const p = fields(ltpc), price = p[1]?.[0], time = p[2]?.[0];
-    if (price > 0 && time > 0) ticks.push({ key: e[1][0].toString(), price, time, volume: full?.[6]?.[0] || 0 });
+    if (price > 0 && time > 0) ticks.push({ key: e[1][0].toString(), price, time, volume: full?.[6]?.[0] || 0, ...(full?.[7]?.[0] > 0 && { oi: full[7][0] }) });
   }
   return ticks;
 }
@@ -86,24 +86,26 @@ export function instruments() {
 export async function contracts() { await instruments(); return lots; }
 
 // Indices are passed on under the names the page shows, marked with ^.
-const INDEX = [['NSE_INDEX|Nifty 50', '^Nifty 50'], ['NSE_INDEX|Nifty Bank', '^Bank Nifty'], ['NSE_INDEX|India VIX', '^India VIX']];
+const INDEX = [['NSE_INDEX|Nifty 50', '^Nifty 50'], ['NSE_INDEX|Nifty Bank', '^Bank Nifty'], ['BSE_INDEX|SENSEX', '^Sensex'], ['NSE_INDEX|India VIX', '^India VIX']];
 
 // One Upstox connection shared by every open tab, since Upstox allows two per user.
-const listeners = new Set(), last = new Map();
+const listeners = new Set(), last = new Map(), extra = new Map(); // extra: option key -> the functions that want it
 let ws = null, starting = false, retry;
+const ask = (sock, method, keys) => sock.send(new TextEncoder().encode(JSON.stringify({ guid: 'time-loom', method, data: { mode: 'full', instrumentKeys: keys } })));
 async function start() {
   if (ws || starting || !listeners.size) return;
   starting = true;
   try {
-    const [map, url] = [new Map([...await instruments(), ...INDEX]), await authorize(await readToken())];
+    const [map, url] = [new Map([...INDEX, ...await instruments()]), await authorize(await readToken())];
     if (!listeners.size) return;
     const sock = ws = new WebSocket(url);
     sock.binaryType = 'arraybuffer';
     // Upstox wants the request as a binary message.
-    sock.onopen = () => sock.send(new TextEncoder().encode(JSON.stringify({ guid: 'time-loom', method: 'sub', data: { mode: 'full', instrumentKeys: [...map.keys()] } })));
+    sock.onopen = () => ask(sock, 'sub', [...map.keys(), ...extra.keys()]);
     sock.onmessage = (e) => {
       try {
         for (const t of decodeFeed(Buffer.from(e.data))) {
+          const want = extra.get(t.key); if (want) for (const f of want) f(t);
           const s = map.get(t.key); if (!s) continue;
           const old = last.get(s);
           if (old && old.time === t.time && old.price === t.price && old.volume === t.volume) continue; // only the order book moved
@@ -124,4 +126,15 @@ export function listen(tick, fail) {
   const l = { tick, fail }; listeners.add(l); start();
   for (const [s, t] of last) tick(s, t.price, t.time, t.volume);
   return () => { listeners.delete(l); if (!listeners.size) { clearTimeout(retry); const w = ws; ws = null; last.clear(); w?.close(); } };
+}
+
+// Adds option contracts to the same connection. Needs a listen() to be running. Returns a function that drops them again.
+export function follow(keys, tick) {
+  const fresh = keys.filter((k) => !extra.has(k));
+  for (const k of keys) extra.set(k, (extra.get(k) || new Set()).add(tick));
+  if (fresh.length && ws?.readyState === 1) ask(ws, 'sub', fresh);
+  return () => {
+    const gone = keys.filter((k) => { const f = extra.get(k); f?.delete(tick); if (f?.size) return false; return extra.delete(k); });
+    if (gone.length && ws?.readyState === 1) ask(ws, 'unsub', gone);
+  };
 }

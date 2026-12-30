@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [.github/workflows/market-data.yml, scripts/build-market.js, scripts/nse-fo.js, scripts/build-events.mjs]
+    paths: [.github/workflows/market-data.yml, scripts/build-market.js, scripts/nse-fo.js, scripts/build-events.mjs, scripts/build-indexes.mjs]
 permissions:
   contents: write # commit the new data
   pages: write # ask GitHub Pages to rebuild
@@ -21,15 +21,16 @@ jobs:
         with: { ref: main }
       - run: node scripts/build-market.js
       - run: node scripts/build-events.mjs
+      - run: node scripts/build-indexes.mjs
       - name: Publish if anything changed
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet -- stock-scanner/base.json stock-scanner/events.json workers/market-proxy/symbols.js; then echo "No new data"; exit 0; fi
+          if git diff --quiet -- stock-scanner/base.json stock-scanner/events.json stock-scanner/indexes.json workers/market-proxy/symbols.js; then echo "No new data"; exit 0; fi
           if ! git diff --quiet -- workers/market-proxy/symbols.js; then echo "::warning::The NSE stock list changed. Deploy workers/market-proxy again."; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add stock-scanner/base.json stock-scanner/events.json workers/market-proxy/symbols.js
+          git add stock-scanner/base.json stock-scanner/events.json stock-scanner/indexes.json workers/market-proxy/symbols.js
           git commit -m "Update daily market data"
           git pull --rebase origin main
           git push origin HEAD:main

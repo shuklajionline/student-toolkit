@@ -15,7 +15,7 @@
 <header>
   <b class="brand">Time loom</b>
   <nav class="pages" aria-label="Pages"><a href="./" aria-current="page">Loom</a><a href="news.html">News</a><a href="events.html">Events</a></nav>
-  <nav id="markets" aria-label="Market"><button type="button" data-m="in">Indian market</button><button type="button" data-m="us">US market</button></nav>
+  <nav id="markets" aria-label="Market"><button type="button" data-m="in">Indian market</button><button type="button" data-m="n50">Nifty 50</button><button type="button" data-m="sensex">Sensex</button><button type="button" data-m="bank">Bank Nifty</button><button type="button" data-m="us">US market</button></nav>
   <form id="find"><input id="q" list="names" placeholder="Search a stock" aria-label="Search a stock" autocomplete="off"><datalist id="names"></datalist></form>
   <a id="jump" href="#setups">Setups</a>
   <span id="status" role="status">Loading live prices</span>
@@ -27,6 +27,13 @@
   <div id="sectors" aria-label="Filter by sector"></div>
   <div class="walls" id="walls"><section class="wall up" id="wu" aria-label="Bullish stocks"></section><section class="wall down" id="wd" aria-label="Bearish stocks"></section></div>
 </main>
+<section id="chain" aria-labelledby="chh" hidden>
+  <div class="sh"><h2 id="chh" class="ch"></h2><p class="cn"></p></div>
+  <div class="ce" role="group" aria-label="Expiry date"></div>
+  <dl class="cf"></dl>
+  <div class="ct"><table><thead><tr><th class="cz">OI change</th><th>Call OI</th><th>Call price</th><th>Strike</th><th>Put price</th><th>Put OI</th><th class="pz">OI change</th></tr></thead><tbody class="cb"></tbody></table></div>
+  <p class="fine">OI is open interest, the contracts still open. The change is from the previous close. An option can lose its whole price, even in one day. This table is information, not advice to trade.</p>
+</section>
 <section id="setups" aria-labelledby="sh">
   <div class="sh"><h2 id="sh">Possible setups</h2><p id="sn"></p></div>
   <p id="ahead" hidden></p>
