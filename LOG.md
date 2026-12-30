@@ -111,3 +111,10 @@ Team: Claude (site pages, night piece 3)
 Team: Claude (night piece 8). Job: BBA reviews, 8 pages, new reading look, charts, facts corrected (SSCBS courses and hostel; DDU teaches BMS, not BBA).
 Result: merged as PR #16. seo-audit, check-links, 360 and 1280 px browser check passed, again on main after the merge (PR #15 had landed just before mine).
 Not checked: live site; official sites did not open here, so facts come from search extracts; some figures are third-party and marked so.
+
+## 2026-12-31 (India), shift "MBA reviews part 2"
+Team: Claude
+- Meeting: no piece named, so first open line; took 6 of the pages and left the rest as line 14.
+- Job: PR #15: six reviews in the shared reading style, one chart each; IIM Mumbai, Trichy, MDI rewritten with sources; unsourced quotes and star ratings removed.
+- Result: merged (d98cdb7); Pages deploy (with a later merge, 6b601d1) and SEO audit passed; local 360/1280px clean. Live page NOT opened (network block).
+

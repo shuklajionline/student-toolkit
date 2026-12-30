@@ -120,3 +120,9 @@ SHARED WORK (30 December 2026, ordered by the Boss): Antigravity researches fact
 - Searches on fees, cutoffs and placements of these colleges returned mostly aggregator pages that disagree with each other. Main topic per page: that college's fees, admission or cutoff, and placements, with the source and "not found" said openly.
 - Recheck: SSCBS and DDU official fee notices; SSCBS BMS and DDU BMS rows in the DU PDF (now Careers360); KIIT and Loyola fees; newer SSCBS placement report; NIRF 2026 (not confirmed); DU and XET 2027 cycles.
 - Other pages may still repeat the old BBA figures (guides in `blog/`, pieces 6 and 10 should check against the data file).
+
+## MBA reviews, part 2 split 1 (31 December, PR #15; web search only, no Search Console or Analytics access)
+- Done in the reading pattern: iim-ahmedabad, xlri-jamshedpur, fms-delhi (facts and links carried over, not re-checked), iim-mumbai, iim-trichy, mdi-gurgaon (rewritten from official pages read through search).
+- Searches for fees, placements and cutoffs of these colleges showed mostly aggregator pages that disagree (IIM Mumbai fee ₹21 or ₹25 lakh, older pages ₹17 lakh). One topic per page: "<college> review: fees, placements, cutoff".
+- Recheck: IIM Mumbai and Trichy median pay; MDI current fee and 2027-29 weights (marked proposed); CAT 2026 policies when published. FMS date is still 4 October.
+
