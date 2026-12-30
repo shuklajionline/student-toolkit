@@ -1,0 +1,74 @@
+{
+ "exam": "ailet",
+ "schemaVersion": 1,
+ "generatedAt": "2026-12-30",
+ "colleges": [
+  {
+   "id": "ailet-nlu-delhi",
+   "name": "National Law University Delhi",
+   "course": "BA LLB (Hons)",
+   "exam": "ailet",
+   "city": "Delhi",
+   "state": "delhi",
+   "type": "nlu",
+   "seats": null,
+   "fees": null,
+   "avgPackage": null,
+   "medianPackage": null,
+   "placementRate": null,
+   "cutoffHistory": [
+    {
+     "year": 2026,
+     "round": "R1",
+     "stage": "closing",
+     "category": "GEN",
+     "gender": "any",
+     "quota": "AI",
+     "value": 60,
+     "scale": {
+      "type": "rank",
+      "max": null
+     },
+     "source_url": "https://collegedunia.com/articles/e-267-ailet-2026-cutoff-closing-ranks-across-all-four-merit-lists",
+     "verified": false,
+     "status": "cited"
+    },
+    {
+     "year": 2026,
+     "round": "R2",
+     "stage": "closing",
+     "category": "GEN",
+     "gender": "any",
+     "quota": "AI",
+     "value": 70,
+     "scale": {
+      "type": "rank",
+      "max": null
+     },
+     "source_url": "https://collegedunia.com/articles/e-267-ailet-2026-cutoff-closing-ranks-across-all-four-merit-lists",
+     "verified": false,
+     "status": "cited"
+    },
+    {
+     "year": 2026,
+     "round": "R3",
+     "stage": "closing",
+     "category": "GEN",
+     "gender": "any",
+     "quota": "AI",
+     "value": 71,
+     "scale": {
+      "type": "rank",
+      "max": null
+     },
+     "source_url": "https://collegedunia.com/articles/e-267-ailet-2026-cutoff-closing-ranks-across-all-four-merit-lists",
+     "verified": false,
+     "status": "cited"
+    }
+   ],
+   "notes": "AILET 2026 General closing ranks for merit lists 1 to 3, from a news report. Other categories are not loaded. Check the university merit lists.",
+   "officialUrl": "https://nationallawuniversitydelhi.in",
+   "lastChecked": "2026-12-30"
+  }
+ ]
+}
