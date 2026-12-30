@@ -1,0 +1,2468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Student Toolkit — Free Tools &amp; Checked College Facts for India</title>
+<meta name="description" content="Free browser-local tools and checked college facts for students in India. Salary calculator, attendance math, CGPA converter, college predictor, reviews and guides. No sign-up." />
+<meta name="theme-color" content="#F6F5F0" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --bg: #F6F5F0;
+    --bg-sunk: #ECEAE1;
+    --surface: #FFFFFF;
+    --surface-soft: #FAF9F5;
+    --ink: #111714;
+    --ink-2: #3A423D;
+    --ink-3: #636C66;
+    --ink-4: #8A938D;
+    --line: rgba(17, 23, 20, 0.10);
+    --line-strong: rgba(17, 23, 20, 0.20);
+    --accent: #E54222;
+    --accent-hover: #CC3619;
+    --accent-tint: rgba(229, 66, 34, 0.08);
+    --emerald: #0F6B4E;
+    --emerald-tint: rgba(15, 107, 78, 0.09);
+    --cobalt: #1E50C8;
+    --cobalt-tint: rgba(30, 80, 200, 0.08);
+    --amber: #B4690E;
+    --amber-tint: rgba(180, 105, 14, 0.10);
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --radius-pill: 999px;
+    --shadow-soft: 0 1px 2px rgba(17,23,20,0.04), 0 8px 28px rgba(17,23,20,0.06);
+    --shadow-float: 0 2px 6px rgba(17,23,20,0.05), 0 24px 60px rgba(17,23,20,0.11), inset 0 1px 0 rgba(255,255,255,0.9);
+    --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --max-w: 1200px;
+    --nav-h: 68px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; }
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+    background-image:
+      radial-gradient(ellipse 80% 45% at 88% -8%, rgba(229, 66, 34, 0.07), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 6% 18%, rgba(15, 107, 78, 0.05), transparent 65%);
+    background-repeat: no-repeat;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  button, input, select, textarea { font-family: inherit; color: inherit; }
+  button { cursor: pointer; background: none; border: none; }
+  img, svg { display: block; max-width: 100%; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 32px; }
+
+  /* ── Focus ── */
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* ── Navigation ── */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: var(--nav-h);
+    background: rgba(246, 245, 240, 0.84);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--line);
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+  .nav.scrolled {
+    background: rgba(246, 245, 240, 0.96);
+    border-bottom-color: var(--line-strong);
+  }
+  .nav-inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: -0.03em;
+    flex-shrink: 0;
+  }
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: var(--ink);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    position: relative;
+  }
+  .brand-mark::after {
+    content: "";
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+  }
+  .brand-domain { color: var(--ink-3); font-weight: 500; }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .nav-link {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-2);
+    padding: 8px 14px;
+    border-radius: var(--radius-pill);
+    transition: background 0.16s ease, color 0.16s ease;
+  }
+  .nav-link:hover { background: var(--bg-sunk); color: var(--ink); }
+  .nav-cta {
+    margin-left: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--ink);
+    padding: 9px 16px;
+    border-radius: var(--radius-pill);
+    transition: transform 0.18s ease, background 0.18s ease;
+  }
+  .nav-cta:hover { background: var(--accent); transform: translateY(-1px); }
+
+  .burger {
+    display: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .burger span {
+    width: 16px;
+    height: 1.5px;
+    background: var(--ink);
+    border-radius: 2px;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+  .burger.open span:nth-child(1) { transform: translateY(3.25px) rotate(45deg); }
+  .burger.open span:nth-child(2) { transform: translateY(-3.25px) rotate(-45deg); }
+
+  .mob-menu {
+    display: none;
+    position: fixed;
+    top: var(--nav-h);
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line-strong);
+    padding: 16px 20px 24px;
+    flex-direction: column;
+    gap: 4px;
+    z-index: 99;
+    box-shadow: var(--shadow-float);
+  }
+  .mob-menu.open { display: flex; }
+  .mob-link {
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .mob-link:hover { background: var(--bg-sunk); }
+  .mob-link-accent {
+    margin-top: 8px;
+    background: var(--ink);
+    color: #fff;
+    justify-content: center;
+    font-weight: 600;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    padding: 56px 0 64px;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+    gap: 48px;
+    align-items: center;
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .eyebrow-bar {
+    width: 18px;
+    height: 1.5px;
+    background: var(--accent);
+    display: inline-block;
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.55rem, 5.1vw, 4.15rem);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+  .hero-h1-accent {
+    color: var(--accent);
+  }
+  .hero-lead {
+    font-size: 16.5px;
+    line-height: 1.62;
+    color: var(--ink-2);
+    max-width: 480px;
+    margin-bottom: 28px;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 30px;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 22px;
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    color: #fff;
+    font-size: 14.5px;
+    font-weight: 600;
+    box-shadow: 0 6px 20px rgba(229, 66, 34, 0.24);
+    transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+  }
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 26px rgba(229, 66, 34, 0.30);
+  }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+    font-size: 14.5px;
+    font-weight: 600;
+    transition: border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
+  }
+  .btn-secondary:hover {
+    border-color: var(--ink);
+    transform: translateY(-1px);
+  }
+
+  .hero-guarantees {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--ink-3);
+  }
+  .hero-guarantees span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .check-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--emerald-tint);
+    color: var(--emerald);
+    display: inline-grid;
+    place-items: center;
+    font-size: 10px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* ── Interactive Ceramic Workbench ── */
+  .workbench {
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-float);
+    overflow: hidden;
+  }
+  .wb-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--surface-soft);
+    border-bottom: 1px solid var(--line);
+    flex-wrap: wrap;
+  }
+  .wb-tabs {
+    display: inline-flex;
+    background: var(--bg-sunk);
+    padding: 3px;
+    border-radius: var(--radius-pill);
+    gap: 2px;
+  }
+  .wb-tab {
+    padding: 6px 13px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-3);
+    border-radius: var(--radius-pill);
+    transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    white-space: nowrap;
+  }
+  .wb-tab.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 4px rgba(17,23,20,0.08);
+  }
+  .wb-badge {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    color: var(--emerald);
+    background: var(--emerald-tint);
+    padding: 4px 9px;
+    border-radius: var(--radius-pill);
+    letter-spacing: 0.02em;
+  }
+  .wb-body {
+    padding: 22px;
+  }
+  .wb-panel { display: none; }
+  .wb-panel.active { display: block; animation: fadeUp 0.22s ease; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .wb-readout {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 18px;
+    margin-bottom: 18px;
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    flex-wrap: wrap;
+  }
+  .wb-label {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-3);
+    margin-bottom: 5px;
+  }
+  .wb-big {
+    font-family: var(--font-display);
+    font-size: clamp(2.1rem, 4vw, 2.85rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .wb-big-sub {
+    font-size: 12.5px;
+    color: var(--ink-3);
+    margin-top: 5px;
+  }
+  .wb-status {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+  }
+  .wb-status.good { background: var(--emerald-tint); color: var(--emerald); }
+  .wb-status.warn { background: var(--accent-tint); color: var(--accent); }
+  .wb-status.info { background: var(--cobalt-tint); color: var(--cobalt); }
+
+  /* Controls */
+  .ctrl-group { margin-bottom: 16px; }
+  .ctrl-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 9px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+  .ctrl-val {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  input[type="range"] {
+    width: 100%;
+    height: 7px;
+    border-radius: 99px;
+    background: linear-gradient(to right, var(--ink) 0%, var(--ink) 24.3%, var(--bg-sunk) 24.3%, var(--bg-sunk) 100%);
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 3px solid var(--surface);
+    box-shadow: 0 2px 8px rgba(17,23,20,0.28);
+    transition: transform 0.14s ease, box-shadow 0.14s ease;
+  }
+  input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.12);
+    box-shadow: 0 3px 12px rgba(229,66,34,0.38);
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 3px solid var(--surface);
+    box-shadow: 0 2px 8px rgba(17,23,20,0.28);
+  }
+  .range-scale {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--ink-4);
+  }
+  .preset-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .preset-btn {
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink-2);
+    transition: all 0.14s ease;
+  }
+  .preset-btn:hover { border-color: var(--ink); color: var(--ink); }
+  .preset-btn.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+  .ctrl-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .field label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+    margin-bottom: 5px;
+  }
+  .field input[type="number"],
+  .field select {
+    width: 100%;
+    padding: 9px 11px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line-strong);
+    background: var(--surface-soft);
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink);
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .field input[type="number"]:focus,
+  .field select:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: var(--surface);
+  }
+
+  .seg-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  .chip {
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-2);
+    transition: all 0.15s ease;
+  }
+  .chip.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+
+  /* Segmented breakdown bar */
+  .comp-bar {
+    height: 12px;
+    width: 100%;
+    background: var(--bg-sunk);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+    display: flex;
+    gap: 2px;
+    margin: 14px 0 12px;
+  }
+  .comp-seg {
+    height: 100%;
+    transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .seg-inhand { background: var(--emerald); }
+  .seg-pf { background: var(--cobalt); }
+  .seg-tax { background: var(--accent); }
+  .seg-other { background: var(--ink-4); }
+
+  .breakdown-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .bk-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+  }
+  .bk-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink-2);
+  }
+  .bk-swatch {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .bk-val {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .wb-foot {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+  .wb-foot-link {
+    font-weight: 600;
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: color 0.15s ease;
+  }
+  .wb-foot-link:hover { color: var(--accent); }
+
+  /* ── Facts Strip ── */
+  .facts-strip {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .facts-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .fact-cell {
+    padding: 26px 24px 26px 0;
+    border-right: 1px solid var(--line);
+  }
+  .fact-cell:not(:first-child) { padding-left: 24px; }
+  .fact-cell:last-child { border-right: none; }
+  .fact-idx {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--ink-4);
+    margin-bottom: 6px;
+  }
+  .fact-num {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .fact-label {
+    font-size: 13px;
+    color: var(--ink-3);
+    margin-top: 4px;
+  }
+
+  /* ── Section Common ── */
+  .section {
+    padding: 84px 0;
+  }
+  .sec-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+  .sec-kicker {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--ink-3);
+    margin-bottom: 10px;
+  }
+  .sec-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+    color: var(--ink);
+    max-width: 600px;
+  }
+  .sec-link {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    padding-bottom: 3px;
+    border-bottom: 1.5px solid var(--ink);
+    white-space: nowrap;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .sec-link:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* ── Tools Directory ── */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .tool-tile {
+    background: var(--surface);
+    padding: 28px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 22px;
+    transition: background 0.18s ease;
+    position: relative;
+  }
+  .tool-tile:hover { background: var(--surface-soft); }
+  .tool-tile.featured {
+    grid-column: span 2;
+    background: var(--ink);
+    color: #fff;
+    background-image: radial-gradient(ellipse 65% 80% at 95% 15%, rgba(229, 66, 34, 0.18), transparent 65%);
+  }
+  .tool-tile.featured:hover { background-color: #161E1A; }
+  .exam-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 18px;
+  }
+  .exam-pill {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.14);
+    color: rgba(255,255,255,0.88);
+  }
+  .tool-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .tool-idx {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-4);
+  }
+  .tool-tile.featured .tool-idx { color: rgba(255,255,255,0.5); }
+  .tool-tag {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    padding: 3px 8px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-sunk);
+    color: var(--ink-2);
+  }
+  .tool-tile.featured .tool-tag {
+    background: rgba(229, 66, 34, 0.22);
+    color: #FFB0A0;
+  }
+  .tool-name {
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.18;
+    margin-bottom: 8px;
+  }
+  .tool-tile.featured .tool-name { font-size: 26px; }
+  .tool-desc {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+  .tool-tile.featured .tool-desc { color: rgba(255,255,255,0.78); max-width: 500px; }
+  .tool-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .tool-tile.featured .tool-foot { color: #fff; }
+  .tool-arrow {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  }
+  .tool-tile:hover .tool-arrow {
+    transform: translateX(3px);
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .tool-tile.featured .tool-arrow { border-color: rgba(255,255,255,0.28); }
+
+  /* ── College Reviews ── */
+  .colleges-sec {
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .filter-btn {
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--line);
+    background: var(--bg);
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink-2);
+    transition: all 0.15s ease;
+  }
+  .filter-btn.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+
+  .college-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .college-card {
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .college-card:hover {
+    border-color: var(--line-strong);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-soft);
+  }
+  .college-card.hidden { display: none; }
+  .cc-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .cc-cat {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+    margin-bottom: 4px;
+  }
+  .cc-name {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .cc-pill {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .pill-ok { background: var(--emerald-tint); color: var(--emerald); }
+  .pill-warn { background: var(--accent-tint); color: var(--accent); }
+  .pill-neutral { background: var(--bg-sunk); color: var(--ink-2); }
+
+  .cc-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .cm-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-4);
+    margin-bottom: 2px;
+  }
+  .cm-val {
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .cc-note {
+    font-size: 13.5px;
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+  .cc-link {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .college-card:hover .cc-link { color: var(--accent); }
+
+  .more-reviews {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--ink-3);
+  }
+  .more-reviews a {
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    color: var(--ink-2);
+    font-weight: 500;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  .more-reviews a:hover { border-color: var(--ink); color: var(--ink); }
+
+  .methodology-note {
+    margin-top: 18px;
+    font-size: 12.5px;
+    color: var(--ink-3);
+    line-height: 1.55;
+  }
+
+  /* ── Guides ── */
+  .guides-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: 20px;
+    align-items: stretch;
+  }
+  .guide-features {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 20px;
+  }
+  .guide-feat {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .guide-feat:hover {
+    transform: translateY(-2px);
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow-soft);
+  }
+  .guide-feat.dark {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+    background-image: radial-gradient(ellipse 80% 70% at 90% 10%, rgba(15, 107, 78, 0.32), transparent 65%);
+  }
+  .guide-feat.dark .gf-kicker { color: #8DE0C0; }
+  .guide-feat.dark .gf-desc { color: rgba(255,255,255,0.78); }
+  .guide-feat.dark .gf-facts {
+    border-top-color: rgba(255,255,255,0.14);
+    color: rgba(255,255,255,0.78);
+  }
+  .gf-kicker {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .gf-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 2.3vw, 1.85rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+    margin-bottom: 12px;
+  }
+  .gf-desc {
+    font-size: 14.5px;
+    color: var(--ink-2);
+    line-height: 1.62;
+  }
+  .gf-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+
+  .guide-list-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 10px 24px;
+    display: flex;
+    flex-direction: column;
+  }
+  .guide-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--line);
+    transition: padding-left 0.16s ease, color 0.16s ease;
+  }
+  .guide-row:last-child { border-bottom: none; }
+  .guide-row:hover { padding-left: 6px; color: var(--accent); }
+  .gr-tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--ink-4);
+    margin-bottom: 2px;
+  }
+  .gr-title {
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .gr-arrow {
+    color: var(--ink-4);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  /* ── Principles ── */
+  .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px 32px;
+  }
+  .principle {
+    padding-top: 20px;
+    border-top: 1.5px solid var(--ink);
+  }
+  .pr-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .pr-title {
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  .pr-body {
+    font-size: 14px;
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+
+  /* ── FAQ ── */
+  .faq-sec {
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+  }
+  .faq-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+    gap: 56px;
+    align-items: start;
+  }
+  .faq-aside p {
+    margin-top: 14px;
+    font-size: 14.5px;
+    color: var(--ink-2);
+    line-height: 1.6;
+    max-width: 300px;
+  }
+  .faq-aside a {
+    color: var(--ink);
+    font-weight: 600;
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .faq-aside a:hover { color: var(--accent); border-color: var(--accent); }
+  .faq-wrap {
+    border-top: 1px solid var(--line);
+  }
+  .college-card.is-flag {
+    border-color: rgba(229, 66, 34, 0.24);
+    background: linear-gradient(180deg, rgba(229, 66, 34, 0.025) 0%, var(--surface-soft) 55%);
+  }
+  .college-card.is-flag:hover { border-color: rgba(229, 66, 34, 0.42); }
+  .faq-item {
+    border-bottom: 1px solid var(--line);
+  }
+  .faq-q {
+    width: 100%;
+    padding: 20px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    text-align: left;
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+  .faq-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-mono);
+    font-size: 15px;
+    flex-shrink: 0;
+    transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+  }
+  .faq-item.open .faq-icon {
+    transform: rotate(45deg);
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+  .faq-a {
+    display: none;
+    padding-bottom: 20px;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--ink-2);
+    max-width: 660px;
+  }
+  .faq-item.open .faq-a { display: block; }
+
+  /* ── Footer & Suggest ── */
+  .footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.88);
+    padding: 68px 0 36px;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    margin-bottom: 40px;
+  }
+  .f-brand-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 3vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+  .f-brand-desc {
+    font-size: 14.5px;
+    color: rgba(255,255,255,0.68);
+    max-width: 380px;
+  }
+  .suggest-box {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: var(--radius-md);
+    padding: 20px;
+  }
+  .suggest-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.62);
+    margin-bottom: 10px;
+    display: block;
+  }
+  .suggest-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .suggest-input {
+    flex: 1 1 200px;
+    padding: 11px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(255,255,255,0.18);
+    background: rgba(255,255,255,0.06);
+    color: #fff;
+    font-size: 14px;
+  }
+  .suggest-input::placeholder { color: rgba(255,255,255,0.45); }
+  .suggest-btn {
+    padding: 11px 18px;
+    border-radius: var(--radius-sm);
+    background: var(--accent);
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background 0.16s ease;
+  }
+  .suggest-btn:hover { background: var(--accent-hover); }
+  .suggest-status {
+    display: none;
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: #A7E6CE;
+  }
+
+  .footer-links {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.10);
+  }
+  .f-col h3 {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 14px;
+  }
+  .f-col a {
+    display: block;
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.82);
+    padding: 4px 0;
+    transition: color 0.15s ease;
+  }
+  .f-col a:hover { color: #fff; }
+
+  .footer-bot {
+    padding-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.55);
+  }
+  .footer-bot-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .footer-bot-links a:hover { color: #fff; }
+
+  /* ── Responsive ── */
+  @media (max-width: 1024px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+    .tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tool-tile.featured { grid-column: span 2; }
+    .guides-layout { grid-template-columns: 1fr; }
+    .principles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .footer-top { grid-template-columns: 1fr; gap: 28px; }
+  }
+
+  @media (max-width: 768px) {
+    .container { padding: 0 20px; }
+    .nav-links { display: none; }
+    .burger { display: flex; }
+    .hero { padding: 34px 0 44px; }
+    .facts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fact-cell, .fact-cell:not(:first-child) { border-right: none; border-bottom: 1px solid var(--line); padding: 20px 16px; }
+    .fact-cell:nth-child(odd) { border-right: 1px solid var(--line); }
+    .fact-cell:nth-last-child(-n+2) { border-bottom: none; }
+    .section { padding: 56px 0; }
+    .sec-head { margin-bottom: 28px; gap: 14px; }
+    .tools-grid { grid-template-columns: 1fr; }
+    .tool-tile.featured { grid-column: span 1; }
+    .college-grid { grid-template-columns: 1fr; }
+    .principles-grid { grid-template-columns: 1fr; gap: 22px; }
+    .faq-layout { grid-template-columns: 1fr; gap: 28px; }
+    .footer-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 460px) {
+    .brand-domain { display: none; }
+    .wb-body { padding: 16px; }
+    .wb-top { padding: 10px 12px; }
+    .wb-tab { padding: 6px 10px; font-size: 12px; }
+    .wb-badge { display: none; }
+    .breakdown-grid { grid-template-columns: 1fr; }
+    .ctrl-grid-2 { grid-template-columns: 1fr; }
+    .hero-actions { flex-direction: column; align-items: stretch; }
+    .btn-primary, .btn-secondary { justify-content: center; }
+    .cc-metrics { grid-template-columns: 1fr 1fr; }
+    .guide-feat { padding: 22px; }
+    .guide-list-card { padding: 6px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── Navigation ── -->
+<header>
+  <nav class="nav" id="navbar" aria-label="Primary navigation">
+    <div class="container nav-inner">
+      <a href="https://studenttoolkit.online/" class="brand" aria-label="Student Toolkit Home">
+        <span class="brand-mark" aria-hidden="true">ST</span>
+        <span>studenttoolkit<span class="brand-domain">.online</span></span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#tools" class="nav-link">Tools</a>
+        <a href="#colleges" class="nav-link">Colleges</a>
+        <a href="#guides" class="nav-link">Guides</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <a href="https://studenttoolkit.online/tools/college-predictor.html" class="nav-cta">College Predictor <span aria-hidden="true">→</span></a>
+      </div>
+
+      <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobMenu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mob-menu" id="mobMenu">
+    <a href="#tools" class="mob-link">All Tools <span class="mono">07</span></a>
+    <a href="#colleges" class="mob-link">College Reviews</a>
+    <a href="#guides" class="mob-link">Guides &amp; Rankings</a>
+    <a href="#faq" class="mob-link">FAQ</a>
+    <a href="https://studenttoolkit.online/colleges/directory/" class="mob-link">College Directory</a>
+    <a href="https://studenttoolkit.online/tools/college-predictor.html" class="mob-link mob-link-accent">Open College Predictor →</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- ── Hero + Live Working Workbench ── -->
+  <section class="hero" aria-labelledby="hero-h1">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-bar" aria-hidden="true"></span> Free student platform for India</div>
+          <h1 id="hero-h1">Clear math.<br />Checked facts.<br /><span class="hero-h1-accent">Built for students.</span></h1>
+          <p class="hero-lead">
+            Calculate in-hand salary, attendance recovery, CGPA conversion, and college odds right in your browser — paired with honest college reviews and official source links.
+          </p>
+          <div class="hero-actions">
+            <a href="#tools" class="btn-primary">Explore all tools <span aria-hidden="true">→</span></a>
+            <a href="https://studenttoolkit.online/colleges/directory/" class="btn-secondary">Browse 70,542 colleges</a>
+          </div>
+          <div class="hero-guarantees">
+            <span><span class="check-dot" aria-hidden="true">✓</span> 100% free forever</span>
+            <span><span class="check-dot" aria-hidden="true">✓</span> No sign-up required</span>
+            <span><span class="check-dot" aria-hidden="true">✓</span> Calculators run locally</span>
+            <span><span class="check-dot" aria-hidden="true">✓</span> No sponsored rankings</span>
+          </div>
+        </div>
+
+        <!-- LIVE WORKING MULTI-TOOL WORKBENCH -->
+        <div class="workbench" aria-label="Interactive Student Calculator">
+          <div class="wb-top">
+            <div class="wb-tabs" role="tablist" aria-label="Select calculator">
+              <button class="wb-tab active" role="tab" aria-selected="true" data-tab="salary" id="tab-salary">Salary</button>
+              <button class="wb-tab" role="tab" aria-selected="false" data-tab="attendance" id="tab-attendance">Attendance</button>
+              <button class="wb-tab" role="tab" aria-selected="false" data-tab="cgpa" id="tab-cgpa">CGPA → %</button>
+            </div>
+            <span class="wb-badge">LIVE · BROWSER MATH</span>
+          </div>
+
+          <div class="wb-body">
+            <!-- Panel 1: Salary Calculator (FY 2025-26) -->
+            <div class="wb-panel active" id="panel-salary" role="tabpanel" aria-labelledby="tab-salary">
+              <div class="wb-readout">
+                <div>
+                  <div class="wb-label">Estimated Monthly In-Hand</div>
+                  <div class="wb-big" id="sal-monthly">₹85,100</div>
+                  <div class="wb-big-sub" id="sal-takehome-pct">85.1% of annual CTC</div>
+                </div>
+                <span class="wb-status good" id="sal-tax-pill">₹0 income tax</span>
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-row">
+                  <label for="ctc-slider">Annual CTC</label>
+                  <span class="ctrl-val" id="ctc-display">₹12.0 LPA</span>
+                </div>
+                <input type="range" id="ctc-slider" min="300000" max="4000000" step="50000" value="1200000" />
+                <div class="range-scale" aria-hidden="true">
+                  <span>₹3L</span><span>₹12L</span><span>₹20L</span><span>₹30L</span><span>₹40L</span>
+                </div>
+                <div class="preset-row" role="group" aria-label="Quick CTC presets">
+                  <button type="button" class="preset-btn" data-ctc="600000">₹6L</button>
+                  <button type="button" class="preset-btn active" data-ctc="1200000">₹12L</button>
+                  <button type="button" class="preset-btn" data-ctc="1800000">₹18L</button>
+                  <button type="button" class="preset-btn" data-ctc="2400000">₹24L</button>
+                  <button type="button" class="preset-btn" data-ctc="3500000">₹35L</button>
+                </div>
+              </div>
+
+              <div class="ctrl-grid-2">
+                <div class="field">
+                  <label for="sal-regime">Tax Regime</label>
+                  <select id="sal-regime">
+                    <option value="new" selected>New FY 2025–26</option>
+                    <option value="old">Old (No 80C/HRA)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="sal-state">State PT</label>
+                  <select id="sal-state">
+                    <option value="0">Delhi / Haryana · ₹0</option>
+                    <option value="2400" selected>Karnataka · ₹2.4K/yr</option>
+                    <option value="2500">Maharashtra · ₹2.5K/yr</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="comp-bar" aria-hidden="true">
+                <div class="comp-seg seg-inhand" id="bar-inhand" style="width: 85%"></div>
+                <div class="comp-seg seg-pf" id="bar-pf" style="width: 12%"></div>
+                <div class="comp-seg seg-tax" id="bar-tax" style="width: 2%"></div>
+                <div class="comp-seg seg-other" id="bar-other" style="width: 1%"></div>
+              </div>
+
+              <div class="breakdown-grid">
+                <div class="bk-item">
+                  <span class="bk-name"><span class="bk-swatch" style="background:var(--emerald)"></span>In-hand / yr</span>
+                  <span class="bk-val" id="bk-inhand">₹10.21L</span>
+                </div>
+                <div class="bk-item">
+                  <span class="bk-name"><span class="bk-swatch" style="background:var(--cobalt)"></span>PF (emp + er)</span>
+                  <span class="bk-val" id="bk-pf">₹1.15L</span>
+                </div>
+                <div class="bk-item">
+                  <span class="bk-name"><span class="bk-swatch" style="background:var(--accent)"></span>Income Tax</span>
+                  <span class="bk-val" id="bk-tax">₹0</span>
+                </div>
+                <div class="bk-item">
+                  <span class="bk-name"><span class="bk-swatch" style="background:var(--ink-4)"></span>Prof. Tax</span>
+                  <span class="bk-val" id="bk-pt">₹2,400</span>
+                </div>
+              </div>
+
+              <div class="wb-foot">
+                <span>40% basic · 12% PF · ₹75K std. deduction</span>
+                <a href="https://studenttoolkit.online/tools/salary-calculator.html" class="wb-foot-link">Full calculator →</a>
+              </div>
+            </div>
+
+            <!-- Panel 2: Attendance Calculator -->
+            <div class="wb-panel" id="panel-attendance" role="tabpanel" aria-labelledby="tab-attendance">
+              <div class="wb-readout">
+                <div>
+                  <div class="wb-label">Current Attendance</div>
+                  <div class="wb-big" id="att-pct">80.0%</div>
+                  <div class="wb-big-sub" id="att-summary">40 attended out of 50 classes</div>
+                </div>
+                <span class="wb-status good" id="att-status">Safe · Skip 3</span>
+              </div>
+
+              <div class="ctrl-grid-2">
+                <div class="field">
+                  <label for="att-present">Classes Attended</label>
+                  <input type="number" id="att-present" min="0" max="1000" value="40" />
+                </div>
+                <div class="field">
+                  <label for="att-total">Total Held</label>
+                  <input type="number" id="att-total" min="1" max="1000" value="50" />
+                </div>
+              </div>
+
+              <div class="wb-label" style="margin-bottom:8px;">Minimum Target</div>
+              <div class="seg-chips" role="group" aria-label="Target attendance threshold">
+                <button class="chip" data-target="70">70%</button>
+                <button class="chip active" data-target="75">75%</button>
+                <button class="chip" data-target="80">80%</button>
+                <button class="chip" data-target="85">85%</button>
+              </div>
+
+              <div class="comp-bar" aria-hidden="true">
+                <div class="comp-seg seg-inhand" id="att-bar" style="width: 80%"></div>
+              </div>
+
+              <div class="bk-item" style="margin-top:10px; padding:12px 14px;">
+                <span class="bk-name" id="att-advice" style="font-size:13px; font-weight:500;">You can miss 3 more classes and still stay at 75.5%.</span>
+              </div>
+
+              <div class="wb-foot">
+                <span>Formula runs locally · nothing saved</span>
+                <a href="https://studenttoolkit.online/tools/attendance.html" class="wb-foot-link">Full calculator →</a>
+              </div>
+            </div>
+
+            <!-- Panel 3: CGPA Converter -->
+            <div class="wb-panel" id="panel-cgpa" role="tabpanel" aria-labelledby="tab-cgpa">
+              <div class="wb-readout">
+                <div>
+                  <div class="wb-label">Converted Percentage</div>
+                  <div class="wb-big" id="cgpa-pct">80.8%</div>
+                  <div class="wb-big-sub" id="cgpa-formula">Formula: CGPA × 9.5</div>
+                </div>
+                <span class="wb-status info" id="cgpa-scale-pill">10-Point Scale</span>
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-row">
+                  <label for="cgpa-slider">Your CGPA</label>
+                  <span class="ctrl-val" id="cgpa-display">8.50</span>
+                </div>
+                <input type="range" id="cgpa-slider" min="0" max="10" step="0.05" value="8.5" />
+              </div>
+
+              <div class="field" style="margin-bottom:14px;">
+                <label for="cgpa-system">University System</label>
+                <select id="cgpa-system">
+                  <option value="cbse" selected>10-Point Standard (CGPA × 9.5)</option>
+                  <option value="vtu">VTU ((CGPA − 0.75) × 10)</option>
+                  <option value="mumbai">Mumbai University (7.1 × CGPA + 11)</option>
+                  <option value="anna">Anna University (CGPA × 10)</option>
+                </select>
+              </div>
+
+              <div class="bk-item" style="padding:12px 14px;">
+                <span class="bk-name" style="font-size:12.5px; color:var(--ink-2);">Always confirm your university's official conversion certificate for applications.</span>
+              </div>
+
+              <div class="wb-foot">
+                <span>Includes Goal CGPA tracker in full tool</span>
+                <a href="https://studenttoolkit.online/tools/cgpa.html" class="wb-foot-link">Full calculator →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Verified Numbers Strip ── -->
+  <section class="facts-strip" aria-label="Platform facts">
+    <div class="container">
+      <div class="facts-grid">
+        <div class="fact-cell">
+          <div class="fact-idx">01 / SUITE</div>
+          <div class="fact-num">7</div>
+          <div class="fact-label">Free academic &amp; career tools</div>
+        </div>
+        <div class="fact-cell">
+          <div class="fact-idx">02 / AISHE</div>
+          <div class="fact-num">70,542</div>
+          <div class="fact-label">Institutions in directory</div>
+        </div>
+        <div class="fact-cell">
+          <div class="fact-idx">03 / GLOBAL</div>
+          <div class="fact-num">28</div>
+          <div class="fact-label">Study abroad &amp; MBBS countries</div>
+        </div>
+        <div class="fact-cell">
+          <div class="fact-idx">04 / ACCESS</div>
+          <div class="fact-num">₹0</div>
+          <div class="fact-label">No paywalls, no sponsored rankings</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── All Tools Directory ── -->
+  <section class="section" id="tools" aria-labelledby="tools-h2">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">01 — Free Tool Suite</div>
+          <h2 class="sec-title" id="tools-h2">Every calculator and planner, zero paywalls.</h2>
+        </div>
+        <a href="https://studenttoolkit.online/tools/" class="sec-link">All tools index →</a>
+      </div>
+
+      <div class="tools-grid">
+        <a href="https://studenttoolkit.online/tools/college-predictor.html" class="tool-tile featured">
+          <div>
+            <div class="tool-meta">
+              <span class="tool-idx">TOOL / 01</span>
+              <span class="tool-tag">9 Exams · 110+ Colleges</span>
+            </div>
+            <div class="tool-name">College Predictor</div>
+            <p class="tool-desc">Enter your percentile and category (General / OBC / SC / ST) across 9 major entrance exams. See Safe, Moderate, and Reach options with 2026 cutoffs and fees.</p>
+            <div class="exam-pills" aria-label="Supported entrance exams">
+              <span class="exam-pill">CUET</span>
+              <span class="exam-pill">CAT</span>
+              <span class="exam-pill">JEE Mains</span>
+              <span class="exam-pill">IPMAT</span>
+              <span class="exam-pill">XAT</span>
+              <span class="exam-pill">MH-CET</span>
+              <span class="exam-pill">NMAT</span>
+              <span class="exam-pill">CLAT</span>
+              <span class="exam-pill">NIFT</span>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span>Open predictor</span>
+            <span class="tool-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a href="https://studenttoolkit.online/tools/salary-calculator.html" class="tool-tile">
+          <div>
+            <div class="tool-meta">
+              <span class="tool-idx">TOOL / 02</span>
+              <span class="tool-tag">FY 2025–26</span>
+            </div>
+            <div class="tool-name">Salary Calculator</div>
+            <p class="tool-desc">CTC to monthly in-hand with New vs Old tax regime, 12% PF, metro/non-metro HRA, and state-wise professional tax.</p>
+          </div>
+          <div class="tool-foot">
+            <span>Calculate salary</span>
+            <span class="tool-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a href="https://studenttoolkit.online/tools/attendance.html" class="tool-tile">
+          <div>
+            <div class="tool-meta">
+              <span class="tool-idx">TOOL / 03</span>
+              <span class="tool-tag">70 / 75 / 80 / 85%</span>
+            </div>
+            <div class="tool-name">Attendance Calculator</div>
+            <p class="tool-desc">See exact attendance %, how many classes you can safely miss, or how many straight classes you need to recover.</p>
+          </div>
+          <div class="tool-foot">
+            <span>Check attendance</span>
+            <span class="tool-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a href="https://studenttoolkit.online/tools/cgpa.html" class="tool-tile">
+          <div>
+            <div class="tool-meta">
+              <span class="tool-idx">TOOL / 04</span>
+              <span class="tool-tag">Goal Tracker</span>
+            </div>
+            <div class="tool-name">CGPA Calculator</div>
+            <p class="tool-desc">Semester &amp; cumulative CGPA plus conversion for VTU, Mumbai University, Anna University, 10-point and 4-point scales.</p>
+          </div>
+          <div class="tool-foot">
+            <span>Convert CGPA</span>
+            <span class="tool-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a href="https://studenttoolkit.online/tools/letter-writer.html" class="tool-tile">
+          <div>
+            <div class="tool-meta">
+              <span class="tool-idx">TOOL / 05</span>
+              <span class="tool-tag">36 + 5 Hindi</span>
+            </div>
+            <div class="tool-name">Letter &amp; Email Writer</div>
+            <p class="tool-desc">Leave letters, bonafide, LOR requests, internship emails, and 5 Hindi formats. Export to Word, PDF, Gmail, or Outlook.</p>
+          </div>
+          <div class="tool-foot">
+            <span>Draft a letter</span>
+            <span class="tool-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a href="https://studenttoolkit.online/tools/career-path-finder.html" class="tool-tile">
+          <div>
+            <div class="tool-meta">
+              <span class="tool-idx">TOOL / 06</span>
+              <span class="tool-tag">AI · India</span>
+            </div>
+            <div class="tool-name">Career Path Finder</div>
+            <p class="tool-desc">Stream (PCM / PCB / Commerce / Arts) + interests → tailored career options, salary ranges, entrance exams, and roadmaps.</p>
+          </div>
+          <div class="tool-foot">
+            <span>Explore paths</span>
+            <span class="tool-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a href="https://studenttoolkit.online/tools/study-abroad-finder.html" class="tool-tile">
+          <div>
+            <div class="tool-meta">
+              <span class="tool-idx">TOOL / 07</span>
+              <span class="tool-tag">24 + 4 MBBS</span>
+            </div>
+            <div class="tool-name">Study Abroad Finder</div>
+            <p class="tool-desc">Match countries to your INR budget. Total cost in rupees, proof of funds, post-study work visas, scholarships, and loan EMI.</p>
+          </div>
+          <div class="tool-foot">
+            <span>Compare countries</span>
+            <span class="tool-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a href="https://studenttoolkit.online/colleges/directory/" class="tool-tile">
+          <div>
+            <div class="tool-meta">
+              <span class="tool-idx">DATA / 08</span>
+              <span class="tool-tag">AISHE Open Data</span>
+            </div>
+            <div class="tool-name">Grand College Directory</div>
+            <p class="tool-desc">Search 1,362 universities, 52,509 colleges, and 16,671 standalone institutions by state, district, and official website.</p>
+          </div>
+          <div class="tool-foot">
+            <span>Search directory</span>
+            <span class="tool-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Checked College Reviews ── -->
+  <section class="section colleges-sec" id="colleges" aria-labelledby="colleges-h2">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">02 — Checked College Facts</div>
+          <h2 class="sec-title" id="colleges-h2">Reviews that show what colleges publish — and what they hide.</h2>
+        </div>
+        <a href="https://studenttoolkit.online/colleges/" class="sec-link">All college reviews →</a>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filter college reviews">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="mba">MBA</button>
+        <button class="filter-btn" data-filter="bba">BBA</button>
+        <button class="filter-btn" data-filter="flag">Warning Flag</button>
+      </div>
+
+      <div class="college-grid" id="collegeGrid">
+        <a href="https://studenttoolkit.online/colleges/mba/iim-ahmedabad.html" class="college-card" data-cat="mba">
+          <div>
+            <div class="cc-top">
+              <div>
+                <div class="cc-cat">MBA · NIRF #1 Management</div>
+                <div class="cc-name">IIM Ahmedabad</div>
+              </div>
+              <span class="cc-pill pill-neutral">No avg published</span>
+            </div>
+            <div class="cc-metrics" style="margin-top:14px;">
+              <div><div class="cm-label">Fees</div><div class="cm-val">₹35L</div></div>
+              <div><div class="cm-label">Highest Domestic</div><div class="cm-val">₹1.08Cr (2025)</div></div>
+            </div>
+            <p class="cc-note" style="margin-top:12px;">Does not publish an average or median placement salary — we state that plainly instead of estimating.</p>
+          </div>
+          <span class="cc-link">Read review →</span>
+        </a>
+
+        <a href="https://studenttoolkit.online/colleges/mba/iim-bangalore.html" class="college-card" data-cat="mba">
+          <div>
+            <div class="cc-top">
+              <div>
+                <div class="cc-cat">MBA · NIRF #2 Management</div>
+                <div class="cc-name">IIM Bangalore</div>
+              </div>
+              <span class="cc-pill pill-ok">Median published</span>
+            </div>
+            <div class="cc-metrics" style="margin-top:14px;">
+              <div><div class="cm-label">Fees</div><div class="cm-val">₹26.5L</div></div>
+              <div><div class="cm-label">Median / Avg</div><div class="cm-val">₹32.5L / ₹35.31L</div></div>
+            </div>
+            <p class="cc-note" style="margin-top:12px;">Officially published median salary of ₹32.5L gives a clearer picture than headline averages.</p>
+          </div>
+          <span class="cc-link">Read review →</span>
+        </a>
+
+        <a href="https://studenttoolkit.online/colleges/mba/fms-delhi.html" class="college-card" data-cat="mba">
+          <div>
+            <div class="cc-top">
+              <div>
+                <div class="cc-cat">MBA · Govt (Univ. of Delhi)</div>
+                <div class="cc-name">FMS Delhi</div>
+              </div>
+              <span class="cc-pill pill-ok">High ROI</span>
+            </div>
+            <div class="cc-metrics" style="margin-top:14px;">
+              <div><div class="cm-label">Fees (2026–28)</div><div class="cm-val">~₹2.43L</div></div>
+              <div><div class="cm-label">Average Package</div><div class="cm-val">~₹32L</div></div>
+            </div>
+            <p class="cc-note" style="margin-top:12px;">Government fee structure paired with top-tier placement outcomes.</p>
+          </div>
+          <span class="cc-link">Read review →</span>
+        </a>
+
+        <a href="https://studenttoolkit.online/colleges/bba/sscbs-delhi.html" class="college-card" data-cat="bba">
+          <div>
+            <div class="cc-top">
+              <div>
+                <div class="cc-cat">BBA · Govt (Univ. of Delhi)</div>
+                <div class="cc-name">SSCBS Delhi</div>
+              </div>
+              <span class="cc-pill pill-ok">Payback &lt; 2 mo</span>
+            </div>
+            <div class="cc-metrics" style="margin-top:14px;">
+              <div><div class="cm-label">Total Fees (3 yr)</div><div class="cm-val">₹72,000</div></div>
+              <div><div class="cm-label">Avg Package</div><div class="cm-val">₹8L (₹7–9 LPA)</div></div>
+            </div>
+            <p class="cc-note" style="margin-top:12px;">Benchmark undergraduate value in India — unmatched fees-to-placement ratio for BBA.</p>
+          </div>
+          <span class="cc-link">Read review →</span>
+        </a>
+
+        <a href="https://studenttoolkit.online/colleges/mba/nmims-mumbai.html" class="college-card is-flag" data-cat="mba flag">
+          <div>
+            <div class="cc-top">
+              <div>
+                <div class="cc-cat">MBA · Private · NMAT</div>
+                <div class="cc-name">NMIMS Mumbai</div>
+              </div>
+              <span class="cc-pill pill-warn">Warning flag</span>
+            </div>
+            <div class="cc-metrics" style="margin-top:14px;">
+              <div><div class="cm-label">Published Avg</div><div class="cm-val">₹19L</div></div>
+              <div><div class="cm-label">Student-reported Median</div><div class="cm-val">₹12–14L</div></div>
+            </div>
+            <p class="cc-note" style="margin-top:12px;">Notable gap between the officially published average and student-reported median outcomes.</p>
+          </div>
+          <span class="cc-link">Read review →</span>
+        </a>
+
+        <a href="https://studenttoolkit.online/colleges/mba/xlri-jamshedpur.html" class="college-card" data-cat="mba">
+          <div>
+            <div class="cc-top">
+              <div>
+                <div class="cc-cat">MBA · NIRF #10 · XAT Exam</div>
+                <div class="cc-name">XLRI Jamshedpur</div>
+              </div>
+              <span class="cc-pill pill-neutral">Est. 1949</span>
+            </div>
+            <div class="cc-metrics" style="margin-top:14px;">
+              <div><div class="cm-label">Strength</div><div class="cm-val">HR #1</div></div>
+              <div><div class="cm-label">Entrance</div><div class="cm-val">XAT</div></div>
+            </div>
+            <p class="cc-note" style="margin-top:12px;">Oldest B-school in India (1949), widely recognised for its human resources and BM programmes.</p>
+          </div>
+          <span class="cc-link">Read review →</span>
+        </a>
+      </div>
+
+      <div class="more-reviews">
+        <span>More reviews:</span>
+        <a href="https://studenttoolkit.online/colleges/mba/iim-calcutta.html">IIM Calcutta</a>
+        <a href="https://studenttoolkit.online/colleges/mba/isb-hyderabad.html">ISB Hyderabad</a>
+        <a href="https://studenttoolkit.online/colleges/bba/christ-university-bba.html">Christ University BBA</a>
+        <a href="https://studenttoolkit.online/colleges/bba/nmims-bba.html">NMIMS BBA</a>
+        <a href="https://studenttoolkit.online/colleges/bba/symbiosis-scms-pune.html">Symbiosis SCMS Pune</a>
+      </div>
+
+      <p class="methodology-note">
+        Data sourced from official placement reports, NIRF, and AISHE (Ministry of Education, via AIKosh). Student Toolkit is not affiliated with NIRF, UGC, AICTE, or any government body.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── Guides & Deep Dives ── -->
+  <section class="section" id="guides" aria-labelledby="guides-h2">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">03 — Guides &amp; Rankings</div>
+          <h2 class="sec-title" id="guides-h2">Practical guides without marketing fluff.</h2>
+        </div>
+        <a href="https://studenttoolkit.online/blog/index.html" class="sec-link">All articles →</a>
+      </div>
+
+      <div class="guides-layout">
+        <div class="guide-features">
+          <a href="https://studenttoolkit.online/blog/earn-with-ai-before-its-too-late.html" class="guide-feat dark">
+            <div>
+              <div class="gf-kicker">Featured Guide · 2026</div>
+              <div class="gf-title">Earn With AI Before It's Too Late</div>
+              <p class="gf-desc">55 ways to make money with AI in India, with rupee income math, step-by-step start guides, and a copy-paste Claude prompt for every one.</p>
+            </div>
+            <div class="gf-facts">
+              <span><strong>55</strong> ways</span>
+              <span><strong>43</strong> start at ₹0</span>
+              <span><strong>55</strong> prompts</span>
+              <span style="margin-left:auto; color:#fff; font-weight:600;">Read →</span>
+            </div>
+          </a>
+
+          <a href="https://studenttoolkit.online/blog/how-to-check-college-is-genuine.html" class="guide-feat">
+            <div>
+              <div class="gf-kicker">Verification Checklist</div>
+              <div class="gf-title">Is Your College Genuine? 21-Point Checklist</div>
+              <p class="gf-desc">How to verify UGC recognition, fake-universities lists, AICTE / NMC / BCI / PCI / INC / NCTE / COA approvals, NAAC &amp; NIRF data, and grievance routes.</p>
+            </div>
+            <div class="gf-facts">
+              <span><strong>21</strong> checks</span>
+              <span>UGC &amp; AICTE</span>
+              <span>Refund rules</span>
+              <span style="margin-left:auto; color:var(--ink); font-weight:600;">Read →</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="guide-list-card">
+          <a href="https://studenttoolkit.online/blog/bba-mba-colleges-india.html" class="guide-row">
+            <div>
+              <div class="gr-tag">Rankings · 2026</div>
+              <div class="gr-title">100+ BBA &amp; MBA Colleges Ranked (NIRF 2025 Data &amp; 7 Red Flags)</div>
+            </div>
+            <span class="gr-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="https://studenttoolkit.online/blog/ctc-vs-in-hand-salary-freshers.html" class="guide-row">
+            <div>
+              <div class="gr-tag">Salaries</div>
+              <div class="gr-title">CTC vs In-Hand Salary for Freshers (6, 12 &amp; 18 LPA Examples)</div>
+            </div>
+            <span class="gr-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="https://studenttoolkit.online/blog/what-to-do-after-12th.html" class="guide-row">
+            <div>
+              <div class="gr-tag">After 12th · 2027</div>
+              <div class="gr-title">What to Do After 12th: PCM, PCB, Commerce &amp; Arts Exams</div>
+            </div>
+            <span class="gr-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="https://studenttoolkit.online/blog/cuet-ug-2026-complete-guide.html" class="guide-row">
+            <div>
+              <div class="gr-tag">Entrance</div>
+              <div class="gr-title">CUET UG 2026 Complete Guide</div>
+            </div>
+            <span class="gr-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="https://studenttoolkit.online/blog/mba-scam-colleges-india-2026.html" class="guide-row">
+            <div>
+              <div class="gr-tag">Warning</div>
+              <div class="gr-title">MBA Scam Colleges to Avoid &amp; Fraud BBA Colleges</div>
+            </div>
+            <span class="gr-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="https://studenttoolkit.online/blog/ats-resume-for-freshers-india.html" class="guide-row">
+            <div>
+              <div class="gr-tag">Placements · 2027</div>
+              <div class="gr-title">ATS-Friendly Resume for Freshers (20-Point Self-Check)</div>
+            </div>
+            <span class="gr-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="https://studenttoolkit.online/blog/education-loan-for-study-abroad.html" class="guide-row">
+            <div>
+              <div class="gr-tag">Study Abroad</div>
+              <div class="gr-title">Education Loan for Study Abroad: Rates, EMI &amp; TCS Rules</div>
+            </div>
+            <span class="gr-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="https://studenttoolkit.online/blog/attendance-guide-india.html" class="guide-row">
+            <div>
+              <div class="gr-tag">College Life</div>
+              <div class="gr-title">How to Never Get Detained: The 75% Attendance Guide</div>
+            </div>
+            <span class="gr-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="https://studenttoolkit.online/blog/cgpa-vs-percentage-india.html" class="guide-row">
+            <div>
+              <div class="gr-tag">Academics</div>
+              <div class="gr-title">CGPA vs Percentage — What Actually Matters for Jobs?</div>
+            </div>
+            <span class="gr-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="https://studenttoolkit.online/blog/first-internship-zero-experience.html" class="guide-row">
+            <div>
+              <div class="gr-tag">Internships</div>
+              <div class="gr-title">How to Get Your First Internship With Zero Experience</div>
+            </div>
+            <span class="gr-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Why Student Toolkit ── -->
+  <section class="section" style="padding-top:0;" aria-labelledby="why-h2">
+    <div class="container">
+      <div class="sec-head" style="margin-bottom:32px;">
+        <div>
+          <div class="sec-kicker">04 — Editorial Standard</div>
+          <h2 class="sec-title" id="why-h2">Built different, deliberately.</h2>
+        </div>
+      </div>
+
+      <div class="principles-grid">
+        <div class="principle">
+          <div class="pr-num">01</div>
+          <div class="pr-title">Zero paywalls forever</div>
+          <p class="pr-body">Every tool stays permanently free. No premium tiers, no trial limits, and no upsell screens.</p>
+        </div>
+        <div class="principle">
+          <div class="pr-num">02</div>
+          <div class="pr-title">No sign-up required</div>
+          <p class="pr-body">Open a calculator and it works. Your marks and attendance stay inside your browser.</p>
+        </div>
+        <div class="principle">
+          <div class="pr-num">03</div>
+          <div class="pr-title">Brutally honest data</div>
+          <p class="pr-body">We list weak points too. Where a college does not publish placement averages, we say so plainly.</p>
+        </div>
+        <div class="principle">
+          <div class="pr-num">04</div>
+          <div class="pr-title">Built by students</div>
+          <p class="pr-body">Started by an Indian college student tired of paying for simple tools that should be free.</p>
+        </div>
+        <div class="principle">
+          <div class="pr-num">05</div>
+          <div class="pr-title">Made for India</div>
+          <p class="pr-body">Indian attendance rules, university CGPA formulas, FY 2025–26 tax slabs, and entrance cutoffs.</p>
+        </div>
+        <div class="principle">
+          <div class="pr-num">06</div>
+          <div class="pr-title">Transparent privacy</div>
+          <p class="pr-body">Calculators never send your inputs to our servers. We use Google Analytics and Meta Pixel only to count visits.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FAQ ── -->
+  <section class="section faq-sec" id="faq" aria-labelledby="faq-h2">
+    <div class="container">
+      <div class="faq-layout">
+        <div class="faq-aside">
+          <div class="sec-kicker">05 — Common Questions</div>
+          <h2 class="sec-title" id="faq-h2">Straight answers.</h2>
+          <p>Read how we check college numbers in our <a href="https://studenttoolkit.online/editorial-policy.html">editorial policy</a>, or write to <a href="mailto:hello@studenttoolkit.online">hello@studenttoolkit.online</a>.</p>
+        </div>
+
+        <div class="faq-wrap">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Are all tools free forever? <span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Yes. All tools are permanently free — no paywalls, no premium tiers, no subscription, and no sign-up. Ever.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How does the attendance calculator work? <span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Enter total classes held and classes attended. Instantly see your attendance %, how many you can skip while staying above your target (70/75/80/85%), or how many consecutive classes you need to attend.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Which colleges does College Predictor cover? <span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">110+ colleges across CUET, CAT, JEE Mains, IPMAT, XAT, MH-CET, NMAT, CLAT, and NIFT exams with real 2026 cutoffs and category-wise data.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Is my data safe? <span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Yes. All calculations happen in your browser. Your marks and attendance are not sent to our servers. We do use Google Analytics and Meta Pixel to count visits. See our privacy page for details.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Best BBA college in India by ROI? <span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">SSCBS Delhi — ₹72,000 total fees for 3 years with ₹7–9 LPA placements. Payback under 2 months.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How accurate is the salary calculator? <span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">Uses FY 2025–26 tax slabs, 12% PF rate, state-wise professional tax, and metro/non-metro HRA exemptions. It is an estimate, so always match it with your offer letter.</div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── Footer ── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="f-brand-title">Have a student problem<br />we should solve next?</div>
+        <p class="f-brand-desc">Free tools built for college students in India. No sign-up, no cost, ever.</p>
+      </div>
+      <div class="suggest-box">
+        <label for="suggestion" class="suggest-label">Suggest a tool</label>
+        <div class="suggest-row">
+          <input type="text" id="suggestion" class="suggest-input" placeholder="e.g. Pomodoro timer, deadline tracker..." />
+          <button type="button" class="suggest-btn" id="suggestBtn">Send by email</button>
+        </div>
+        <p class="suggest-status" id="suggestStatus" role="status">Opening your email app — or write directly to hello@studenttoolkit.online.</p>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <div class="f-col">
+        <h3>Tools</h3>
+        <a href="https://studenttoolkit.online/tools/salary-calculator.html">Salary Calculator</a>
+        <a href="https://studenttoolkit.online/tools/college-predictor.html">College Predictor</a>
+        <a href="https://studenttoolkit.online/tools/attendance.html">Attendance Calculator</a>
+        <a href="https://studenttoolkit.online/tools/cgpa.html">CGPA Calculator</a>
+        <a href="https://studenttoolkit.online/tools/letter-writer.html">Letter &amp; Email Writer</a>
+        <a href="https://studenttoolkit.online/tools/career-path-finder.html">Career Path Finder</a>
+        <a href="https://studenttoolkit.online/tools/study-abroad-finder.html">Study Abroad Finder</a>
+      </div>
+      <div class="f-col">
+        <h3>Colleges</h3>
+        <a href="https://studenttoolkit.online/colleges/">BBA &amp; MBA Directory</a>
+        <a href="https://studenttoolkit.online/colleges/directory/">Grand College Directory</a>
+        <a href="https://studenttoolkit.online/colleges/mba/iim-ahmedabad.html">IIM Ahmedabad</a>
+        <a href="https://studenttoolkit.online/colleges/mba/iim-bangalore.html">IIM Bangalore</a>
+        <a href="https://studenttoolkit.online/colleges/mba/fms-delhi.html">FMS Delhi</a>
+        <a href="https://studenttoolkit.online/colleges/bba/sscbs-delhi.html">SSCBS Delhi</a>
+      </div>
+      <div class="f-col">
+        <h3>Guides</h3>
+        <a href="https://studenttoolkit.online/blog/bba-mba-colleges-india.html">BBA &amp; MBA Rankings</a>
+        <a href="https://studenttoolkit.online/blog/how-to-check-college-is-genuine.html">Is Your College Genuine?</a>
+        <a href="https://studenttoolkit.online/blog/fraud-bba-colleges-india-2026.html">Fraud BBA Colleges</a>
+        <a href="https://studenttoolkit.online/blog/what-to-do-after-12th.html">What to Do After 12th</a>
+        <a href="https://studenttoolkit.online/blog/career-path-finder-india.html">Career Path Guide</a>
+        <a href="https://studenttoolkit.online/study-abroad/">Study Abroad Guides</a>
+      </div>
+      <div class="f-col">
+        <h3>Platform</h3>
+        <a href="https://studenttoolkit.online/about.html">About Us</a>
+        <a href="https://studenttoolkit.online/editorial-policy.html">Editorial Policy</a>
+        <a href="https://studenttoolkit.online/privacy.html">Privacy Policy</a>
+        <a href="https://studenttoolkit.online/contact.html">Contact</a>
+        <a href="https://instagram.com/studenttoolkit" target="_blank" rel="noopener">Instagram @studenttoolkit</a>
+        <a href="https://twitter.com/StudentToolkitIN" target="_blank" rel="noopener">X @StudentToolkitIN</a>
+      </div>
+    </div>
+
+    <div class="footer-bot">
+      <span>© 2026 Student Toolkit · Free tools and checked college facts for students in India.</span>
+      <div class="footer-bot-links">
+        <a href="https://studenttoolkit.online/tools/">Tools</a>
+        <a href="https://studenttoolkit.online/colleges/">Colleges</a>
+        <a href="https://studenttoolkit.online/blog/">Blog</a>
+        <a href="https://studenttoolkit.online/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── Nav scroll state & mobile drawer ──
+  const navbar = document.getElementById('navbar');
+  const burger = document.getElementById('burger');
+  const mobMenu = document.getElementById('mobMenu');
+
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 8);
+  }, { passive: true });
+
+  function setMenu(open) {
+    mobMenu.classList.toggle('open', open);
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', String(open));
+  }
+  burger.addEventListener('click', () => setMenu(!mobMenu.classList.contains('open')));
+  mobMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+  // ── Workbench tabs ──
+  const wbTabs = document.querySelectorAll('.wb-tab');
+  const wbPanels = document.querySelectorAll('.wb-panel');
+  wbTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.tab;
+      wbTabs.forEach(t => {
+        const active = t === tab;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      wbPanels.forEach(p => {
+        p.classList.toggle('active', p.id === 'panel-' + target);
+      });
+    });
+  });
+
+  // ── Salary Calculator (FY 2025–26 slabs) ──
+  function formatINR(num) {
+    return '₹' + Math.round(num).toLocaleString('en-IN');
+  }
+  function formatCompact(num) {
+    if (num >= 100000) {
+      return '₹' + (num / 100000).toFixed(2).replace(/\.00$/, '') + 'L';
+    }
+    return formatINR(num);
+  }
+  function calcNewTax(taxable) {
+    if (taxable <= 1200000) return 0; // Section 87A rebate
+    const slabs = [
+      [0, 400000, 0],
+      [400000, 800000, 0.05],
+      [800000, 1200000, 0.10],
+      [1200000, 1600000, 0.15],
+      [1600000, 2000000, 0.20],
+      [2000000, 2400000, 0.25],
+      [2400000, Infinity, 0.30]
+    ];
+    let tax = 0;
+    for (const [lo, hi, rate] of slabs) {
+      if (taxable > lo) tax += (Math.min(taxable, hi) - lo) * rate;
+    }
+    // Marginal relief near ₹12L
+    const excess = taxable - 1200000;
+    if (tax > excess) tax = excess;
+    return tax * 1.04; // 4% health & education cess
+  }
+  function calcOldTax(taxable) {
+    if (taxable <= 500000) return 0; // 87A rebate
+    const slabs = [
+      [0, 250000, 0],
+      [250000, 500000, 0.05],
+      [500000, 1000000, 0.20],
+      [1000000, Infinity, 0.30]
+    ];
+    let tax = 0;
+    for (const [lo, hi, rate] of slabs) {
+      if (taxable > lo) tax += (Math.min(taxable, hi) - lo) * rate;
+    }
+    return tax * 1.04;
+  }
+
+  const ctcSlider = document.getElementById('ctc-slider');
+  const salRegime = document.getElementById('sal-regime');
+  const salState = document.getElementById('sal-state');
+
+  function updateSalary() {
+    const ctc = Number(ctcSlider.value);
+    const regime = salRegime.value;
+    const pt = Number(salState.value);
+    const basic = ctc * 0.40;
+    const empPF = basic * 0.12;
+    const erPF = basic * 0.12;
+    const gross = ctc - erPF;
+    const stdDed = regime === 'new' ? 75000 : 50000;
+    const taxable = Math.max(0, gross - stdDed);
+    const tax = regime === 'new' ? calcNewTax(taxable) : calcOldTax(taxable);
+    const inHandAnnual = Math.max(0, gross - empPF - tax - pt);
+    const inHandMonthly = inHandAnnual / 12;
+    const pct = (inHandAnnual / ctc) * 100;
+
+    document.getElementById('ctc-display').textContent = '₹' + (ctc / 100000).toFixed(ctc % 100000 === 0 ? 0 : 1) + ' LPA';
+    document.getElementById('sal-monthly').textContent = formatINR(inHandMonthly);
+    document.getElementById('sal-takehome-pct').textContent = pct.toFixed(1) + '% of annual CTC';
+    document.getElementById('bk-inhand').textContent = formatCompact(inHandAnnual);
+    document.getElementById('bk-pf').textContent = formatCompact(empPF + erPF);
+    document.getElementById('bk-tax').textContent = tax === 0 ? '₹0' : formatCompact(tax);
+    document.getElementById('bk-pt').textContent = pt === 0 ? '₹0' : formatINR(pt);
+
+    const pill = document.getElementById('sal-tax-pill');
+    if (tax === 0) {
+      pill.textContent = '₹0 income tax';
+      pill.className = 'wb-status good';
+    } else {
+      pill.textContent = formatCompact(tax) + ' tax/yr';
+      pill.className = 'wb-status warn';
+    }
+
+    const pctFill = ((ctc - Number(ctcSlider.min)) / (Number(ctcSlider.max) - Number(ctcSlider.min))) * 100;
+    ctcSlider.style.background = `linear-gradient(to right, var(--ink) 0%, var(--ink) ${pctFill}%, var(--bg-sunk) ${pctFill}%, var(--bg-sunk) 100%)`;
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.classList.toggle('active', Number(btn.dataset.ctc) === ctc);
+    });
+
+    const pIn = (inHandAnnual / ctc) * 100;
+    const pPf = ((empPF + erPF) / ctc) * 100;
+    const pTax = (tax / ctc) * 100;
+    const pPt = (pt / ctc) * 100;
+    document.getElementById('bar-inhand').style.width = pIn + '%';
+    document.getElementById('bar-pf').style.width = pPf + '%';
+    document.getElementById('bar-tax').style.width = pTax + '%';
+    document.getElementById('bar-other').style.width = pPt + '%';
+  }
+  document.querySelectorAll('.preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      ctcSlider.value = btn.dataset.ctc;
+      updateSalary();
+    });
+  });
+  ctcSlider.addEventListener('input', updateSalary);
+  salRegime.addEventListener('change', updateSalary);
+  salState.addEventListener('change', updateSalary);
+  updateSalary();
+
+  // ── Attendance Calculator ──
+  const attPresent = document.getElementById('att-present');
+  const attTotal = document.getElementById('att-total');
+  const targetChips = document.querySelectorAll('.chip[data-target]');
+  let attTarget = 75;
+
+  function updateAttendance() {
+    let total = Math.max(1, parseInt(attTotal.value, 10) || 1);
+    let present = Math.max(0, Math.min(total, parseInt(attPresent.value, 10) || 0));
+    const pct = (present / total) * 100;
+    const t = attTarget / 100;
+
+    document.getElementById('att-pct').textContent = pct.toFixed(1) + '%';
+    document.getElementById('att-summary').textContent = `${present} attended out of ${total} classes`;
+
+    const bar = document.getElementById('att-bar');
+    bar.style.width = Math.min(100, pct) + '%';
+
+    const status = document.getElementById('att-status');
+    const advice = document.getElementById('att-advice');
+
+    if (pct >= attTarget) {
+      const canSkip = Math.floor((present - t * total) / t);
+      const afterSkipPct = (present / (total + Math.max(0, canSkip))) * 100;
+      status.textContent = canSkip > 0 ? `Safe · Skip ${canSkip}` : 'Right on track';
+      status.className = 'wb-status good';
+      bar.style.background = 'var(--emerald)';
+      advice.textContent = canSkip > 0
+        ? `You can miss ${canSkip} more ${canSkip === 1 ? 'class' : 'classes'} and stay at ${afterSkipPct.toFixed(1)}%.`
+        : `Attend the next class to build a buffer above ${attTarget}%.`;
+    } else {
+      const need = Math.ceil((t * total - present) / (1 - t));
+      const afterPct = ((present + need) / (total + need)) * 100;
+      status.textContent = `Need ${need} straight`;
+      status.className = 'wb-status warn';
+      bar.style.background = 'var(--accent)';
+      advice.textContent = `Attend the next ${need} consecutive ${need === 1 ? 'class' : 'classes'} to reach ${afterPct.toFixed(1)}%.`;
+    }
+  }
+  attPresent.addEventListener('input', updateAttendance);
+  attTotal.addEventListener('input', updateAttendance);
+  targetChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      attTarget = Number(chip.dataset.target);
+      targetChips.forEach(c => c.classList.toggle('active', c === chip));
+      updateAttendance();
+    });
+  });
+  updateAttendance();
+
+  // ── CGPA Converter ──
+  const cgpaSlider = document.getElementById('cgpa-slider');
+  const cgpaSystem = document.getElementById('cgpa-system');
+
+  function updateCGPA() {
+    const cgpa = Number(cgpaSlider.value);
+    const sys = cgpaSystem.value;
+    let pct = cgpa * 9.5;
+    let label = 'Formula: CGPA × 9.5';
+    let pill = '10-Point Scale';
+    if (sys === 'vtu') {
+      pct = Math.max(0, (cgpa - 0.75) * 10);
+      label = 'Formula: (CGPA − 0.75) × 10';
+      pill = 'VTU';
+    } else if (sys === 'mumbai') {
+      pct = Math.min(100, Math.max(0, 7.1 * cgpa + 11));
+      label = 'Formula: 7.1 × CGPA + 11';
+      pill = 'Mumbai Univ.';
+    } else if (sys === 'anna') {
+      pct = cgpa * 10;
+      label = 'Formula: CGPA × 10';
+      pill = 'Anna Univ.';
+    }
+    document.getElementById('cgpa-display').textContent = cgpa.toFixed(2);
+    document.getElementById('cgpa-pct').textContent = pct.toFixed(1) + '%';
+    document.getElementById('cgpa-formula').textContent = label;
+    document.getElementById('cgpa-scale-pill').textContent = pill;
+    const cFill = (cgpa / 10) * 100;
+    cgpaSlider.style.background = `linear-gradient(to right, var(--ink) 0%, var(--ink) ${cFill}%, var(--bg-sunk) ${cFill}%, var(--bg-sunk) 100%)`;
+  }
+  cgpaSlider.addEventListener('input', updateCGPA);
+  cgpaSystem.addEventListener('change', updateCGPA);
+  updateCGPA();
+
+  // ── College review filter ──
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const collegeCards = document.querySelectorAll('.college-card');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter;
+      filterBtns.forEach(b => b.classList.toggle('active', b === btn));
+      collegeCards.forEach(card => {
+        const cats = (card.dataset.cat || '').split(' ');
+        card.classList.toggle('hidden', f !== 'all' && !cats.includes(f));
+      });
+    });
+  });
+
+  // ── FAQ Accordion ──
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => {
+        i.classList.remove('open');
+        i.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  // ── Suggest a tool (mailto) ──
+  document.getElementById('suggestBtn').addEventListener('click', () => {
+    const val = document.getElementById('suggestion').value.trim();
+    if (!val) {
+      document.getElementById('suggestion').focus();
+      return;
+    }
+    document.getElementById('suggestStatus').style.display = 'block';
+    window.location.href = 'mailto:hello@studenttoolkit.online?subject=' + encodeURIComponent('Tool suggestion') + '&body=' + encodeURIComponent(val);
+  });
+</script>
+</body>
+</html>
