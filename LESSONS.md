@@ -16,4 +16,5 @@
 - 2026-12-30: A form control with id="reset" hides form.reset(); click every button in the browser check.
 
 ## Manager
+- 2026-12-30: With several shifts, a Pages deploy shows "cancelled" when a newer merge overtakes it; check that the newer commit deployed, do not revert.
 - 2026-12-30: studenttoolkit.online is blocked in cloud sessions; check `origin/main` with a local server at 360px over every sitemap URL, and always say the live site was not opened.

@@ -54,3 +54,12 @@ Team: Claude
 - Job: PR #6: calculator rebuilt; fixed Anna R2021 U grades being counted as 0; unsourced marks ranges removed.
 - Result: merged (b539d62); Pages deploy and SEO audit passed. Local 360px and desktop checks clean. Live page NOT opened (network block).
 - Next: take the next open line in CLAIMS.md.
+
+## 2026-12-30 (India), shift "attendance"
+Team: Claude
+- Meeting: attendance was the first open line. Product: students count subject by subject. SEO: one topic, 75% bunk calculator. Facts: the law-student rule was out of date.
+- Job: PR #4: page rebuilt with subject tracker; Supreme Court stay and 2027 CBSE dates added (also fixed in the attendance guide).
+- Result: merged (f23d39d); live build with it (b539d62) deployed, SEO audit passed, local 320/360/1366px checks clean. Live page NOT opened (network block).
+- Removed: unsourced quotes, sounds, confetti, theme switch. Court and CBSE points read through news reports only.
+- Next: take the next open line in CLAIMS.md.
+

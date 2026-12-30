@@ -20,7 +20,7 @@ Phase 1
 - [x] Homepage (live, checked at 390 and 1440 px, commit 2d46f61)
 Phase 2 (one per shift, in this order)
 - [x] salary (30 December, PR #3; salary guide figures corrected too)
-- [ ] attendance
+- [x] attendance (30 December, PR #4; law-student line in the attendance guide corrected too)
 - [x] CGPA (30 December, PR #6)
 - [ ] college predictor (with the NLU Delhi and DU score mistakes)
 - [ ] resume tools
@@ -55,3 +55,10 @@ SHARED WORK (30 December 2026, ordered by the Boss): Antigravity researches fact
 - Main topic of /tools/cgpa.html: "CGPA calculator: SGPA, CGPA and percentage". /blog/cgpa-vs-percentage-india.html keeps "CGPA vs percentage".
 - Added: university grade rules (Anna R2021 leaves U out), decimal credits, required SGPA, percentage to CGPA, saved on the phone, one worked-example picture.
 - Open: official PDFs were read only through search (hosts blocked); no official Mumbai 2026 circular found; KTU grade letters not built in.
+
+## Attendance calculator SEO research (30 December; web search only, no Search Console or Analytics access)
+- Search "attendance calculator 75% how many classes can I bunk subject wise India college": calculator sites (gauravtiwari.org, openeducat.org, toolisky.com, onlineresult.in) with the same formula; several say the rule applies per subject. They are mostly not official sources.
+- Main topic of /tools/attendance.html: "attendance calculator, 75% bunk calculator, by subject". The guide /blog/attendance-guide-india.html keeps rules, condonation and recovery.
+- Added: saved subject tracker, mark present or absent with undo, sourced college rules, law-student court position, CBSE 2027 dates, two charts, FAQ.
+- Recheck: CBSE shortage cases close 7 January 2027 and decisions by 7 February 2027; then update that line. Official pages were blocked; court and CBSE points come from news reports seen in search.
+
