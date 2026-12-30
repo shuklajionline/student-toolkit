@@ -8,6 +8,7 @@ import { patterns, readings, verdict, PATTERNS } from './technicals.js';
 import { loadEvents, nextResults, warnings, soon } from './events.js';
 import { pickExpiry, perLot, table } from './fno.js';
 import { startFlows, apply } from './flows.js';
+import { startPractice } from './practice.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -433,7 +434,7 @@ function popup() {
   if (r.deliv) lines.push(`Delivery was ${r.deliv.now.toFixed(1)}% on ${dayName(f.base.oiDay)}, against a usual ${r.deliv.usual.toFixed(1)}%.`);
   const q = deals.find((z) => z.s === r.s);
   $('plan').hidden = !q;
-  if (q) { const [say, c] = stage(q); $('plan').innerHTML = `<p><b>Possible ${q.d > 0 ? 'buy' : 'sell'} setup, ${when(q)}</b> <span class="${c}">${say}</span></p><dl>${planRows(q, m)}</dl><p>${esc(because(q, m))} The idea is wrong if price reaches ${m(q.stop)}.</p>${careful(r.s).map((w) => `<p class="care">${esc(w)}</p>`).join('')}${foPlan(q, m)}`; }
+  if (q) { const [say, c] = stage(q); $('plan').innerHTML = `<p><button type="button" class="size">Size and practise this trade</button></p><p><b>Possible ${q.d > 0 ? 'buy' : 'sell'} setup, ${when(q)}</b> <span class="${c}">${say}</span></p><dl>${planRows(q, m)}</dl><p>${esc(because(q, m))} The idea is wrong if price reaches ${m(q.stop)}.</p>${careful(r.s).map((w) => `<p class="care">${esc(w)}</p>`).join('')}${foPlan(q, m)}`; }
   else lines.push(...careful(r.s));
   const due = nextResults(events, id, r.s, f.day); if (due) lines.push(`Next results: ${dayName(due.d)}${due.note ? ` (${due.note.toLowerCase()})` : ''}.`);
   if (V().slot === null) {
@@ -611,3 +612,7 @@ loadIndexes(); setInterval(() => chain.refresh(), 500);
 render(); refresh();
 // The US market has no FII or DII figures, so the panel is only for India.
 startFlows(() => { if (F().ready) showFlow(); });
+const desk = startPractice({ market: () => F().m, price: (s) => { const x = F().raw[s]; return x?.price > 0 ? x.price : 0; } });
+desk.draw();
+setInterval(() => { if (!document.hidden) desk.draw(); }, 5000);
+$('plan').addEventListener('click', (e) => { if (!e.target.closest('button.size')) return; const q = deals.find((z) => z.s === open); if (q) { $('close').click(); desk.fill(q); } });

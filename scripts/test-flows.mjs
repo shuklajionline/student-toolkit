@@ -30,3 +30,15 @@ assert.match(say('2027-01-01', at('2027-01-02T12:00:00')), /closed today\. These
 assert.match(say('2027-01-25', at('2027-01-26T12:00:00'), shut), /closed today\. These are for 25 Jan 2027\.$/);
 assert.match(say('2026-12-29', at('2027-01-01T12:00:00')), /31 Dec 2026 could not be read/);
 console.log('flows: all checks passed');
+
+const { size, pnl, crossed } = await import('../stock-scanner/practice.js');
+assert.deepEqual(size({ d: 1, entry: 100, stop: 95, target: 110, risk: 500 }), { qty: 100, value: 10000, loss: 500, gain: 1000, ratio: 2, capped: false });
+assert.equal(size({ d: -1, entry: 100, stop: 102, risk: 500, capital: 5000 }).qty, 50, 'limited by the money you have');
+assert.match(size({ d: 1, entry: 100, stop: 105, risk: 500 }).error, /below/);
+assert.match(size({ d: -1, entry: 100, stop: 95, risk: 500 }).error, /above/);
+assert.match(size({ d: 1, entry: 1000, stop: 400, risk: 500 }).error, /one share/);
+assert.match(size({ d: 1, entry: NaN, stop: 95, risk: 500 }).error, /Fill in/);
+assert.equal(pnl({ d: -1, entry: 100, qty: 10 }, 90), 100);
+assert.equal(crossed({ d: -1, stop: 105, target: 90 }, 106), 'Price is past your stop loss');
+assert.equal(crossed({ d: 1, stop: 95, target: null }, 120), '');
+console.log('practice: all checks passed');
