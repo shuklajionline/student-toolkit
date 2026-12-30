@@ -25,23 +25,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..150,400..900&family=Hanken+Grotesk:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="/ui.css?v=1">
+<link rel="stylesheet" href="/reading.css?v=1">
 <style>
-.hero{padding:104px var(--gut) 48px;background:linear-gradient(160deg,var(--deep),var(--bg))}
-.hero .in,.read .in{max-width:860px}.hero h1{font-weight:850;font-size:clamp(30px,5vw,54px);line-height:1.06;margin:14px 0}
-.crumb{font-size:15px;color:var(--dim)}.crumb a{display:inline-block;padding:6px 0;text-decoration:underline}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-top:28px}.facts div{padding:12px 0;border-top:1px solid var(--line)}.facts dt{color:var(--dim);font-size:15px}.facts dd{margin:0;font-weight:700;font-size:21px;color:var(--ice)}
-.checked{margin-top:18px;color:var(--dim);font-size:15px}
-.read{background:#F2F6FF;color:#04123A;padding:44px var(--gut) 64px}.read h2{font-size:clamp(25px,3vw,36px);margin:46px 0 14px}.read h3{margin:26px 0 8px}
-.read p,.read ul,.read ol,.read figure{margin-top:12px}.read ul{list-style:disc;padding-left:22px}.read li{margin-top:7px}.read a{color:#0B4FE0;text-decoration:underline}.read :focus-visible{outline-color:#0B4FE0}
-.toc{display:flex;flex-wrap:wrap;gap:0 20px}.toc a{display:inline-block;padding:9px 0;font-weight:700}
-.scroll{overflow-x:auto;margin-top:14px}table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;padding:10px 8px 10px 0;border-bottom:1px solid #04123A26;vertical-align:top}thead th{font-size:14px;color:#3C4E78}tbody th{font-weight:600}
-.note{border-left:4px solid #1F6BFF;background:#fff;border-radius:0 12px 12px 0;padding:14px 18px;margin-top:18px}
-figure img{border-radius:16px;width:100%}figcaption{font-size:15px;color:#3C4E78;margin-top:8px}
-details.q{border-top:1px solid #04123A2E}details.q summary{cursor:pointer;padding:15px 0;font-weight:700}details.q p{margin:0 0 16px}
-@media(max-width:600px){table{font-size:14.5px}th,td{padding-right:6px}.facts dd{font-size:18px}}
+.sheet table{min-width:0}@media(max-width:600px){.sheet table{font-size:14px}.sheet th,.sheet td{padding:9px 7px}}
 </style>
 </head>
-<body>
+<body class="read">
 <a class="skip" href="#main">Skip to the review</a>
 <header class="top solid" id="top">
 <a class="logo" href="/">Student Toolkit</a>
@@ -50,37 +39,38 @@ details.q{border-top:1px solid #04123A2E}details.q summary{cursor:pointer;paddin
 <details class="menu"><summary>Menu</summary><div><a href="/tools/">All tools</a><a href="/tools/college-predictor.html">College predictor</a><a href="/colleges/">College reviews</a><a href="/study-abroad/">Study abroad</a><a href="/blog/">Guides</a></div></details>
 </header>
 <main id="main">
-<section class="hero"><div class="in">
-<nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/colleges/">Colleges</a> › IIM Bangalore</nav>
+<div class="rhead"><div class="in">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/colleges/">Colleges</a> › IIM Bangalore</nav>
 <h1>IIM Bangalore review: fees, placements and CAT cutoff</h1>
-<p class="lead">What the two-year MBA (PGP) costs, what its students earned and how the shortlist for 2027 works.</p>
-<dl class="facts"><div><dt>Fee, 2026–28</dt><dd>₹26 lakh</dd></div><div><dt>Median pay, 2024–26</dt><dd>₹34.75 lakh</dd></div><div><dt>NIRF 2025, management</dt><dd>#2</dd></div><div><dt>Set up</dt><dd>1973, Bengaluru</dd></div></dl>
-<p class="checked">Last checked: 31 December 2026. Sources are linked below.</p>
-</div></section>
-<article class="read"><div class="in">
-<nav class="toc" aria-label="On this page"><a href="#fees">Fees</a><a href="#placements">Placements</a><a href="#admission">CAT cutoff</a><a href="#compare">Compare</a><a href="#faq">Questions</a><a href="#sources">Sources</a></nav>
-<p class="note"><strong>Short answer:</strong> IIM Bangalore is ranked second in NIRF 2025 and its 2024–26 median pay was ₹34.75 lakh. It suits you if you want consulting, technology or finance and can get a very high CAT score.</p>
+<p class="dek">What the two-year MBA (PGP) costs, what its students earned and how the shortlist for 2027 works.</p>
+<div class="byline"><span>By <b>Student Toolkit</b></span><span>Last checked: <b>31 December 2026</b></span><span><a href="/editorial-policy.html">How we check</a></span></div>
+</div></div>
+<div class="sheet"><div class="layout">
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#fees">Fees</a><a href="#placements">Placements</a><a href="#admission">CAT cutoff</a><a href="#compare">Compare</a><a href="#faq">Questions</a><a href="#sources">Sources</a></nav>
+<article>
+<section class="tldr" aria-label="Short answer"><h2>Short answer</h2><p>IIM Bangalore is ranked second in NIRF 2025 and its 2024–26 median pay was ₹34.75 lakh. It suits you if you want consulting, technology or finance and can get a very high CAT score.</p></section>
+<div class="stat-row"><div class="stat"><b>₹26 lakh</b><span>Fee, 2026–28</span></div><div class="stat"><b>₹34.75 lakh</b><span>Median pay, 2024–26</span></div><div class="stat"><b>#2</b><span>NIRF 2025, management</span></div><div class="stat"><b>1973</b><span>Set up</span></div></div>
 
 <h2 id="fees">IIM Bangalore fees</h2>
 <p>The institute's <a href="https://www.iimb.ac.in/programmes/pgp/financial-aid-scholarships" target="_blank" rel="noopener">fee page</a> gives these figures for Indian students joining the 2026–28 batch. The fee for 2027–29 was not on it yet.</p>
-<div class="scroll"><table><thead><tr><th scope="col">What you pay</th><th scope="col">Amount</th></tr></thead><tbody><tr><th scope="row">Programme fee, two years (tuition, library, internet, course material, hostel room, insurance)</th><td>₹26,00,000</td></tr><tr><th scope="row">Caution deposit, refundable</th><td>₹30,000</td></tr><tr><th scope="row">Mess advance, each of 6 terms</th><td>₹30,000</td></tr><tr><th scope="row">Taxes</th><td>extra</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th scope="col">What you pay</th><th scope="col">Amount</th></tr></thead><tbody><tr><th scope="row">Programme fee, two years (tuition, library, internet, course material, hostel room, insurance)</th><td>₹26,00,000</td></tr><tr><th scope="row">Caution deposit, refundable</th><td>₹30,000</td></tr><tr><th scope="row">Mess advance, each of 6 terms</th><td>₹30,000</td></tr><tr><th scope="row">Taxes</th><td>extra</td></tr></tbody></table></div>
 <p>Students whose family income is below ₹8 lakh a year can apply for need-based aid that covers 20% to 100%.</p>
 <h3>If you take a loan</h3>
 <p>₹26 lakh at 9% a year over 7 years is about <strong>₹41,800 a month</strong>. The rate is our assumption. Interest that builds up during the course, food, travel and a laptop come on top. Pay in a placement report is before tax and often includes variable pay, so plan with less than the headline figure.</p>
 
 <h2 id="placements">IIM Bangalore placements</h2>
 <p>These are final placements of the PGP and business analytics batch of 2024–26, from the <a href="https://www.iimb.ac.in/sites/default/files/inline-files/Placement-Report-2026.pdf" target="_blank" rel="noopener">placement report</a> and the <a href="https://www.iimb.ac.in/iimb-pgp-pgpba-placements-2026" target="_blank" rel="noopener">institute announcement</a>.</p>
-<div class="scroll"><table><thead><tr><th scope="col">Measure</th><th scope="col">Figure</th></tr></thead><tbody><tr><th scope="row">Students</th><td>605</td></tr><tr><th scope="row">Sat for placements</th><td>596</td></tr><tr><th scope="row">Offers</th><td>664</td></tr><tr><th scope="row">Recruiting firms</th><td>177</td></tr><tr><th scope="row">Median pay a year</th><td>₹34.75 lakh</td></tr><tr><th scope="row">Average pay a year</th><td>₹35.35 lakh</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th scope="col">Measure</th><th scope="col">Figure</th></tr></thead><tbody><tr><th scope="row">Students</th><td>605</td></tr><tr><th scope="row">Sat for placements</th><td>596</td></tr><tr><th scope="row">Offers</th><td>664</td></tr><tr><th scope="row">Recruiting firms</th><td>177</td></tr><tr><th scope="row">Median pay a year</th><td>₹34.75 lakh</td></tr><tr><th scope="row">Average pay a year</th><td>₹35.35 lakh</td></tr></tbody></table></div>
 <figure><img src="/images/colleges/iim-bangalore-fee-and-pay.webp" width="1200" height="760" loading="lazy" alt="Bar chart for IIM Bangalore: fee for two years ₹26 lakh, median pay a year ₹34.75 lakh, average pay a year ₹35.35 lakh"><figcaption>The fee is for the 2026–28 batch and the pay is from 2024–26, so your own numbers will differ.</figcaption></figure>
 <h3>Where the offers came from, 2024–26</h3>
-<div class="scroll"><table><thead><tr><th scope="col">Sector</th><th scope="col">Share</th></tr></thead><tbody><tr><th scope="row">Consulting</th><td>45%</td></tr><tr><th scope="row">IT, analytics and product management</th><td>14%</td></tr><tr><th scope="row">Finance, banking and investments</th><td>11%</td></tr><tr><th scope="row">E-commerce, payments, telecom and logistics</th><td>10%</td></tr><tr><th scope="row">Manufacturing, construction, energy and infrastructure</th><td>6%</td></tr><tr><th scope="row">FMCG and retail</th><td>6%</td></tr><tr><th scope="row">Conglomerates</th><td>5%</td></tr><tr><th scope="row">Healthcare and education</th><td>3%</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th scope="col">Sector</th><th scope="col">Share</th></tr></thead><tbody><tr><th scope="row">Consulting</th><td>45%</td></tr><tr><th scope="row">IT, analytics and product management</th><td>14%</td></tr><tr><th scope="row">Finance, banking and investments</th><td>11%</td></tr><tr><th scope="row">E-commerce, payments, telecom and logistics</th><td>10%</td></tr><tr><th scope="row">Manufacturing, construction, energy and infrastructure</th><td>6%</td></tr><tr><th scope="row">FMCG and retail</th><td>6%</td></tr><tr><th scope="row">Conglomerates</th><td>5%</td></tr><tr><th scope="row">Healthcare and education</th><td>3%</td></tr></tbody></table></div>
 
 
 <h2 id="admission">IIM Bangalore CAT cutoff and selection</h2>
 <p>For the 2027–29 batch, the <a href="https://www.iimb.ac.in/sites/default/files/inline-files/PGP-admissions-process_2027.pdf" target="_blank" rel="noopener">admission process</a> asks for a raw score above zero in every section of CAT 2026. It also prints the minimum percentiles used for the previous batch (CAT 2025). Treat them as a floor, not as a safe score.</p>
-<div class="scroll"><table><thead><tr><th scope="col">General category, previous batch</th><th scope="col">Minimum percentile</th></tr></thead><tbody><tr><th scope="row">Overall</th><td>85</td></tr><tr><th scope="row">Verbal ability and reading</th><td>80</td></tr><tr><th scope="row">Data interpretation and logical reasoning</th><td>75</td></tr><tr><th scope="row">Quantitative ability</th><td>75</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th scope="col">General category, previous batch</th><th scope="col">Minimum percentile</th></tr></thead><tbody><tr><th scope="row">Overall</th><td>85</td></tr><tr><th scope="row">Verbal ability and reading</th><td>80</td></tr><tr><th scope="row">Data interpretation and logical reasoning</th><td>75</td></tr><tr><th scope="row">Quantitative ability</th><td>75</td></tr></tbody></table></div>
 <p>Calls go out on a composite score, so the marks you actually need are usually much higher. CAT is only a part of it:</p>
-<div class="scroll"><table><thead><tr><th scope="col">Part of the score</th><th scope="col">To get a call</th><th scope="col">Final selection</th></tr></thead><tbody><tr><th scope="row">CAT</th><td>55</td><td>25</td></tr><tr><th scope="row">Interview</th><td>–</td><td>40</td></tr><tr><th scope="row">Writing test</th><td>–</td><td>10</td></tr><tr><th scope="row">Class 10</th><td>10</td><td>5</td></tr><tr><th scope="row">Class 12</th><td>10</td><td>5</td></tr><tr><th scope="row">Degree</th><td>10</td><td>5</td></tr><tr><th scope="row">Work experience or professional course</th><td>10</td><td>10</td></tr><tr><th scope="row">Gender diversity</th><td>5</td><td>–</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th scope="col">Part of the score</th><th scope="col">To get a call</th><th scope="col">Final selection</th></tr></thead><tbody><tr><th scope="row">CAT</th><td>55</td><td>25</td></tr><tr><th scope="row">Interview</th><td>–</td><td>40</td></tr><tr><th scope="row">Writing test</th><td>–</td><td>10</td></tr><tr><th scope="row">Class 10</th><td>10</td><td>5</td></tr><tr><th scope="row">Class 12</th><td>10</td><td>5</td></tr><tr><th scope="row">Degree</th><td>10</td><td>5</td></tr><tr><th scope="row">Work experience or professional course</th><td>10</td><td>10</td></tr><tr><th scope="row">Gender diversity</th><td>5</td><td>–</td></tr></tbody></table></div>
 
 <h2>Good to know before you choose</h2>
 <h3>In its favour</h3><ul><li>Second in the NIRF 2025 management ranking.</li><li>Large recruiter pool: 177 firms for 596 students in 2024–26.</li><li>EQUIS accreditation from EFMD.</li></ul>
@@ -88,20 +78,21 @@ details.q{border-top:1px solid #04123A2E}details.q summary{cursor:pointer;paddin
 
 <h2 id="compare">How it compares</h2>
 <p>Money is in ₹ lakh. Batches and ways of counting differ, so treat small gaps as no gap.</p>
-<div class="scroll"><table><thead><tr><th scope="col">Institute</th><th scope="col">Fee</th><th scope="col">Median pay</th><th scope="col">Average pay</th></tr></thead><tbody><tr><th scope="row"><a href="/colleges/mba/iim-ahmedabad.html">IIM Ahmedabad</a></th><td>27.50*</td><td>34.6*</td><td>35.5*</td></tr><tr><th scope="row"><strong>IIM Bangalore</strong></th><td>26.00</td><td>34.75</td><td>35.35</td></tr><tr><th scope="row"><a href="/colleges/mba/iim-calcutta.html">IIM Calcutta</a></th><td>27.00*</td><td>35.0*</td><td>36.0*</td></tr><tr><th scope="row"><a href="/colleges/mba/iim-lucknow.html">IIM Lucknow</a></th><td>20.75</td><td>32.9</td><td>33.2</td></tr><tr><th scope="row"><a href="/colleges/mba/iim-kozhikode.html">IIM Kozhikode</a></th><td>23.50*</td><td>27.50*</td><td>28.18*</td></tr><tr><th scope="row"><a href="/colleges/mba/iim-indore.html">IIM Indore</a></th><td>25.16</td><td>25.00</td><td>27.27</td></tr><tr><th scope="row"><a href="/colleges/mba/isb-hyderabad.html">ISB (1 year)</a></th><td>40.69†</td><td>not published</td><td>37.29</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th scope="col">Institute</th><th scope="col">Fee</th><th scope="col">Median pay</th><th scope="col">Average pay</th></tr></thead><tbody><tr><th scope="row"><a href="/colleges/mba/iim-ahmedabad.html">IIM Ahmedabad</a></th><td>27.50*</td><td>34.6*</td><td>35.5*</td></tr><tr><th scope="row"><strong>IIM Bangalore</strong></th><td>26.00</td><td>34.75</td><td>35.35</td></tr><tr><th scope="row"><a href="/colleges/mba/iim-calcutta.html">IIM Calcutta</a></th><td>27.00*</td><td>35.0*</td><td>36.0*</td></tr><tr><th scope="row"><a href="/colleges/mba/iim-lucknow.html">IIM Lucknow</a></th><td>20.75</td><td>32.9</td><td>33.2</td></tr><tr><th scope="row"><a href="/colleges/mba/iim-kozhikode.html">IIM Kozhikode</a></th><td>23.50*</td><td>27.50*</td><td>28.18*</td></tr><tr><th scope="row"><a href="/colleges/mba/iim-indore.html">IIM Indore</a></th><td>25.16</td><td>25.00</td><td>27.27</td></tr><tr><th scope="row"><a href="/colleges/mba/isb-hyderabad.html">ISB (1 year)</a></th><td>40.69†</td><td>not published</td><td>37.29</td></tr></tbody></table></div>
 <p>* Reported by a third-party site, or for an earlier batch than the others. † ISB is a one-year course; its fee includes 18% GST as worked out by us. IIM Ahmedabad's average is the most its students could earn with all variable pay.</p>
 <p>Also see the <a href="/colleges/mba/xlri-jamshedpur.html">XLRI review</a>, the <a href="/colleges/mba/fms-delhi.html">FMS Delhi review</a> and our <a href="/blog/bba-mba-colleges-india.html">MBA college rankings</a>. Have a score already? Try the <a href="/tools/college-predictor.html">college predictor</a>.</p>
 
 <h2 id="faq">Questions students ask</h2>
-<details class="q"><summary>What is the IIM Bangalore fee for the MBA?</summary><p>₹26,00,000 for the two years of the 2026–28 batch, plus a ₹30,000 refundable deposit, a mess advance of ₹30,000 each term and taxes.</p></details>
-<details class="q"><summary>What is the average and median package at IIM Bangalore?</summary><p>For the 2024–26 batch the average was ₹35.35 lakh and the median ₹34.75 lakh a year.</p></details>
-<details class="q"><summary>Is 99 percentile needed for IIM Bangalore?</summary><p>There is no official figure of 99. The printed floor for the previous batch was 85 overall for General candidates, but calls depend on a composite score and are far more competitive than the floor.</p></details>
-<details class="q"><summary>What would an education loan for the IIM Bangalore fee cost each month?</summary><p>₹26 lakh borrowed at 9% a year over 7 years is about ₹41,800 a month. The rate is our assumption; your bank's rate and the interest during the course change it.</p></details>
+<details><summary>What is the IIM Bangalore fee for the MBA?</summary><p>₹26,00,000 for the two years of the 2026–28 batch, plus a ₹30,000 refundable deposit, a mess advance of ₹30,000 each term and taxes.</p></details>
+<details><summary>What is the average and median package at IIM Bangalore?</summary><p>For the 2024–26 batch the average was ₹35.35 lakh and the median ₹34.75 lakh a year.</p></details>
+<details><summary>Is 99 percentile needed for IIM Bangalore?</summary><p>There is no official figure of 99. The printed floor for the previous batch was 85 overall for General candidates, but calls depend on a composite score and are far more competitive than the floor.</p></details>
+<details><summary>What would an education loan for the IIM Bangalore fee cost each month?</summary><p>₹26 lakh borrowed at 9% a year over 7 years is about ₹41,800 a month. The rate is our assumption; your bank's rate and the interest during the course change it.</p></details>
 
 <h2 id="sources">Sources</h2>
-<ul><li><a href="https://www.iimb.ac.in/sites/default/files/inline-files/PGP-admissions-process_2027.pdf" target="_blank" rel="noopener">IIMB PGP admission process 2027–29</a></li><li><a href="https://www.iimb.ac.in/programmes/pgp/financial-aid-scholarships" target="_blank" rel="noopener">IIMB fees and financial aid</a></li><li><a href="https://www.iimb.ac.in/sites/default/files/inline-files/Placement-Report-2026.pdf" target="_blank" rel="noopener">IIMB placement report 2026</a></li><li><a href="https://www.iimb.ac.in/iimb-pgp-pgpba-placements-2026" target="_blank" rel="noopener">IIMB final placements announcement, 2024–26</a></li><li><a href="https://www.iimb.ac.in/programmes/pgp" target="_blank" rel="noopener">IIMB PGP page</a></li><li><a href="https://www.nirfindia.org/Rankings/2025/ManagementRanking.html" target="_blank" rel="noopener">NIRF 2025 management ranking (we found no 2026 management list)</a></li></ul>
+<ul class="sources"><li><a href="https://www.iimb.ac.in/sites/default/files/inline-files/PGP-admissions-process_2027.pdf" target="_blank" rel="noopener">IIMB PGP admission process 2027–29</a></li><li><a href="https://www.iimb.ac.in/programmes/pgp/financial-aid-scholarships" target="_blank" rel="noopener">IIMB fees and financial aid</a></li><li><a href="https://www.iimb.ac.in/sites/default/files/inline-files/Placement-Report-2026.pdf" target="_blank" rel="noopener">IIMB placement report 2026</a></li><li><a href="https://www.iimb.ac.in/iimb-pgp-pgpba-placements-2026" target="_blank" rel="noopener">IIMB final placements announcement, 2024–26</a></li><li><a href="https://www.iimb.ac.in/programmes/pgp" target="_blank" rel="noopener">IIMB PGP page</a></li><li><a href="https://www.nirfindia.org/Rankings/2025/ManagementRanking.html" target="_blank" rel="noopener">NIRF 2025 management ranking (we found no 2026 management list)</a></li></ul>
 <p>These pages were read on 30 and 31 December 2026, some only through search results. Open the official file before you pay anything. Found a mistake? <a href="/contact.html">Tell us</a>. See <a href="/editorial-policy.html">how we check information</a>.</p>
-</div></article>
+</article>
+</div></div>
 </main>
 <footer class="foot"><div class="in"><div class="cols">
 <div><a class="logo" href="/" style="color:var(--ink)">Student Toolkit</a><p style="margin:12px 0 18px;max-width:22em">Free tools and honest college reviews for students in India.</p></div>

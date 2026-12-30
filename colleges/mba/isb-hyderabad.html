@@ -25,23 +25,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..150,400..900&family=Hanken+Grotesk:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="/ui.css?v=1">
+<link rel="stylesheet" href="/reading.css?v=1">
 <style>
-.hero{padding:104px var(--gut) 48px;background:linear-gradient(160deg,var(--deep),var(--bg))}
-.hero .in,.read .in{max-width:860px}.hero h1{font-weight:850;font-size:clamp(30px,5vw,54px);line-height:1.06;margin:14px 0}
-.crumb{font-size:15px;color:var(--dim)}.crumb a{display:inline-block;padding:6px 0;text-decoration:underline}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-top:28px}.facts div{padding:12px 0;border-top:1px solid var(--line)}.facts dt{color:var(--dim);font-size:15px}.facts dd{margin:0;font-weight:700;font-size:21px;color:var(--ice)}
-.checked{margin-top:18px;color:var(--dim);font-size:15px}
-.read{background:#F2F6FF;color:#04123A;padding:44px var(--gut) 64px}.read h2{font-size:clamp(25px,3vw,36px);margin:46px 0 14px}.read h3{margin:26px 0 8px}
-.read p,.read ul,.read ol,.read figure{margin-top:12px}.read ul{list-style:disc;padding-left:22px}.read li{margin-top:7px}.read a{color:#0B4FE0;text-decoration:underline}.read :focus-visible{outline-color:#0B4FE0}
-.toc{display:flex;flex-wrap:wrap;gap:0 20px}.toc a{display:inline-block;padding:9px 0;font-weight:700}
-.scroll{overflow-x:auto;margin-top:14px}table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;padding:10px 8px 10px 0;border-bottom:1px solid #04123A26;vertical-align:top}thead th{font-size:14px;color:#3C4E78}tbody th{font-weight:600}
-.note{border-left:4px solid #1F6BFF;background:#fff;border-radius:0 12px 12px 0;padding:14px 18px;margin-top:18px}
-figure img{border-radius:16px;width:100%}figcaption{font-size:15px;color:#3C4E78;margin-top:8px}
-details.q{border-top:1px solid #04123A2E}details.q summary{cursor:pointer;padding:15px 0;font-weight:700}details.q p{margin:0 0 16px}
-@media(max-width:600px){table{font-size:14.5px}th,td{padding-right:6px}.facts dd{font-size:18px}}
+.sheet table{min-width:0}@media(max-width:600px){.sheet table{font-size:14px}.sheet th,.sheet td{padding:9px 7px}}
 </style>
 </head>
-<body>
+<body class="read">
 <a class="skip" href="#main">Skip to the review</a>
 <header class="top solid" id="top">
 <a class="logo" href="/">Student Toolkit</a>
@@ -50,34 +39,35 @@ details.q{border-top:1px solid #04123A2E}details.q summary{cursor:pointer;paddin
 <details class="menu"><summary>Menu</summary><div><a href="/tools/">All tools</a><a href="/tools/college-predictor.html">College predictor</a><a href="/colleges/">College reviews</a><a href="/study-abroad/">Study abroad</a><a href="/blog/">Guides</a></div></details>
 </header>
 <main id="main">
-<section class="hero"><div class="in">
-<nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/colleges/">Colleges</a> › ISB Hyderabad</nav>
+<div class="rhead"><div class="in">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/colleges/">Colleges</a> › ISB Hyderabad</nav>
 <h1>ISB review: PGP fees, placements and who can apply</h1>
-<p class="lead">A one-year programme at Hyderabad and Mohali for people who already have work experience.</p>
-<dl class="facts"><div><dt>Fee, 2027–28</dt><dd>₹34.48 lakh + GST</dd></div><div><dt>Average pay, class of 2026</dt><dd>₹37.29 lakh</dd></div><div><dt>Length</dt><dd>One year</dd></div><div><dt>Work experience</dt><dd>24 months or more</dd></div></dl>
-<p class="checked">Last checked: 31 December 2026. Sources are linked below.</p>
-</div></section>
-<article class="read"><div class="in">
-<nav class="toc" aria-label="On this page"><a href="#fees">Fees</a><a href="#placements">Placements</a><a href="#admission">Eligibility</a><a href="#compare">Compare</a><a href="#faq">Questions</a><a href="#sources">Sources</a></nav>
-<p class="note"><strong>Short answer:</strong> ISB fits you if you have at least two years of work and want to lose only one year of salary. Freshers cannot join this programme; look at ISB’s PGP YL instead.</p>
+<p class="dek">A one-year programme at Hyderabad and Mohali for people who already have work experience.</p>
+<div class="byline"><span>By <b>Student Toolkit</b></span><span>Last checked: <b>31 December 2026</b></span><span><a href="/editorial-policy.html">How we check</a></span></div>
+</div></div>
+<div class="sheet"><div class="layout">
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#fees">Fees</a><a href="#placements">Placements</a><a href="#admission">Eligibility</a><a href="#compare">Compare</a><a href="#faq">Questions</a><a href="#sources">Sources</a></nav>
+<article>
+<section class="tldr" aria-label="Short answer"><h2>Short answer</h2><p>ISB fits you if you have at least two years of work and want to lose only one year of salary. Freshers cannot join this programme; look at ISB’s PGP YL instead.</p></section>
+<div class="stat-row"><div class="stat"><b>₹34.48 lakh + GST</b><span>Fee, 2027–28</span></div><div class="stat"><b>₹37.29 lakh</b><span>Average pay, class of 2026</span></div><div class="stat"><b>One year</b><span>Length</span></div><div class="stat"><b>24 months or more</b><span>Work experience</span></div></div>
 
 <h2 id="fees">ISB Hyderabad fees</h2>
 <p>The <a href="https://www.isb.edu/programmes/post-graduate-programmes/pgp-in-management/fees-and-scholarships" target="_blank" rel="noopener">ISB fee page</a> lists the 2027–28 fee for shared accommodation, paid in one instalment.</p>
-<div class="scroll"><table><thead><tr><th scope="col">What you pay</th><th scope="col">Amount</th></tr></thead><tbody><tr><th scope="row">Programme fee (admission, commitment and tuition), shared room</th><td>₹34,48,000</td></tr><tr><th scope="row">GST at 18% (our calculation)</th><td>₹6,20,640</td></tr><tr><th scope="row">Fee with GST (our calculation)</th><td>₹40,68,640</td></tr><tr><th scope="row">Security deposit, refundable</th><td>₹20,000</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th scope="col">What you pay</th><th scope="col">Amount</th></tr></thead><tbody><tr><th scope="row">Programme fee (admission, commitment and tuition), shared room</th><td>₹34,48,000</td></tr><tr><th scope="row">GST at 18% (our calculation)</th><td>₹6,20,640</td></tr><tr><th scope="row">Fee with GST (our calculation)</th><td>₹40,68,640</td></tr><tr><th scope="row">Security deposit, refundable</th><td>₹20,000</td></tr></tbody></table></div>
 <p>Living costs beyond the room are yours. ISB offers scholarships, including some that waive part or all of the tuition fee, and it lists an Indian Bank loan of up to ₹40 lakh without collateral.</p>
 <h3>If you take a loan</h3>
 <p>₹40.69 lakh at 9% a year over 7 years is about <strong>₹65,500 a month</strong>. The rate is our assumption. Interest that builds up during the course, food, travel and a laptop come on top. Pay in a placement report is before tax and often includes variable pay, so plan with less than the headline figure.</p>
 
 <h2 id="placements">ISB Hyderabad placements</h2>
 <p>From ISB's <a href="https://www.isb.edu/news/press-releases/mohali-isb-graduates-25th-pgp-cohort-in-its-silver-jubilee-year" target="_blank" rel="noopener">announcement for the PGP class of 2026</a>. It gives no median.</p>
-<div class="scroll"><table><thead><tr><th scope="col">Measure</th><th scope="col">Figure</th></tr></thead><tbody><tr><th scope="row">Students (Hyderabad and Mohali)</th><td>808</td></tr><tr><th scope="row">Job offers</th><td>1,117</td></tr><tr><th scope="row">International offers</th><td>30</td></tr><tr><th scope="row">Average pay a year</th><td>₹37.29 lakh</td></tr><tr><th scope="row">Highest offer</th><td>₹1.56 crore</td></tr><tr><th scope="row">Leading fields</th><td>Consulting, technology, banking and finance</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th scope="col">Measure</th><th scope="col">Figure</th></tr></thead><tbody><tr><th scope="row">Students (Hyderabad and Mohali)</th><td>808</td></tr><tr><th scope="row">Job offers</th><td>1,117</td></tr><tr><th scope="row">International offers</th><td>30</td></tr><tr><th scope="row">Average pay a year</th><td>₹37.29 lakh</td></tr><tr><th scope="row">Highest offer</th><td>₹1.56 crore</td></tr><tr><th scope="row">Leading fields</th><td>Consulting, technology, banking and finance</td></tr></tbody></table></div>
 <figure><img src="/images/colleges/isb-hyderabad-fee-and-pay.webp" width="1200" height="640" loading="lazy" alt="Bar chart for ISB Hyderabad: fee with gst, one year ₹40.69 lakh, average pay a year ₹37.29 lakh"><figcaption>ISB published no median, and an average can be pulled up by a few very high offers.</figcaption></figure>
 
 <p>These people had work experience before they joined, so do not compare the pay straight with a fresher’s MBA.</p>
 
 <h2 id="admission">ISB eligibility: GMAT or GRE, not CAT</h2>
 <p>The one-year <a href="https://www.isb.edu/programmes/post-graduate-programmes/pgp-in-management" target="_blank" rel="noopener">PGP</a> needs a bachelor’s degree and at least 24 months of full-time work. It takes GMAT or GRE scores from a test centre. CAT is not accepted for it.</p>
-<div class="scroll"><table><thead><tr><th scope="col">Programme</th><th scope="col">For whom</th><th scope="col">Tests</th></tr></thead><tbody><tr><th scope="row">PGP (one year)</th><td>24 months of work or more</td><td>GMAT, GRE</td></tr><tr><th scope="row"><a href="https://www.isb.edu/programmes/post-graduate-programmes/pgp-yl" target="_blank" rel="noopener">PGP YL</a> (20 months)</th><td>Up to 24 months of work, freshers too</td><td>CAT, GMAT, GRE</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th scope="col">Programme</th><th scope="col">For whom</th><th scope="col">Tests</th></tr></thead><tbody><tr><th scope="row">PGP (one year)</th><td>24 months of work or more</td><td>GMAT, GRE</td></tr><tr><th scope="row"><a href="https://www.isb.edu/programmes/post-graduate-programmes/pgp-yl" target="_blank" rel="noopener">PGP YL</a> (20 months)</th><td>Up to 24 months of work, freshers too</td><td>CAT, GMAT, GRE</td></tr></tbody></table></div>
 <p>There is no published cutoff score. For the class of 2025 the <a href="https://placements.isb.edu/ssms/api/files/45e1daa4-a5c8-4a05-81d1-b8d9b4f7e8fb_Placement%20Report%20Co2025.pdf" target="_blank" rel="noopener">placement report</a> gives an average GMAT of 719 and an average age of 27. Essays, work record and the interview count too.</p>
 
 <h2>Good to know before you choose</h2>
@@ -86,20 +76,21 @@ details.q{border-top:1px solid #04123A2E}details.q summary{cursor:pointer;paddin
 
 <h2 id="compare">How it compares</h2>
 <p>Money is in ₹ lakh. Batches and ways of counting differ, so treat small gaps as no gap.</p>
-<div class="scroll"><table><thead><tr><th scope="col">Institute</th><th scope="col">Fee</th><th scope="col">Median pay</th><th scope="col">Average pay</th></tr></thead><tbody><tr><th scope="row"><a href="/colleges/mba/iim-ahmedabad.html">IIM Ahmedabad</a></th><td>27.50*</td><td>34.6*</td><td>35.5*</td></tr><tr><th scope="row"><a href="/colleges/mba/iim-bangalore.html">IIM Bangalore</a></th><td>26.00</td><td>34.75</td><td>35.35</td></tr><tr><th scope="row"><a href="/colleges/mba/iim-calcutta.html">IIM Calcutta</a></th><td>27.00*</td><td>35.0*</td><td>36.0*</td></tr><tr><th scope="row"><a href="/colleges/mba/iim-lucknow.html">IIM Lucknow</a></th><td>20.75</td><td>32.9</td><td>33.2</td></tr><tr><th scope="row"><a href="/colleges/mba/iim-kozhikode.html">IIM Kozhikode</a></th><td>23.50*</td><td>27.50*</td><td>28.18*</td></tr><tr><th scope="row"><a href="/colleges/mba/iim-indore.html">IIM Indore</a></th><td>25.16</td><td>25.00</td><td>27.27</td></tr><tr><th scope="row"><strong>ISB (1 year)</strong></th><td>40.69†</td><td>not published</td><td>37.29</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th scope="col">Institute</th><th scope="col">Fee</th><th scope="col">Median pay</th><th scope="col">Average pay</th></tr></thead><tbody><tr><th scope="row"><a href="/colleges/mba/iim-ahmedabad.html">IIM Ahmedabad</a></th><td>27.50*</td><td>34.6*</td><td>35.5*</td></tr><tr><th scope="row"><a href="/colleges/mba/iim-bangalore.html">IIM Bangalore</a></th><td>26.00</td><td>34.75</td><td>35.35</td></tr><tr><th scope="row"><a href="/colleges/mba/iim-calcutta.html">IIM Calcutta</a></th><td>27.00*</td><td>35.0*</td><td>36.0*</td></tr><tr><th scope="row"><a href="/colleges/mba/iim-lucknow.html">IIM Lucknow</a></th><td>20.75</td><td>32.9</td><td>33.2</td></tr><tr><th scope="row"><a href="/colleges/mba/iim-kozhikode.html">IIM Kozhikode</a></th><td>23.50*</td><td>27.50*</td><td>28.18*</td></tr><tr><th scope="row"><a href="/colleges/mba/iim-indore.html">IIM Indore</a></th><td>25.16</td><td>25.00</td><td>27.27</td></tr><tr><th scope="row"><strong>ISB (1 year)</strong></th><td>40.69†</td><td>not published</td><td>37.29</td></tr></tbody></table></div>
 <p>* Reported by a third-party site, or for an earlier batch than the others. † ISB is a one-year course; its fee includes 18% GST as worked out by us. IIM Ahmedabad's average is the most its students could earn with all variable pay.</p>
 <p>Also see the <a href="/colleges/mba/xlri-jamshedpur.html">XLRI review</a>, the <a href="/colleges/mba/fms-delhi.html">FMS Delhi review</a> and our <a href="/blog/bba-mba-colleges-india.html">MBA college rankings</a>. Have a score already? Try the <a href="/tools/college-predictor.html">college predictor</a>.</p>
 
 <h2 id="faq">Questions students ask</h2>
-<details class="q"><summary>What is the ISB PGP fee?</summary><p>₹34,48,000 plus GST for 2027–28 with shared accommodation, about ₹40.7 lakh with 18% GST.</p></details>
-<details class="q"><summary>Can I join ISB with CAT?</summary><p>Not the one-year PGP, which takes GMAT or GRE. The PGP YL programme accepts CAT.</p></details>
-<details class="q"><summary>Can a fresher apply to ISB?</summary><p>Not to the one-year PGP. PGP YL is for people with up to 24 months of work, including freshers.</p></details>
-<details class="q"><summary>What would an education loan for the ISB Hyderabad fee cost each month?</summary><p>₹40.69 lakh borrowed at 9% a year over 7 years is about ₹65,500 a month. The rate is our assumption; your bank's rate and the interest during the course change it.</p></details>
+<details><summary>What is the ISB PGP fee?</summary><p>₹34,48,000 plus GST for 2027–28 with shared accommodation, about ₹40.7 lakh with 18% GST.</p></details>
+<details><summary>Can I join ISB with CAT?</summary><p>Not the one-year PGP, which takes GMAT or GRE. The PGP YL programme accepts CAT.</p></details>
+<details><summary>Can a fresher apply to ISB?</summary><p>Not to the one-year PGP. PGP YL is for people with up to 24 months of work, including freshers.</p></details>
+<details><summary>What would an education loan for the ISB Hyderabad fee cost each month?</summary><p>₹40.69 lakh borrowed at 9% a year over 7 years is about ₹65,500 a month. The rate is our assumption; your bank's rate and the interest during the course change it.</p></details>
 
 <h2 id="sources">Sources</h2>
-<ul><li><a href="https://www.isb.edu/programmes/post-graduate-programmes/pgp-in-management/fees-and-scholarships" target="_blank" rel="noopener">ISB PGP fees and scholarships</a></li><li><a href="https://www.isb.edu/programmes/post-graduate-programmes/pgp-in-management" target="_blank" rel="noopener">ISB PGP programme page</a></li><li><a href="https://www.isb.edu/programmes/post-graduate-programmes/pgp-yl" target="_blank" rel="noopener">ISB PGP YL</a></li><li><a href="https://www.isb.edu/news/press-releases/mohali-isb-graduates-25th-pgp-cohort-in-its-silver-jubilee-year" target="_blank" rel="noopener">ISB announcement, PGP class of 2026</a></li><li><a href="https://placements.isb.edu/ssms/api/files/45e1daa4-a5c8-4a05-81d1-b8d9b4f7e8fb_Placement%20Report%20Co2025.pdf" target="_blank" rel="noopener">ISB placement report, class of 2025</a></li></ul>
+<ul class="sources"><li><a href="https://www.isb.edu/programmes/post-graduate-programmes/pgp-in-management/fees-and-scholarships" target="_blank" rel="noopener">ISB PGP fees and scholarships</a></li><li><a href="https://www.isb.edu/programmes/post-graduate-programmes/pgp-in-management" target="_blank" rel="noopener">ISB PGP programme page</a></li><li><a href="https://www.isb.edu/programmes/post-graduate-programmes/pgp-yl" target="_blank" rel="noopener">ISB PGP YL</a></li><li><a href="https://www.isb.edu/news/press-releases/mohali-isb-graduates-25th-pgp-cohort-in-its-silver-jubilee-year" target="_blank" rel="noopener">ISB announcement, PGP class of 2026</a></li><li><a href="https://placements.isb.edu/ssms/api/files/45e1daa4-a5c8-4a05-81d1-b8d9b4f7e8fb_Placement%20Report%20Co2025.pdf" target="_blank" rel="noopener">ISB placement report, class of 2025</a></li></ul>
 <p>These pages were read on 30 and 31 December 2026, some only through search results. Open the official file before you pay anything. Found a mistake? <a href="/contact.html">Tell us</a>. See <a href="/editorial-policy.html">how we check information</a>.</p>
-</div></article>
+</article>
+</div></div>
 </main>
 <footer class="foot"><div class="in"><div class="cols">
 <div><a class="logo" href="/" style="color:var(--ink)">Student Toolkit</a><p style="margin:12px 0 18px;max-width:22em">Free tools and honest college reviews for students in India.</p></div>

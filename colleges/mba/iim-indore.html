@@ -25,23 +25,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..150,400..900&family=Hanken+Grotesk:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="/ui.css?v=1">
+<link rel="stylesheet" href="/reading.css?v=1">
 <style>
-.hero{padding:104px var(--gut) 48px;background:linear-gradient(160deg,var(--deep),var(--bg))}
-.hero .in,.read .in{max-width:860px}.hero h1{font-weight:850;font-size:clamp(30px,5vw,54px);line-height:1.06;margin:14px 0}
-.crumb{font-size:15px;color:var(--dim)}.crumb a{display:inline-block;padding:6px 0;text-decoration:underline}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-top:28px}.facts div{padding:12px 0;border-top:1px solid var(--line)}.facts dt{color:var(--dim);font-size:15px}.facts dd{margin:0;font-weight:700;font-size:21px;color:var(--ice)}
-.checked{margin-top:18px;color:var(--dim);font-size:15px}
-.read{background:#F2F6FF;color:#04123A;padding:44px var(--gut) 64px}.read h2{font-size:clamp(25px,3vw,36px);margin:46px 0 14px}.read h3{margin:26px 0 8px}
-.read p,.read ul,.read ol,.read figure{margin-top:12px}.read ul{list-style:disc;padding-left:22px}.read li{margin-top:7px}.read a{color:#0B4FE0;text-decoration:underline}.read :focus-visible{outline-color:#0B4FE0}
-.toc{display:flex;flex-wrap:wrap;gap:0 20px}.toc a{display:inline-block;padding:9px 0;font-weight:700}
-.scroll{overflow-x:auto;margin-top:14px}table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;padding:10px 8px 10px 0;border-bottom:1px solid #04123A26;vertical-align:top}thead th{font-size:14px;color:#3C4E78}tbody th{font-weight:600}
-.note{border-left:4px solid #1F6BFF;background:#fff;border-radius:0 12px 12px 0;padding:14px 18px;margin-top:18px}
-figure img{border-radius:16px;width:100%}figcaption{font-size:15px;color:#3C4E78;margin-top:8px}
-details.q{border-top:1px solid #04123A2E}details.q summary{cursor:pointer;padding:15px 0;font-weight:700}details.q p{margin:0 0 16px}
-@media(max-width:600px){table{font-size:14.5px}th,td{padding-right:6px}.facts dd{font-size:18px}}
+.sheet table{min-width:0}@media(max-width:600px){.sheet table{font-size:14px}.sheet th,.sheet td{padding:9px 7px}}
 </style>
 </head>
-<body>
+<body class="read">
 <a class="skip" href="#main">Skip to the review</a>
 <header class="top solid" id="top">
 <a class="logo" href="/">Student Toolkit</a>
@@ -50,34 +39,35 @@ details.q{border-top:1px solid #04123A2E}details.q summary{cursor:pointer;paddin
 <details class="menu"><summary>Menu</summary><div><a href="/tools/">All tools</a><a href="/tools/college-predictor.html">College predictor</a><a href="/colleges/">College reviews</a><a href="/study-abroad/">Study abroad</a><a href="/blog/">Guides</a></div></details>
 </header>
 <main id="main">
-<section class="hero"><div class="in">
-<nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/colleges/">Colleges</a> › IIM Indore</nav>
+<div class="rhead"><div class="in">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/colleges/">Colleges</a> › IIM Indore</nav>
 <h1>IIM Indore review: fees, placements and CAT cutoff</h1>
-<p class="lead">The fee is higher than many students expect. Here is what it buys and what the last batch earned.</p>
-<dl class="facts"><div><dt>Fee, 2026–28</dt><dd>₹25.16 lakh</dd></div><div><dt>Median pay, 2024–26</dt><dd>₹25 lakh</dd></div><div><dt>NIRF 2025, management</dt><dd>#8</dd></div><div><dt>Set up</dt><dd>1996, Indore</dd></div></dl>
-<p class="checked">Last checked: 31 December 2026. Sources are linked below.</p>
-</div></section>
-<article class="read"><div class="in">
-<nav class="toc" aria-label="On this page"><a href="#fees">Fees</a><a href="#placements">Placements</a><a href="#admission">CAT cutoff</a><a href="#compare">Compare</a><a href="#faq">Questions</a><a href="#sources">Sources</a></nav>
-<p class="note"><strong>Short answer:</strong> IIM Indore holds all three global accreditations and is eighth in NIRF 2025. But its fee is not low: ₹25.16 lakh against a 2024–26 median of ₹25 lakh. Compare with IIM Lucknow before you choose.</p>
+<p class="dek">The fee is higher than many students expect. Here is what it buys and what the last batch earned.</p>
+<div class="byline"><span>By <b>Student Toolkit</b></span><span>Last checked: <b>31 December 2026</b></span><span><a href="/editorial-policy.html">How we check</a></span></div>
+</div></div>
+<div class="sheet"><div class="layout">
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#fees">Fees</a><a href="#placements">Placements</a><a href="#admission">CAT cutoff</a><a href="#compare">Compare</a><a href="#faq">Questions</a><a href="#sources">Sources</a></nav>
+<article>
+<section class="tldr" aria-label="Short answer"><h2>Short answer</h2><p>IIM Indore holds all three global accreditations and is eighth in NIRF 2025. But its fee is not low: ₹25.16 lakh against a 2024–26 median of ₹25 lakh. Compare with IIM Lucknow before you choose.</p></section>
+<div class="stat-row"><div class="stat"><b>₹25.16 lakh</b><span>Fee, 2026–28</span></div><div class="stat"><b>₹25 lakh</b><span>Median pay, 2024–26</span></div><div class="stat"><b>#8</b><span>NIRF 2025, management</span></div><div class="stat"><b>1996</b><span>Set up</span></div></div>
 
 <h2 id="fees">IIM Indore fees</h2>
 <p>From the official <a href="https://iimidr.ac.in/programmes/academic-programmes/post-graduate-programme-in-management-pgp/feestructure/" target="_blank" rel="noopener">fee structure</a> for Indian students, 2026–28.</p>
-<div class="scroll"><table><thead><tr><th scope="col">What you pay</th><th scope="col">Amount</th></tr></thead><tbody><tr><th scope="row">Course fee (₹12 lakh a year)</th><td>₹24,00,000</td></tr><tr><th scope="row">Alumni fee, with GST</th><td>₹11,800</td></tr><tr><th scope="row">Caution deposit, refundable</th><td>₹50,000</td></tr><tr><th scope="row">Mess deposit</th><td>₹54,000</td></tr><tr><th scope="row">Grand total in the schedule</th><td>₹25,15,800</td></tr><tr><th scope="row">First year / second year</th><td>₹13,04,000 / ₹12,11,800</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th scope="col">What you pay</th><th scope="col">Amount</th></tr></thead><tbody><tr><th scope="row">Course fee (₹12 lakh a year)</th><td>₹24,00,000</td></tr><tr><th scope="row">Alumni fee, with GST</th><td>₹11,800</td></tr><tr><th scope="row">Caution deposit, refundable</th><td>₹50,000</td></tr><tr><th scope="row">Mess deposit</th><td>₹54,000</td></tr><tr><th scope="row">Grand total in the schedule</th><td>₹25,15,800</td></tr><tr><th scope="row">First year / second year</th><td>₹13,04,000 / ₹12,11,800</td></tr></tbody></table></div>
 
 <h3>If you take a loan</h3>
 <p>₹25.16 lakh at 9% a year over 7 years is about <strong>₹40,500 a month</strong>. The rate is our assumption. Interest that builds up during the course, food, travel and a laptop come on top. Pay in a placement report is before tax and often includes variable pay, so plan with less than the headline figure.</p>
 
 <h2 id="placements">IIM Indore placements</h2>
 <p>The <a href="https://iimidr.ac.in/wp-content/uploads/2026/08/Final-Placement-Report-2026.pdf" target="_blank" rel="noopener">Final Placement Report 2026</a> counts the two-year PGP and the five-year IPM together. It gives no separate IPM figure.</p>
-<div class="scroll"><table><thead><tr><th scope="col">Measure</th><th scope="col">Figure</th></tr></thead><tbody><tr><th scope="row">Median pay a year</th><td>₹25 lakh</td></tr><tr><th scope="row">Average pay a year</th><td>₹27.27 lakh</td></tr><tr><th scope="row">Highest offer</th><td>about ₹82.5 lakh</td></tr><tr><th scope="row">Average, the year before (2025)</th><td>₹29.57 lakh</td></tr><tr><th scope="row">Median, the year before (2025)</th><td>₹27 lakh</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th scope="col">Measure</th><th scope="col">Figure</th></tr></thead><tbody><tr><th scope="row">Median pay a year</th><td>₹25 lakh</td></tr><tr><th scope="row">Average pay a year</th><td>₹27.27 lakh</td></tr><tr><th scope="row">Highest offer</th><td>about ₹82.5 lakh</td></tr><tr><th scope="row">Average, the year before (2025)</th><td>₹29.57 lakh</td></tr><tr><th scope="row">Median, the year before (2025)</th><td>₹27 lakh</td></tr></tbody></table></div>
 <figure><img src="/images/colleges/iim-indore-fee-and-pay.webp" width="1200" height="760" loading="lazy" alt="Bar chart for IIM Indore: fee for two years ₹25.16 lakh, median pay a year ₹25 lakh, average pay a year ₹27.27 lakh"><figcaption>Pay is for PGP and IPM students together, so it is not a PGP-only figure.</figcaption></figure>
 
 <p>Both the average and the median were lower in 2026 than in 2025.</p>
 
 <h2 id="admission">IIM Indore CAT cutoff and selection</h2>
 <p>For the 2027–29 batch the General minimum is reported as below (<a href="https://www.shiksha.com/mba/articles/iim-indore-admission-criteria-blogId-19051" target="_blank" rel="noopener">Shiksha</a>, on the <a href="https://iimidr.ac.in/wp-content/uploads/2026/11/Admissions-Procedure-PGP-2027-29-Batch.pdf" target="_blank" rel="noopener">admission procedure</a>).</p>
-<div class="scroll"><table><thead><tr><th scope="col">General category, CAT 2026</th><th scope="col">Minimum percentile</th></tr></thead><tbody><tr><th scope="row">Overall</th><td>90</td></tr><tr><th scope="row">Each section</th><td>80</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th scope="col">General category, CAT 2026</th><th scope="col">Minimum percentile</th></tr></thead><tbody><tr><th scope="row">Overall</th><td>90</td></tr><tr><th scope="row">Each section</th><td>80</td></tr></tbody></table></div>
 <p>The shortlist and the final list use composite scores that include more than CAT, so clearing the minimum does not give you a call.</p>
 
 <h2>Good to know before you choose</h2>
@@ -86,20 +76,21 @@ details.q{border-top:1px solid #04123A2E}details.q summary{cursor:pointer;paddin
 
 <h2 id="compare">How it compares</h2>
 <p>Money is in ₹ lakh. Batches and ways of counting differ, so treat small gaps as no gap.</p>
-<div class="scroll"><table><thead><tr><th scope="col">Institute</th><th scope="col">Fee</th><th scope="col">Median pay</th><th scope="col">Average pay</th></tr></thead><tbody><tr><th scope="row"><a href="/colleges/mba/iim-ahmedabad.html">IIM Ahmedabad</a></th><td>27.50*</td><td>34.6*</td><td>35.5*</td></tr><tr><th scope="row"><a href="/colleges/mba/iim-bangalore.html">IIM Bangalore</a></th><td>26.00</td><td>34.75</td><td>35.35</td></tr><tr><th scope="row"><a href="/colleges/mba/iim-calcutta.html">IIM Calcutta</a></th><td>27.00*</td><td>35.0*</td><td>36.0*</td></tr><tr><th scope="row"><a href="/colleges/mba/iim-lucknow.html">IIM Lucknow</a></th><td>20.75</td><td>32.9</td><td>33.2</td></tr><tr><th scope="row"><a href="/colleges/mba/iim-kozhikode.html">IIM Kozhikode</a></th><td>23.50*</td><td>27.50*</td><td>28.18*</td></tr><tr><th scope="row"><strong>IIM Indore</strong></th><td>25.16</td><td>25.00</td><td>27.27</td></tr><tr><th scope="row"><a href="/colleges/mba/isb-hyderabad.html">ISB (1 year)</a></th><td>40.69†</td><td>not published</td><td>37.29</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th scope="col">Institute</th><th scope="col">Fee</th><th scope="col">Median pay</th><th scope="col">Average pay</th></tr></thead><tbody><tr><th scope="row"><a href="/colleges/mba/iim-ahmedabad.html">IIM Ahmedabad</a></th><td>27.50*</td><td>34.6*</td><td>35.5*</td></tr><tr><th scope="row"><a href="/colleges/mba/iim-bangalore.html">IIM Bangalore</a></th><td>26.00</td><td>34.75</td><td>35.35</td></tr><tr><th scope="row"><a href="/colleges/mba/iim-calcutta.html">IIM Calcutta</a></th><td>27.00*</td><td>35.0*</td><td>36.0*</td></tr><tr><th scope="row"><a href="/colleges/mba/iim-lucknow.html">IIM Lucknow</a></th><td>20.75</td><td>32.9</td><td>33.2</td></tr><tr><th scope="row"><a href="/colleges/mba/iim-kozhikode.html">IIM Kozhikode</a></th><td>23.50*</td><td>27.50*</td><td>28.18*</td></tr><tr><th scope="row"><strong>IIM Indore</strong></th><td>25.16</td><td>25.00</td><td>27.27</td></tr><tr><th scope="row"><a href="/colleges/mba/isb-hyderabad.html">ISB (1 year)</a></th><td>40.69†</td><td>not published</td><td>37.29</td></tr></tbody></table></div>
 <p>* Reported by a third-party site, or for an earlier batch than the others. † ISB is a one-year course; its fee includes 18% GST as worked out by us. IIM Ahmedabad's average is the most its students could earn with all variable pay.</p>
 <p>Also see the <a href="/colleges/mba/xlri-jamshedpur.html">XLRI review</a>, the <a href="/colleges/mba/fms-delhi.html">FMS Delhi review</a> and our <a href="/blog/bba-mba-colleges-india.html">MBA college rankings</a>. Have a score already? Try the <a href="/tools/college-predictor.html">college predictor</a>.</p>
 
 <h2 id="faq">Questions students ask</h2>
-<details class="q"><summary>What is the IIM Indore fee for PGP?</summary><p>₹25,15,800 in the 2026–28 schedule for Indian students, including refundable and mess deposits.</p></details>
-<details class="q"><summary>What is the average package at IIM Indore?</summary><p>For 2024–26 (PGP and IPM together) the average was ₹27.27 lakh and the median ₹25 lakh a year.</p></details>
-<details class="q"><summary>What is the CAT cutoff for IIM Indore?</summary><p>The reported General minimum for 2027–29 is 90 overall and 80 in each section.</p></details>
-<details class="q"><summary>What would an education loan for the IIM Indore fee cost each month?</summary><p>₹25.16 lakh borrowed at 9% a year over 7 years is about ₹40,500 a month. The rate is our assumption; your bank's rate and the interest during the course change it.</p></details>
+<details><summary>What is the IIM Indore fee for PGP?</summary><p>₹25,15,800 in the 2026–28 schedule for Indian students, including refundable and mess deposits.</p></details>
+<details><summary>What is the average package at IIM Indore?</summary><p>For 2024–26 (PGP and IPM together) the average was ₹27.27 lakh and the median ₹25 lakh a year.</p></details>
+<details><summary>What is the CAT cutoff for IIM Indore?</summary><p>The reported General minimum for 2027–29 is 90 overall and 80 in each section.</p></details>
+<details><summary>What would an education loan for the IIM Indore fee cost each month?</summary><p>₹25.16 lakh borrowed at 9% a year over 7 years is about ₹40,500 a month. The rate is our assumption; your bank's rate and the interest during the course change it.</p></details>
 
 <h2 id="sources">Sources</h2>
-<ul><li><a href="https://iimidr.ac.in/programmes/academic-programmes/post-graduate-programme-in-management-pgp/feestructure/" target="_blank" rel="noopener">IIM Indore PGP fee structure</a></li><li><a href="https://iimidr.ac.in/wp-content/uploads/2026/08/Final-Placement-Report-2026.pdf" target="_blank" rel="noopener">IIM Indore Final Placement Report 2026</a></li><li><a href="https://iimidr.ac.in/wp-content/uploads/2026/11/Admissions-Procedure-PGP-2027-29-Batch.pdf" target="_blank" rel="noopener">IIM Indore admission procedure 2027–29</a></li><li><a href="https://www.shiksha.com/mba/articles/iim-indore-admission-criteria-blogId-19051" target="_blank" rel="noopener">Shiksha: IIM Indore 2027–29 criteria</a></li><li><a href="https://iimidr.ac.in/about/iim-indore-at-a-glance/iim-indore-over-the-years-a-chronicle/" target="_blank" rel="noopener">IIM Indore chronicle (accreditation)</a></li><li><a href="https://iimidr.ac.in/wp-content/uploads/2025/10/TenderNo-IIMI2025-26-02.pdf" target="_blank" rel="noopener">IIM Indore tender document (campus area)</a></li><li><a href="https://www.nirfindia.org/Rankings/2025/ManagementRanking.html" target="_blank" rel="noopener">NIRF 2025 management ranking (we found no 2026 management list)</a></li></ul>
+<ul class="sources"><li><a href="https://iimidr.ac.in/programmes/academic-programmes/post-graduate-programme-in-management-pgp/feestructure/" target="_blank" rel="noopener">IIM Indore PGP fee structure</a></li><li><a href="https://iimidr.ac.in/wp-content/uploads/2026/08/Final-Placement-Report-2026.pdf" target="_blank" rel="noopener">IIM Indore Final Placement Report 2026</a></li><li><a href="https://iimidr.ac.in/wp-content/uploads/2026/11/Admissions-Procedure-PGP-2027-29-Batch.pdf" target="_blank" rel="noopener">IIM Indore admission procedure 2027–29</a></li><li><a href="https://www.shiksha.com/mba/articles/iim-indore-admission-criteria-blogId-19051" target="_blank" rel="noopener">Shiksha: IIM Indore 2027–29 criteria</a></li><li><a href="https://iimidr.ac.in/about/iim-indore-at-a-glance/iim-indore-over-the-years-a-chronicle/" target="_blank" rel="noopener">IIM Indore chronicle (accreditation)</a></li><li><a href="https://iimidr.ac.in/wp-content/uploads/2025/10/TenderNo-IIMI2025-26-02.pdf" target="_blank" rel="noopener">IIM Indore tender document (campus area)</a></li><li><a href="https://www.nirfindia.org/Rankings/2025/ManagementRanking.html" target="_blank" rel="noopener">NIRF 2025 management ranking (we found no 2026 management list)</a></li></ul>
 <p>These pages were read on 30 and 31 December 2026, some only through search results. Open the official file before you pay anything. Found a mistake? <a href="/contact.html">Tell us</a>. See <a href="/editorial-policy.html">how we check information</a>.</p>
-</div></article>
+</article>
+</div></div>
 </main>
 <footer class="foot"><div class="in"><div class="cols">
 <div><a class="logo" href="/" style="color:var(--ink)">Student Toolkit</a><p style="margin:12px 0 18px;max-width:22em">Free tools and honest college reviews for students in India.</p></div>

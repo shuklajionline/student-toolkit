@@ -25,23 +25,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..150,400..900&family=Hanken+Grotesk:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="/ui.css?v=1">
+<link rel="stylesheet" href="/reading.css?v=1">
 <style>
-.hero{padding:104px var(--gut) 48px;background:linear-gradient(160deg,var(--deep),var(--bg))}
-.hero .in,.read .in{max-width:860px}.hero h1{font-weight:850;font-size:clamp(30px,5vw,54px);line-height:1.06;margin:14px 0}
-.crumb{font-size:15px;color:var(--dim)}.crumb a{display:inline-block;padding:6px 0;text-decoration:underline}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-top:28px}.facts div{padding:12px 0;border-top:1px solid var(--line)}.facts dt{color:var(--dim);font-size:15px}.facts dd{margin:0;font-weight:700;font-size:21px;color:var(--ice)}
-.checked{margin-top:18px;color:var(--dim);font-size:15px}
-.read{background:#F2F6FF;color:#04123A;padding:44px var(--gut) 64px}.read h2{font-size:clamp(25px,3vw,36px);margin:46px 0 14px}.read h3{margin:26px 0 8px}
-.read p,.read ul,.read ol,.read figure{margin-top:12px}.read ul{list-style:disc;padding-left:22px}.read li{margin-top:7px}.read a{color:#0B4FE0;text-decoration:underline}.read :focus-visible{outline-color:#0B4FE0}
-.toc{display:flex;flex-wrap:wrap;gap:0 20px}.toc a{display:inline-block;padding:9px 0;font-weight:700}
-.scroll{overflow-x:auto;margin-top:14px}table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;padding:10px 8px 10px 0;border-bottom:1px solid #04123A26;vertical-align:top}thead th{font-size:14px;color:#3C4E78}tbody th{font-weight:600}
-.note{border-left:4px solid #1F6BFF;background:#fff;border-radius:0 12px 12px 0;padding:14px 18px;margin-top:18px}
-figure img{border-radius:16px;width:100%}figcaption{font-size:15px;color:#3C4E78;margin-top:8px}
-details.q{border-top:1px solid #04123A2E}details.q summary{cursor:pointer;padding:15px 0;font-weight:700}details.q p{margin:0 0 16px}
-@media(max-width:600px){table{font-size:14.5px}th,td{padding-right:6px}.facts dd{font-size:18px}}
+.sheet table{min-width:0}@media(max-width:600px){.sheet table{font-size:14px}.sheet th,.sheet td{padding:9px 7px}}
 </style>
 </head>
-<body>
+<body class="read">
 <a class="skip" href="#main">Skip to the review</a>
 <header class="top solid" id="top">
 <a class="logo" href="/">Student Toolkit</a>
@@ -50,36 +39,37 @@ details.q{border-top:1px solid #04123A2E}details.q summary{cursor:pointer;paddin
 <details class="menu"><summary>Menu</summary><div><a href="/tools/">All tools</a><a href="/tools/college-predictor.html">College predictor</a><a href="/colleges/">College reviews</a><a href="/study-abroad/">Study abroad</a><a href="/blog/">Guides</a></div></details>
 </header>
 <main id="main">
-<section class="hero"><div class="in">
-<nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/colleges/">Colleges</a> › IIM Calcutta</nav>
+<div class="rhead"><div class="in">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/colleges/">Colleges</a> › IIM Calcutta</nav>
 <h1>IIM Calcutta review: fees, placements and CAT cutoff</h1>
-<p class="lead">The two-year MBA at Joka, Kolkata: its cost, reported pay and the official shortlist rules for 2027.</p>
-<dl class="facts"><div><dt>Fee (reported)</dt><dd>₹27 lakh</dd></div><div><dt>Median pay, 2024–26 (reported)</dt><dd>₹35 lakh</dd></div><div><dt>NIRF 2025, management</dt><dd>#7</dd></div><div><dt>Set up</dt><dd>1961, Kolkata</dd></div></dl>
-<p class="checked">Last checked: 31 December 2026. Sources are linked below.</p>
-</div></section>
-<article class="read"><div class="in">
-<nav class="toc" aria-label="On this page"><a href="#fees">Fees</a><a href="#placements">Placements</a><a href="#admission">CAT cutoff</a><a href="#compare">Compare</a><a href="#faq">Questions</a><a href="#sources">Sources</a></nav>
-<p class="note"><strong>Short answer:</strong> IIM Calcutta was the first IIM and is a strong choice for consulting and finance. NIRF 2025 places it seventh. Its official CAT floor is 85 overall, but calls need far more.</p>
+<p class="dek">The two-year MBA at Joka, Kolkata: its cost, reported pay and the official shortlist rules for 2027.</p>
+<div class="byline"><span>By <b>Student Toolkit</b></span><span>Last checked: <b>31 December 2026</b></span><span><a href="/editorial-policy.html">How we check</a></span></div>
+</div></div>
+<div class="sheet"><div class="layout">
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#fees">Fees</a><a href="#placements">Placements</a><a href="#admission">CAT cutoff</a><a href="#compare">Compare</a><a href="#faq">Questions</a><a href="#sources">Sources</a></nav>
+<article>
+<section class="tldr" aria-label="Short answer"><h2>Short answer</h2><p>IIM Calcutta was the first IIM and is a strong choice for consulting and finance. NIRF 2025 places it seventh. Its official CAT floor is 85 overall, but calls need far more.</p></section>
+<div class="stat-row"><div class="stat"><b>₹27 lakh</b><span>Fee (reported)</span></div><div class="stat"><b>₹35 lakh</b><span>Median pay, 2024–26 (reported)</span></div><div class="stat"><b>#7</b><span>NIRF 2025, management</span></div><div class="stat"><b>1961</b><span>Set up</span></div></div>
 
 <h2 id="fees">IIM Calcutta fees</h2>
 <p>We found no public fee circular for 2026–28 or 2027–29. The latest schedule reported, for 2024–26, is below (<a href="https://iimhq.com/guides/iim-calcutta-fees/" target="_blank" rel="noopener">IIMHQ</a>). Confirm it on your offer letter.</p>
-<div class="scroll"><table><thead><tr><th scope="col">What you pay</th><th scope="col">Amount</th></tr></thead><tbody><tr><th scope="row">Programme fee, two years, six terms (2024–26)</th><td>₹27,00,000</td></tr><tr><th scope="row">Caution deposit, refundable</th><td>₹20,000</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th scope="col">What you pay</th><th scope="col">Amount</th></tr></thead><tbody><tr><th scope="row">Programme fee, two years, six terms (2024–26)</th><td>₹27,00,000</td></tr><tr><th scope="row">Caution deposit, refundable</th><td>₹20,000</td></tr></tbody></table></div>
 <p>You may see ₹33.5 lakh quoted. That is the fee of the one-year executive MBA (MBAEx), not of this course.</p>
 <h3>If you take a loan</h3>
 <p>₹27 lakh at 9% a year over 7 years is about <strong>₹43,400 a month</strong>. The rate is our assumption. Interest that builds up during the course, food, travel and a laptop come on top. Pay in a placement report is before tax and often includes variable pay, so plan with less than the headline figure.</p>
 
 <h2 id="placements">IIM Calcutta placements</h2>
 <p>Final placements of the 2024–26 MBA batch, as reported by <a href="https://www.careerlauncher.com/blogs/cat-mba/iim-calcutta-placement-report/" target="_blank" rel="noopener">Career Launcher</a> from the institute's report.</p>
-<div class="scroll"><table><thead><tr><th scope="col">Measure</th><th scope="col">Figure</th></tr></thead><tbody><tr><th scope="row">Students</th><td>458</td></tr><tr><th scope="row">Offers</th><td>542</td></tr><tr><th scope="row">Recruiting firms</th><td>202</td></tr><tr><th scope="row">Median pay a year</th><td>₹35 lakh</td></tr><tr><th scope="row">Average pay a year</th><td>₹36 lakh</td></tr><tr><th scope="row">Highest domestic offer</th><td>₹1.45 crore</td></tr><tr><th scope="row">Highest international offer</th><td>₹1.10 crore</td></tr><tr><th scope="row">Consulting share</th><td>206 offers, 38%</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th scope="col">Measure</th><th scope="col">Figure</th></tr></thead><tbody><tr><th scope="row">Students</th><td>458</td></tr><tr><th scope="row">Offers</th><td>542</td></tr><tr><th scope="row">Recruiting firms</th><td>202</td></tr><tr><th scope="row">Median pay a year</th><td>₹35 lakh</td></tr><tr><th scope="row">Average pay a year</th><td>₹36 lakh</td></tr><tr><th scope="row">Highest domestic offer</th><td>₹1.45 crore</td></tr><tr><th scope="row">Highest international offer</th><td>₹1.10 crore</td></tr><tr><th scope="row">Consulting share</th><td>206 offers, 38%</td></tr></tbody></table></div>
 <figure><img src="/images/colleges/iim-calcutta-fee-and-pay.webp" width="1200" height="760" loading="lazy" alt="Bar chart for IIM Calcutta: fee for two years ₹27 lakh, median pay a year ₹35 lakh, average pay a year ₹36 lakh"><figcaption>Both figures come from third-party reports of the 2024–26 batch.</figcaption></figure>
 
 
 
 <h2 id="admission">IIM Calcutta CAT cutoff and selection</h2>
 <p>These are the official Stage I minimums for the 2027–29 batch, from the <a href="https://www.iimcal.ac.in/programs/pgp/admission/admission-policy/admission-procedure-for-domestic-candidates" target="_blank" rel="noopener">admission procedure</a>. You must clear the overall figure and every section.</p>
-<div class="scroll"><table><thead><tr><th scope="col">Category</th><th scope="col">Overall</th><th scope="col">VARC</th><th scope="col">DILR</th><th scope="col">QA</th></tr></thead><tbody><tr><th scope="row">General</th><td>85</td><td>80</td><td>80</td><td>75</td></tr><tr><th scope="row">EWS, NC-OBC</th><td>75</td><td>70</td><td>65</td><td>65</td></tr><tr><th scope="row">SC</th><td>70</td><td>65</td><td>60</td><td>60</td></tr><tr><th scope="row">ST</th><td>65</td><td>55</td><td>55</td><td>55</td></tr><tr><th scope="row">PwD</th><td>55</td><td>45</td><td>45</td><td>45</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th scope="col">Category</th><th scope="col">Overall</th><th scope="col">VARC</th><th scope="col">DILR</th><th scope="col">QA</th></tr></thead><tbody><tr><th scope="row">General</th><td>85</td><td>80</td><td>80</td><td>75</td></tr><tr><th scope="row">EWS, NC-OBC</th><td>75</td><td>70</td><td>65</td><td>65</td></tr><tr><th scope="row">SC</th><td>70</td><td>65</td><td>60</td><td>60</td></tr><tr><th scope="row">ST</th><td>65</td><td>55</td><td>55</td><td>55</td></tr><tr><th scope="row">PwD</th><td>55</td><td>45</td><td>45</td><td>45</td></tr></tbody></table></div>
 <p>The institute says the real cutoffs may be much higher, because the number of interview places decides them. The shortlist is out of 85 points: CAT 56, Class 10 10, Class 12 15, gender diversity 4.</p>
-<div class="scroll"><table><thead><tr><th scope="col">Final selection, out of 100</th><th scope="col">Points</th></tr></thead><tbody><tr><th scope="row">Interview</th><td>48</td></tr><tr><th scope="row">CAT</th><td>30</td></tr><tr><th scope="row">Writing test</th><td>8</td></tr><tr><th scope="row">Work experience</th><td>8</td></tr><tr><th scope="row">Academic diversity</th><td>6</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th scope="col">Final selection, out of 100</th><th scope="col">Points</th></tr></thead><tbody><tr><th scope="row">Interview</th><td>48</td></tr><tr><th scope="row">CAT</th><td>30</td></tr><tr><th scope="row">Writing test</th><td>8</td></tr><tr><th scope="row">Work experience</th><td>8</td></tr><tr><th scope="row">Academic diversity</th><td>6</td></tr></tbody></table></div>
 
 <h2>Good to know before you choose</h2>
 <h3>In its favour</h3><ul><li>Holds AACSB, AMBA and EQUIS, the first in India to get all three (2016).</li><li>Member of the CEMS alliance of business schools.</li><li>Consulting took 38% of offers in 2024–26.</li></ul>
@@ -87,20 +77,21 @@ details.q{border-top:1px solid #04123A2E}details.q summary{cursor:pointer;paddin
 
 <h2 id="compare">How it compares</h2>
 <p>Money is in ₹ lakh. Batches and ways of counting differ, so treat small gaps as no gap.</p>
-<div class="scroll"><table><thead><tr><th scope="col">Institute</th><th scope="col">Fee</th><th scope="col">Median pay</th><th scope="col">Average pay</th></tr></thead><tbody><tr><th scope="row"><a href="/colleges/mba/iim-ahmedabad.html">IIM Ahmedabad</a></th><td>27.50*</td><td>34.6*</td><td>35.5*</td></tr><tr><th scope="row"><a href="/colleges/mba/iim-bangalore.html">IIM Bangalore</a></th><td>26.00</td><td>34.75</td><td>35.35</td></tr><tr><th scope="row"><strong>IIM Calcutta</strong></th><td>27.00*</td><td>35.0*</td><td>36.0*</td></tr><tr><th scope="row"><a href="/colleges/mba/iim-lucknow.html">IIM Lucknow</a></th><td>20.75</td><td>32.9</td><td>33.2</td></tr><tr><th scope="row"><a href="/colleges/mba/iim-kozhikode.html">IIM Kozhikode</a></th><td>23.50*</td><td>27.50*</td><td>28.18*</td></tr><tr><th scope="row"><a href="/colleges/mba/iim-indore.html">IIM Indore</a></th><td>25.16</td><td>25.00</td><td>27.27</td></tr><tr><th scope="row"><a href="/colleges/mba/isb-hyderabad.html">ISB (1 year)</a></th><td>40.69†</td><td>not published</td><td>37.29</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th scope="col">Institute</th><th scope="col">Fee</th><th scope="col">Median pay</th><th scope="col">Average pay</th></tr></thead><tbody><tr><th scope="row"><a href="/colleges/mba/iim-ahmedabad.html">IIM Ahmedabad</a></th><td>27.50*</td><td>34.6*</td><td>35.5*</td></tr><tr><th scope="row"><a href="/colleges/mba/iim-bangalore.html">IIM Bangalore</a></th><td>26.00</td><td>34.75</td><td>35.35</td></tr><tr><th scope="row"><strong>IIM Calcutta</strong></th><td>27.00*</td><td>35.0*</td><td>36.0*</td></tr><tr><th scope="row"><a href="/colleges/mba/iim-lucknow.html">IIM Lucknow</a></th><td>20.75</td><td>32.9</td><td>33.2</td></tr><tr><th scope="row"><a href="/colleges/mba/iim-kozhikode.html">IIM Kozhikode</a></th><td>23.50*</td><td>27.50*</td><td>28.18*</td></tr><tr><th scope="row"><a href="/colleges/mba/iim-indore.html">IIM Indore</a></th><td>25.16</td><td>25.00</td><td>27.27</td></tr><tr><th scope="row"><a href="/colleges/mba/isb-hyderabad.html">ISB (1 year)</a></th><td>40.69†</td><td>not published</td><td>37.29</td></tr></tbody></table></div>
 <p>* Reported by a third-party site, or for an earlier batch than the others. † ISB is a one-year course; its fee includes 18% GST as worked out by us. IIM Ahmedabad's average is the most its students could earn with all variable pay.</p>
 <p>Also see the <a href="/colleges/mba/xlri-jamshedpur.html">XLRI review</a>, the <a href="/colleges/mba/fms-delhi.html">FMS Delhi review</a> and our <a href="/blog/bba-mba-colleges-india.html">MBA college rankings</a>. Have a score already? Try the <a href="/tools/college-predictor.html">college predictor</a>.</p>
 
 <h2 id="faq">Questions students ask</h2>
-<details class="q"><summary>What is the IIM Calcutta MBA fee?</summary><p>About ₹27 lakh for two years plus a ₹20,000 refundable deposit, as reported for 2024–26. The fee for later batches was not found online.</p></details>
-<details class="q"><summary>What is the CAT cutoff for IIM Calcutta?</summary><p>For the 2027–29 batch the official minimum for General candidates is 85 overall, 80 in VARC and DILR and 75 in QA. Actual calls need much more.</p></details>
-<details class="q"><summary>What is the median package at IIM Calcutta?</summary><p>Reports of the 2024–26 batch give a median of ₹35 lakh and an average of ₹36 lakh a year.</p></details>
-<details class="q"><summary>What would an education loan for the IIM Calcutta fee cost each month?</summary><p>₹27 lakh borrowed at 9% a year over 7 years is about ₹43,400 a month. The rate is our assumption; your bank's rate and the interest during the course change it.</p></details>
+<details><summary>What is the IIM Calcutta MBA fee?</summary><p>About ₹27 lakh for two years plus a ₹20,000 refundable deposit, as reported for 2024–26. The fee for later batches was not found online.</p></details>
+<details><summary>What is the CAT cutoff for IIM Calcutta?</summary><p>For the 2027–29 batch the official minimum for General candidates is 85 overall, 80 in VARC and DILR and 75 in QA. Actual calls need much more.</p></details>
+<details><summary>What is the median package at IIM Calcutta?</summary><p>Reports of the 2024–26 batch give a median of ₹35 lakh and an average of ₹36 lakh a year.</p></details>
+<details><summary>What would an education loan for the IIM Calcutta fee cost each month?</summary><p>₹27 lakh borrowed at 9% a year over 7 years is about ₹43,400 a month. The rate is our assumption; your bank's rate and the interest during the course change it.</p></details>
 
 <h2 id="sources">Sources</h2>
-<ul><li><a href="https://www.iimcal.ac.in/programs/pgp/admission/admission-policy/admission-procedure-for-domestic-candidates" target="_blank" rel="noopener">IIM Calcutta MBA admission procedure, domestic candidates</a></li><li><a href="https://www.iimcal.ac.in/about/directors-message" target="_blank" rel="noopener">IIM Calcutta director’s message (accreditation)</a></li><li><a href="https://www.careerlauncher.com/blogs/cat-mba/iim-calcutta-placement-report/" target="_blank" rel="noopener">Career Launcher: IIM Calcutta placements 2024–26</a></li><li><a href="https://iimhq.com/guides/iim-calcutta-fees/" target="_blank" rel="noopener">IIMHQ: IIM Calcutta fees</a></li><li><a href="https://www.nirfindia.org/Rankings/2025/ManagementRanking.html" target="_blank" rel="noopener">NIRF 2025 management ranking (we found no 2026 management list)</a></li></ul>
+<ul class="sources"><li><a href="https://www.iimcal.ac.in/programs/pgp/admission/admission-policy/admission-procedure-for-domestic-candidates" target="_blank" rel="noopener">IIM Calcutta MBA admission procedure, domestic candidates</a></li><li><a href="https://www.iimcal.ac.in/about/directors-message" target="_blank" rel="noopener">IIM Calcutta director’s message (accreditation)</a></li><li><a href="https://www.careerlauncher.com/blogs/cat-mba/iim-calcutta-placement-report/" target="_blank" rel="noopener">Career Launcher: IIM Calcutta placements 2024–26</a></li><li><a href="https://iimhq.com/guides/iim-calcutta-fees/" target="_blank" rel="noopener">IIMHQ: IIM Calcutta fees</a></li><li><a href="https://www.nirfindia.org/Rankings/2025/ManagementRanking.html" target="_blank" rel="noopener">NIRF 2025 management ranking (we found no 2026 management list)</a></li></ul>
 <p>These pages were read on 30 and 31 December 2026, some only through search results. Open the official file before you pay anything. Found a mistake? <a href="/contact.html">Tell us</a>. See <a href="/editorial-policy.html">how we check information</a>.</p>
-</div></article>
+</article>
+</div></div>
 </main>
 <footer class="foot"><div class="in"><div class="cols">
 <div><a class="logo" href="/" style="color:var(--ink)">Student Toolkit</a><p style="margin:12px 0 18px;max-width:22em">Free tools and honest college reviews for students in India.</p></div>
