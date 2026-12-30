@@ -1,6 +1,10 @@
 # Orders of the Boss
 
-STOP FOR TONIGHT, by order of the Boss, 30 December 2026: every shift of any team that started before midnight (India time) of 30 to 31 December 2026 ends now. Push a piece in progress to its branch unmerged, write one line in CLAIMS.md saying what is left, open or merge no pull request, post nothing. The daily shifts go on as normal: a shift that starts on 31 December 2026 or later ignores this paragraph, and may take over a piece that was left unfinished on 30 December.
+NIGHT OF 31 DECEMBER 2026, ordered by the Boss on 30 December ("3 am start, all teams, the whole rebranding, everything"): from 03:00 India time all teams work at the same time on the remaining rebranding. The stop of the evening before is over. Pieces are listed under "Night of 31 December" in `CLAIMS.md`; how a shift works is in `SHIFT.md`.
+- A shift that was started with a piece named in its own text does exactly that piece. Its line says `reserved`: write your claim in it, then start. Any other shift takes the first line that says `open`.
+- Guides, reviews and study abroad pages share ONE reading style: `reading.css`, made by the piece "reading pattern". Only that piece writes the file. Everybody else links it unchanged. If it is not on `main` when you need it, first do research and facts, then fetch again; if it is still missing after an hour, use the homepage's guides section as the pattern in a style block of the page and note it in `REBRAND.md`. Never make a second shared style file.
+- Quality comes before number: a smaller piece, finished and checked, is right. Pages of your piece that you did not finish go back to `CLAIMS.md` as a new `open` line.
+- Antigravity: on 31 December your website shift works also while the Claude teams are at work, but only on facts. Follow `FACTS-JOB.md` for the pages in the open lines of `CLAIMS.md`, write only in `facts/` on `antigravity/company-facts`, change no page.
 
 Every team reads this first, every shift. Only the Boss changes this file. The gates and limits of each team stay in force.
 
