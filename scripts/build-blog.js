@@ -4,7 +4,8 @@
  * Pages use /ui.css + /reading.css (reading pattern); header and footer are copied from index.html.
  * Each post module exports { slug, title, h1, dek, desc, kicker, section, keywords,
  *   published, modified, checked, tldr[], body, faqs[[q,a]], sources[[name,url]], related[[href,cat,title]],
- *   image (site path of the main picture, used for og:image and structured data) }.
+ *   image (site path of the main picture, used for og:image and structured data),
+ *   noTrackers, head (extra head tags), script (page-only script) }.
  * The table of contents is built from <h2 id="..."> tags in the body.
  */
 'use strict';
@@ -35,8 +36,8 @@ const SCRIPT = `<script>
     links.forEach(function(a,i){a.classList.toggle('on',i===cur);});
   }
   document.addEventListener('scroll',onScroll,{passive:true});onScroll();
-  document.querySelectorAll('pre.copy').forEach(function(pre){var b=document.createElement('button');b.className='copybtn';b.type='button';b.textContent='Copy';
-    b.onclick=function(){var t=pre.innerText.replace(/^Copy\\n?/,'');navigator.clipboard&&navigator.clipboard.writeText(t).then(function(){b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy';},1500);});};pre.appendChild(b);});
+  document.querySelectorAll('pre.copy').forEach(function(pre){var text=pre.textContent;var b=document.createElement('button');b.className='copybtn';b.type='button';b.textContent='Copy';
+    b.onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(text).then(function(){b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy';},1500);});};pre.appendChild(b);});
   document.querySelectorAll('.check').forEach(function(box){
     var key='chk_'+location.pathname+'_'+(box.id||'');var inputs=[].slice.call(box.querySelectorAll('input[type=checkbox]'));
     var saved=[];try{saved=JSON.parse(localStorage.getItem(key))||[];}catch(e){}
@@ -67,8 +68,8 @@ function page(p) {
   return `<!DOCTYPE html>
 <html lang="en-IN">
 <head>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-J60HJ54DY0"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-J60HJ54DY0');</script>
+${p.noTrackers ? '' : `<script async src="https://www.googletagmanager.com/gtag/js?id=G-J60HJ54DY0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-J60HJ54DY0');</script>`}${p.head || ''}
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>${esc(p.title)}</title>
@@ -95,11 +96,11 @@ function page(p) {
 <meta name="theme-color" content="#010614"/>
 <link rel="icon" href="/logo-icon.png"/>
 ${ld(graph)}
-<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1248976636881567');fbq('track','PageView');</script>
+${p.noTrackers ? '' : `<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1248976636881567');fbq('track','PageView');</script>`}
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..150,400..900&family=Hanken+Grotesk:wght@400;600;700&display=swap"/>
 <link rel="stylesheet" href="/ui.css?v=1"/>
-<link rel="stylesheet" href="/reading.css?v=1"/>
+<link rel="stylesheet" href="/reading.css?v=2"/>
 </head>
 <body class="read">
 <a class="skip" href="#content">Skip to the guide</a>
@@ -133,7 +134,7 @@ ${p.related.map(([h, c, t]) => `  <a href="${h}"><small>${esc(c)}</small><b>${es
 </div>
 </main>
 ${FOOTER}
-${SCRIPT}
+${SCRIPT}${p.script ? `\n<script>${p.script}</script>` : ''}
 </body>
 </html>
 `;
