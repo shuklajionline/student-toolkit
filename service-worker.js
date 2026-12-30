@@ -4,7 +4,7 @@
 //  Auto-update: forces reload when new version detected
 // ═══════════════════════════════════════════════════
 
-const CACHE_VERSION = 'studenttoolkit-v5';
+const CACHE_VERSION = 'studenttoolkit-v6';
 const OFFLINE_PAGE  = '/offline.html';
 
 // Core files to pre-cache on install
@@ -13,6 +13,8 @@ const PRECACHE = [
   '/index.html',
   '/manifest.json',
   '/offline.html',
+  '/ui.css?v=1',
+  '/home/home.css?v=1',
   '/logo-light.png',
   '/logo-dark.png',
   '/logo-icon.png',
