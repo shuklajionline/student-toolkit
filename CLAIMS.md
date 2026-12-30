@@ -16,19 +16,18 @@ Take the first line that says `open`.
 
 ## Night of 31 December (from 03:00 India time)
 Start 03:00
-1. reading pattern: `reading.css` for all long pages, `blog/index.html`, and these guides: `blog/what-to-do-after-12th.html`, `blog/career-path-finder-india.html` (own topic, must not compete with the career finder tool), `blog/cuet-ug-2026-complete-guide.html` (bring to the newest cycle). Merge `reading.css` with ONE finished guide first, as early as possible, because pieces 5 to 9 wait for it; the other pages in a second pull request: reserved
+1. reading pattern: `reading.css` for all long pages, `blog/index.html`, and these guides: `blog/what-to-do-after-12th.html`, `blog/career-path-finder-india.html` (own topic, must not compete with the career finder tool), `blog/cuet-ug-2026-complete-guide.html` (bring to the newest cycle). Merge `reading.css` with ONE finished guide first, as early as possible, because pieces 5 to 9, 11, 12 and 13 wait for it; the other pages in a second pull request: reserved
 2. tools hub: `tools/index.html` (37 letter formats, links to Check My College and Campus Insider), `tools/attendance-dashboard.html`, the left-over "Bunk Meter" tip in the letter writer: reserved
 3. site pages: `about.html`, `contact.html`, `editorial-policy.html`, `404.html`, `offline.html`, `privacy.html` (new look only, not one word of the privacy text changes; the contact form must still work): reserved
 4. college directory, 1,128 generated pages under `colleges/directory/` and `colleges/index.html`: new look through the generators in `scripts/`, facts and `noindex` marks unchanged, one shared style file for the directory (`directory.css`), samples of every page type checked, sizes kept small: reserved
-Start 04:00
-5. student guides: attendance-guide-india, how-many-lectures-can-i-bunk, how-to-maintain-75-attendance, cgpa-vs-percentage-india, how-to-improve-cgpa-in-one-semester, ctc-vs-in-hand-salary-freshers, ats-resume-for-freshers-india, first-internship-zero-experience (all in `blog/`): reserved
-6. college choice guides: bba-mba-colleges-india-2026, bba-mba-colleges-india-complete-rankings, bba-mba-colleges-india-rankings, bba-mba-colleges-india, bba-mba-india, fraud-bba-colleges-india-2026, mba-scam-colleges-india-2026, how-to-check-college-is-genuine (all in `blog/`; one clear topic for each, those that repeat each other are named in the report for the Boss, not removed): reserved
 7. MBA reviews, first part: iim-bangalore, iim-calcutta, iim-lucknow, iim-kozhikode, iim-indore, isb-hyderabad (all in `colleges/mba/`, facts files are ready): reserved
 8. BBA reviews: all 9 pages in `colleges/bba/` (sscbs-delhi has a wrong programme list and a sector table that adds to 120%): reserved
+Start 08:00
+5. student guides: attendance-guide-india, how-many-lectures-can-i-bunk, how-to-maintain-75-attendance, cgpa-vs-percentage-india, how-to-improve-cgpa-in-one-semester, ctc-vs-in-hand-salary-freshers, ats-resume-for-freshers-india, first-internship-zero-experience (all in `blog/`): reserved
+6. college choice guides: bba-mba-colleges-india-2026, bba-mba-colleges-india-complete-rankings, bba-mba-colleges-india-rankings, bba-mba-colleges-india, bba-mba-india, fraud-bba-colleges-india-2026, mba-scam-colleges-india-2026, how-to-check-college-is-genuine (all in `blog/`; one clear topic for each, those that repeat each other are named in the report for the Boss, not removed): reserved
 9. study abroad, first part, through `scripts/build-study-abroad.js`: `study-abroad/index.html` and usa, uk, canada, australia, germany, ireland, new-zealand, france, singapore, uae: reserved
-Start 08:10
-10. Manager's check of the whole night: every page changed since 03:00 in the browser at 360 and 1280 px, same header, footer and type everywhere, links between tools, guides and reviews, sitemap, then repair what is wrong: reserved
-Next, for every later shift
+10. Manager's check of the whole night: every page changed between 03:00 and 08:00 in the browser at 360 and 1280 px, same header, footer and type everywhere, links between tools, guides and reviews, sitemap, then repair what is wrong: reserved
+Next, for every other shift at 03:00 or 08:00
 11. MBA reviews, second part: the other pages in `colleges/mba/`, at most 9 per shift (split the line): open
 12. study abroad, second part: all other countries and the four MBBS pages: open
 13. remaining guides in `blog/`: btech-reality-india-2026, btech-specializations-and-career-scope-2026, how-to-prepare-for-upsc-after-graduation, education-loan-for-study-abroad (check the old TCS and 80E wording), earn-with-ai-before-its-too-late, students-affected-middle-east-wars, brutal-resume-checker-guide: open
