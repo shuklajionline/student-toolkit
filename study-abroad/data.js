@@ -133,7 +133,7 @@
     scholarships:[['Research Training Program (RTP)','PhD/Research','Tuition offset + stipend'],['Destination Australia','UG/PG','A$15,000/year for regional study'],['University international merit awards','UG/PG','10–50% tuition reduction is common']],
     special:['The Genuine Student requirement replaced GTE — write a clear statement of why this course and why Australia.','Visa processing is slower for providers/courses with poor visa outcomes; choose institutions carefully.'],
     pros:['48 hrs/fortnight work during term','Post-study visa up to 3 years','High minimum wages help with living costs','Big Indian community; good weather'],
-    cons:['A$2,000 visa fee and high 485 fee','Caps and slower processing for some providers','Expensive in Sydney/Melbourne','Age limit 35 for 485'],
+    cons:['A$2,500 visa fee and high 485 fee','Caps and slower processing for some providers','Expensive in Sydney/Melbourne','Age limit 35 for 485'],
     safety:'Generally very safe', climate:'Mostly warm; mild winters in the south',
     flightInr:[45000,85000],
     links:[['Student visa 500 (Home Affairs)','https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500'],['Temporary Graduate visa 485','https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485'],['Study Australia','https://www.studyaustralia.gov.au/']]
