@@ -65,7 +65,12 @@ const STATES = [...new Set(C.map(c => c.state))].sort();
 const typeName = t => D.TYPES[t].name;
 const streams = c => c.streams.map(s => D.STREAMS[s]).filter(Boolean);
 
-function shell({ title, desc, url, robots, schema, body, crumbs }) {
+const IMG = '/images/directory/';
+const figure = (file, alt, cap) => `<figure class="fig"><img src="${IMG}${file}.webp" width="1200" height="900" loading="lazy" alt="${alt}"><figcaption class="figc">${cap}</figcaption></figure>`;
+const CHECK_FIG = figure('check-college-before-admission', 'Four checks before paying a college fee: regulator list, NIRF data, NAAC grade and talking to students', 'Before you pay: the regulator’s list, the NIRF data, the NAAC grade, then current students. <a href="/blog/how-to-check-college-is-genuine.html">All 21 checks</a>.');
+
+function shell({ title, desc, url, robots, schema, body, crumbs, image = 'check-college-before-admission', pageTitle, pageDesc }) {
+  const [hero, rest] = body.split('<!--/hero-->');
   return `<!DOCTYPE html>
 <html lang="en-IN">
 <head>
@@ -73,8 +78,8 @@ function shell({ title, desc, url, robots, schema, body, crumbs }) {
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-J60HJ54DY0');</script>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>${esc(title)}</title>
-<meta name="description" content="${esc(desc)}"/>
+<title>${esc(pageTitle || title)}</title>
+<meta name="description" content="${esc(pageDesc || desc)}"/>
 <meta name="robots" content="${robots}"/>
 <link rel="canonical" href="${url}"/>
 <meta property="og:title" content="${esc(title)}"/>
@@ -83,39 +88,40 @@ function shell({ title, desc, url, robots, schema, body, crumbs }) {
 <meta property="og:url" content="${url}"/>
 <meta property="og:site_name" content="Student Toolkit"/>
 <meta property="og:locale" content="en_IN"/>
-<meta property="og:image" content="${SITE}/og-image.png"/>
+<meta property="og:image" content="${SITE}${IMG}${image}.webp"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:site" content="@StudentToolkitIN"/>
-<meta name="theme-color" content="#09090b"/>
+<meta name="theme-color" content="#010614"/>
 <link rel="icon" href="/logo-icon.png"/>
 ${schema.map(ld).join('\n')}
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/study-abroad/sa.css?v=${V}"/>
-<style>
-.dir-res{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
-.dc{display:block;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:13px 14px;text-decoration:none;color:var(--ink2);transition:border-color .15s}
-.dc:hover{border-color:var(--accent);color:var(--ink2)}.dc b{display:block;color:var(--ink);font-size:15px;line-height:1.3;margin-bottom:3px}
-.dc small{display:block;font-size:12.5px;color:var(--ink3)}.dc .pill{margin-top:6px}
-.banner{background:var(--ybg);border:1px solid rgba(250,204,21,.3);border-radius:12px;padding:12px 16px;font-size:14px;color:var(--ink2);margin:14px 0}
-.banner b{color:var(--gold)}
-.statelist{columns:3 200px;font-size:14px}.statelist a{display:block;padding:3px 0;text-decoration:none}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..150,400..900&family=Hanken+Grotesk:wght@400;600;700&display=swap"/>
+<link rel="stylesheet" href="/ui.css?v=1"/>
+<link rel="stylesheet" href="/colleges/directory/directory.css?v=1"/>
 </head>
 <body>
-<nav class="top" aria-label="Main">
-  <a href="/" class="nav-logo">Student<span>Toolkit</span></a>
-  <div class="nav-links"><a href="/tools/">Tools</a><a href="/colleges/directory/">College Directory</a><a href="/study-abroad/">Study Abroad</a><a href="/blog/">Blog</a><a href="/tools/college-predictor.html" class="nav-cta">College Predictor →</a></div>
-</nav>
-<main><div class="wrap">
-  <div class="crumbs">${crumbs}</div>
-${body}
-</div></main>
-<footer class="site">
-  <div class="flinks"><a href="/colleges/directory/">Grand College Directory</a><a href="/colleges/">BBA &amp; MBA college reviews</a><a href="/tools/college-predictor.html">College Predictor</a><a href="/blog/how-to-check-college-is-genuine.html">Is your college genuine?</a><a href="/blog/what-to-do-after-12th.html">What to do after 12th</a></div>
-  <div class="flinks"><a href="/tools/">All Tools</a><a href="/study-abroad/">Study Abroad</a><a href="/blog/">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/editorial-policy.html">Editorial Policy</a><a href="/privacy.html">Privacy</a></div>
-  <p>© 2026 Student Toolkit · Facts are compiled from official and public sources; fees, cutoffs and rules change every year — always confirm on the institution’s official website.</p>
-</footer>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top solid">
+<a class="logo" href="/">Student Toolkit</a>
+<nav aria-label="Main"><a href="/colleges/">Colleges</a><a href="/study-abroad/">Study abroad</a><a href="/blog/">Guides</a></nav>
+<a class="btn" href="/tools/">All tools</a>
+<details class="menu"><summary>Menu</summary><div><a href="/tools/">All tools</a><a href="/tools/college-predictor.html">College predictor</a><a href="/colleges/directory/">College directory</a><a href="/colleges/">College reviews</a><a href="/study-abroad/">Study abroad</a><a href="/blog/">Guides</a></div></details>
+</header>
+<main id="main">
+<div class="dhero"><div class="in">
+<div class="crumbs">${crumbs}</div>${hero}</div></div>
+<div class="dbody"><div class="in">${rest}
+<p class="meta-line">Facts are compiled from official and public sources; fees, cutoffs and rules change every year — always confirm on the institution’s official website. <a href="/blog/what-to-do-after-12th.html">What to do after 12th</a></p>
+</div></div>
+</main>
+<footer class="foot"><div class="in"><div class="cols">
+<div><a class="logo" href="/" style="color:var(--ink)">Student Toolkit</a><p style="margin:12px 0 18px;max-width:22em">Free tools and honest college reviews for students in India.</p></div>
+<div><h3>Tools</h3><ul><li><a href="/tools/attendance.html">Attendance</a></li><li><a href="/tools/cgpa.html">CGPA</a></li><li><a href="/tools/college-predictor.html">College predictor</a></li><li><a href="/tools/salary-calculator.html">Salary</a></li><li><a href="/stock-scanner/">Stock scanner</a></li><li><a href="/tools/">All tools</a></li></ul></div>
+<div><h3>Colleges</h3><ul><li><a href="/colleges/">BBA and MBA reviews</a></li><li><a href="/colleges/directory/">College directory</a></li><li><a href="/study-abroad/">Study abroad guides</a></li></ul></div>
+<div><h3>Guides</h3><ul><li><a href="/blog/career-path-finder-india.html">Career paths by stream</a></li><li><a href="/blog/cgpa-vs-percentage-india.html">CGPA vs percentage</a></li><li><a href="/blog/mba-scam-colleges-india-2026.html">MBA scam colleges</a></li><li><a href="/blog/fraud-bba-colleges-india-2026.html">Fraud BBA colleges</a></li><li><a href="/blog/earn-with-ai-before-its-too-late.html">Earn with AI</a></li></ul></div>
+<div><h3>About</h3><ul><li><a href="/about.html">About us</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/editorial-policy.html">Editorial policy</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="https://instagram.com/studenttoolkit" rel="noopener">Instagram</a></li><li><a href="https://twitter.com/StudentToolkitIN" rel="noopener">X</a></li></ul></div>
+</div><div class="end"><span>© 2026 Student Toolkit</span></div></div></footer>
+<script>{const m=document.querySelector('.menu');document.addEventListener('click',e=>{if(!m.contains(e.target))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape')m.open=false})}</script>
 </body></html>
 `;
 }
@@ -139,42 +145,25 @@ function hub() {
   const shortType = t => typeName(t).replace(/ \(.*\)/, '');
   const CUR = C.slice().sort(byN).map(c => [c.n, c.alias || '', c.city, c.state, shortType(c.type), c.s]);
   const schema = [
-    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Grand College Directory — Indian colleges and universities', url, description: desc, inLanguage: 'en-IN', dateModified: UPD, isPartOf: { '@type': 'WebSite', name: 'Student Toolkit', url: SITE + '/' } },
+    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Grand College Directory — Indian colleges and universities', url, description: desc, inLanguage: 'en-IN', dateModified: UPD, image: SITE + IMG + 'aishe-institutions-india.webp', isPartOf: { '@type': 'WebSite', name: 'Student Toolkit', url: SITE + '/' } },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: 'Colleges', item: SITE + '/colleges/' }, { '@type': 'ListItem', position: 3, name: 'Directory', item: url }] }
   ];
   const states = AI ? AI.stateSummary.slice().sort((a, b) => a[0].localeCompare(b[0], 'en')) : [];
   const totalDistricts = states.reduce((s, x) => s + x[6], 0);
   const body = `
-<style>
-.hub-search{background:var(--bg2);border:1px solid var(--border2);border-radius:18px;padding:18px;margin:6px 0 18px}
-.hub-search .big{position:relative}.hub-search .big input{font-size:17px;padding:14px 16px 14px 44px;border-radius:12px}
-.hub-search .big svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--ink3)}
-.hub-search .row{margin-top:10px}
-.res{margin-top:12px}.res h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);font-family:'DM Sans',sans-serif;margin:14px 0 6px}
-.ri{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;margin-bottom:6px;text-decoration:none;color:var(--ink2);background:var(--bg3)}
-.ri:hover{border-color:var(--accent);color:var(--ink)}.ri b{color:var(--ink);font-weight:600;display:block;line-height:1.35}.ri small{font-size:12.5px;color:var(--ink3)}
-.ri .pill{flex-shrink:0}
-.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:0 0 8px}.stats-row div{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:12px 14px}.stats-row b{display:block;font-family:'Syne',sans-serif;font-size:22px;color:var(--ink)}.stats-row span{font-size:12.5px;color:var(--ink3)}
-.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}.dgrid a{display:flex;justify-content:space-between;gap:8px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;text-decoration:none;color:var(--ink2);font-size:14px}.dgrid a:hover{border-color:var(--accent);color:var(--ink)}.dgrid a span{color:var(--ink3);font-variant-numeric:tabular-nums;white-space:nowrap}
-details.grp{padding:0;overflow:hidden}details.grp summary{padding:14px 16px;display:flex;align-items:center;gap:10px}details.grp summary::after{margin-left:auto}details.grp .dgrid{padding:0 14px 14px}
-.cnt{font:600 13px 'DM Sans',sans-serif;background:var(--abg);color:var(--a2);padding:3px 10px;border-radius:99px}
-.src{font-size:12.5px;color:var(--ink3);margin-top:10px}
-</style>
-  <header class="hero" style="padding-bottom:14px">
-    <div class="badge">🏛 Official AISHE data · Updated ${UPD_H}</div>
-    <h1>The Grand <span>College Directory</span></h1>
+    <h1>The Grand College Directory</h1>
     <p class="lead">Every university, college and institute in India — ${AI ? fmtN(AI.total) : C.length + '+'} of them — searchable by name, state and district, with detailed profiles of the institutions students ask about most.</p>
-  </header>
+    <p class="kicker">Official AISHE data · Updated ${UPD_H}</p>
 
   <section class="hub-search" aria-label="Search institutions">
-    <div class="big"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label for="q" class="sr">Search colleges</label><input id="q" type="search" placeholder="Search any college — e.g. IIT Madras, SRCC, government polytechnic Lucknow" autocomplete="off"></div>
+    <div><label for="q" class="sr">Search colleges</label><input id="q" type="search" placeholder="Search any college — e.g. IIT Madras, SRCC, government polytechnic Lucknow" autocomplete="off"></div>
     <div class="row">
       <div class="field" style="margin:0"><label for="st">State / UT</label><select id="st"><option value="">All of India</option>${states.map(s => `<option>${esc(s[0])}</option>`).join('')}</select></div>
       <div class="field" style="margin:0"><label for="kind">Show</label><select id="kind"><option value="">Everything</option><option value="P">Detailed profiles only</option><option value="U">Universities</option><option value="C">Colleges</option><option value="S">Standalone (polytechnic, nursing, B.Ed…)</option></select></div>
     </div>
     <div class="res" id="res" aria-live="polite"><p class="meta-line">Type at least 2 letters, or pick a state.</p></div>
-  </section>
+  </section><!--/hero-->
 
   ${AI ? `<div class="stats-row"><div><b>${fmtN(AI.total)}</b><span>institutions</span></div><div><b>${fmtN(AI.counts.u)}</b><span>universities</span></div><div><b>${fmtN(AI.counts.c)}</b><span>colleges</span></div><div><b>${fmtN(AI.counts.s)}</b><span>standalone institutions</span></div><div><b>${states.length}</b><span>states &amp; UTs</span></div><div><b>${fmtN(totalDistricts)}</b><span>districts</span></div></div>` : ''}
 
@@ -184,6 +173,8 @@ details.grp{padding:0;overflow:hidden}details.grp summary{padding:14px 16px;disp
     <p>Admission route, entrance exams, fee guidance and honest strengths for the institutions students search most — grouped by type and sorted A–Z.</p>
     ${GROUPS.map(([id, name, types], i) => { const list = C.filter(c => types.includes(c.type)).sort(byN); return list.length ? `<details class="grp"${i < 1 ? ' open' : ''}><summary>${esc(name)} <span class="cnt">${list.length}</span></summary><div class="dgrid">${list.map(c => `<a href="/colleges/directory/${c.s}.html">${esc(c.n)}<span>${esc(c.city)}</span></a>`).join('')}</div></details>` : ''; }).join('')}
   </section>
+
+  ${AI ? figure('aishe-institutions-india', `Bar chart of the AISHE directory: ${fmtN(AI.counts.c)} colleges, ${fmtN(AI.counts.s)} standalone institutions and ${fmtN(AI.counts.u)} universities`, `Most institutions in the directory are colleges: ${fmtN(AI.counts.c)} of ${fmtN(AI.total)}. Source: <a href="https://aishe.gov.in/" rel="noopener" target="_blank">AISHE</a>.`) : ''}
 
   <section aria-labelledby="how"><h2 id="how">How this directory works</h2>
   <div class="grid g2">
@@ -217,7 +208,7 @@ details.grp{padding:0;overflow:hidden}details.grp summary{padding:14px 16px;disp
     if(k===''||k==='P'){
       var pr=CUR.filter(function(c){var h=(c[0]+' '+c[1]+' '+c[2]).toLowerCase();return (!sv||c[3]===sv)&&w.every(function(x){return h.indexOf(x)>-1;});});
       pr.sort(function(a,b){return rank(a[0],raw)-rank(b[0],raw)||a[0].localeCompare(b[0]);});
-      if(pr.length){html+='<h3>Detailed profiles ('+pr.length+')</h3>'+pr.slice(0,8).map(function(c){shown[c[5]]=1;return item('/colleges/directory/'+c[5]+'.html',c[0],c[2]+', '+c[3]+' · '+c[4],'Profile',true);}).join('');}
+      if(pr.length){html+='<h2>Detailed profiles ('+pr.length+')</h2>'+pr.slice(0,8).map(function(c){shown[c[5]]=1;return item('/colleges/directory/'+c[5]+'.html',c[0],c[2]+', '+c[3]+' · '+c[4],'Profile',true);}).join('');}
     }
     if(k!=='P'){
       if(raw.length<3){html+='<p class="meta-line" style="margin-top:8px">Type one more letter to search all ${AI ? fmtN(AI.total) : ''} institutions.</p>';}
@@ -226,7 +217,7 @@ details.grp{padding:0;overflow:hidden}details.grp summary{padding:14px 16px;disp
         var b=[[],[],[]],total=0,ki=k?'UCS'.indexOf(k):-1;
         for(var i=0;i<idx.rows.length;i++){var r=idx.rows[i];if(ki>-1&&r[1]!==ki)continue;var d=idx.districts[r[2]],s=idx.states[d[0]];if(sv&&s[0]!==sv)continue;if(r[4]&&shown[r[4]])continue;var hay=r[6]+' '+d[1].toLowerCase();if(!w.every(function(x){return hay.indexOf(x)>-1;}))continue;total++;var g=rank(r[0],raw);if(b[g].length<40)b[g].push(r);}
         var list=b[0].concat(b[1],b[2]).slice(0,40);
-        if(!total&&html){}else html+='<h3>All institutions ('+total.toLocaleString('en-IN')+')</h3>'+(list.length?list.map(function(r){var d=idx.districts[r[2]],s=idx.states[d[0]];var href=r[4]?'/colleges/directory/'+r[4]+'.html':'/colleges/directory/'+s[1]+'/'+d[2]+'.html#'+r[3];return item(href,r[0],d[1]+', '+s[0],r[4]?'Profile':K[r[1]],!!r[4]);}).join('')+(total>40?'<p class="meta-line">Showing the 40 closest matches — add a word or pick a state to narrow down.</p>':''):'<p class="note">No institution found. Try fewer words, or browse by state below.</p>');
+        if(!total&&html){}else html+='<h2>All institutions ('+total.toLocaleString('en-IN')+')</h2>'+(list.length?list.map(function(r){var d=idx.districts[r[2]],s=idx.states[d[0]];var href=r[4]?'/colleges/directory/'+r[4]+'.html':'/colleges/directory/'+s[1]+'/'+d[2]+'.html#'+r[3];return item(href,r[0],d[1]+', '+s[0],r[4]?'Profile':K[r[1]],!!r[4]);}).join('')+(total>40?'<p class="meta-line">Showing the 40 closest matches — add a word or pick a state to narrow down.</p>':''):'<p class="note">No institution found. Try fewer words, or browse by state below.</p>');
       }
     }
     res.innerHTML=html||'<p class="note">No detailed profile matches. Choose “Everything” to search all institutions.</p>';
@@ -236,7 +227,7 @@ details.grp{padding:0;overflow:hidden}details.grp summary{padding:14px 16px;disp
   var p=new URLSearchParams(location.search);q.value=p.get('q')||'';st.value=p.get('state')||'';kind.value=p.get('kind')||'';if(q.value||st.value)run();
 })();
 </script>`;
-  return shell({ title, desc, url, robots: 'index,follow,max-snippet:-1', schema, body, crumbs: '<a href="/">Home</a> › <a href="/colleges/">Colleges</a> › Directory' });
+  return shell({ title, desc, url, image: 'aishe-institutions-india', robots: 'index,follow,max-snippet:-1', schema, body, crumbs: '<a href="/">Home</a> › <a href="/colleges/">Colleges</a> › Directory' });
 }
 
 // ═══════════ PROFILE ═══════════
@@ -254,11 +245,9 @@ function profile(c) {
   ];
   const link = x => `<a class="dc" href="/colleges/directory/${x.s}.html"><b>${esc(x.n)}</b><small>${esc(x.city)}, ${esc(x.state)}</small></a>`;
   const body = `
-  <header class="hero" style="text-align:left;margin:0;max-width:none">
-    <div class="badge">${esc(typeName(c.type))}</div>
     <h1>${esc(c.n)}</h1>
     <p class="lead" style="margin:0">${esc(c.city)}, ${esc(c.state)}${c.est ? ` · Established ${c.est}` : ''}${c.alias ? ` · Also known as ${esc(c.alias)}` : ''}</p>
-  </header>
+    <p class="kicker">${esc(typeName(c.type))}</p><!--/hero-->
   ${reviewed ? '' : `<div class="banner"><b>Profile under editorial review.</b> This page shows verified basics and general guidance for this type of institution. College-specific fees, cutoffs and placements must be confirmed on the official website. <a href="/editorial-policy.html">Our editorial policy</a></div>`}
   ${c.review ? `<div class="answer"><p><strong>Full review available:</strong> read our in-depth, sourced review of ${esc(c.n)} — fees, placements, positives, negatives and verdict. <a href="${c.review}">Read the full review →</a></p></div>` : ''}
 
@@ -282,7 +271,7 @@ function profile(c) {
 
   <section aria-labelledby="pc"><h2 id="pc">Strengths and things to check</h2>
   <p class="meta-line">General points for ${esc(typeName(c.type))}s — not a college-specific review.</p>
-  <div class="grid g2"><div class="card"><h3 style="color:var(--green)">Common strengths</h3><ul>${I.pros.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div><div class="card"><h3 style="color:var(--red)">Things to check</h3><ul>${I.cons.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div></div></section>
+  <div class="grid g2"><div class="card"><h3 class="good">Common strengths</h3><ul>${I.pros.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div><div class="card"><h3 class="check">Things to check</h3><ul>${I.cons.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div></div></section>
 
   <section aria-labelledby="verify"><h2 id="verify">Verify before you apply</h2>
   <ol>
@@ -291,7 +280,8 @@ function profile(c) {
     <li>Check the NAAC grade and its validity on the NAAC website (if applicable).</li>
     <li>Talk to current students and check where recent graduates work on LinkedIn.</li>
   </ol>
-  <p>Full method: <a href="/blog/how-to-check-college-is-genuine.html">Is your college genuine? 21-point checklist</a>.</p></section>
+  <p>Full method: <a href="/blog/how-to-check-college-is-genuine.html">Is your college genuine? 21-point checklist</a>.</p>
+  ${CHECK_FIG}</section>
 
   ${similar.length ? `<section aria-labelledby="sim"><h2 id="sim">Similar institutions</h2><div class="dir-res">${similar.map(link).join('')}</div></section>` : ''}
   ${nearby.length ? `<section aria-labelledby="near"><h2 id="near">Other institutions in ${esc(c.state)}</h2><div class="dir-res">${nearby.map(link).join('')}</div></section>` : ''}
@@ -304,7 +294,7 @@ fs.mkdirSync(OUT, { recursive: true });
 // remove profiles for institutions no longer in the dataset
 const keep = new Set(C.map(c => c.s + '.html').concat(['index.html']));
 fs.readdirSync(OUT).filter(f => f.endsWith('.html') && !keep.has(f)).forEach(f => fs.unlinkSync(path.join(OUT, f)));
-AI = require('./build-aishe-pages.js')({ ROOT, OUT, SITE, UPD, UPD_H, shell, curated: C });
+AI = require('./build-aishe-pages.js')({ ROOT, OUT, SITE, UPD, UPD_H, shell, curated: C, CHECK_FIG });
 if (AI) console.log(`AISHE: ${AI.total} institutions → ${AI.states} state pages, ${AI.districts} district pages (${AI.indexable.length} indexable)`);
 fs.writeFileSync(path.join(OUT, 'index.html'), hub());
 C.forEach(c => fs.writeFileSync(path.join(OUT, c.s + '.html'), profile(c)));
@@ -313,8 +303,12 @@ console.log(`wrote colleges/directory/index.html + ${C.length} profiles (${REVIE
 // sitemap: hub + reviewed profiles
 const sp = path.join(ROOT, 'sitemap.xml');
 let xml = fs.readFileSync(sp, 'utf8');
-xml = xml.replace(/\s*<url><loc>https:\/\/studenttoolkit\.online\/colleges\/directory\/[^<]*<\/loc>.*?<\/url>/g, '');
 const urls = [`${SITE}/colleges/directory/`, ...C.filter(c => REVIEWED.has(c.s)).map(c => `${SITE}/colleges/directory/${c.s}.html`), ...(AI ? AI.indexable : [])];
-xml = xml.replace('</urlset>', urls.map(u => `  <url><loc>${u}</loc><lastmod>${UPD}</lastmod></url>`).join('\n') + '\n</urlset>');
-fs.writeFileSync(sp, xml);
+const entry = u => `<url><loc>${u}</loc><lastmod>${UPD}</lastmod></url>`;
+const old = xml.match(/<url><loc>https:\/\/studenttoolkit\.online\/colleges\/directory\/[^<]*<\/loc>.*?<\/url>/g) || [];
+// rewrite only when the entries differ, so that other sections keep their place in the file
+if (old.slice().sort().join() !== urls.map(entry).sort().join()) {
+  xml = xml.replace(/\s*<url><loc>https:\/\/studenttoolkit\.online\/colleges\/directory\/[^<]*<\/loc>.*?<\/url>/g, '');
+  fs.writeFileSync(sp, xml.replace('</urlset>', urls.map(u => '  ' + entry(u)).join('\n') + '\n</urlset>'));
+}
 console.log('sitemap: +' + urls.length + ' directory URLs');

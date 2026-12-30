@@ -1,0 +1,53 @@
+/* College directory and college list pages. Load after /ui.css. Link as ?v=N and raise N after a change. */
+main{display:block;background:#F2F6FF;color:#04123A}
+.dhero{background:linear-gradient(160deg,#010614 20%,#041341 60%,#0B2E86);color:var(--ink);padding:96px var(--gut) 40px}
+.dhero h1{font-weight:850;font-size:clamp(28px,4.6vw,58px);line-height:1.06;margin:14px 0 0;overflow-wrap:anywhere}
+.dhero .lead{max-width:44em}.kicker{margin-top:10px;color:var(--ice);font-size:15px}.dhero a{text-underline-offset:3px}
+.crumbs{font-size:14px;color:var(--dim)}.crumbs a{color:var(--ice)}
+.dbody{padding:32px var(--gut) 72px}.dbody>.in>*+*{margin-top:20px}
+.dbody section>*+*,.card>*+*{margin-top:12px}.dbody section+section{margin-top:40px}
+.dbody h2{font-size:clamp(24px,2.8vw,36px);color:#04123A}.dbody h3{font-size:19px}
+.dbody p a,.dbody li a,.banner a,.dbody td a,.figc a{color:#0B46C4;text-decoration:underline;text-underline-offset:3px}
+.dbody p,.dbody li{max-width:75ch}.dbody ul{list-style:disc;padding-left:22px}.dbody ol{list-style:decimal;padding-left:22px}.dbody li+li{margin-top:6px}
+.dbody input,.dbody select,.dhero input,.dhero select{background:#fff;color:#04123A;border-color:#8AA6DD}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.meta-line,.src{font-size:14px;color:#44557D}
+.card,.dbody details,.answer,.banner,.note{background:#fff;border:1px solid #CBD9F5;border-radius:14px;padding:16px 18px}
+.note,.banner,.answer{border-left:4px solid var(--blue)}.banner{border-left-color:#C77700}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}.field label{display:block;margin-bottom:4px}
+.dbody .btn,.dbody p a.btn{color:#fff;text-decoration:none;text-align:center;padding-block:10px}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:99px;background:#E3ECFF;color:#173A86;margin:2px 4px 2px 0}
+.pill.g{background:#DDF5E9;color:#0A6340}.good{color:#0A6340}.check{color:#8A3B00}
+.cnt{display:inline-block;font:700 14px var(--text);letter-spacing:0;background:#E3ECFF;color:#173A86;padding:3px 10px;border-radius:99px;vertical-align:middle}
+.stats-row{display:flex;flex-wrap:wrap;gap:12px 36px;border-block:1px solid #CBD9F5;padding:14px 0}.stats-row b{display:block;font:850 26px/1.1 var(--display);font-stretch:122%}.stats-row span{font-size:14px;color:#44557D}
+.jump{display:flex;flex-wrap:wrap;gap:6px 22px}.jump a{color:#0B46C4;font-weight:700;padding:8px 0;text-decoration:underline;text-underline-offset:3px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));align-items:start;column-gap:28px}
+.dbody .dgrid a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;overflow-wrap:anywhere;padding:11px 0;border-bottom:1px solid #CBD9F5;color:#04123A;text-decoration:none}.dbody .dgrid a:hover{color:#0B46C4;border-color:var(--blue)}.dgrid span{color:#44557D;text-align:right;font-variant-numeric:tabular-nums}
+.dir-res{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));column-gap:28px}
+.dc{display:block;padding:11px 0;border-bottom:1px solid #CBD9F5}.dc b{display:block}.dc small{display:block;font-size:14px;color:#44557D}
+.tbl-wrap{overflow-x:auto;background:#fff;border:1px solid #CBD9F5;border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}table.fit{min-width:0}
+th,td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid #DCE6FA}th{background:#E3ECFF}tr:last-child td{border-bottom:0}
+.lt td:first-child{min-width:220px}.lt td small{font-size:13px}.fit td+td{overflow-wrap:anywhere}tr.hl td{background:#FFF0C2}
+summary{cursor:pointer;font-weight:700}details p{margin-top:10px}details .dgrid{margin-top:8px}
+.hub-search{margin-top:24px;max-width:860px}.hub-search input{font-size:17px}.hub-search .row{margin-top:12px}
+.res{margin-top:12px}.res h2{font:700 15px var(--text);letter-spacing:0;margin:14px 0 6px;color:var(--ice)}
+.res p,.res .meta-line{color:var(--dim)}.res .note{color:#04123A}
+.ri{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-radius:12px;margin-bottom:6px;background:#fff;color:#04123A}.ri:hover{background:#E3ECFF}.ri b{display:block;line-height:1.35}.ri small{font-size:14px;color:#44557D}.ri .pill{flex-shrink:0}
+.fig{max-width:720px;margin-inline:0}.fig img{width:100%;border-radius:14px}.figc{font-size:14px;color:#44557D;margin-top:8px}
+@media print{.top,.foot,.filt,.hub-search{display:none!important}}
+/* colleges/index.html */
+.wrap>*+*{margin-top:18px}.sec-sub{color:#44557D;margin-top:8px}
+.filter-inner{display:flex;flex-wrap:wrap;gap:8px}.filter-btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #8AA6DD;background:#fff;color:#04123A;font:700 15px var(--text);cursor:pointer}.filter-btn.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.dbody .search-wrap{position:relative;max-width:640px}.search-icon{display:none}
+.colleges-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));column-gap:36px}
+.coll-card{display:flex;flex-direction:column;gap:10px;padding:22px 0;border-top:2px solid #B7CBF2}.coll-card:hover .coll-name{color:#0B46C4;text-decoration:underline}
+.coll-card[style*="display: none"]{display:none}
+.coll-name{font-size:20px;font-weight:700;line-height:1.3}.coll-sub,.cs-l{font-size:14px;color:#44557D}
+.tier-tag,.nirf-badge,.verdict-tag{font-size:13px;font-weight:700;color:#173A86;background:#E3ECFF;padding:2px 9px;border-radius:99px}
+.coll-stats{display:flex;flex-wrap:wrap;gap:8px 24px}.cs-v{font:850 22px/1.2 var(--display);font-stretch:122%}
+.coll-footer{display:flex;justify-content:space-between;gap:12px;margin-top:auto;font-size:14px;color:#44557D}.coll-footer span{font-size:14px}
+.td-green{color:#0A6340;font-weight:700}.td-amber{color:#8A3B00}.td-red{color:#A32000}.comp-table th{white-space:nowrap}.comp-table td:first-child{font-weight:700}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));column-gap:36px}.why-card{padding:16px 0;border-top:1px solid #CBD9F5}.wc-n{display:none}.wc-title{font-weight:700;font-size:18px;margin-bottom:6px}
+.sec-pad,.why-band{padding-top:24px}.cta-inner{background:#fff;border:1px solid #CBD9F5;border-radius:14px;padding:22px}.cta-btns{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:12px;font-weight:700}.cta-btns a{color:#0B46C4;text-decoration:underline}
