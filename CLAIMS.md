@@ -5,9 +5,9 @@ Take the first line that says `open`.
 - attendance calculator (`tools/attendance.html`; also `tools/attendance-dashboard.html` if it is the same tool's second page): claimed 30 Dec 22:17 IST claude/company-2026-12-30-attendance
 - CGPA calculator (`tools/cgpa.html`): claimed 2026-12-30 22:18 IST claude/company-2026-12-30-cgpa
 - college predictor (`tools/college-predictor.html`, with the NLU Delhi and DU score mistakes): claimed 30 Dec 22:17 IST claude/company-2026-12-30-college-predictor
-- resume tools (`tools/ai-resume-checker.html`, `tools/ai-resume-generator.html`): claimed 30 Dec 22:17 IST claude/company-2026-12-30-resume-tools
+- resume tools (`tools/ai-resume-checker.html`, `tools/ai-resume-generator.html`): nothing to rebuild: both pages are redirect stubs, the tools were retired by the Boss on 7 Nov 2026 (792d895); do not bring them back without the Boss
 - letter writer (`tools/letter-writer.html`): claimed 2026-12-30 22:17 IST claude/company-2026-12-30-letter-writer-b7
-- study abroad finder (`tools/study-abroad-finder.html`): open
+- study abroad finder (`tools/study-abroad-finder.html`): claimed 30 Dec 22:17 IST claude/company-2026-12-30-study-abroad
 - career path finder (`tools/career-path-finder.html`): open
 - stock scanner (information only, no buy or sell advice): open
 - check my college (`tools/check-my-college.html`) and campus insider (`tools/campus-insider.html`): open
