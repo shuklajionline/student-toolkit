@@ -18,6 +18,7 @@
 - 2026-12-30: A score-only quiz offered MBBS to Arts students. Gate results by hard eligibility first, then rank.
 
 ## Facts
+- 2026-12-31: College sites are blocked in cloud sessions. WebSearch limited with allowed_domains to the official domain confirmed most fees and placement figures; label on the page what only third parties show.
 - 2026-12-31: A college review can name the wrong degree and campus (DDU: BMS in Dwarka, not BBA). Check what the college teaches before its fees.
 - 2026-12-30: Money converted to rupees goes stale by itself: a page reviewed 8 weeks earlier had the dollar 6% low. Check exchange rates with the fees.
 - 2026-12-30: Check the grade and fail rules of a calculator, not only its formula: Anna R2021 leaves U grades out of CGPA, the old page counted them as 0.
