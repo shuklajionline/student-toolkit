@@ -50,7 +50,7 @@ Phase 3
   - [x] MBA part 1: IIM Bangalore, Calcutta, Lucknow, Kozhikode, Indore, ISB (31 December, PR #17)
 - [ ] hubs
 Phase 4
-- [ ] generated directory pages
+- [x] generated directory pages (31 December, PR #19: 1,128 directory pages and /colleges/, style in colleges/directory/directory.css)
 Site pages
 - [x] about, contact, editorial policy, privacy, 404, offline (31 December, PR #14)
 
@@ -135,3 +135,8 @@ SHARED WORK (30 December 2026, ordered by the Boss): Antigravity researches fact
 - Search "free online tools for college students India attendance CGPA salary calculator all in one": mostly small tool sites (toolisky, onlineresult, OD2, BeInCareer), usually grid lists of calculators; studenttoolkit.online did not appear in the results shown.
 - Main topic of /tools/: the list of all student tools, chosen by problem (homepage keeps the brand). Added: task search with Hindi-English words, "keep ready" line per tool, stage map picture, FAQ.
 - Open: homepage says "36 formats", the writer has 37.
+
+## College directory (31 December, PR #19)
+- Look only: titles, descriptions, facts, robots marks and sitemap are unchanged; no new SEO research was done.
+- Pictures: images/directory/, drawn by `node scripts/build-directory-images.js`.
+- Open: fee ranges by institution type on the 326 noindex profiles and many figures on /colleges/ have no linked source; /colleges/ still says "Search 326+" although the directory lists far more.

@@ -4,6 +4,7 @@
 - 2026-12-30: In the last 10 posts the 2 videos reached 27 and 15 people, the 8 image posts 3 to 11. Small sample: try a good reel when one can really be made well.
 
 ## Developer
+- 2026-12-31: A shared style that names a bare element (`details`) also hits the header's Menu; scope page styles under the page body and look at the header at 360px.
 - 2026-12-31: A converter that reads a page and writes it back must start from `origin/main`; a second run on its own output doubles the blocks. Restore the files before each run.
 - 2026-12-31: Do not fetch and merge a PR in one command: another team merged in between. Fetch, read the result, rerun the gate, then merge.
 - 2026-12-30: The scanner can be checked in the cloud: run `handle()` of workers/market-proxy in a local server with a stubbed `fetch` that returns made-up Yahoo candles.

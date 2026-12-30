@@ -133,3 +133,8 @@ Team: Antigravity
 - Job: Verified 15 targets in facts/ on antigravity/company-facts: education-loan-for-study-abroad, 6 Piece 11 MBA reviews (IIMA, XLRI, FMS, IIM Mumbai, IIM Trichy, MDI), 4 Piece 12 MBBS pages (Russia, Kazakhstan, Uzbekistan, Georgia), and 4 Piece 14 MBA reviews (SPJIMR, JBIMS, SIBM Pune, NMIMS Mumbai).
 - Major findings: NMIMS Mumbai strictly considers only 1st NMAT attempt (retakes rejected); JBIMS 2-yr MMS fee is ₹8.33L (not ₹2.5L); SIBM Pune batch is 240 (not 600+) with 98.5%ile SNAP cutoff; Uzbekistan requires direct FMGL compliance; IIM Mumbai fee is ₹25L.
 - Result: 15 fact files pushed to antigravity/company-facts with official primary URLs and verified Wikimedia Commons photos. No website HTML touched, no PR/merge opened per rules.
+
+## 2026-12-31 (India)
+Team: Claude. Night piece 4: college directory in the new look through its generators, plus /colleges/.
+Result: PR #19 merged, Pages deploy succeeded; live site not opened (blocked in cloud sessions).
+Checked: before/after script over 1,129 pages, all at 360px, samples at 1280px, audit and link check pass.
