@@ -10,6 +10,14 @@ The homepage is the pattern for every page. It replaces all earlier design plans
 - After a change to `ui.css`: raise `?v=` on every page that loads it, the PRECACHE line and CACHE_VERSION in `service-worker.js`.
 - The Boss does not want campus photos as the theme of a design. A licensed photo inside a college review is fine.
 
+## Reading style `reading.css` (live, PR #13): guides, reviews, study abroad
+Link it unchanged, after ui.css, with the homepage's font links: `/ui.css?v=1`, then `/reading.css?v=1`. Do not load `blog/post.css`, `style.css` or `pages.css`. Full example: `blog/what-to-do-after-12th.html`.
+- Skeleton: `<body class="read">` · skip link · `<div id="bar">` (optional) · header `.top` and footer `.foot` copied from `index.html` (`href="#faq"` becomes `/#faq`) · `<main>` with `.rhead > .in` (`.crumbs`, `h1` with optional `<em>`, `.dek`, `.byline` with "Last checked") and `.sheet` holding `.layout` (`nav.toc` + `article`) and `section.related > h2 + .rgrid > a > small + b`.
+- Without a contents list, do not use `.layout`; put `<article style="margin:0 auto">` directly in `.sheet`.
+- Blocks inside `article`: `.tldr`, `.box.tip|warn|info` (`.t` = its title), `.tbl > table` (scrolls on phones; put the most needed column first or second), `ol.steps`, `.grid2 > .card(.do|.dont)`, `.stat-row > .stat > b + span`, `.pill(.g|.r|.o)`, `a.tool-cta > div > b + span` + `em`, `figure > img + figcaption`, `pre.copy`, `.check`, `details > summary`, `ul.sources`, `.author`.
+- No emoji icons, no small capital labels above headings.
+- Generated guides: `node scripts/build-blog.js --only=<slug>` (post files in `scripts/blog-posts/`; fields `checked`, `image` are new). It copies header and footer from `index.html`.
+
 ## Homepage SEO research (30 December; web search only, no Search Console or Analytics access)
 - Searches "free online tools for college students India attendance CGPA calculator website" and "student toolkit India free student tools website" returned mostly small tool sites; several offer university-wise CGPA formulas. studenttoolkit.online did not appear in the results shown.
 - Proposed split, to confirm before writing: homepage = the brand and "free tools for Indian college students"; `/tools/` = the list of tools; each tool page keeps its own topic. Today both titles start with almost the same words.
