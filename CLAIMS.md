@@ -28,6 +28,7 @@ Start 08:00
 9. study abroad, first part, through `scripts/build-study-abroad.js`: `study-abroad/index.html` and usa, uk, canada, australia, germany, ireland, new-zealand, france, singapore, uae: reserved
 10. Manager's check of the whole night: every page changed between 03:00 and 08:00 in the browser at 360 and 1280 px, same header, footer and type everywhere, links between tools, guides and reviews, sitemap, then repair what is wrong: reserved
 Next, for every other shift at 03:00 or 08:00
-11. MBA reviews, second part: the other pages in `colleges/mba/`, at most 9 per shift (split the line): open
+11. MBA reviews, second part, split 1: iim-ahmedabad, xlri-jamshedpur, fms-delhi, iim-mumbai, iim-trichy, mdi-gurgaon (all in `colleges/mba/`): claimed 31 Dec 03:02 IST claude/company-2026-12-31-mba-reviews-2
+14. MBA reviews, second part, split 2: iim-ranchi, iim-udaipur, spjimr-mumbai, jbims-mumbai, sibm-pune, nmims-mumbai, iit-bombay-sjmsom, imt-ghaziabad, great-lakes-chennai (and tapmi-manipal after them) (all in `colleges/mba/`): open
 12. study abroad, second part: all other countries and the four MBBS pages: open
 13. remaining guides in `blog/`: btech-reality-india-2026, btech-specializations-and-career-scope-2026, how-to-prepare-for-upsc-after-graduation, education-loan-for-study-abroad (check the old TCS and 80E wording), earn-with-ai-before-its-too-late, students-affected-middle-east-wars, brutal-resume-checker-guide: open
