@@ -1,0 +1,15 @@
+# Pieces to take (see "SEVERAL TEAMS AT ONCE" in RULES.md)
+
+Take the first line that says `open`.
+
+- attendance calculator (`tools/attendance.html`; also `tools/attendance-dashboard.html` if it is the same tool's second page): open
+- CGPA calculator (`tools/cgpa.html`): open
+- college predictor (`tools/college-predictor.html`, with the NLU Delhi and DU score mistakes): open
+- resume tools (`tools/ai-resume-checker.html`, `tools/ai-resume-generator.html`): open
+- letter writer (`tools/letter-writer.html`): open
+- study abroad finder (`tools/study-abroad-finder.html`): open
+- career path finder (`tools/career-path-finder.html`): open
+- stock scanner (information only, no buy or sell advice): open
+- check my college (`tools/check-my-college.html`) and campus insider (`tools/campus-insider.html`): open
+- tools hub (`tools/index.html`), only when all tools above are done: open
+- salary calculator, small fault: `id="pt"` stands twice in `tools/salary-calculator.html` (a heading and an input); rename the heading's id and its links together with the next piece that touches tools: open
