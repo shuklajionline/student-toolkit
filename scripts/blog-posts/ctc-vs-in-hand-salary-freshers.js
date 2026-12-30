@@ -8,13 +8,13 @@ module.exports = {
   kicker: 'Job Offers & Money',
   section: 'Career',
   keywords: 'ctc vs in hand salary, ctc meaning, in hand salary calculation, salary breakup for freshers, ctc to in hand salary 12 lpa, what is variable pay, gratuity in ctc, pf deduction from salary, new tax regime salary 2027, how to read offer letter india',
-  published: '2026-11-07', modified: '2026-11-07',
+  published: '2026-11-07', modified: '2026-12-30',
   cta: ['/tools/salary-calculator.html', 'CTC → In-hand →'],
   tldr: [
     '<b>CTC (Cost to Company)</b> is everything the employer spends on you in a year — including money you never see monthly, like employer PF, gratuity, insurance and variable pay.',
     'In-hand = <b>Gross salary − employee PF − professional tax − income tax</b>. Variable pay, joining bonus and retention bonus are paid separately and are often conditional.',
     'Under the new tax regime (Budget 2025 slabs), salary up to about <b>₹12.75 lakh</b> in a year can be tax-free thanks to the ₹75,000 standard deduction and the rebate.',
-    'Worked examples: ₹6 LPA → about <b>₹45,000/month</b>; ₹12 LPA (10% variable) → about <b>₹79,400/month</b> + variable; ₹18 LPA → about <b>₹1.11 lakh/month</b> + variable.',
+    'Worked examples: ₹6 LPA → about <b>₹42,600/month</b>; ₹12 LPA (10% variable) → about <b>₹76,800/month</b> + variable; ₹18 LPA → about <b>₹1.07 lakh/month</b> + variable.',
     'Before signing, ask for the <b>fixed vs variable split</b>, bonus clawback terms, bond/notice period, and whether PF is on full basic or capped.',
     'Get your exact number in 10 seconds with the <a href="/tools/salary-calculator.html">salary calculator</a>.'
   ],
@@ -41,9 +41,9 @@ module.exports = {
     <p>The balancing figure that makes the numbers add up. Fully taxable. Some companies let you split it into meal cards, fuel, phone and books reimbursements.</p>
     <h3>Provident Fund (PF / EPF)</h3>
     <ul>
-      <li><b>Employee PF:</b> 12% of basic, deducted from your salary every month. It’s your savings — it earns interest (8.25% for FY 2024-25 as declared by EPFO) and can be withdrawn under rules.</li>
-      <li><b>Employer PF:</b> another 12% — but it’s already inside your CTC. Of this, up to ₹1,250/month goes to the pension scheme (EPS).</li>
-      <li><b>Capped vs full:</b> PF is mandatory on basic up to ₹15,000/month. Many companies cap PF at ₹1,800/month (12% of ₹15,000); others contribute on full basic. Capped PF = higher in-hand; full PF = more savings.</li>
+      <li><b>Employee PF:</b> 12% of basic, deducted from your salary every month. It’s your savings — it earns interest at the rate EPFO declares and can be withdrawn under rules.</li>
+      <li><b>Employer PF:</b> another 12% — but it’s already inside your CTC. For members of the pension scheme (EPS), 8.33% of wages up to ₹25,000 (at most ₹2,083 a month) goes to the pension.</li>
+      <li><b>Capped vs full:</b> the PF wage ceiling is ₹25,000 a month since 17 September 2026 (it was ₹15,000, <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2314111&amp;reg=48&amp;lang=2" rel="noopener">PIB</a>). Companies that cap PF now deduct up to ₹3,000 a month (12% of ₹25,000); others contribute on full basic. Capped PF = higher in-hand; full PF = more savings.</li>
     </ul>
     <h3>Gratuity</h3>
     <p>A lump sum paid when you leave after the qualifying period (traditionally 5 years of continuous service). Companies often show ≈4.81% of basic in CTC as a gratuity provision. If you leave in 2 years, you usually never receive that part — so treat it as “not real money” for a fresher.</p>
@@ -84,40 +84,40 @@ module.exports = {
     <p class="sources">The Income-tax Act, 2025 replaced the 1961 Act from 1 April 2026 and renumbered many sections; check the current Budget for any slab changes before filing.</p>
 
     <h2 id="examples">Worked examples: ₹6, ₹12 and ₹18 LPA</h2>
-    <p>Assumptions: new tax regime, professional tax ₹200/month, gratuity 4.81% of basic. These are illustrative — your company’s structure will differ.</p>
+    <p>Assumptions: tax year 2026-27, new tax regime, basic 50% of fixed pay, Karnataka professional tax (₹2,500 a year), gratuity 4.81% of basic. These are illustrative — your company’s structure will differ.</p>
     <h3>Example 1 — ₹6 LPA, all fixed, PF capped</h3>
     <div class="tbl"><table><tbody>
       <tr><td>CTC</td><td class="n">₹6,00,000</td></tr>
       <tr><td>Basic (50%)</td><td class="n">₹3,00,000</td></tr>
-      <tr><td>Employer PF (capped at ₹1,800/month)</td><td class="n">− ₹21,600</td></tr>
+      <tr><td>Employer PF (12% of ₹25,000 a month)</td><td class="n">− ₹36,000</td></tr>
       <tr><td>Gratuity provision (4.81% of basic)</td><td class="n">− ₹14,430</td></tr>
-      <tr><td><b>Gross salary</b></td><td class="n"><b>₹5,63,970</b></td></tr>
-      <tr><td>Employee PF</td><td class="n">− ₹21,600</td></tr>
-      <tr><td>Professional tax</td><td class="n">− ₹2,400</td></tr>
-      <tr><td>Income tax (taxable ₹4.89 lakh → rebate)</td><td class="n">₹0</td></tr>
-      <tr><td><b>In-hand per month</b></td><td class="n"><b>≈ ₹45,000</b></td></tr>
+      <tr><td><b>Gross salary</b></td><td class="n"><b>₹5,49,570</b></td></tr>
+      <tr><td>Employee PF</td><td class="n">− ₹36,000</td></tr>
+      <tr><td>Professional tax</td><td class="n">− ₹2,500</td></tr>
+      <tr><td>Income tax (taxable ₹4.75 lakh → rebate)</td><td class="n">₹0</td></tr>
+      <tr><td><b>In-hand per month</b></td><td class="n"><b>≈ ₹42,600</b></td></tr>
     </tbody></table></div>
     <h3>Example 2 — ₹12 LPA with 10% variable, PF on full basic</h3>
     <div class="tbl"><table><tbody>
       <tr><td>CTC</td><td class="n">₹12,00,000</td></tr>
       <tr><td>Variable pay (paid yearly)</td><td class="n">₹1,20,000</td></tr>
       <tr><td>Fixed CTC</td><td class="n">₹10,80,000</td></tr>
-      <tr><td>Basic (40% of fixed)</td><td class="n">₹4,32,000</td></tr>
-      <tr><td>Employer PF (12% of basic) + gratuity</td><td class="n">− ₹51,840 − ₹20,779</td></tr>
-      <tr><td><b>Gross fixed salary</b></td><td class="n"><b>₹10,07,381</b></td></tr>
-      <tr><td>Employee PF + professional tax</td><td class="n">− ₹51,840 − ₹2,400</td></tr>
-      <tr><td>Income tax (taxable ₹10.52 lakh incl. variable → rebate)</td><td class="n">₹0</td></tr>
-      <tr><td><b>In-hand per month (fixed)</b></td><td class="n"><b>≈ ₹79,400</b></td></tr>
+      <tr><td>Basic (50% of fixed)</td><td class="n">₹5,40,000</td></tr>
+      <tr><td>Employer PF (12% of basic) + gratuity</td><td class="n">− ₹64,800 − ₹25,974</td></tr>
+      <tr><td><b>Gross fixed salary</b></td><td class="n"><b>₹9,89,226</b></td></tr>
+      <tr><td>Employee PF + professional tax</td><td class="n">− ₹64,800 − ₹2,500</td></tr>
+      <tr><td>Income tax (taxable ₹10.34 lakh incl. variable → rebate)</td><td class="n">₹0</td></tr>
+      <tr><td><b>In-hand per month (fixed)</b></td><td class="n"><b>≈ ₹76,800</b></td></tr>
       <tr><td>Plus variable, if paid in full</td><td class="n">₹1,20,000 once a year</td></tr>
     </tbody></table></div>
     <h3>Example 3 — ₹18 LPA with 10% variable, PF on full basic</h3>
     <div class="tbl"><table><tbody>
       <tr><td>Fixed CTC / variable</td><td class="n">₹16,20,000 / ₹1,80,000</td></tr>
-      <tr><td>Basic (40% of fixed)</td><td class="n">₹6,48,000</td></tr>
-      <tr><td><b>Gross fixed salary</b> (after employer PF ₹77,760 and gratuity ₹31,169)</td><td class="n"><b>₹15,11,071</b></td></tr>
-      <tr><td>Income tax on fixed salary (taxable ₹14.36 lakh, incl. 4% cess)</td><td class="n">≈ ₹99,200</td></tr>
-      <tr><td><b>In-hand per month (fixed)</b></td><td class="n"><b>≈ ₹1,11,000</b></td></tr>
-      <tr><td>Variable after extra tax (if paid in full)</td><td class="n">≈ ₹1,51,000 once a year</td></tr>
+      <tr><td>Basic (50% of fixed)</td><td class="n">₹8,10,000</td></tr>
+      <tr><td><b>Gross fixed salary</b> (after employer PF ₹97,200 and gratuity ₹38,961)</td><td class="n"><b>₹14,83,839</b></td></tr>
+      <tr><td>Income tax on fixed salary (taxable ₹14.09 lakh, incl. 4% cess)</td><td class="n">≈ ₹95,000</td></tr>
+      <tr><td><b>In-hand per month (fixed)</b></td><td class="n"><b>≈ ₹1,07,400</b></td></tr>
+      <tr><td>Variable after extra tax (if paid in full)</td><td class="n">≈ ₹1,51,900 once a year</td></tr>
     </tbody></table></div>
     <a class="tool-cta" href="/tools/salary-calculator.html"><span class="i">💰</span><div><b>Run your own offer</b><span>Enter CTC, basic % and PF type. See monthly in-hand, old vs new regime, and compare two offers.</span></div><em>Calculate →</em></a>
 
@@ -133,7 +133,7 @@ module.exports = {
     <h2 id="questions">10 questions to ask HR before you accept</h2>
     <pre class="copy">1. What is my fixed annual gross and expected monthly in-hand?
 2. How much of the CTC is variable, how is it calculated, and what was last year's average payout?
-3. Is PF contributed on full basic or capped at Rs 15,000 wage?
+3. Is PF contributed on full basic or capped at Rs 25,000 wage?
 4. Is gratuity, insurance or any one-time bonus included in the CTC figure?
 5. What are the clawback terms for the joining bonus?
 6. Is there a service bond or training-cost recovery? For how long and how much?
@@ -163,7 +163,7 @@ module.exports = {
 `,
   faqs: [
     ['What is the difference between CTC and in-hand salary?', 'CTC is the total amount a company spends on you in a year, including employer PF, gratuity, insurance and variable pay. In-hand salary is what reaches your bank account each month after employee PF, professional tax and income tax are deducted from gross salary.'],
-    ['How much is 12 LPA in hand per month?', 'It depends on the structure. With 10% variable pay, PF on full basic and the new tax regime, a ₹12 LPA offer gives roughly ₹79,000 a month in hand plus the variable pay once a year. If everything is fixed and PF is capped at ₹1,800 a month, it is around ₹93,000.'],
+    ['How much is 12 LPA in hand per month?', 'It depends on the structure. With 10% variable pay, PF on full basic and the new tax regime, a ₹12 LPA offer and 50% basic gives roughly ₹77,000 a month in hand plus the variable pay once a year (tax year 2026-27, Karnataka). If everything is fixed and PF is capped at ₹3,000 a month, it is around ₹91,000.'],
     ['Is gratuity part of in-hand salary?', 'No. Gratuity is paid as a lump sum when you leave after completing the qualifying service, traditionally five years. If you leave earlier, you usually do not receive the gratuity shown in your CTC.'],
     ['Is salary up to 12 lakh tax-free?', 'Under the new tax regime with Budget 2025 slabs, taxable income up to ₹12 lakh gets a full rebate. Adding the ₹75,000 standard deduction, gross salary up to about ₹12.75 lakh pays no income tax. Check the latest Budget for changes.'],
     ['Should a fresher choose the old or new tax regime?', 'Most freshers pay less tax in the new regime. The old regime can be better if you have large deductions such as high rent with HRA, 80C investments, health insurance and education-loan interest. Compare both before you submit your declaration to HR.'],
@@ -171,6 +171,7 @@ module.exports = {
   ],
   sources: [
     ['Income Tax Department — tax calculator and slabs', 'https://www.incometax.gov.in/'],
+    ['PIB — EPF wage ceiling ₹25,000 from 17 September 2026', 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2314111&reg=48&lang=2'],
     ['EPFO — Employees’ Provident Fund', 'https://www.epfindia.gov.in/'],
     ['Ministry of Labour & Employment — Labour Codes', 'https://labour.gov.in/']
   ],
