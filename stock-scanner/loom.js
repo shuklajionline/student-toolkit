@@ -1,8 +1,10 @@
-import { Feed, MARKETS, GIFT_API, INDEX_API } from './feed.js';
+import { Feed, MARKETS, GIFT_API, INDEX_API, OPTIONS_API } from './feed.js';
 import { readChart, WEIGHTS } from './analysis.js';
 import { TESTED } from './setups.js';
 import { yahooStream } from './stream.js';
 import { panel } from './chain.js';
+import { techPanel, latest, past } from './techpanel.js';
+import { patterns, readings, verdict, PATTERNS } from './technicals.js';
 import { loadEvents, nextResults, warnings, soon } from './events.js';
 import { pickExpiry, perLot, table } from './fno.js';
 
@@ -13,7 +15,7 @@ const ud = (n) => (n >= 0 ? 'u' : 'd');
 const UP = '#3fe07f', DOWN = '#ff4760';
 const wideMq = matchMedia('(min-width:820px)'), bigMq = matchMedia('(min-width:1100px)'), calm = matchMedia('(prefers-reduced-motion:reduce)');
 const LIST_MS = 60000, CHART_MS = 15000, LOOM_MS = 1000;
-const STREAM = ['localhost', '127.0.0.1'].includes(location.hostname) ? '/api/stream' : ''; // empty: refresh by polling only
+const STREAM = ['localhost', '127.0.0.1'].includes(location.hostname) && !/[?&]online/.test(location.search) ? '/api/stream' : ''; // empty on the public site, and here with ?online to preview it
 const dayName = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 
 const feeds = { in: new Feed(MARKETS.in), us: new Feed(MARKETS.us) };
@@ -37,6 +39,8 @@ function view(slot) {
 function indexNow(name) {
   const f = F(), x = f.indices?.[name]; if (!x) return null;
   if (name === 'Sensex' && f.isLive() && Date.now() / 1000 - x.time > 60) { const e = f.sensex(idx?.live); return e ? { ...x, price: e.price, bars: e.bars, est: true } : { ...x, late: true }; }
+  // Its price can be live here while its free candles are still 15 minutes late.
+  if (name === 'Sensex' && f.isLive() && x.time - (x.upto ?? x.time) > 300) { const e = f.sensex(idx?.live); if (e) return { ...x, bars: e.bars }; }
   return x;
 }
 const loadIndexes = () => fetch('indexes.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => { idx = d; if (F().ready) render(); chain.refresh(); }).catch(() => { setTimeout(loadIndexes, 5000); });
@@ -336,7 +340,7 @@ function render() {
   const inMarket = f.ready && (!main() || !!idx);
   chain.show(inMarket && main() && v.slot === null ? vk : '');
   $('msg').hidden = inMarket; $('walls').style.visibility = $('sectors').style.visibility = inMarket ? '' : 'hidden';
-  if (!inMarket) { snap = null; deals = []; $('setups').hidden = $('jump').hidden = true; links = []; $('counts').textContent = ''; $('flow').innerHTML = '<div><span>Loading market data</span><b>…</b></div>'; const c = $('loom'); c.getContext('2d').setTransform(1, 0, 0, 1, 0, 0); c.getContext('2d').clearRect(0, 0, c.width, c.height); return; }
+  if (!inMarket) { tech.draw(''); snap = null; deals = []; $('setups').hidden = $('jump').hidden = true; links = []; $('counts').textContent = ''; $('flow').innerHTML = '<div><span>Loading market data</span><b>…</b></div>'; const c = $('loom'); c.getContext('2d').setTransform(1, 0, 0, 1, 0, 0); c.getContext('2d').clearRect(0, 0, c.width, c.height); return; }
   if (v.slot !== null && v.slot >= f.end && !playing) v.slot = null;
   snap = view(v.slot); deals = f.setups(v.slot).filter((q) => !main() || own().includes(q.s));
   const by = (a, b) => b.score - a.score || Math.abs(b.chg) - Math.abs(a.chg), inS = (r) => !v.sector || r.sector === v.sector;
@@ -346,7 +350,7 @@ function render() {
   if ($('names').dataset.m !== vk) { $('names').dataset.m = vk; $('names').innerHTML = snap.rows.map((r) => `<option value="${esc(r.s)}">${esc(r.name)}</option>`).join(''); }
   $('time').max = f.end; $('time').value = v.slot ?? f.end;
   $('at').textContent = f.clock(v.slot === null ? f.local(f.latest).min : f.m.open + v.slot * 5);
-  showSetups(); showFlow(); fillWalls(); layout(); drawBase(); placeSectors(); paint(performance.now()); status(); about(); watch();
+  showSetups(); showFlow(); fillWalls(); layout(); drawBase(); placeSectors(); paint(performance.now()); status(); about(); watch(); tech.draw(main() && v.slot === null ? main() : '');
   if (open) popup();
   else if (asked) { const s = asked; asked = ''; if (snap.rows.some((r) => r.s === s)) openStock(s); }
 }
@@ -430,6 +434,11 @@ function popup() {
   if (q) { const [say, c] = stage(q); $('plan').innerHTML = `<p><b>Possible ${q.d > 0 ? 'buy' : 'sell'} setup, ${when(q)}</b> <span class="${c}">${say}</span></p><dl>${planRows(q, m)}</dl><p>${esc(because(q, m))} The idea is wrong if price reaches ${m(q.stop)}.</p>${careful(r.s).map((w) => `<p class="care">${esc(w)}</p>`).join('')}${foPlan(q, m)}`; }
   else lines.push(...careful(r.s));
   const due = nextResults(events, id, r.s, f.day); if (due) lines.push(`Next results: ${dayName(due.d)}${due.note ? ` (${due.note.toLowerCase()})` : ''}.`);
+  if (V().slot === null) {
+    const all = r.bars.filter((b) => b.t % 300 === 0), done = all.length && all[all.length - 1].t + 300 > Date.now() / 1000 ? all.slice(0, -1) : all, v = verdict(readings(done, r.price)), p = latest(patterns(done, 300), done)[0];
+    if (v.up + v.down) lines.unshift(`Technicals on 5-minute candles: ${v.say.toLowerCase()} (${v.up} bullish, ${v.down} bearish).`);
+    if (p) lines.splice(1, 0, `${p.d > 0 ? 'Bullish' : 'Bearish'} pattern at ${f.clock(f.local(done[p.i].t + 300).min)}: ${PATTERNS[p.k][0].toLowerCase()}. On the indices this was${idx ? ' ' + past(idx.record?.[5], p.k, p.d).replace(/^Right/, 'right').replace(/^Too few past cases to judge\.$/, 'too rare to judge') : ' not tested'}.`);
+  }
   $('read').innerHTML = lines.map((l) => `<li>${esc(l)}</li>`).join('');
   $('why').textContent = `${r.dir > 0 ? 'Bullish' : 'Bearish'} score ${r.score} of 100`;
   $('parts').innerHTML = Object.keys(LABEL).filter((k) => r.parts[k] !== null).map((k) => `<div class="${r.parts[k] ? '' : 'no'}"><span>${LABEL[k][0].toUpperCase() + LABEL[k].slice(1)}</span><span>${r.parts[k]} / ${WEIGHTS[k]}</span></div>`).join('');
@@ -585,6 +594,16 @@ document.querySelector('.tf').onclick = (e) => { if (e.target.dataset.tf) { tf =
 document.addEventListener('visibilitychange', () => { watch(); if (!document.hidden && F().isOpen() && Date.now() / 1000 - F().latest > 60) refresh(); });
 let sizeTimer; addEventListener('resize', () => { clearTimeout(sizeTimer); sizeTimer = setTimeout(() => F().ready && render(), 120); });
 document.fonts?.ready.then(() => F().ready && render());
-const chain = panel($('chain'), { live: STREAM && '/api/chain', saved: () => idx?.options, name: (k) => LOOMS[k].index, spot: (k) => F().ready && indexNow(LOOMS[k].index)?.price, day: dayName, still: calm });
-loadIndexes(); setInterval(() => chain.refresh(), 10000);
+const chain = panel($('chain'), { live: STREAM && '/api/chain', saved: () => idx?.options, name: (k) => LOOMS[k].index, spot: (k) => F().ready && indexNow(LOOMS[k].index)?.price, day: dayName, still: calm, web: OPTIONS_API, open: () => F().isOpen(), clock: (t) => new Date(t).toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', second: '2-digit' }) });
+const istDay = (t) => F().local(t).day;
+const tech = techPanel($('tech'), {
+  data: () => {
+    const f = F(), x = indexNow(main()); if (!x?.bars?.length) return null;
+    const bars5 = x.bars.filter((b) => b.t % 300 === 0), before = bars5.filter((b) => b.t < f.t0), y = before.length && istDay(before[before.length - 1].t), old = before.filter((b) => istDay(b.t) === y), now = Date.now() / 1000;
+    return { bars5, day: idx.daily?.[vk], price: x.price, record: idx.record, breadth: snap.rows.length ? snap.rows.filter((r) => r.chg > 0).length / snap.rows.length : -1, now, today: f.t0, open: f.isOpen() && f.day === istDay(now), hi: old.length ? Math.max(...old.map((b) => b.h)) : 0, lo: old.length ? Math.min(...old.map((b) => b.l)) : 0 };
+  },
+  when: (t, k) => (k === 'day' ? dayName(istDay(t)) : `${istDay(t) === F().day ? '' : dayName(istDay(t)) + ', '}${F().clock(F().local(t).min)}`),
+  tick: (t, was, k) => { const a = F().local(t), b = was ? F().local(was) : null; return k === 'day' ? (a.day.slice(0, 7) !== b?.day.slice(0, 7) ? new Date(a.day).toLocaleDateString('en-IN', { month: 'short', year: '2-digit', timeZone: 'UTC' }) : '') : a.day !== b?.day ? dayName(a.day) : a.min % 60 === 0 ? F().clock(a.min).replace(':00', '') : ''; },
+});
+loadIndexes(); setInterval(() => chain.refresh(), 500);
 render(); refresh();

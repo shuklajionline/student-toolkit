@@ -4,7 +4,7 @@ import { scan, RULES } from './setups.js';
 // The deployed workers/market-proxy.
 const MARKET_API = 'https://student-toolkit-market.rs2584328.workers.dev/';
 export const NEWS_API = ['localhost', '127.0.0.1'].includes(location.hostname) ? '/api/news' : MARKET_API + 'news';
-export const GIFT_API = NEWS_API.replace(/news$/, 'gift'), INDEX_API = NEWS_API.replace(/news$/, 'index');
+export const GIFT_API = NEWS_API.replace(/news$/, 'gift'), INDEX_API = NEWS_API.replace(/news$/, 'index'), OPTIONS_API = NEWS_API.replace(/news$/, 'options');
 const API = ['localhost', '127.0.0.1'].includes(location.hostname) ? '/api/market' : MARKET_API;
 
 export const MARKETS = {
@@ -46,7 +46,7 @@ export class Feed {
     if (!r.ok) throw new Error(`price feed error ${r.status}`);
     const d = await r.json();
     this.batches = d.batches;
-    if (d.index) this.indices = Object.fromEntries(Object.entries(d.index).map(([k, v]) => { const x = readYahoo(v, k), old = this.indices?.[k]; return [k, x && old?.time > x.time ? old : x]; }).filter(([, v]) => v));
+    if (d.index) this.indices = Object.fromEntries(Object.entries(d.index).map(([k, v]) => { const x = readYahoo(v, k), old = this.indices?.[k]; if (!x) return [k, old]; const first = x.bars[0]?.t ?? Infinity, bars = [...(old && range === '1d' ? old.bars.filter((b) => b.t < first) : []), ...x.bars]; return [k, { ...x, upto: x.time, bars, ...(old?.time > x.time && { price: old.price, time: old.time }) }]; }).filter(([, v]) => v));
     let lost = d.failed.length;
     for (const [s, y] of Object.entries(d.stocks)) {
       const x = readYahoo(y, s); if (!x) { lost++; continue; }
@@ -146,14 +146,14 @@ export class Feed {
   sensex(live) {
     const x = this.indices?.Sensex, list = live && Object.entries(live.sum);
     if (!x?.bars.length || !list?.every(([s]) => this.raw[s]?.bars.length)) return null;
-    const maps = list.map(([s, k]) => [new Map(this.raw[s].bars.map((b) => [b.t - (b.t % 300), b.c])), k]);
-    const sumAt = (t) => { let n = 0; for (const [m, k] of maps) { const c = m.get(t); if (!c) return null; n += c * k; } return n; };
+    const maps = list.map(([s, k]) => [new Map(this.raw[s].bars.map((b) => [b.t - (b.t % 300), b])), k]);
+    const sumAt = (t, of = 'c') => { let n = 0; for (const [m, k] of maps) { const c = m.get(t)?.[of]; if (!c) return null; n += c * k; } return n; };
     // The newest late candle is unfinished, so it cannot be compared with the finished candles of the members.
-    const done = x.bars.filter((q) => q.t % 300 === 0 && q.t + 300 <= x.time), gaps = [];
+    const done = x.bars.filter((q) => q.t % 300 === 0 && q.t + 300 <= (x.upto ?? x.time)), gaps = [];
     for (const b of done.slice(-6)) { const n = sumAt(b.t); if (n) gaps.push(b.c - n); }
     if (gaps.length < 2) return null; // too early in the day to be sure
     gaps.sort((a, b) => a - b); const gap = gaps[gaps.length >> 1], from = done[done.length - 1].t, bars = [...done];
-    for (const b of this.raw[list[0][0]].bars) if (b.t % 300 === 0 && b.t > from) { const n = sumAt(b.t); if (n) bars.push({ t: b.t, c: n + gap }); }
+    for (const b of this.raw[list[0][0]].bars) if (b.t % 300 === 0 && b.t > from) { const n = sumAt(b.t); if (n) { const o = (sumAt(b.t, 'o') ?? n) + gap, c = n + gap; bars.push({ t: b.t, o, h: Math.max(o, c), l: Math.min(o, c), c }); } }
     return { price: list.reduce((n, [s, k]) => n + this.raw[s].price * k, gap), bars };
   }
 

@@ -6,6 +6,7 @@ import INDIA from './symbols.js';
 import US from './symbols-us.js';
 import { news } from './news.js';
 import { gift } from './gift.js';
+import { address, chain } from './options.js';
 
 const ALLOWED_ORIGINS = new Set(['https://studenttoolkit.online', 'https://www.studenttoolkit.online']);
 const SIZE = 40; // Cloudflare's free plan allows 50 outgoing requests per call.
@@ -37,7 +38,7 @@ async function build({ list: all, suffix, index }, batch, range) {
     const got = await Promise.all(names.map(async ([name, s, end, r]) => { try { return [name, await load(s, end, r)]; } catch { failed.push(name); return null; } }));
     return got.filter(Boolean).flatMap(([name, body], i) => [`${i ? ',' : ''}${JSON.stringify(name)}:`, body]);
   };
-  const [stocks, extra] = await Promise.all([get(list.map((s) => [s, s, suffix, range])), get(batch === 0 ? Object.entries(index).map(([name, s]) => [name, s, '', '1d']) : [])]);
+  const [stocks, extra] = await Promise.all([get(list.map((s) => [s, s, suffix, range])), get(batch === 0 ? Object.entries(index).map(([name, s]) => [name, s, '', range]) : [])]);
   if (!stocks.length) throw new Error('price source unavailable');
   return join([`{"batches":${Math.ceil(all.length / SIZE)},"failed":${JSON.stringify(failed.filter((s) => list.includes(s)))},"stocks":{`, ...stocks, '}', ...(batch === 0 ? [',"index":{', ...extra, '}'] : []), '}']);
 }
@@ -72,6 +73,11 @@ export async function handle(request) {
   if (url.pathname.endsWith('/news')) return new Response(await news(), { headers: { ...headers, 'Cache-Control': 'public, max-age=10' } });
   if (url.pathname.endsWith('/gift')) {
     try { return new Response(await gift(), { headers: { ...headers, 'Cache-Control': 'no-store' } }); }
+    catch (e) { return new Response(JSON.stringify({ error: e.message }), { status: 502, headers }); }
+  }
+  if (url.pathname.endsWith('/options')) {
+    const from = address(q.get('index'), q.get('expiry')); if (!from) return new Response('{"error":"bad request"}', { status: 400, headers });
+    try { return new Response(await chain(from), { headers: { ...headers, 'Cache-Control': 'no-store' } }); }
     catch (e) { return new Response(JSON.stringify({ error: e.message }), { status: 502, headers }); }
   }
   const market = q.get('market') || 'in', m = Object.hasOwn(MARKETS, market) ? MARKETS[market] : null;

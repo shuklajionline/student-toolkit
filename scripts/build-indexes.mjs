@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import nse from './nse-fo.js';
+import { FRAMES, group, record } from '../stock-scanner/technicals.js';
 import SYMBOLS from '../workers/market-proxy/symbols.js';
 
 const FILE = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'stock-scanner', 'indexes.json');
@@ -61,6 +62,22 @@ async function sensexSum() {
   return { from: SINCE, err: +err.toFixed(3), sum: Object.fromEntries(SENSEX.map((s, i) => [s, +all[i].toPrecision(8)])) };
 }
 
+// Daily candles for the 1-day chart, and how often each pattern was right in the past, over all three indices.
+const YAHOO = { n50: '^NSEI', bank: '^NSEBANK', sensex: '^BSESN' };
+async function candles(symbol, interval, range) {
+  const x = JSON.parse(await get(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?interval=${interval}&range=${range}`)).chart.result[0], q = x.indicators.quote[0], r = (n) => Math.round(n * 100) / 100;
+  return x.timestamp.map((t, i) => ({ t, o: r(q.open[i]), h: r(q.high[i]), l: r(q.low[i]), c: r(q.close[i]) })).filter((b) => b.o > 0 && b.h > 0 && b.l > 0 && b.c > 0);
+}
+async function history() {
+  const keys = Object.keys(YAHOO), [short, long] = await Promise.all([Promise.all(keys.map((k) => candles(YAHOO[k], '5m', '60d'))), Promise.all(keys.map((k) => candles(YAHOO[k], '1d', '10y')))]);
+  const today = ist(Date.now()), over = new Date(Date.now() + 19800e3).toISOString().slice(11, 16) >= '15:50', past = long.map((b) => b.filter((x) => over || ist(x.t * 1000) < today));
+  if (short.some((b) => b.length < 2000) || past.some((b) => b.length < 1500)) throw new Error('too few candles');
+  const rec = { 5: {}, 15: {}, day: {} };
+  short.forEach((b) => { const five = b.filter((x) => x.t % 300 === 0); record(five, 300, FRAMES[5].ahead, rec[5]); record(group(five, 900), 900, FRAMES[15].ahead, rec[15]); });
+  past.forEach((b) => record(b, 86400, FRAMES.day.ahead, rec.day));
+  return { record: rec, daily: Object.fromEntries(keys.map((k, i) => [k, past[i].slice(-200).map((b) => [b.t, b.o, b.h, b.l, b.c])])) };
+}
+
 // Official end-of-day option files. [strike, call price, call OI, call OI change, put price, put OI, put OI change]
 export function options(csv, symbol, day) {
   const [head, ...rows] = csv.trim().split(/\r?\n/).map((l) => l.split(',')), col = Object.fromEntries(['FinInstrmTp', 'TckrSymb', 'XpryDt', 'StrkPric', 'OptnTp', 'ClsPric', 'UndrlygPric', 'OpnIntrst', 'ChngInOpnIntrst', 'NewBrdLotQty'].map((n) => { const i = head.indexOf(n); if (i < 0) throw new Error(`option column missing: ${n}`); return [n, i]; }));
@@ -84,20 +101,21 @@ const bseFile = async (d) => { const t = (await get(`https://www.bseindia.com/do
 
 async function main() {
   let old = {}; try { old = JSON.parse(await fs.readFile(FILE, 'utf8')); } catch { /* first run */ }
-  const out = { members: { ...old.members }, live: old.live, options: { ...old.options } };
+  const out = { members: { ...old.members }, live: old.live, record: old.record, daily: old.daily, options: { ...old.options } };
   out.members.sensex = SENSEX;
   const part = async (name, job) => { try { await job(); } catch (e) { console.log(`${process.env.GITHUB_ACTIONS ? '::warning::' : ''}${name} not updated: ${e.message}`); } };
   await Promise.all([
     part('Nifty 50 members', async () => { out.members.n50 = await members('nifty50', 50, 51); }),
     part('Bank Nifty members', async () => { out.members.bank = await members('niftybank', 12, 16); }),
     part('Live Sensex sum', async () => { out.live = await sensexSum(); }),
+    part('Pattern record and daily candles', async () => { Object.assign(out, await history()); }),
     part('Nifty options', async () => { const [csv, day] = await latest(nseFile); out.options.n50 = options(csv, 'NIFTY', day); out.options.bank = options(csv, 'BANKNIFTY', day); }),
     part('Sensex options', async () => { const [csv, day] = await latest(bseFile); out.options.sensex = options(csv, 'SENSEX', day); }),
   ]);
   if (!out.members.n50 || !out.members.bank) throw new Error('member lists missing');
   // A sum from an older member list must not be used.
   if (out.live && Object.keys(out.live.sum).join() !== SENSEX.join()) delete out.live;
-  await fs.writeFile(FILE, JSON.stringify({ members: { n50: out.members.n50, bank: out.members.bank, sensex: SENSEX }, live: out.live, options: out.options }));
+  await fs.writeFile(FILE, JSON.stringify({ members: { n50: out.members.n50, bank: out.members.bank, sensex: SENSEX }, live: out.live, record: out.record, daily: out.daily, options: out.options }));
   for (const [k, o] of Object.entries(out.options)) console.log(k, o.day, o.spot, Object.entries(o.exp).map(([d, e]) => `${d} (${e.rows.length} strikes, lot ${e.lot})`).join(', '));
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) main().catch((e) => { console.error(e.message); process.exit(1); });
