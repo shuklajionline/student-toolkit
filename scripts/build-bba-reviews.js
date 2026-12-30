@@ -6,11 +6,10 @@ const ROOT = path.join(__dirname, '..'), SITE = 'https://studenttoolkit.online';
 const pages = require('./bba-review-data.js');
 const DATE = '2026-12-31', SHOWN = '31 December 2026';
 const home = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-const header = home.match(/<header class="top"[\s\S]*?<\/header>/)[0].replace('class="top" id="top"', 'class="top solid" id="top"');
+const header = home.match(/<header class="top"[\s\S]*?<\/header>/)[0].replace(' id="top"', '');
 const footer = home.match(/<footer class="foot">[\s\S]*?<\/footer>/)[0]
   .replace(/<button class="btn alt" id="installBtn"[^>]*>[^<]*<\/button>/, '')
   .replace(/<span>3D student:[\s\S]*?<\/span>/, '<span>Fees and placement figures change. Confirm them with the college before you apply. <a href="/editorial-policy.html"><u>How we check</u></a></span>');
-const shared = fs.existsSync(path.join(ROOT, 'reading.css'));
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const fmt = (v, c) => c.unit ? v + c.unit : String(v);
 
@@ -36,30 +35,24 @@ async function images() {
 
 // width and height of a lossy WebP (VP8)
 const size = f => { const b = fs.readFileSync(f); return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff]; };
-const table = rows => `<div class="scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table><thead><tr>${rows[0].map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(r => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-
-const CSS = `.rv-head{padding:112px var(--gut) 48px;background:linear-gradient(180deg,#041341,#010614)}.rv-head .in,.rv-body .in{max-width:860px}.rv-head h1{font-weight:850;font-size:clamp(29px,4.6vw,52px);line-height:1.08;overflow-wrap:anywhere}.crumb{font-size:15px;color:var(--dim);margin-bottom:18px}.crumb a{text-decoration:underline}.checked{color:var(--dim);font-size:15px;margin-top:18px}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-radius:16px;overflow:hidden;margin-top:28px}.facts div{background:#06143A;padding:16px}.facts dt{color:var(--dim);font-size:14px}.facts dd{font-weight:700;font-size:20px;line-height:1.25;margin-top:4px}.facts small{display:block;color:var(--dim);font-size:13px;font-weight:400}
-.rv-body{background:#F2F6FF;color:#04123A;padding:44px var(--gut) 72px;--dim:#3C4E78}.rv-body h2{font-size:clamp(24px,3vw,34px);margin:44px 0 14px}.rv-body h2:first-child{margin-top:0}.rv-body h3{margin:22px 0 8px}.rv-body p{margin:0 0 14px}.rv-body a{color:#0B4FE0;text-decoration:underline;overflow-wrap:anywhere}.rv-body :focus-visible{outline-color:#0B4FE0}
-.verdict{border-left:5px solid #1F6BFF;background:#fff;border-radius:0 14px 14px 0;padding:18px 22px;font-size:19px}
-.scroll{overflow-x:auto;margin:0 0 14px;background:#fff;border-radius:14px}table{border-collapse:collapse;width:100%;font-size:16px}th,td{padding:11px 14px;text-align:left;border-bottom:1px solid #04123A1F;vertical-align:top}thead th{background:#DCE7FF}
-figure{margin:20px 0 26px}figure img{border-radius:16px;width:100%}figcaption{color:var(--dim);font-size:15px;margin-top:8px}
-.pc{display:grid;grid-template-columns:1fr 1fr;gap:18px}.pc div{background:#fff;border-radius:14px;padding:18px 20px}.rv-body .pc ul,.rv-body .more{list-style:disc;padding-left:20px}.pc li,.more li{margin-bottom:8px}
-details.q{border-top:1px solid #04123A2E;padding:4px 0}details.q summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
-@media(max-width:700px){.facts{grid-template-columns:1fr 1fr}.pc{grid-template-columns:1fr}.facts dd{font-size:18px}}`;
+const table = rows => `<div class="tbl" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table><thead><tr>${rows[0].map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(r => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+// Shared look comes from /ui.css and /reading.css; only the small-phone table width is set here.
+const CSS = `.sheet .stat b{font-size:21px}@media(max-width:560px){.sheet table{min-width:0;font-size:14.5px}.sheet th,.sheet td{padding:9px 8px}}`;
+const id = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 function page(d) {
   const url = `${SITE}/colleges/bba/${d.slug}.html`, img = `/images/colleges/${d.chart.file}.webp`;
   const [w, h] = size(path.join(ROOT, img));
   const alt = d.chart.steps ? `${d.chart.title}. ${d.chart.steps.join('. ')}.` : `${d.chart.title}: ${d.chart.bars.map(([l, v]) => l + ' ' + fmt(v, d.chart)).join(', ')}`;
   const fig = `<figure><img src="${img}" width="${w}" height="${h}" loading="lazy" alt="${esc(alt)}"><figcaption>${d.chart.note}</figcaption></figure>`;
-  const sections = d.sections.map(([t, html, tables]) => `<h2>${t}</h2>\n${html.replace('{chart}', fig).replace(/\{table:(\w+)\}/g, (_, k) => table(tables[k]))}`).join('\n');
+  const toc = [['view', 'Our view'], ...d.sections.map(([t]) => [id(t), t]), ['faq', 'Questions']];
+  const sections = d.sections.map(([t, html, tables]) => `<h2 id="${id(t)}">${t}</h2>\n${html.replace('{chart}', fig).replace(/\{table:(\w+)\}/g, (_, k) => table(tables[k]))}`).join('\n');
   const ld = [
     { '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.desc, image: SITE + img, datePublished: '2026-03-13', dateModified: DATE, mainEntityOfPage: url, author: { '@type': 'Organization', name: 'Student Toolkit', url: SITE + '/' }, publisher: { '@type': 'Organization', name: 'Student Toolkit' }, about: { '@type': 'CollegeOrUniversity', name: d.name } },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: d.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', SITE + '/'], ['College reviews', SITE + '/colleges/'], [d.short, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
   ];
-  const others = pages.filter(o => o !== d).map(o => `<li><a href="/colleges/bba/${o.slug}.html">${o.short} review</a></li>`).join('');
+  const others = pages.filter(o => o !== d).map(o => `<a href="/colleges/bba/${o.slug}.html"><b>${o.short} review</b></a>`).join('');
   return `<!DOCTYPE html>
 <!-- Made by scripts/build-bba-reviews.js: edit scripts/bba-review-data.js, not this file. -->
 <html lang="en-IN">
@@ -84,30 +77,34 @@ ${ld.map(o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..150,400..900&family=Hanken+Grotesk:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="/ui.css?v=1">
+<link rel="stylesheet" href="/reading.css?v=1">
 <style>${CSS}</style>
 </head>
-<body>
-<a class="skip" href="#main">Skip to the review</a>
-${header.replace('<a href="#faq">', '<a href="#faq">')}
-<main id="main">
-<div class="rv-head"><div class="in">
-<p class="crumb"><a href="/">Home</a> / <a href="/colleges/">College reviews</a> / ${d.short}</p>
+<body class="read">
+<a class="skip" href="#content">Skip to the review</a>
+${header}
+<main id="content">
+<div class="rhead"><div class="in">
+<div class="crumbs"><a href="/">Home</a> › <a href="/colleges/">College reviews</a> › ${d.short}</div>
 <h1>${d.h1}</h1>
-<p class="lead">${d.lead}</p>
-<dl class="facts">${d.facts.map(([k, v, y]) => `<div><dt>${k}</dt><dd>${v}${y ? `<small>${y}</small>` : ''}</dd></div>`).join('')}</dl>
-<p class="checked">Last checked: ${SHOWN}. Sources are linked next to each figure. No college pays for a review.</p>
+<p class="dek">${d.lead}</p>
+<div class="byline"><span>By <b>Student Toolkit</b></span><span>Last checked: <b>${SHOWN}</b></span><span>No college pays for a review</span><span><a href="/editorial-policy.html">How we check</a></span></div>
 </div></div>
-<div class="rv-body"><div class="in">
-<p class="verdict"><strong>Our view:</strong> ${d.verdict}</p>
-<h2>Good and not so good</h2>
-<div class="pc"><div><h3>Good</h3><ul>${d.good.map(x => `<li>${x}</li>`).join('')}</ul></div><div><h3>Watch out</h3><ul>${d.bad.map(x => `<li>${x}</li>`).join('')}</ul></div></div>
+<div class="sheet">
+<div class="layout">
+<nav class="toc" aria-label="Contents"><b>On this page</b>${toc.map(([h, t]) => `<a href="#${h}">${t}</a>`).join('')}</nav>
+<article>
+<div class="stat-row">${d.facts.map(([k, v, y]) => `<div class="stat"><span>${k}</span><b>${v}</b>${y ? `<span>${y}</span>` : ''}</div>`).join('')}</div>
+<div class="box info" id="view"><span class="t">Our view</span><p>${d.verdict}</p></div>
+<div class="grid2"><div class="card do"><h3>Good</h3><ul>${d.good.map(x => `<li>${x}</li>`).join('')}</ul></div><div class="card dont"><h3>Watch out</h3><ul>${d.bad.map(x => `<li>${x}</li>`).join('')}</ul></div></div>
 ${sections}
 <h2 id="faq">Questions students ask</h2>
-${d.faq.map(([q, a]) => `<details class="q"><summary>${q}</summary><p>${a}</p></details>`).join('\n')}
-<h2>Other BBA and BMS reviews</h2>
-<ul class="more">${others}</ul>
-<p>Also useful: <a href="/tools/college-predictor.html">college predictor</a>, <a href="/blog/how-to-check-college-is-genuine.html">how to check a college is genuine</a> and the <a href="${d.url}" target="_blank" rel="noopener">official website of this college</a>. Found a wrong figure? <a href="/contact.html">Tell us</a>.</p>
-</div></div>
+${d.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('\n')}
+<p>Sources are linked next to each figure. Also useful: <a href="/tools/college-predictor.html">college predictor</a>, <a href="/blog/how-to-check-college-is-genuine.html">how to check a college is genuine</a> and the <a href="${d.url}" target="_blank" rel="noopener">official website of this college</a>. Found a wrong figure? <a href="/contact.html">Tell us</a>.</p>
+</article>
+</div>
+<div class="related"><h2>Other BBA and BMS reviews</h2><div class="rgrid">${others}</div></div>
+</div>
 </main>
 ${footer}
 </body>
@@ -118,5 +115,5 @@ ${footer}
 (async () => {
   if (process.argv.includes('--images')) await images();
   for (const d of pages) fs.writeFileSync(path.join(ROOT, 'colleges/bba', d.slug + '.html'), page(d));
-  console.log('wrote', pages.length, 'reviews', shared ? '(reading.css exists: see note)' : '');
+  console.log('wrote', pages.length, 'reviews');
 })();
