@@ -47,7 +47,7 @@ module.exports = {
       </tbody>
     </table></div>
     <p><b>Other routes, check their own sites:</b> NID DAT (design), NCHM JEE (hotel management; no 2027 date found on 31 December 2026), BITSAT and private university tests, state CETs such as MHT CET, KCET and WBJEE, ICAI's CA Foundation.</p>
-    <p>For CUET in depth — subject combinations, syllabus, scores needed for DU colleges — read our <a href="/blog/cuet-ug-2026-complete-guide.html">CUET UG 2027 guide</a>.</p>
+    <p>For CUET in depth — exam pattern, subject rules and last year’s DU scores — read our <a href="/blog/cuet-ug-2026-complete-guide.html">CUET UG 2027 guide</a>.</p>
 
     <h2 id="pcm">After 12th PCM (Science with Maths)</h2>
     <p>PCM keeps the most doors open: engineering, architecture, pure sciences, computer applications, defence, merchant navy, plus every “all-stream” option below.</p>
@@ -167,7 +167,7 @@ module.exports = {
   ],
   related: [
     ['/tools/career-path-finder.html', 'Tool', 'Career Path Finder for PCM, PCB, Commerce & Arts'],
-    ['/blog/cuet-ug-2026-complete-guide.html', 'Admissions', 'CUET UG 2027: dates, syllabus and 5-year data'],
+    ['/blog/cuet-ug-2026-complete-guide.html', 'Admissions', 'CUET UG 2027: pattern, subject rules and DU scores'],
     ['/blog/btech-reality-india-2026.html', 'Engineering', 'BTech in India: the honest reality'],
     ['/blog/how-to-check-college-is-genuine.html', 'Colleges', 'Is your college genuine? 21-point checklist'],
     ['/blog/bba-mba-colleges-india.html', 'Rankings', 'Best BBA & MBA colleges: tier list'],
