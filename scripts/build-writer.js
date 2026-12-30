@@ -13,7 +13,7 @@ const URL = `${SITE}/tools/letter-writer.html`;
 const UPDATED = '2026-12-30';
 const CHECKED = '30 December 2026';
 const IMG = `${SITE}/images/tools/formal-application-format.webp`;
-const V = UPDATED.replace(/-/g, '');
+const V = '20261231'; // cache buster for writer.js, templates.js, writer.css
 const esc = s => String(s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
 const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 const N = L.TEMPLATES.length;

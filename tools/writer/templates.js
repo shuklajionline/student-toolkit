@@ -39,7 +39,7 @@
       { k: 'cert', label: 'Medical certificate?', type: 'select', opts: ['I have attached a medical certificate', 'I will submit a medical certificate on rejoining', 'No certificate'] }
     ],
     sample: { from: '2026-11-10', till: '2026-11-12', illness: 'viral fever and throat infection', cert: 'I have attached a medical certificate' },
-    tips: ['Submit on the first day of absence or as soon as possible — many colleges only count leave applied within 3 days.', 'Attach a doctor’s certificate for leave longer than 2 days.', 'Check your attendance after the leave with the Bunk Meter.'],
+    tips: ['Submit on the first day of absence or as soon as possible — many colleges only count leave applied within 3 days.', 'Attach a doctor’s certificate for leave longer than 2 days.', 'Check your attendance after the leave with the attendance calculator.'],
     render(v, x) {
       const span = x.span(v.from, v.till);
       return {

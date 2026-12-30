@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..150,400..900&family=Hanken+Grotesk:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="/ui.css?v=1">
-<link rel="stylesheet" href="loom.css?v=2">
+<link rel="stylesheet" href="loom.css?v=4">
 </head>
 <body>
 <a class="skip" href="#app">Skip to the scanner</a>
@@ -30,6 +30,8 @@
   <nav class="pages" aria-label="Pages"><a href="./" aria-current="page">Loom</a><a href="news.html">News</a><a href="events.html">Events</a></nav>
   <nav id="markets" aria-label="Market"><button type="button" data-m="in">Indian market</button><button type="button" data-m="n50">Nifty 50</button><button type="button" data-m="sensex">Sensex</button><button type="button" data-m="bank">Bank Nifty</button><button type="button" data-m="us">US market</button></nav>
   <form id="find"><input id="q" list="names" placeholder="Search a stock" aria-label="Search a stock" autocomplete="off"><datalist id="names"></datalist></form>
+  <a class="fdj" href="#fd">FII DII</a>
+  <a class="pj" href="#pt">Practice</a>
   <a id="jump" href="#setups">Setups</a>
   <span id="status" role="status">Loading live prices</span>
   <a class="learn" href="#words">New here? Words explained</a>
@@ -41,6 +43,12 @@
   <div id="sectors" aria-label="Filter by sector"></div>
   <div class="walls" id="walls"><section class="wall up" id="wu" aria-label="Bullish stocks"></section><section class="wall down" id="wd" aria-label="Bearish stocks"></section></div>
 </main>
+<section id="fd" aria-labelledby="fdh">
+  <div class="sh"><h2 id="fdh">FII and DII money</h2><p class="fds" role="status">Loading the figures.</p></div>
+  <div class="fdn"></div>
+  <table><caption>Saved days, newest first</caption><thead><tr><th scope="col">Date</th><th scope="col">FII net</th><th scope="col">DII net</th><th scope="col">Both</th></tr></thead><tbody></tbody></table>
+  <p class="fine"><span class="fdc"></span> Net means buying minus selling of shares for the day, in crore rupees. These are the combined figures for NSE, BSE and MSEI, which NSE calls provisional. Check them on the second table of <a href="https://www.nseindia.in/reports/fii-dii" target="_blank" rel="noopener">NSE's FII and DII page</a>. History starts on 29 Dec 2026. One day's figure does not say where prices go next.</p>
+</section>
 <section id="tech" aria-labelledby="thh" hidden>
   <div class="sh"><h2 id="thh" class="th"></h2></div>
   <div class="tt" role="group" aria-label="Candle length"></div>
@@ -67,6 +75,37 @@
   <div id="slist"></div>
 </section>
 <div class="replay"><button type="button" id="play">Replay the day</button><input id="time" type="range" min="1" max="75" value="75" aria-label="Time of day"><output id="at"></output><button type="button" id="live">Latest</button></div>
+<section id="pt" aria-labelledby="pth">
+  <div class="sh"><h2 id="pth">Practice desk</h2><p>Learn to size a trade, then try it with pretend money.</p></div>
+  <div class="ptg">
+    <form id="ptf" autocomplete="off">
+      <label>Stock<input name="stock" list="names" placeholder="Type a stock code"></label>
+      <label>Side<select name="side"><option value="1">Buy</option><option value="-1">Sell</option></select></label>
+      <label>Entry price<input name="entry" type="number" min="0" step="any" inputmode="decimal"></label>
+      <label>Stop loss<input name="stop" type="number" min="0" step="any" inputmode="decimal"></label>
+      <label>Target (optional)<input name="target" type="number" min="0" step="any" inputmode="decimal"></label>
+      <label>Money you can lose<input name="risk" type="number" min="0" step="any" inputmode="decimal" value="500"></label>
+      <label>Money you have (optional)<input name="capital" type="number" min="0" step="any" inputmode="decimal"></label>
+      <div id="ptr" aria-live="polite"></div>
+      <button type="submit" id="pta" disabled>Type a listed stock to practise</button>
+      <p id="ptn" role="status"></p>
+    </form>
+    <div id="ptl"></div>
+  </div>
+  <p class="fine">No real order is placed and no money is used. Practice trades stay in this browser only. They do not close by themselves, and brokerage, taxes and price gaps are not counted, so real results are worse. A stop loss is not a promise: a price can jump past it. This is for learning, not advice.</p>
+</section>
+<section id="al" aria-labelledby="alh">
+  <div class="sh"><h2 id="alh">Price alerts</h2><p>Get a sound and a message when a stock reaches your price.</p></div>
+  <form id="alf" autocomplete="off">
+    <label>Stock<input name="stock" list="names" placeholder="Type a stock code"></label>
+    <label>Price<input name="at" type="number" min="0" step="any" inputmode="decimal"></label>
+    <button type="submit">Set alert</button>
+  </form>
+  <p id="aln" role="status"></p>
+  <ul id="all"></ul>
+  <p class="fine">Alerts work only while this page is open on your screen, for the market you are viewing. They stop if you switch apps or lock the phone. Prices can be a minute or more behind, so do not depend on an alert for a real trade.</p>
+</section>
+<div id="alp" role="alert" hidden><div id="alb"></div><button type="button" id="alx">OK</button></div>
 <section class="how">
   <div><h2>How to read it</h2><p>Each thread is one stock's move from the previous close. Threads end in the column, ranked by move. The strongest scores flow into the green and red walls. Tap any tile for its live chart.</p></div>
   <div><h2>What the score uses</h2><p id="uses"></p></div>

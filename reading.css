@@ -1,0 +1,84 @@
+/* Reading pattern (rebrand): guides, reviews, study abroad pages. Load after /ui.css as /reading.css?v=N.
+   Only the "reading pattern" piece changes this file. Usage: REBRAND.md on branch claude/company-log. */
+body.read{--page:#F2F6FF;--card:#fff;--text-d:#04123A;--soft:#2C3A63;--mute:#55638A;--rule:#C9D6F2;--link:#0A49C8;--tint:#E4ECFF}
+.read .top{background:#010614F2;box-shadow:0 1px 0 var(--line)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--ice);z-index:30}
+
+/* dark title band */
+.rhead{padding:clamp(100px,11vw,140px) var(--gut) clamp(34px,4vw,56px);background:linear-gradient(160deg,var(--bg),var(--deep))}
+.rhead .in{max-width:1160px}
+.rhead h1{font-weight:850;font-size:clamp(30px,4.6vw,56px);line-height:1.06;max-width:19em;overflow-wrap:break-word}
+.rhead h1 em{font-style:normal;color:var(--ice)}
+.dek{color:var(--dim);font-size:clamp(17px,1.6vw,21px);max-width:38em;margin-top:16px}
+.crumbs{font-size:14px;color:var(--dim);margin-bottom:18px}.crumbs a:hover{color:#fff}
+.byline{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:20px;font-size:14.5px;color:var(--dim)}.byline b{color:var(--ink);font-weight:600}.byline a{text-decoration:underline}
+
+/* pale reading sheet */
+.sheet{background:var(--page);color:var(--soft);color-scheme:light;padding:clamp(28px,4vw,52px) var(--gut) clamp(44px,6vw,80px)}
+.layout{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:230px minmax(0,1fr);gap:52px}
+.sheet article{max-width:760px;font-size:17.5px;line-height:1.7;overflow-wrap:break-word}
+.sheet h1,.sheet h2,.sheet h3,.sheet h4{color:var(--text-d)}
+.sheet article h2,.sheet .related h2{font-size:clamp(24px,3vw,33px);line-height:1.15;margin:52px 0 16px}
+.sheet article h2:first-child{margin-top:0}
+.sheet h3{font-size:21px;margin:30px 0 10px}.sheet h4{font-size:18px;line-height:1.3;margin:22px 0 8px}
+.sheet strong,.sheet b{color:var(--text-d)}
+.sheet a{color:var(--link);text-decoration:underline;text-underline-offset:3px}.sheet a:hover{color:var(--text-d)}
+.sheet p{margin-bottom:18px}
+.sheet article ul{list-style:disc;padding-left:22px;margin-bottom:20px}.sheet article ol{list-style:decimal;padding-left:24px;margin-bottom:20px}
+.sheet li{margin-bottom:8px}.sheet li::marker{color:var(--link)}
+.sheet :focus-visible{outline-color:var(--link)}
+hr.sep{border:0;border-top:1px solid var(--rule);margin:40px 0}
+
+/* contents */
+.toc{position:sticky;top:92px;align-self:start;max-height:calc(100vh - 120px);overflow:auto;font-size:15px;line-height:1.4}
+.toc b{display:block;margin-bottom:8px}
+.sheet .toc a{display:block;padding:7px 0 7px 12px;border-left:2px solid var(--rule);color:var(--mute);text-decoration:none}
+.sheet .toc a:hover{color:var(--text-d)}.sheet .toc a.on{border-color:var(--link);color:var(--text-d);font-weight:700}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr);gap:22px}.toc{position:static;max-height:none;display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}.toc b{display:none}.sheet .toc a{flex:0 0 auto;border:1px solid var(--rule);border-radius:99px;padding:8px 14px;background:var(--card)}}
+
+/* blocks */
+.tldr,.box,.card,.stat,.check,.tbl,.sheet details{background:var(--card);border:1px solid var(--rule);border-radius:14px}
+.tldr{padding:20px 22px;margin:0 0 32px}.sheet article .tldr h2{font-size:21px;margin:0 0 12px}.sheet .tldr ul{margin-bottom:0}
+.box{padding:18px 20px;margin:24px 0;font-size:16.5px}.box>:last-child{margin-bottom:0}
+.box.tip{background:#E8F9EF;border-color:#A9DFC0}.box.warn{background:#FFF2E2;border-color:#F4CB96}.box.info{background:var(--tint);border-color:#B7CBF7}
+.box .t{display:block;font-weight:700;color:var(--text-d);margin-bottom:6px}
+.sheet a.tool-cta{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between;background:var(--deep);color:var(--dim);border-radius:16px;padding:22px 24px;margin:30px 0;text-decoration:none}
+.tool-cta .i{display:none}.tool-cta div{flex:1 1 240px}.sheet .tool-cta b{display:block;color:#fff;font-size:19px;margin-bottom:4px}.tool-cta span{font-size:15.5px}
+.tool-cta em{font-style:normal;font-weight:700;background:var(--blue);color:#fff;padding:11px 18px;border-radius:12px}.sheet a.tool-cta:hover em{background:var(--blue-hi)}
+.tbl{overflow-x:auto;margin:20px 0 28px}
+.sheet table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.5;min-width:540px}
+.sheet table:has(tr>:nth-child(2):last-child){min-width:0}
+.sheet th,.sheet td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+.sheet th{background:var(--tint);color:var(--text-d);font-size:14.5px}.sheet tr:last-child td{border-bottom:0}
+.sheet td.n{font-variant-numeric:tabular-nums}
+.sheet article ol.steps{counter-reset:s;list-style:none;padding:0}
+.steps>li{counter-increment:s;position:relative;padding-left:48px;margin-bottom:18px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--deep);color:#fff;font:700 15px/32px var(--text);text-align:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px;margin:20px 0}
+.card{padding:18px 20px}.sheet .card h3,.sheet .card h4{margin-top:0}.card>:last-child{margin-bottom:0}
+.card.do{border-top:4px solid #16844A}.card.dont{border-top:4px solid #B8234A}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:22px 0}
+.stat{padding:14px 16px}.sheet .stat b{display:block;font:800 26px/1.2 var(--display)}.stat span{display:block;font-size:14px;line-height:1.4;color:var(--mute)}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--tint);color:var(--text-d)}
+.pill.g{background:#D9F4E6;color:#0B6035}.pill.r{background:#FCE1E7;color:#9A1538}.pill.o{background:#FFE9CC;color:#7A4400}
+.sheet figure{margin:28px 0}.sheet figure img{width:100%;border-radius:14px;border:1px solid var(--rule)}.sheet figcaption{font-size:14.5px;color:var(--mute);margin-top:8px}
+pre.copy{position:relative;background:var(--deep);color:var(--ink);border-radius:14px;padding:52px 20px 18px;font:14.5px/1.65 ui-monospace,Consolas,monospace;white-space:pre-wrap;margin:18px 0 24px}
+.copybtn{position:absolute;top:8px;right:8px;background:var(--blue);color:#fff;border:0;border-radius:10px;min-height:36px;padding:0 14px;font:700 14px var(--text);cursor:pointer}
+.check{padding:18px 20px;margin:22px 0}.check label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--rule);cursor:pointer;font-weight:400}.check label:last-of-type{border-bottom:0}
+.check input{flex:0 0 20px;width:20px;min-height:20px;height:20px;margin-top:4px;padding:0;accent-color:var(--blue)}
+.score{display:flex;align-items:center;gap:14px;margin-top:14px;padding-top:14px;border-top:1px solid var(--rule)}.sheet .score b{font:800 30px var(--display);min-width:86px}
+.meter{flex:1;height:10px;background:var(--tint);border-radius:99px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--blue)}
+
+/* questions, sources, author, related */
+.sheet details{padding:15px 18px;margin-bottom:10px}
+.sheet summary{cursor:pointer;font-weight:700;color:var(--text-d);list-style:none}.sheet summary::-webkit-details-marker{display:none}
+.sheet summary::after{content:'+';float:right;color:var(--link);margin-left:12px}.sheet details[open] summary::after{content:'−'}
+.sheet details p{margin:10px 0 0}
+.sheet .sources{font-size:15px;color:var(--mute)}.sheet .sources li{margin-bottom:6px}
+.author{margin-top:40px;padding-top:18px;border-top:1px solid var(--rule);font-size:15px}.author .av{display:none}
+.related{max-width:1160px;margin:0 auto}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px}
+.sheet .rgrid a{display:block;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--soft);font-size:15px;line-height:1.45}
+.sheet .rgrid a:hover{border-color:var(--link)}.rgrid small{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}.sheet .rgrid b{display:block;font-size:17.5px;line-height:1.35}
+@media print{.top,.toc,.tool-cta,.related,.foot,#bar,.copybtn{display:none!important}.layout{display:block}.sheet{background:#fff;padding:0}}

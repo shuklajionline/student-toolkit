@@ -7,6 +7,7 @@ import US from './symbols-us.js';
 import { news } from './news.js';
 import { gift } from './gift.js';
 import { address, chain } from './options.js';
+import { flows } from './flows.js';
 
 const ALLOWED_ORIGINS = new Set(['https://studenttoolkit.online', 'https://www.studenttoolkit.online']);
 const SIZE = 40; // Cloudflare's free plan allows 50 outgoing requests per call.
@@ -73,6 +74,10 @@ export async function handle(request) {
   if (url.pathname.endsWith('/news')) return new Response(await news(), { headers: { ...headers, 'Cache-Control': 'public, max-age=10' } });
   if (url.pathname.endsWith('/gift')) {
     try { return new Response(await gift(), { headers: { ...headers, 'Cache-Control': 'no-store' } }); }
+    catch (e) { return new Response(JSON.stringify({ error: e.message }), { status: 502, headers }); }
+  }
+  if (url.pathname.endsWith('/flows')) {
+    try { return new Response(JSON.stringify(await flows()), { headers: { ...headers, 'Cache-Control': 'public, max-age=60' } }); }
     catch (e) { return new Response(JSON.stringify({ error: e.message }), { status: 502, headers }); }
   }
   if (url.pathname.endsWith('/options')) {
