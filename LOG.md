@@ -123,3 +123,6 @@ Team: Claude
 - Job: PR #12: /tools/ in the new look, search by problem, 11 tools incl. Check My College and Campus Insider, 37 formats, one picture; Bunk Meter tip removed.
 - Result: merged (2bb67a2). Its own Pages deploy was cancelled by newer merges; the later deploy (6b601d1) passed and contains it. Audit, links, local 360/1280px clean. Live page NOT opened (network block).
 - Open: homepage still says "36 formats".
+
+## 31 December 2026, 03:00 IST shift, reading pattern
+Team: Claude. Job: night piece 1. Result: merged, PR #13 (reading.css + after-12th guide) and PR #18 (blog index, CUET 2027, career entry rules). Old CUET page had a wrong DU subject rule; career page had unsourced salary tables. Checked at 360 and 1280 px; live site not opened (blocked). Official links read through search, not opened directly.
