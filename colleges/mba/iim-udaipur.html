@@ -188,6 +188,9 @@ footer{background:#050507;border-top:1px solid var(--fog);padding:36px 40px 20px
 .fc{max-width:1200px;margin:18px auto 0;padding-top:16px;border-top:1px solid var(--fog);font-family:'Fira Code',monospace;font-size:10px;color:rgba(242,237,230,.18);text-align:center;letter-spacing:.06em}
 @media(max-width:640px){footer{padding:32px 24px 18px}}
 </style>
+<style>/* phone: wide tables scroll inside themselves instead of widening the page */
+article,section,aside{min-width:0}
+@media(max-width:700px){table{display:block;max-width:100%;overflow-x:auto}}</style>
 </head>
 <body>
 
@@ -268,9 +271,9 @@ footer{background:#050507;border-top:1px solid var(--fog);padding:36px 40px 20px
     <table class="dt">
       <thead><tr><th>Component</th><th>Year 1</th><th>Year 2</th><th>Total</th></tr></thead>
       <tbody>
-        <tr><td>Tuition Fees</span></td><td class="ta">~₹8 L</span></td><td class="ta">~₹8 L</span></td><td class="ta">~₹16 L</span></tr>
-        <tr><td class="tr">Hostel + Mess</span></td><td class="ta">~₹1 L</span></td><td class="ta">~₹1 L</span></td><td class="ta">~₹2 L</span></tr>
-        <tr style="background:rgba(255,255,255,.03)"><td><strong>Total</strong></span></td><td class="tg"><strong>~₹9 L</strong></span></td><td class="tg"><strong>~₹9 L</strong></span></td><td class="tg"><strong>~₹18 L</strong></span></td></tr>
+        <tr><td>Tuition Fees</td><td class="ta">~₹8 L</td><td class="ta">~₹8 L</td><td class="ta">~₹16 L</tr>
+        <tr><td class="tr">Hostel + Mess</td><td class="ta">~₹1 L</td><td class="ta">~₹1 L</td><td class="ta">~₹2 L</tr>
+        <tr style="background:rgba(255,255,255,.03)"><td><strong>Total</strong></td><td class="tg"><strong>~₹9 L</strong></td><td class="tg"><strong>~₹9 L</strong></td><td class="tg"><strong>~₹18 L</strong></td></tr>
       </tbody>
     </table>
   </div>
@@ -285,13 +288,13 @@ footer{background:#050507;border-top:1px solid var(--fog);padding:36px 40px 20px
     <table class="dt">
       <thead><tr><th>Metric</th><th>Figure</th><th>Context / Comparison</th></tr></thead>
       <tbody>
-        <tr><td>Average Package</span></td><td class="tg">₹22 LPA</span></td><td class="ta">Top among new IIMs. Growing at ~10% annually</span></td>
-        <tr><td class="tr">Median Package</span></td><td class="tg">₹20-21 LPA</span></td><td class="ta">Strong central tendency — not skewed by highs</span></td>
-        <tr><td class="tr">Highest Domestic</span></td><td class="tg">₹40+ LPA</span></td><td class="ta">Consulting and Product Management roles</span></td>
-        <tr><td class="tr">Placement Rate</span></td><td class="tg">100%</span></td><td class="ta">All eligible students placed (as per official report)</span></td>
-        <tr><td class="tr">Top Recruiting Sector</span></td><td class="tg">Consulting (25-30%)</span></td><td class="ta">MBB + Tier 2 firms recruit regularly</span></td>
-        <tr><td class="tr">Second Sector</span></td><td class="tg">BFSI (20-25%)</span></td><td class="ta">Finance, banking, insurance</span></td>
-        <tr><td class="tr">Third Sector</span></td><td class="tg">IT/Tech (15-20%)</span></td><td class="ta">Product management, analytics</span></td>
+        <tr><td>Average Package</td><td class="tg">₹22 LPA</td><td class="ta">Top among new IIMs. Growing at ~10% annually</td>
+        <tr><td class="tr">Median Package</td><td class="tg">₹20-21 LPA</td><td class="ta">Strong central tendency — not skewed by highs</td>
+        <tr><td class="tr">Highest Domestic</td><td class="tg">₹40+ LPA</td><td class="ta">Consulting and Product Management roles</td>
+        <tr><td class="tr">Placement Rate</td><td class="tg">100%</td><td class="ta">All eligible students placed (as per official report)</td>
+        <tr><td class="tr">Top Recruiting Sector</td><td class="tg">Consulting (25-30%)</td><td class="ta">MBB + Tier 2 firms recruit regularly</td>
+        <tr><td class="tr">Second Sector</td><td class="tg">BFSI (20-25%)</td><td class="ta">Finance, banking, insurance</td>
+        <tr><td class="tr">Third Sector</td><td class="tg">IT/Tech (15-20%)</td><td class="ta">Product management, analytics</td>
       </tbody>
     </table>
   </div>
@@ -319,11 +322,11 @@ footer{background:#050507;border-top:1px solid var(--fog);padding:36px 40px 20px
     <table class="dt">
       <thead><tr><th>Category</th><th>CAT %ile (Call)</th><th>Final Selection (Est.)</th><th>Notes</th></tr></thead>
       <tbody>
-        <tr><td class="tr">General (Unreserved)</span></td><td class="tr">94-95+</span></td><td class="ta">96+</span><td><td class="ta">95+ is safe for call; 96+ for convert</span></td>
-        <tr><td class="tr">EWS</span></td><td class="tr">88-90+</span></td><td class="ta">92+</span><td><td class="ta">Competitive due to limited seats</span></td>
-        <tr><td class="tr">NC-OBC</span></td><td class="tr">85-88+</span></td><td class="ta">90+</span><td><td class="ta">Similar to EWS</span></td>
-        <tr><td class="tr">SC</span></td><td class="tr">60-65+</span></td><td class="ta">70+</span><td><td class="ta">Standard IIM SC cutoffs</span></td>
-        <tr><td class="tr">ST</span></td><td class="tr">55-60+</span></td><td class="ta">65+</span><td><td class="ta">Standard IIM ST cutoffs</span></td>
+        <tr><td class="tr">General (Unreserved)</td><td class="tr">94-95+</td><td class="ta">96+</td><td class="ta">95+ is safe for call; 96+ for convert</td>
+        <tr><td class="tr">EWS</td><td class="tr">88-90+</td><td class="ta">92+</td><td class="ta">Competitive due to limited seats</td>
+        <tr><td class="tr">NC-OBC</td><td class="tr">85-88+</td><td class="ta">90+</td><td class="ta">Similar to EWS</td>
+        <tr><td class="tr">SC</td><td class="tr">60-65+</td><td class="ta">70+</td><td class="ta">Standard IIM SC cutoffs</td>
+        <tr><td class="tr">ST</td><td class="tr">55-60+</td><td class="ta">65+</td><td class="ta">Standard IIM ST cutoffs</td>
       </tbody>
     </table>
   </div>
@@ -383,11 +386,11 @@ footer{background:#050507;border-top:1px solid var(--fog);padding:36px 40px 20px
     <table class="dt">
       <thead><tr><th>College</th><th>NIRF 2025</th><th>Avg Pkg</th><th>Fees</th><th>ROI</th><th>Best For</th></tr></thead>
       <tbody>
-        <tr><td class="tg"><strong>IIM Udaipur</strong></span></td><td class="tg">#21</span></td><td class="tg">₹22L</span></td><td class="tg">₹18L</span></td><td class="tg">0.82 yr</span></td><td class="ta">Newer IIM, Modern Campus</span></tr>
-        <tr><td class="tr">IIM Trichy</span></td><td class="ta">#16</span></td><td class="ta">₹21L</span></td><td class="ta">₹17L</span></td><td class="ta">0.81 yr</span></td><td class="ta">South India Focus</span></td>
-        <tr><td class="tr">IIM Ranchi</span></td><td class="ta">#18</span></td><td class="ta">₹20L</span></td><td class="ta">₹16L</span><td><td class="ta">0.80 yr</span></td><td class="ta">HR Specialty</span></td>
-        <tr><td class="tr">IIM Nagpur</span></td><td class="ta">#19</span></td><td class="ta">₹18L</span></td><td class="ta">₹15L</span></td><td class="ta">0.83 yr</span></td><td class="ta">Maharashtra Focus</span></td>
-        <tr><td class="tr">IIM Jammu</span></td><td class="ta">#21</span></td><td class="ta">₹17L</span></td><td class="ta">₹14L</span></td><td class="ta">0.82 yr</span><td><td class="ta">North India Focus</span></td>
+        <tr><td class="tg"><strong>IIM Udaipur</strong></td><td class="tg">#21</td><td class="tg">₹22L</td><td class="tg">₹18L</td><td class="tg">0.82 yr</td><td class="ta">Newer IIM, Modern Campus</tr>
+        <tr><td class="tr">IIM Trichy</td><td class="ta">#16</td><td class="ta">₹21L</td><td class="ta">₹17L</td><td class="ta">0.81 yr</td><td class="ta">South India Focus</td>
+        <tr><td class="tr">IIM Ranchi</td><td class="ta">#18</td><td class="ta">₹20L</td><td class="ta">₹16L</td><td class="ta">0.80 yr</td><td class="ta">HR Specialty</td>
+        <tr><td class="tr">IIM Nagpur</td><td class="ta">#19</td><td class="ta">₹18L</td><td class="ta">₹15L</td><td class="ta">0.83 yr</td><td class="ta">Maharashtra Focus</td>
+        <tr><td class="tr">IIM Jammu</td><td class="ta">#21</td><td class="ta">₹17L</td><td class="ta">₹14L</td><td class="ta">0.82 yr</td><td class="ta">North India Focus</td>
       </tbody>
     </table>
   </div>
