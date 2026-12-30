@@ -5,7 +5,7 @@
  *   colleges/directory/<state>/<district>.html   — every institution in the district, grouped and sorted A–Z
  *   colleges/directory/search-index.json         — compact index for the hub search
  * District pages are always noindex,follow and stay out of sitemap.xml: they only list names from the AISHE file,
- * and Google left about 750 of them uncrawled (Search Console, December 2026). They stay open for visitors and the hub search.
+ * and search engines did not find them useful enough to index. They stay open for visitors and the hub search.
  */
 'use strict';
 const fs = require('fs');
