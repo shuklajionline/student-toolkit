@@ -7,3 +7,9 @@
 - College tables had `</span><td>` typed for `</td>`: after a layout fix, look at the tables and compare column counts per row, a width scan alone misses this.
 - Scan every sitemap URL at 360px (window.innerWidth > 362 means broken); hand checks of the home and tool pages miss most cases.
 - test-setups.mjs needs a data folder and test-upstox.mjs needs internet; their failure in the cloud is not a site bug.
+
+## Facts
+- 2026-12-30: Fact files for exam and salary pages found live errors that layout work had passed over (NLU Delhi under CLAT, EPF counted twice). Before restyling a page, read its facts file and check the calculator's formula in the code.
+
+## Manager
+- 2026-12-30: studenttoolkit.online is blocked in cloud sessions; check `origin/main` with a local server at 360px over every sitemap URL, and always say the live site was not opened.

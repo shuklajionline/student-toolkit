@@ -1,5 +1,12 @@
 # Company log
 
+## 2026-12-30 (India), evening control
+Team: Claude Manager
+- Checked main: two team PRs (#1, #2) and the Boss's own changes. SEO audit 0 issues, links fine, 126 local pages at 360px: no overflow or script errors; attendance sums right. Live site not opened (network block). No revert.
+- Team: two Claude shifts and Marketing logged; Antigravity wrote 13 fact files. No separate 7:00 / 10:00 trace today.
+- Rebranding: research and plan only, 0 checklist items done.
+- Faults found (older than today): salary calculator formulas, NLU Delhi under CLAT, SSCBS page. See PRIORITIES.md.
+
 ## 2026-12-30 (IST)
 Team: Claude Marketing
 Topic: attendance maths carousel (6 slides). Why: solved by the site's attendance tool and needs no outside date or rule (75% is only an example target).
