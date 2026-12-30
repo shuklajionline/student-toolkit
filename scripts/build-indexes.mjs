@@ -28,15 +28,15 @@ async function members(name, min, max) {
 }
 
 async function bars(symbol) {
-  const x = JSON.parse(await get(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?interval=5m&range=1mo`)).chart.result[0], q = x.indicators.quote[0].close;
-  return new Map(x.timestamp.map((t, i) => [t, q[i]]).filter(([t, c]) => c > 0 && t % 300 === 0 && ist(t * 1000) >= SINCE));
+  const x = JSON.parse(await get(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?interval=1m&range=7d`)).chart.result[0], q = x.indicators.quote[0].close;
+  return new Map(x.timestamp.map((t, i) => [t, q[i]]).filter(([t, c]) => c > 0 && t % 60 === 0 && ist(t * 1000) >= SINCE));
 }
 
 // An index is a fixed sum of its members' prices until its next review. Least squares finds that sum.
 export function solve(rows, level) {
   const n = rows[0].length, A = Array.from({ length: n }, () => Array(n + 1).fill(0)), scale = rows[0].slice();
   rows.forEach((r, k) => { for (let i = 0; i < n; i++) { const a = r[i] / scale[i]; A[i][n] += a * level[k]; for (let j = 0; j < n; j++) A[i][j] += (a * r[j]) / scale[j]; } });
-  for (let i = 0; i < n; i++) A[i][i] += 1e-6 * rows.length; // keeps similar stocks from cancelling out
+  for (let i = 0; i < n; i++) A[i][i] += 1e-8 * rows.length; // keeps similar stocks from cancelling out
   for (let i = 0; i < n; i++) {
     let p = i; for (let k = i + 1; k < n; k++) if (Math.abs(A[k][i]) > Math.abs(A[p][i])) p = k;
     [A[i], A[p]] = [A[p], A[i]];
@@ -48,12 +48,12 @@ export function solve(rows, level) {
 async function sensexSum() {
   const index = await bars('^BSESN'), got = await Promise.all(SENSEX.map((s) => bars(s + '.NS')));
   const times = [...index.keys()].filter((t) => got.every((g) => g.has(t))).sort((a, b) => a - b), days = [...new Set(times.map((t) => ist(t * 1000)))];
-  if (times.length < 150) throw new Error(`only ${times.length} matching prices since ${SINCE}`);
+  if (times.length < 600) throw new Error(`only ${times.length} matching prices since ${SINCE}`);
   const row = (t) => got.map((g) => g.get(t)), dot = (a, b) => a.reduce((n, x, i) => n + x * b[i], 0);
   // Honest check: work it out without the last day, then follow the last day the way the page does, starting 15 minutes behind.
   const lastDay = days.findLast((d) => times.filter((t) => ist(t * 1000) === d).length > 40), before = times.filter((t) => ist(t * 1000) < lastDay), test = times.filter((t) => ist(t * 1000) === lastDay);
   const w = solve(before.map(row), before.map((t) => index.get(t))), gap = (t) => index.get(t) - dot(w, row(t));
-  const miss = test.slice(4).map((t, i) => Math.abs(gap(t) - gap(test[i])) / index.get(t) * 100).sort((a, b) => a - b);
+  const miss = test.slice(15).map((t, i) => Math.abs(gap(t) - gap(test[i])) / index.get(t) * 100).sort((a, b) => a - b);
   const err = miss[Math.floor(miss.length * 0.95)];
   console.log(`Sensex sum: ${times.length} prices, ${days.length} days; tested on ${lastDay}, 95% of values within ${err?.toFixed(3)}%`);
   if (!(err < 0.05)) throw new Error('the Sensex sum is not accurate enough');

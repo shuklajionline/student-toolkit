@@ -36,7 +36,7 @@ function view(slot) {
 // An index as shown now. A Sensex that is more than a minute late is worked out from its members instead.
 function indexNow(name) {
   const f = F(), x = f.indices?.[name]; if (!x) return null;
-  if (name === 'Sensex' && f.isLive() && Date.now() / 1000 - x.time > 60) { const e = f.sensex(idx?.live); return e ? { ...x, price: e.price, bars: [...x.bars, ...e.extra], est: true } : { ...x, late: true }; }
+  if (name === 'Sensex' && f.isLive() && Date.now() / 1000 - x.time > 60) { const e = f.sensex(idx?.live); return e ? { ...x, price: e.price, bars: e.bars, est: true } : { ...x, late: true }; }
   return x;
 }
 const loadIndexes = () => fetch('indexes.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => { idx = d; if (F().ready) render(); chain.refresh(); }).catch(() => { setTimeout(loadIndexes, 5000); });

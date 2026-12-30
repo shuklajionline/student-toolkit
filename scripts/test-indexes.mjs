@@ -17,8 +17,9 @@ w.forEach((x, i) => assert.ok(Math.abs(x / true_[i] - 1) < 0.002, `${x} for ${tr
 // Live Sensex: 15 minutes late, corrected by its own gap.
 const f = new Feed(MARKETS.in), t0 = at('2026-12-30T09:15:00') / 1000, A = Array.from({ length: 12 }, (_, i) => 100 + i), B = Array.from({ length: 12 }, (_, i) => 50 - i), bar = (c, i) => ({ t: t0 + i * 300, c });
 f.latest = t0 + 11 * 300 + 200; f.raw = { A: { price: 112, bars: A.map(bar) }, B: { price: 38, bars: B.map(bar) } }; const live = { sum: { A: 10, B: 4 } };
-f.indices = { Sensex: { price: 0, time: t0 + 9 * 300, bars: A.slice(0, 9).map((a, i) => bar(a * 10 + B[i] * 4 + 5, i)) } };
-const e = f.sensex(live); assert.ok(Math.abs(e.price - (1120 + 152 + 5)) < 1e-9); assert.equal(e.extra.length, 3); assert.equal(f.sensex({ sum: { A: 10, Z: 1 } }), null); assert.equal(f.sensex(null), null);
+f.indices = { Sensex: { price: 0, time: t0 + 9 * 300 + 90, bars: [...A.slice(0, 9).map((a, i) => bar(a * 10 + B[i] * 4 + 5, i)), bar(1, 9), { t: t0 + 9 * 300 + 90, c: 1 }] } };
+const e = f.sensex(live); assert.ok(Math.abs(e.price - (1120 + 152 + 5)) < 1e-9); assert.equal(e.bars.length, 12); assert.equal(e.bars[9].c, 109 * 10 + 41 * 4 + 5); // the unfinished candle is replaced
+ assert.equal(f.sensex({ sum: { A: 10, Z: 1 } }), null); assert.equal(f.sensex(null), null);
 const csv = 'FinInstrmTp,TckrSymb,XpryDt,StrkPric,OptnTp,ClsPric,UndrlygPric,OpnIntrst,ChngInOpnIntrst,NewBrdLotQty\nIDO,NIFTY,2027-01-05,100.00,CE,5,101,50,-5,65\nIDO,NIFTY,2027-01-05,100.00,PE,4,101,70,7,65\nIDO,NIFTY,2026-12-29,100.00,CE,1,101,9,9,65\nIDO,NIFTYNXT50,2027-01-05,100.00,CE,1,900,9,9,25';
 assert.deepEqual(options(csv, 'NIFTY', '2026-12-29'), { day: '2026-12-29', spot: 101, exp: { '2027-01-05': { lot: 65, rows: [[100, 5, 50, -5, 4, 70, 7]] } } });
 // The published file.

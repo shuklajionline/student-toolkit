@@ -148,12 +148,13 @@ export class Feed {
     if (!x?.bars.length || !list?.every(([s]) => this.raw[s]?.bars.length)) return null;
     const maps = list.map(([s, k]) => [new Map(this.raw[s].bars.map((b) => [b.t - (b.t % 300), b.c])), k]);
     const sumAt = (t) => { let n = 0; for (const [m, k] of maps) { const c = m.get(t); if (!c) return null; n += c * k; } return n; };
-    const now = Math.min(x.time, this.latest), gaps = [];
-    for (const b of x.bars.filter((q) => q.t % 300 === 0 && q.t + 300 <= now).slice(-6)) { const n = sumAt(b.t); if (n) gaps.push(b.c - n); }
+    // The newest late candle is unfinished, so it cannot be compared with the finished candles of the members.
+    const done = x.bars.filter((q) => q.t % 300 === 0 && q.t + 300 <= x.time), gaps = [];
+    for (const b of done.slice(-6)) { const n = sumAt(b.t); if (n) gaps.push(b.c - n); }
     if (gaps.length < 2) return null; // too early in the day to be sure
-    gaps.sort((a, b) => a - b); const gap = gaps[gaps.length >> 1], from = x.bars[x.bars.length - 1].t, extra = [];
-    for (const b of this.raw[list[0][0]].bars) if (b.t % 300 === 0 && b.t > from) { const n = sumAt(b.t); if (n) extra.push({ t: b.t, c: n + gap }); }
-    return { price: list.reduce((n, [s, k]) => n + this.raw[s].price * k, gap), extra };
+    gaps.sort((a, b) => a - b); const gap = gaps[gaps.length >> 1], from = done[done.length - 1].t, bars = [...done];
+    for (const b of this.raw[list[0][0]].bars) if (b.t % 300 === 0 && b.t > from) { const n = sumAt(b.t); if (n) bars.push({ t: b.t, c: n + gap }); }
+    return { price: list.reduce((n, [s, k]) => n + this.raw[s].price * k, gap), bars };
   }
 
   // Trade setups of the session, newest first. Stocks without one are only checked again when a new candle closes.
