@@ -38,7 +38,7 @@ Phase 2 (one per shift, in this order)
 - [x] stock scanner (30 December, PR #10: loom, news and events in the new look; market words explained)
 - [x] check my college, campus insider (30 December, PR #9)
 - [ ] remaining tools
-- [ ] tools hub
+- [x] tools hub (31 December, PR #12)
 Phase 3
 - [ ] guides
 - [ ] college reviews (phone layout and tables fixed 30 December; new look and sources still open)
@@ -126,3 +126,7 @@ SHARED WORK (30 December 2026, ordered by the Boss): Antigravity researches fact
 - Searches for fees, placements and cutoffs of these colleges showed mostly aggregator pages that disagree (IIM Mumbai fee ₹21 or ₹25 lakh, older pages ₹17 lakh). One topic per page: "<college> review: fees, placements, cutoff".
 - Recheck: IIM Mumbai and Trichy median pay; MDI current fee and 2027-29 weights (marked proposed); CAT 2026 policies when published. FMS date is still 4 October.
 
+## Tools hub SEO research (31 December; web search only, no Search Console or Analytics access)
+- Search "free online tools for college students India attendance CGPA salary calculator all in one": mostly small tool sites (toolisky, onlineresult, OD2, BeInCareer), usually grid lists of calculators; studenttoolkit.online did not appear in the results shown.
+- Main topic of /tools/: the list of all student tools, chosen by problem (homepage keeps the brand). Added: task search with Hindi-English words, "keep ready" line per tool, stage map picture, FAQ.
+- Open: homepage says "36 formats", the writer has 37.

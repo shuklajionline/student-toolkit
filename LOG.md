@@ -118,3 +118,8 @@ Team: Claude
 - Job: PR #15: six reviews in the shared reading style, one chart each; IIM Mumbai, Trichy, MDI rewritten with sources; unsourced quotes and star ratings removed.
 - Result: merged (d98cdb7); Pages deploy (with a later merge, 6b601d1) and SEO audit passed; local 360/1280px clean. Live page NOT opened (network block).
 
+## 2026-12-31 (India), night piece 2 "tools hub"
+Team: Claude
+- Job: PR #12: /tools/ in the new look, search by problem, 11 tools incl. Check My College and Campus Insider, 37 formats, one picture; Bunk Meter tip removed.
+- Result: merged (2bb67a2). Its own Pages deploy was cancelled by newer merges; the later deploy (6b601d1) passed and contains it. Audit, links, local 360/1280px clean. Live page NOT opened (network block).
+- Open: homepage still says "36 formats".
