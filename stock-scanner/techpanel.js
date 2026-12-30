@@ -36,15 +36,15 @@ export function techPanel(box, opts) {
     const axis = 78, right = W - axis, n = Math.min(bars.length, Math.max(40, Math.floor(right / 9))), v = bars.map((b) => b.c), lines = [[9, '#ffc24a'], [21, '#5b93ff'], [50, '#b57bff']].map(([p, col]) => [ema(v, p).slice(-n), col]), show = bars.slice(-n);
     let lo = Math.min(...show.map((b) => b.l)), hi = Math.max(...show.map((b) => b.h)); const pad = (hi - lo) * 0.09 || 1; lo -= pad; hi += pad;
     const y = (p) => 6 + ((hi - p) / (hi - lo)) * (H - 30), st = right / n, X = (i) => (i + 0.5) * st;
-    g.font = '12px "JetBrains Mono",monospace'; g.textBaseline = 'middle';
+    g.font = '12px "Hanken Grotesk",sans-serif'; g.textBaseline = 'middle';
     const raw = (hi - lo) / 5, mag = 10 ** Math.floor(Math.log10(raw)), gr = [1, 2, 5, 10].map((q) => q * mag).find((q) => q >= raw);
-    for (let p = Math.ceil(lo / gr) * gr; p < hi; p += gr) { g.strokeStyle = '#1b1f29'; g.beginPath(); g.moveTo(0, y(p)); g.lineTo(right, y(p)); g.stroke(); g.fillStyle = '#9aa3ae'; if (Math.abs(y(p) - y(price)) > 16) g.fillText(num(p), right + 5, y(p)); }
-    g.textAlign = 'center'; g.fillStyle = '#9aa3ae'; let lastX = -99;
+    for (let p = Math.ceil(lo / gr) * gr; p < hi; p += gr) { g.strokeStyle = '#13306B'; g.beginPath(); g.moveTo(0, y(p)); g.lineTo(right, y(p)); g.stroke(); g.fillStyle = '#AFC1E0'; if (Math.abs(y(p) - y(price)) > 16) g.fillText(num(p), right + 5, y(p)); }
+    g.textAlign = 'center'; g.fillStyle = '#AFC1E0'; let lastX = -99;
     show.forEach((b, i) => { const s = opts.tick(b.t, i ? show[i - 1].t : 0, frame); if (s && X(i) - lastX > 74 && X(i) > 26 && X(i) < right - 26) { lastX = X(i); g.fillText(s, X(i), H - 9); } });
     show.forEach((b, i) => { g.strokeStyle = g.fillStyle = b.c >= b.o ? UP : DOWN; g.beginPath(); g.moveTo(X(i), y(b.h)); g.lineTo(X(i), y(b.l)); g.stroke(); g.fillRect(X(i) - st * 0.32, Math.min(y(b.o), y(b.c)), Math.max(1.5, st * 0.64), Math.max(1, Math.abs(y(b.o) - y(b.c)))); });
     g.lineWidth = 1.6; for (const [l, col] of lines) { g.strokeStyle = col; g.beginPath(); l.forEach((p, i) => (i ? g.lineTo(X(i), y(p)) : g.moveTo(X(i), y(p)))); g.save(); g.beginPath(); g.rect(0, 0, right, H - 22); g.clip(); g.beginPath(); l.forEach((p, i) => (i ? g.lineTo(X(i), y(p)) : g.moveTo(X(i), y(p)))); g.stroke(); g.restore(); } g.lineWidth = 1;
     for (const m of marks) { const i = show.findIndex((b) => b.t === m.t); if (i < 0) continue; const b = show[i], Y = m.d > 0 ? y(b.l) + 6 : y(b.h) - 6; g.fillStyle = '#fff'; g.beginPath(); g.moveTo(X(i), Y); g.lineTo(X(i) - 6, Y + m.d * 11); g.lineTo(X(i) + 6, Y + m.d * 11); g.fill(); }
-    const lastBar = show[show.length - 1]; g.fillStyle = price >= lastBar.o ? UP : DOWN; g.fillRect(right, y(price) - 10, axis, 20); g.fillStyle = '#06070b'; g.textAlign = 'left'; g.fillText(num(price), right + 5, y(price) + 1);
+    const lastBar = show[show.length - 1]; g.fillStyle = price >= lastBar.o ? UP : DOWN; g.fillRect(right, y(price) - 10, axis, 20); g.fillStyle = '#010614'; g.textAlign = 'left'; g.fillText(num(price), right + 5, y(price) + 1);
   }
   let name = ''; el('tt').addEventListener('click', (e) => { if (e.target.dataset.f) { frame = e.target.dataset.f; draw(name); } });
   return { draw: (n) => { name = n; draw(n); } };

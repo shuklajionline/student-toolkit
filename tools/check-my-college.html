@@ -1,513 +1,197 @@
 <!DOCTYPE html>
 <html lang="en-IN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex,follow"/>
-<title>Check My College — Brutally Honest College Reviews</title>
-<link rel="canonical" href="https://studenttoolkit.online/tools/check-my-college.html"/>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
-      background: linear-gradient(135deg, #0a0c15 0%, #111827 100%);
-      color: #fff;
-      line-height: 1.6;
-      min-height: 100vh;
-    }
-    
-    .nav {
-      background: rgba(10, 12, 21, 0.95);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-      padding: 16px 32px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-    
-    .nav-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    
-    .logo {
-      font-family: Georgia, serif;
-      font-size: 22px;
-      font-weight: 900;
-      text-decoration: none;
-      color: #fff;
-    }
-    
-    .logo span {
-      color: #ff3d00;
-    }
-    
-    .nav-links a {
-      color: #aaa;
-      text-decoration: none;
-      margin-left: 24px;
-      font-size: 14px;
-      font-weight: 600;
-    }
-    
-    .hero {
-      text-align: center;
-      padding: 60px 24px 40px;
-      max-width: 800px;
-      margin: 0 auto;
-    }
-    
-    .hero-badge {
-      display: inline-block;
-      background: rgba(255, 61, 0, 0.15);
-      border: 1px solid rgba(255, 61, 0, 0.3);
-      border-radius: 100px;
-      padding: 6px 14px;
-      font-size: 12px;
-      font-weight: 700;
-      color: #ff6b3d;
-      margin-bottom: 24px;
-    }
-    
-    h1 {
-      font-size: clamp(36px, 6vw, 56px);
-      font-weight: 800;
-      line-height: 1.2;
-      margin-bottom: 16px;
-      background: linear-gradient(135deg, #fff, #ff6b3d);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    
-    .hero p {
-      color: #aaa;
-      font-size: 18px;
-      margin-bottom: 32px;
-    }
-    
-    .search-container {
-      max-width: 700px;
-      margin: 0 auto 40px;
-      padding: 0 20px;
-    }
-    
-    .search-box {
-      display: flex;
-      gap: 12px;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 60px;
-      padding: 6px 6px 6px 24px;
-    }
-    
-    .search-box input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      padding: 16px 0;
-      font-size: 16px;
-      color: #fff;
-      outline: none;
-    }
-    
-    .search-box input::placeholder {
-      color: #555;
-    }
-    
-    .search-box button {
-      background: #ff3d00;
-      border: none;
-      border-radius: 60px;
-      padding: 12px 28px;
-      color: white;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-    }
-    
-    .search-box button:hover {
-      background: #ff5722;
-    }
-    
-    .search-examples {
-      display: flex;
-      gap: 12px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-top: 16px;
-    }
-    
-    .example-btn {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 100px;
-      padding: 6px 14px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-    
-    .example-btn:hover {
-      background: rgba(255, 61, 0, 0.2);
-    }
-    
-    .loading {
-      text-align: center;
-      padding: 60px 20px;
-      display: none;
-    }
-    
-    .loading-spinner {
-      width: 50px;
-      height: 50px;
-      border: 3px solid rgba(255,61,0,0.2);
-      border-top-color: #ff3d00;
-      border-radius: 50%;
-      animation: spin 1s linear infinite;
-      margin: 0 auto 20px;
-    }
-    
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-    
-    .results {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 20px 24px 60px;
-      display: none;
-    }
-    
-    .college-header {
-      background: linear-gradient(135deg, rgba(255,61,0,0.15), rgba(255,61,0,0.05));
-      border-radius: 24px;
-      padding: 32px;
-      margin-bottom: 24px;
-      border: 1px solid rgba(255,61,0,0.2);
-    }
-    
-    .college-name {
-      font-size: 32px;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-    
-    .verdict-badge {
-      display: inline-block;
-      padding: 6px 16px;
-      border-radius: 100px;
-      font-size: 13px;
-      font-weight: 700;
-      margin-top: 12px;
-    }
-    
-    .verdict-recommended {
-      background: rgba(0, 212, 123, 0.15);
-      border: 1px solid rgba(0, 212, 123, 0.3);
-      color: #00d47b;
-    }
-    
-    .verdict-avoid {
-      background: rgba(217, 45, 32, 0.15);
-      border: 1px solid rgba(217, 45, 32, 0.3);
-      color: #ff4a4a;
-    }
-    
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
-      margin-bottom: 24px;
-    }
-    
-    .info-card {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 20px;
-      padding: 24px;
-    }
-    
-    .card-icon {
-      font-size: 28px;
-      margin-bottom: 16px;
-    }
-    
-    .card-title {
-      font-size: 18px;
-      font-weight: 700;
-      margin-bottom: 16px;
-      color: #ff6b3d;
-    }
-    
-    .card-content {
-      color: #ccc;
-      font-size: 14px;
-      line-height: 1.7;
-    }
-    
-    .card-content ul {
-      padding-left: 20px;
-      margin-top: 8px;
-    }
-    
-    .red-flag {
-      color: #ff4a4a;
-    }
-    
-    .disclaimer {
-      background: rgba(255,255,255,0.02);
-      border: 1px solid rgba(255,255,255,0.05);
-      border-radius: 16px;
-      padding: 20px;
-      margin-top: 32px;
-      font-size: 12px;
-      color: #666;
-      text-align: center;
-    }
-    
-    .footer {
-      text-align: center;
-      padding: 40px 24px;
-      border-top: 1px solid rgba(255,255,255,0.05);
-      color: #666;
-      font-size: 13px;
-    }
-    
-    .error-message {
-      background: rgba(217, 45, 32, 0.15);
-      border: 1px solid rgba(217, 45, 32, 0.3);
-      border-radius: 16px;
-      padding: 20px;
-      text-align: center;
-      color: #ff4a4a;
-    }
-    
-    @media (max-width: 768px) {
-      .nav-inner {
-        flex-direction: column;
-        gap: 12px;
-      }
-      .search-box {
-        flex-direction: column;
-        border-radius: 24px;
-        padding: 16px;
-      }
-      .search-box button {
-        width: 100%;
-      }
-      .college-name {
-        font-size: 24px;
-      }
-    }
-  </style>
-<script src="/ai-config.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Check a College by Name: UGC Fake University List Search</title>
+<meta name="description" content="Type a college or university name: see if it is on the UGC fake university list (February 2026) or in the government AISHE list, and what to verify before fees.">
+<link rel="canonical" href="https://studenttoolkit.online/tools/check-my-college.html">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta name="theme-color" content="#010614">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Check a College by Name: UGC Fake University List Search">
+<meta property="og:description" content="Type a college or university name: see if it is on the UGC fake university list (February 2026) or in the government AISHE list, and what to verify before fees.">
+<meta property="og:url" content="https://studenttoolkit.online/tools/check-my-college.html">
+<meta property="og:image" content="https://studenttoolkit.online/images/tools/ugc-fake-universities-by-state.webp">
+<meta property="og:site_name" content="Student Toolkit">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Check My College", "url": "https://studenttoolkit.online/tools/check-my-college.html", "description": "Type a college or university name: see if it is on the UGC fake university list (February 2026) or in the government AISHE list, and what to verify before fees.", "image": "https://studenttoolkit.online/images/tools/ugc-fake-universities-by-state.webp", "applicationCategory": "EducationalApplication", "dateModified": "2026-12-30", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I check if a university is fake?", "acceptedAnswer": {"@type": "Answer", "text": "Search its exact name on the UGC list of fake universities, then confirm that it appears in the UGC list of recognised universities. The list dated February 2026 has 32 names. A name that is not on the fake list is not automatically genuine."}}, {"@type": "Question", "name": "My college is not on the fake list. Is it approved?", "acceptedAnswer": {"@type": "Answer", "text": "Not necessarily. Professional courses also need approval from their own regulator, such as AICTE for engineering and management, NMC for MBBS, BCI for law and PCI for pharmacy. Check the course you are joining, for your admission year."}}, {"@type": "Question", "name": "What is the AISHE list?", "acceptedAnswer": {"@type": "Answer", "text": "The All India Survey on Higher Education is run by the Ministry of Education. Institutions report their details to it. A listing shows the institution reported to the survey; it is not a certificate of approval or of quality."}}, {"@type": "Question", "name": "Why is my college not found?", "acceptedAnswer": {"@type": "Answer", "text": "The official name may be spelled differently from the name on the hoarding, or the institution may be newer than the data used here, retrieved on 7 November 2026. Try fewer words, then ask the college for the exact name of the university that will award your degree."}}]}</script>
+<link rel="icon" href="/logo-icon.png">
+<link rel="apple-touch-icon" href="/logo-icon.png">
+<link rel="manifest" href="/manifest.json?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..150,400..900&family=Hanken+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/ui.css?v=1">
+<style>
+.first{padding-top:92px;padding-bottom:48px;background:linear-gradient(#041341,var(--bg) 620px)}
+.first h1{font-weight:850;font-size:clamp(28px,4vw,50px);line-height:1.05}.first .lead{margin-top:10px}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 40px;margin-top:26px;align-items:start}
+label{display:block;margin-bottom:6px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;padding:0 14px;font-size:16px}.chips button[aria-pressed=true]{background:var(--blue)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;overflow-wrap:anywhere}
+.panel a{text-decoration:underline}.panel a.btn{text-decoration:none}
+.verdict{font-family:var(--display);font-stretch:122%;font-weight:800;font-size:clamp(22px,2.6vw,32px);line-height:1.15;color:var(--ice)}.verdict.good{color:var(--good)}.verdict.low{color:var(--warn)}
+.dim{color:var(--dim);font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.list li{padding:10px 0;border-top:1px solid var(--line)}
+.more{padding-top:48px;padding-bottom:48px}.more h2{font-size:clamp(26px,3vw,40px)}
+.read{background:#F2F6FF;color:#04123A}.read .in{max-width:860px}.read h2{font-size:clamp(26px,3vw,38px);margin:44px 0 14px}.read h2:first-child{margin-top:0}
+.read h3{margin:20px 0 6px}.read p{margin-bottom:12px}.read a{text-decoration:underline;color:#0B46B8}
+.read ul{list-style:disc;padding-left:20px}.read ol{list-style:decimal;padding-left:22px}.read li{margin-bottom:6px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px;margin-bottom:12px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #C5D4F2;vertical-align:top}
+figure{margin:22px 0}figure img{border-radius:16px;width:100%}figcaption{font-size:15px;margin-top:8px}
+@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}}
+
+</style>
 </head>
 <body>
-
-<nav class="nav">
-  <div class="nav-inner">
-    <a href="#" class="logo">Student<span>Toolkit</span></a>
-    <div class="nav-links">
-      <a href="#">Tools</a>
-      <a href="#">Colleges</a>
-      <a href="#">Blog</a>
-    </div>
-  </div>
-</nav>
-
-<section class="hero">
-  <div class="hero-badge">🔍 Brutally Honest College Reviews</div>
-  <h1>Check My College</h1>
-  <p>Enter any Indian college name — get real placement data, student reviews, faculty truth, and red flags.</p>
-</section>
-
-<div class="search-container">
-  <div class="search-box">
-    <input type="text" id="collegeInput" placeholder="e.g., IIM Ahmedabad, VIT Vellore, LPU">
-    <button id="searchBtn">🔍 Analyze →</button>
-  </div>
-  <div class="search-examples">
-    <span class="example-btn" data-value="IIM Ahmedabad">IIM Ahmedabad</span>
-    <span class="example-btn" data-value="VIT Vellore">VIT Vellore</span>
-    <span class="example-btn" data-value="SSCBS Delhi">SSCBS Delhi</span>
-    <span class="example-btn" data-value="LPU Jalandhar">LPU Jalandhar</span>
-    <span class="example-btn" data-value="Amity University Noida">Amity University</span>
-  </div>
+<a class="skip" href="#check">Skip to the tool</a>
+<header class="top solid" id="top">
+<a class="logo" href="/">Student Toolkit</a>
+<nav aria-label="Main"><a href="/colleges/">Colleges</a><a href="/study-abroad/">Study abroad</a><a href="/blog/">Guides</a></nav>
+<a class="btn" href="/tools/">All tools</a>
+<details class="menu"><summary>Menu</summary><div><a href="/tools/">All tools</a><a href="/tools/college-predictor.html">College predictor</a><a href="/colleges/">College reviews</a><a href="/study-abroad/">Study abroad</a><a href="/blog/">Guides</a><a href="#faq">Questions</a></div></details>
+</header>
+<main>
+<section class="band first" id="check"><div class="in">
+<h1>Check a college before you pay fees</h1>
+<p class="lead">Type the name. See if it is on the UGC fake university list or in the government's college list.</p>
+<div class="tool">
+<div>
+<form id="f" role="search" novalidate>
+<label for="q">College or university name</label>
+<input id="q" type="search" autocomplete="off" maxlength="120" value="IIM Ahmedabad">
+<div class="row"><button class="btn" type="submit">Check this name</button></div>
+</form>
+<p class="dim" style="margin-top:14px">Or try an example:</p>
+<div class="chips" style="margin-top:8px"><button type="button" class="btn alt" data-ex="Commercial University Ltd">A name on the fake list</button><button type="button" class="btn alt" data-ex="Lovely Professional University">Lovely Professional University</button></div>
+<fieldset style="border:0;padding:0;margin-top:20px"><legend style="font-weight:600;margin-bottom:8px">Which course are you joining?</legend><div class="chips" id="courses"></div></fieldset>
+<p class="dim" style="margin-top:14px">The name stays in your browser. It is not sent to us.</p>
 </div>
-
-<div class="loading" id="loading">
-  <div class="loading-spinner"></div>
-  <p>🔍 Searching colleges...<br>📊 Gathering placement data...<br>🚩 Checking red flags...</p>
+<div class="panel">
+<div id="out" aria-live="polite"><p class="verdict">Press “Check this name”.</p></div>
+<h3 style="margin-top:18px">Before you pay, verify</h3>
+<ul class="list" id="todo"></ul>
+<div class="row" id="share" hidden><button type="button" class="btn alt" id="wa">Share on WhatsApp</button><button type="button" class="btn alt" id="copy">Copy</button></div>
+<p id="done" role="status" style="margin-top:8px"></p>
 </div>
-
-<div class="results" id="results"></div>
-
-<div class="footer">
-  <p>© 2026 Student Toolkit — Honest College Reviews for Indian Students</p>
-  <p>⚠️ AI-generated information. Always verify with official sources.</p>
 </div>
+</div></section>
 
+<section class="band read"><div class="in">
+<h2>How to read the answer</h2>
+<p><strong>On the UGC fake list:</strong> do not pay. UGC says these bodies cannot award a valid degree. Compare the full name and address on the <a href="https://www.ugc.gov.in/universitydetails/Fakeuniversity" rel="noopener">UGC page</a>, because some names look like genuine colleges.</p>
+<p><strong>In the AISHE list:</strong> the institution has reported to the Ministry of Education's survey. That is a good start, but it is not approval of your course and says nothing about quality.</p>
+<p><strong>Not found:</strong> it is not proof of anything. Try the official full name, then ask which university's name will be on your degree and search that.</p>
+<figure><img src="/images/tools/check-college-4-checks.webp" width="1200" height="1200" loading="lazy" alt="Four checks before paying college fees: university on the UGC list, name not on the fake list, course approved by its regulator, fees and refund rules in writing"><figcaption>Four checks, in this order.</figcaption></figure>
+<h2 id="fake-list">UGC fake university list, February 2026</h2>
+<p>The <a href="https://www.ugc.gov.in/universitydetails/Fakeuniversity" rel="noopener">list on the UGC website</a> is dated February 2026 and has 32 names. A newer list was not found when we last checked.</p>
+<figure><img src="/images/tools/ugc-fake-universities-by-state.webp" width="1200" height="1200" loading="lazy" alt="Bar chart of fake universities on the UGC list by state, February 2026: Delhi 12, Uttar Pradesh 4, six states or territories 2 each and four states 1 each"><figcaption>Count by state, from the UGC list as on February 2026.</figcaption></figure>
+<div class="scroll"><table id="fakes"><thead><tr><th scope="col">State</th><th scope="col">Name on the UGC list</th></tr></thead><tbody><tr><td>Delhi</td><td>Mountain Institute of Management &amp; Technology</td></tr><tr><td>Delhi</td><td>Institute of Management and Engineering</td></tr><tr><td>Delhi</td><td>National Institute of Management Solution</td></tr><tr><td>Delhi</td><td>Commercial University Ltd.</td></tr><tr><td>Delhi</td><td>Vocational University, Delhi</td></tr><tr><td>Delhi</td><td>United Nations University, Delhi</td></tr><tr><td>Delhi</td><td>World Peace of United Nations University (WPUNU)</td></tr><tr><td>Delhi</td><td>All India Institute of Public &amp; Physical Health Sciences (AIIPHS) State Government University</td></tr><tr><td>Delhi</td><td>ADR-Centric Juridical University</td></tr><tr><td>Delhi</td><td>Indian Institute of Science and Engineering, New Delhi</td></tr><tr><td>Delhi</td><td>Viswakarma Open University for Self-Employment</td></tr><tr><td>Delhi</td><td>Adhyatmik Vishwavidyalaya (Spiritual University)</td></tr><tr><td>Uttar Pradesh</td><td>Gandhi Hindi Vidyapith</td></tr><tr><td>Uttar Pradesh</td><td>Netaji Subhash Chandra Bose University (Open University)</td></tr><tr><td>Uttar Pradesh</td><td>Bhartiya Shiksha Parishad</td></tr><tr><td>Uttar Pradesh</td><td>Mahamaya Technical University</td></tr><tr><td>Andhra Pradesh</td><td>Christ New Testament Deemed University</td></tr><tr><td>Andhra Pradesh</td><td>Bible Open University of India</td></tr><tr><td>Karnataka</td><td>Global Human Peace University</td></tr><tr><td>Karnataka</td><td>Sarva Bharatiya Shiksha Peeth</td></tr><tr><td>Kerala</td><td>International Islamic University of Prophetic Medicine (IIUPM)</td></tr><tr><td>Kerala</td><td>St. John's University</td></tr><tr><td>Maharashtra</td><td>Raja Arabic University</td></tr><tr><td>Maharashtra</td><td>National Backward Krushi Vidyapeeth</td></tr><tr><td>Puducherry</td><td>Usha Latchumanan College of Education</td></tr><tr><td>Puducherry</td><td>Sree Bodhi Academy of Higher Education</td></tr><tr><td>West Bengal</td><td>Indian Institute of Alternative Medicine, Kolkata</td></tr><tr><td>West Bengal</td><td>Institute of Alternative Medicine and Research</td></tr><tr><td>Arunachal Pradesh</td><td>Indian Institute of Alternative Medicine</td></tr><tr><td>Haryana</td><td>Magic &amp; Art University</td></tr><tr><td>Jharkhand</td><td>Daksha University (Vocational and Life Skill Education)</td></tr><tr><td>Rajasthan</td><td>Rajeev Gandhi Institute of Technology &amp; Management</td></tr></tbody></table></div>
+<p>Last checked: 30 December 2026. Lists change, so confirm on the UGC page before you decide.</p>
+<h2 id="faq">Questions students ask</h2>
+<h3>How do I check if a university is fake?</h3><p>Search its exact name on the UGC list of fake universities, then confirm that it appears in the UGC list of recognised universities. The list dated February 2026 has 32 names. A name that is not on the fake list is not automatically genuine.</p><h3>My college is not on the fake list. Is it approved?</h3><p>Not necessarily. Professional courses also need approval from their own regulator, such as AICTE for engineering and management, NMC for MBBS, BCI for law and PCI for pharmacy. Check the course you are joining, for your admission year.</p><h3>What is the AISHE list?</h3><p>The All India Survey on Higher Education is run by the Ministry of Education. Institutions report their details to it. A listing shows the institution reported to the survey; it is not a certificate of approval or of quality.</p><h3>Why is my college not found?</h3><p>The official name may be spelled differently from the name on the hoarding, or the institution may be newer than the data used here, retrieved on 7 November 2026. Try fewer words, then ask the college for the exact name of the university that will award your degree.</p>
+<h2>Sources</h2>
+<ul><li><a href="https://www.ugc.gov.in/universitydetails/Fakeuniversity" rel="noopener">UGC: list of fake universities</a></li><li><a href="https://aishe.gov.in/" rel="noopener">All India Survey on Higher Education (AISHE)</a>, Ministry of Education. Institution names as published on <a href="https://aikosh.indiaai.gov.in/" rel="noopener">AIKosh</a> under the Open Government License – India, retrieved 7 November 2026.</li></ul>
+<h2>Read next</h2>
+<ul><li><a href="/blog/how-to-check-college-is-genuine.html">The full 21-point college check</a></li><li><a href="/tools/campus-insider.html">Compare colleges and ask seniors the right questions</a></li><li><a href="/colleges/directory/">College directory by state and district</a></li><li><a href="/colleges/">BBA and MBA college reviews</a></li></ul>
+</div></section>
+</main>
+<footer class="foot"><div class="in"><div class="cols">
+<div><a class="logo" href="/" style="color:var(--ink)">Student Toolkit</a><p style="margin:12px 0 18px;max-width:22em">Free tools and honest college reviews for students in India.</p></div>
+<div><h3>Tools</h3><ul><li><a href="/tools/attendance.html">Attendance</a></li><li><a href="/tools/cgpa.html">CGPA</a></li><li><a href="/tools/college-predictor.html">College predictor</a></li><li><a href="/tools/salary-calculator.html">Salary</a></li><li><a href="/stock-scanner/">Stock scanner</a></li><li><a href="/tools/">All tools</a></li></ul></div>
+<div><h3>Colleges</h3><ul><li><a href="/colleges/">BBA and MBA reviews</a></li><li><a href="/colleges/directory/">College directory</a></li><li><a href="/study-abroad/">Study abroad guides</a></li></ul></div>
+<div><h3>Guides</h3><ul><li><a href="/blog/career-path-finder-india.html">Career paths by stream</a></li><li><a href="/blog/cgpa-vs-percentage-india.html">CGPA vs percentage</a></li><li><a href="/blog/mba-scam-colleges-india-2026.html">MBA scam colleges</a></li><li><a href="/blog/fraud-bba-colleges-india-2026.html">Fraud BBA colleges</a></li><li><a href="/blog/earn-with-ai-before-its-too-late.html">Earn with AI</a></li></ul></div>
+<div><h3>About</h3><ul><li><a href="/about.html">About us</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/editorial-policy.html">Editorial policy</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="https://instagram.com/studenttoolkit" rel="noopener">Instagram</a></li><li><a href="https://twitter.com/StudentToolkitIN" rel="noopener">X</a></li></ul></div>
+</div><div class="end"><span>© 2026 Student Toolkit</span></div></div></footer>
 <script>
-const searchInput = document.getElementById('collegeInput');
-const searchBtn = document.getElementById('searchBtn');
-const loadingDiv = document.getElementById('loading');
-const resultsDiv = document.getElementById('results');
-
-let lastRequestTime = 0;
-const MIN_INTERVAL = 3000;
-
-document.querySelectorAll('.example-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    searchInput.value = btn.dataset.value;
-    searchCollege();
-  });
-});
-
-searchBtn.addEventListener('click', searchCollege);
-searchInput.addEventListener('keypress', (e) => {
-  if (e.key === 'Enter') searchCollege();
-});
-
-async function searchCollege() {
-  const collegeName = searchInput.value.trim();
-  
-  if (!collegeName) {
-    alert('Please enter a college name');
-    return;
-  }
-  
-  // Rate limiting
-  if (Date.now() - lastRequestTime < MIN_INTERVAL) {
-    alert('Please wait 3 seconds before searching again');
-    return;
-  }
-  lastRequestTime = Date.now();
-  
-  loadingDiv.style.display = 'block';
-  resultsDiv.style.display = 'none';
-  
-  try {
-    const data = await callGroq(collegeName);
-    displayResults(data, collegeName);
-  } catch (err) {
-    resultsDiv.innerHTML = `<div class="error-message"><strong>Error:</strong> ${err.message}<br><br>Check console for details (F12). Also verify your Groq API key is correct.</div>`;
-    resultsDiv.style.display = 'block';
-  } finally {
-    loadingDiv.style.display = 'none';
-  }
+/* name matching: tested by scripts/test-check-college.mjs */
+const Check={
+norm:s=>String(s).toLowerCase().replace(/&/g,' and ').replace(/['’.]/g,'').replace(/[^a-z0-9]+/g,' ').trim(),
+// words that appear in many names and so identify nothing on their own
+generic:new Set('university college institute institution of the and for in india open deemed academy education vishwavidyalaya ltd'.split(' ')),
+short:{iim:'indian institute of management',iit:'indian institute of technology',nit:'national institute of technology',iiit:'indian institute of information technology',aiims:'all india institute of medical sciences',bits:'birla institute of technology',vit:'vellore institute of technology',lpu:'lovely professional university'},
+words(s){return this.norm(s).split(' ').filter(w=>w&&!this.generic.has(w))},
+fake(query,names){
+const q=this.norm(query),w=this.words(query);
+// the name without its bracketed short form and ", City" ending, so a city alone never matches
+const bare=n=>this.norm(n.replace(/\(.*?\)/g,'').replace(/,[^,]*$/,''));
+const exact=names.filter(n=>this.norm(n)===q||bare(n)===q);
+const similar=!w.length?[]:names.filter(n=>{if(exact.includes(n))return false;const t=bare(n).split(' ');return w.every(x=>t.includes(x))});
+return{exact,similar};
+},
+// true when every typed word starts a word of the name or district, or a known short form matches
+hit(query,hay){
+const h=' '+this.norm(hay)+' ';
+return this.norm(query).split(' ').every(w=>h.includes(' '+w)||(this.short.hasOwnProperty(w)&&h.includes(' '+this.short[w]+' ')));
+}
+};
+if(typeof document!=='undefined'){
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const FAKES=[...document.querySelectorAll('#fakes tbody tr')].map(r=>({state:r.cells[0].textContent,name:r.cells[1].textContent}));
+const UGC=['UGC','https://www.ugc.gov.in/'];
+// course → regulator
+const COURSES=[['BA, BCom, BSc, BBA',null],['BTech, MBA, PGDM, MCA',['AICTE','https://www.aicte-india.org/','the approved institute, course and intake for your year']],['MBBS',['National Medical Commission','https://www.nmc.org.in/','the college and its permitted seats for your year']],['Law',['Bar Council of India','https://www.barcouncilofindia.org/','approval of the college; you need it to enrol as an advocate']],['Pharmacy',['Pharmacy Council of India','https://www.pci.nic.in/','the approved institution and intake']],['Nursing',['Indian Nursing Council','https://www.indiannursingcouncil.org/','recognition of the institution and its seats, and your state nursing council']],['BEd',['NCTE','https://ncte.gov.in/','recognition of the institution for this course']],['Architecture',['Council of Architecture','https://www.coa.gov.in/','approval of the institution; you need it to register as an architect']],['Online or distance',['UGC Distance Education Bureau','https://deb.ugc.ac.in/','approval of this programme, for this mode and academic year']]];
+let course=0,idx=null,loading=null,asked=0,text='';
+const link=(t,u)=>'<a href="'+u+'" rel="noopener">'+t+'</a>';
+function todo(){
+const c=COURSES[course],list=['The university that will award your degree is on the '+link('UGC website',UGC[1])+'.'];
+if(c[1])list.push('Check '+link(c[1][0],c[1][1])+' for '+c[1][2]+'.');
+else list.push('Ask the university for its list of affiliated colleges, and check your course is on it.');
+list.push('Fees for every year, hostel charges and the refund rule, in writing.');
+list.push('Speak to two current students. <a href="/tools/campus-insider.html">Questions to ask them</a>.');
+$('todo').innerHTML=list.map(x=>'<li>'+x+'</li>').join('');
+$('courses').innerHTML=COURSES.map((x,i)=>'<button type="button" class="btn alt" data-c="'+i+'" aria-pressed="'+(i===course)+'">'+x[0]+'</button>').join('');
+}
+function load(){
+return loading||(loading=fetch('/colleges/directory/search-index.json?v=1ed9f6cfd9').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{idx=j}).catch(e=>{loading=null;throw e}));
+}
+function find(q){
+const best=[[],[],[]],n=Check.norm(q);let total=0;
+for(const r of idx.rows){
+const d=idx.districts[r[2]],s=idx.states[d[0]];
+if(!Check.hit(q,r[0]+' '+d[1]))continue;
+total++;
+const name=Check.norm(r[0]),g=name===n?0:name.startsWith(n)?1:2;
+if(best[g].length<8)best[g].push({r,d,s,g});
+}
+return{total,list:best.flat().slice(0,8)};
+}
+async function run(){
+const q=$('q').value.trim(),me=++asked,out=$('out');
+$('share').hidden=true;$('done').textContent='';
+if(Check.norm(q).length<3){out.innerHTML='<p class="verdict low">Type at least 3 letters of the name.</p>';return}
+const f=Check.fake(q,FAKES.map(x=>x.name));
+const where=n=>esc(n)+' ('+esc(FAKES.find(x=>x.name===n).state)+')';
+const similar=f.similar.length?'<p style="margin-top:12px;color:var(--warn)"><strong>Similar name on the fake list:</strong> '+f.similar.map(where).join('; ')+'. Compare the full name and address before you trust either.</p>':'';
+if(f.exact.length){
+out.innerHTML='<p class="verdict low">Do not pay. This name is on the UGC fake university list.</p><p style="margin-top:10px">'+f.exact.map(where).join('; ')+'. List dated February 2026. '+link('Confirm on the UGC page','https://www.ugc.gov.in/universitydetails/Fakeuniversity')+'.</p>';
+return share(q+': this name is on the UGC fake university list (February 2026).');
+}
+out.innerHTML='<p class="verdict">Searching the government list…</p>'+similar;
+try{await load()}catch(e){if(me===asked)out.innerHTML='<p class="verdict low">The government list did not load.</p><p style="margin-top:8px">Check your internet and press the button again. The name is not an exact match on the UGC fake list.</p>'+similar;return}
+if(me!==asked)return;
+const m=find(q);
+if(!m.total){
+out.innerHTML='<p class="verdict low">Not found in the government list.</p><p style="margin-top:8px">This does not prove it is fake. Try the official full name or fewer words. It is not an exact match on the UGC fake list either.</p>'+similar;
+return share(q+': I could not find this name in the AISHE list. Checking the official name before paying.');
+}
+out.innerHTML='<p class="verdict'+(similar?' low':' good')+'">'+(m.total===1?'1 listed institution matches.':m.total.toLocaleString('en-IN')+' listed institutions match.')+'</p><p style="margin-top:8px">Pick yours by place. A listing is not approval of your course.</p>'+similar+'<ul class="list" style="margin-top:10px">'+m.list.map(({r,d,s})=>'<li><a href="'+(r[4]?'/colleges/directory/'+r[4]+'.html':'/colleges/directory/'+s[1]+'/'+d[2]+'.html#'+r[3])+'">'+esc(r[0])+'</a><br><span class="dim">'+esc(d[1]+', '+s[0])+' · '+['University','College','Standalone institute'][r[1]]+' · AISHE code '+esc(r[3])+'</span></li>').join('')+'</ul>'+(m.total>8?'<p class="dim">Showing 8. Add the city to narrow it down.</p>':'');
+share(q+': found '+(m.total===1?'1 match':m.total+' matches')+' in the government AISHE list. Still checking course approval.');
+}
+function share(t){text=t+'\nCheck yours: https://studenttoolkit.online/tools/check-my-college.html';$('share').hidden=false}
+$('f').addEventListener('submit',e=>{e.preventDefault();run()});
+document.querySelectorAll('[data-ex]').forEach(b=>b.addEventListener('click',()=>{$('q').value=b.dataset.ex;run()}));
+$('courses').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;course=+b.dataset.c;todo();$('courses').querySelector('[data-c="'+course+'"]').focus()});
+$('q').addEventListener('focus',()=>{load().catch(()=>{})},{once:true});
+$('wa').addEventListener('click',()=>open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener'));
+$('copy').addEventListener('click',()=>navigator.clipboard.writeText(text).then(()=>$('done').textContent='Copied.').catch(()=>$('done').textContent='Copy did not work in this browser.'));
+todo();
 }
 
-async function callGroq(collegeName) {
-  const prompt = `You are a brutally honest college reviewer for Indian students. 
-  
-Analyze ${collegeName} college and return ONLY valid JSON in this exact format (no other text):
-
-{
-  "collegeName": "${collegeName}",
-  "location": "City, State",
-  "type": "Government/Private",
-  "recognition": "UGC/AICTE/NAAC status",
-  "courses": ["Course 1", "Course 2"],
-  "faculty": "Faculty quality and student ratio",
-  "placements": "Real median salary (LPA), top recruiters, placement %",
-  "fees": "Total course fees in lakhs",
-  "hostel": "Hostel condition and food quality",
-  "rules": "Attendance requirement, dress code",
-  "reviews": "What students actually say",
-  "redFlags": ["Red flag 1", "Red flag 2"],
-  "verdict": "RECOMMENDED or AVOID"
-}
-
-Be honest. If the college has fake placements or bad ROI, say AVOID with reason.`;
-
-  const content = await window.stAiChat({
-    messages: [
-      { role: 'system', content: 'You return ONLY valid JSON. No explanations, no markdown, just the JSON object.' },
-      { role: 'user', content: prompt }
-    ],
-    temperature: 0.3,
-    max_tokens: 2000
-  });
-  
-  // Clean the response (remove markdown code blocks if present)
-  let cleanJson = content.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
-  
-  try {
-    return JSON.parse(cleanJson);
-  } catch (e) {
-    console.error('Failed to parse JSON:', cleanJson);
-    throw new Error('Invalid response from AI');
-  }
-}
-
-function displayResults(data, collegeName) {
-  const verdictClass = data.verdict?.toLowerCase().includes('recommend') ? 'verdict-recommended' : 'verdict-avoid';
-  const verdictText = data.verdict?.toLowerCase().includes('recommend') ? '✅ RECOMMENDED' : '❌ AVOID / NOT RECOMMENDED';
-  
-  let html = `
-    <div class="college-header">
-      <div class="college-name">${escapeHtml(data.collegeName || collegeName)}</div>
-      <div>📍 ${escapeHtml(data.location || 'India')} | ${escapeHtml(data.type || 'College')}</div>
-      <div class="verdict-badge ${verdictClass}">${verdictText}</div>
-    </div>
-    
-    <div class="info-grid">
-      <div class="info-card"><div class="card-icon">✅</div><div class="card-title">Recognition</div><div class="card-content">${escapeHtml(data.recognition || 'N/A')}</div></div>
-      <div class="info-card"><div class="card-icon">📚</div><div class="card-title">Courses</div><div class="card-content">${formatList(data.courses)}</div></div>
-      <div class="info-card"><div class="card-icon">👨‍🏫</div><div class="card-title">Faculty</div><div class="card-content">${escapeHtml(data.faculty || 'N/A')}</div></div>
-      <div class="info-card"><div class="card-icon">💰</div><div class="card-title">Placements</div><div class="card-content">${escapeHtml(data.placements || 'N/A')}</div></div>
-      <div class="info-card"><div class="card-icon">💵</div><div class="card-title">Fees</div><div class="card-content">${escapeHtml(data.fees || 'N/A')}</div></div>
-      <div class="info-card"><div class="card-icon">🏠</div><div class="card-title">Hostel</div><div class="card-content">${escapeHtml(data.hostel || 'N/A')}</div></div>
-      <div class="info-card"><div class="card-icon">📋</div><div class="card-title">Rules</div><div class="card-content">${escapeHtml(data.rules || 'N/A')}</div></div>
-      <div class="info-card"><div class="card-icon">💬</div><div class="card-title">Student Reviews</div><div class="card-content">${escapeHtml(data.reviews || 'N/A')}</div></div>
-      <div class="info-card"><div class="card-icon">🚩</div><div class="card-title">Red Flags</div><div class="card-content">${formatRedFlags(data.redFlags)}</div></div>
-    </div>
-    
-    <div class="disclaimer">
-      ⚠️ AI-generated information. Verify with official AICTE/UGC sources before making decisions.
-    </div>
-  `;
-  
-  resultsDiv.innerHTML = html;
-  resultsDiv.style.display = 'block';
-  resultsDiv.scrollIntoView({ behavior: 'smooth' });
-}
-
-function formatList(items) {
-  if (!items) return 'N/A';
-  if (Array.isArray(items)) {
-    return `<ul>${items.map(i => `<li>${escapeHtml(i)}</li>`).join('')}</ul>`;
-  }
-  return escapeHtml(items);
-}
-
-function formatRedFlags(flags) {
-  if (!flags) return '✅ No major red flags reported';
-  if (Array.isArray(flags) && flags.length === 0) return '✅ No major red flags reported';
-  if (Array.isArray(flags)) {
-    return `<ul class="red-flag">${flags.map(f => `<li>🚩 ${escapeHtml(f)}</li>`).join('')}</ul>`;
-  }
-  return `<span class="red-flag">🚩 ${escapeHtml(flags)}</span>`;
-}
-
-function escapeHtml(str) {
-  if (!str) return '';
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
+const menu=document.querySelector('.menu');document.addEventListener('click',e=>{if(!menu.contains(e.target)||e.target.closest('.menu a'))menu.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape')menu.open=false});
 </script>
-<div style="font-size:12px;opacity:.75;text-align:center;padding:14px 16px;clear:both"><a href="/tools/" style="color:inherit">All Tools</a> · <a href="/colleges/" style="color:inherit">Colleges</a> · <a href="/blog/" style="color:inherit">Blog</a> · <a href="/about.html" style="color:inherit">About</a> · <a href="/contact.html" style="color:inherit">Contact</a> · <a href="/editorial-policy.html" style="color:inherit">Editorial Policy</a> · <a href="/privacy.html" style="color:inherit">Privacy</a></div>
 </body>
 </html>

@@ -1,22 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Breaking market news: Time loom</title>
-<meta name="description" content="The newest market and world headlines, with the Indian and US stocks each one names or could affect.">
+<title>Live stock market news with the stocks each story names</title>
+<meta name="description" content="The newest market headlines for India and the US, with the shares each one names or could move, and how to read the tags. Not investment advice.">
+<meta name="theme-color" content="#010614">
+<meta property="og:title" content="Live stock market news with the stocks each story names">
+<meta property="og:description" content="The newest market headlines for India and the US, with the shares each one names or could move, and how to read the tags. Not investment advice.">
+<meta property="og:image" content="https://studenttoolkit.online/images/stock-scanner/market-news-stock-tags-explained.webp">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="loom.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..150,400..900&family=Hanken+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/ui.css?v=1">
+<link rel="stylesheet" href="loom.css?v=2">
 </head>
 <body>
-<header>
-  <b class="brand">Time loom</b>
+<a class="skip" href="#app">Skip to the list</a>
+<header class="top solid" id="top">
+<a class="logo" href="/">Student Toolkit</a>
+<nav aria-label="Main"><a href="/colleges/">Colleges</a><a href="/study-abroad/">Study abroad</a><a href="/blog/">Guides</a></nav>
+<a class="btn" href="/tools/">All tools</a>
+<details class="menu"><summary>Menu</summary><div><a href="/tools/">All tools</a><a href="/tools/college-predictor.html">College predictor</a><a href="/colleges/">College reviews</a><a href="/study-abroad/">Study abroad</a><a href="/blog/">Guides</a><a href="#words">Words explained</a></div></details>
+</header>
+<div class="bar" id="app">
+  <h1 class="brand">Time loom <small>market news</small></h1>
   <nav class="pages" aria-label="Pages"><a href="./">Loom</a><a href="news.html" aria-current="page">News</a><a href="events.html">Events</a></nav>
   <span id="status" role="status">Loading headlines</span>
-</header>
+  <a class="learn" href="#words">What these mean</a>
+</div>
 <main class="news">
   <div class="pick">
     <div id="what" role="group" aria-label="Kind of news"><button type="button" data-v="all">All</button><button type="button" data-v="in">India</button><button type="button" data-v="us">US</button><button type="button" data-v="world">World events</button></div>
@@ -27,6 +41,23 @@
   <p class="empty" id="none" hidden></p>
   <p class="fine">Headlines are checked every 20 seconds and link to the publisher. A story appears here only after its publisher adds it to a public feed, which can take minutes. Stocks with a bright border are named in the headline. The others are ones that kind of news usually moves; the link is made by fixed word rules and can be wrong. The percentage is today's move in that stock, not a prediction. Not investment advice.</p>
 </main>
+<section class="read" id="words" aria-labelledby="wh"><div class="in">
+<h2 id="wh">How to read a headline here</h2>
+<p>Each headline links to its publisher. Read the story there before you believe a tag.</p>
+<figure><img src="/images/stock-scanner/market-news-stock-tags-explained.webp" width="1200" height="800" alt="Three tags: a bright border for a company named in the headline, a faint border for one picked by a word rule, and the percentage as today's move" loading="lazy"><figcaption>The stock names and the move in this picture are examples.</figcaption></figure>
+<h3>Bright border</h3><p>The headline itself names that company.</p>
+<h3>Faint border</h3><p>A fixed word rule picked the stock because this kind of news often moves it. The link can be wrong.</p>
+<h3>Percentage</h3><p>How far that share has moved today from its previous close. The news may not be the reason, and it says nothing about what comes next.</p>
+<p>New to words like VWAP or stop? <a href="./#words">See the words explained</a>.</p>
+</div></section>
+<footer class="foot"><div class="in"><div class="cols">
+<div><a class="logo" href="/" style="color:var(--ink)">Student Toolkit</a><p style="margin:12px 0 18px;max-width:22em">Free tools and honest college reviews for students in India.</p></div>
+<div><h3>Tools</h3><ul><li><a href="/tools/attendance.html">Attendance</a></li><li><a href="/tools/cgpa.html">CGPA</a></li><li><a href="/tools/college-predictor.html">College predictor</a></li><li><a href="/tools/salary-calculator.html">Salary</a></li><li><a href="/stock-scanner/">Stock scanner</a></li><li><a href="/tools/">All tools</a></li></ul></div>
+<div><h3>Colleges</h3><ul><li><a href="/colleges/">BBA and MBA reviews</a></li><li><a href="/colleges/directory/">College directory</a></li><li><a href="/study-abroad/">Study abroad guides</a></li></ul></div>
+<div><h3>Guides</h3><ul><li><a href="/blog/career-path-finder-india.html">Career paths by stream</a></li><li><a href="/blog/cgpa-vs-percentage-india.html">CGPA vs percentage</a></li><li><a href="/blog/mba-scam-colleges-india-2026.html">MBA scam colleges</a></li><li><a href="/blog/fraud-bba-colleges-india-2026.html">Fraud BBA colleges</a></li><li><a href="/blog/earn-with-ai-before-its-too-late.html">Earn with AI</a></li></ul></div>
+<div><h3>About</h3><ul><li><a href="/about.html">About us</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/editorial-policy.html">Editorial policy</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="https://instagram.com/studenttoolkit" rel="noopener">Instagram</a></li><li><a href="https://twitter.com/StudentToolkitIN" rel="noopener">X</a></li></ul></div>
+</div><div class="end"><span>© 2026 Student Toolkit</span></div></div></footer>
 <script type="module" src="news.js"></script>
+<script>{const m=document.querySelector('.menu');document.addEventListener('click',e=>{if(!m.contains(e.target)||e.target.closest('.menu a'))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape')m.open=false})}</script>
 </body>
 </html>
