@@ -8,7 +8,7 @@ import { patterns, readings, verdict, PATTERNS } from './technicals.js';
 import { loadEvents, nextResults, warnings, soon } from './events.js';
 import { pickExpiry, perLot, table } from './fno.js';
 import { startFlows, apply } from './flows.js';
-import { startPractice } from './practice.js';
+import { startPractice, startAlerts } from './practice.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -614,5 +614,6 @@ render(); refresh();
 startFlows(() => { if (F().ready) showFlow(); });
 const desk = startPractice({ market: () => F().m, price: (s) => { const x = F().raw[s]; return x?.price > 0 ? x.price : 0; } });
 desk.draw();
-setInterval(() => { if (!document.hidden) desk.draw(); }, 5000);
+const bell = startAlerts({ market: () => F().m, price: (s) => { const x = F().raw[s]; return x?.price > 0 ? x.price : 0; } });
+setInterval(() => { if (!document.hidden) { desk.draw(); bell.draw(); } }, 5000);
 $('plan').addEventListener('click', (e) => { if (!e.target.closest('button.size')) return; const q = deals.find((z) => z.s === open); if (q) { $('close').click(); desk.fill(q); } });

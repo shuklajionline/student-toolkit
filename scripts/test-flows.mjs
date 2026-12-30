@@ -42,3 +42,7 @@ assert.equal(pnl({ d: -1, entry: 100, qty: 10 }, 90), 100);
 assert.equal(crossed({ d: -1, stop: 105, target: 90 }, 106), 'Price is past your stop loss');
 assert.equal(crossed({ d: 1, stop: 95, target: null }, 120), '');
 console.log('practice: all checks passed');
+
+const { reached } = await import('../stock-scanner/practice.js');
+assert.deepEqual([reached({ above: true, at: 10 }, 10), reached({ above: true, at: 10 }, 9), reached({ above: false, at: 10 }, 9), reached({ above: false, at: 10 }, 0)], [true, false, true, false]);
+console.log('alerts: all checks passed');

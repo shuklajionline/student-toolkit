@@ -81,3 +81,43 @@ export function startPractice({ market, price }) {
     },
   };
 }
+
+// Price alerts, checked only while the page is on screen because prices do not refresh otherwise.
+export const reached = (a, now) => now > 0 && (a.above ? now >= a.at : now <= a.at);
+
+export function startAlerts({ market, price }) {
+  const KEY = 'loom-alerts', $ = (id) => document.getElementById(id), form = $('alf');
+  let alerts = [], shown = '', sound = null;
+  try { const x = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(x)) alerts = x.filter((a) => a?.at > 0 && a.s); } catch {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(alerts)); } catch {} };
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  const money = (n) => market().sign + n.toLocaleString(market().locale, { maximumFractionDigits: 2 });
+  const text = (a) => `<b>${esc(a.s)}</b> ${a.above ? 'at or above' : 'at or below'} ${money(a.at)}`;
+  const beep = () => {
+    if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(300); // phones block it before a tap
+    if (!sound) return;
+    const o = sound.createOscillator(), g = sound.createGain();
+    o.frequency.value = 880; g.gain.value = 0.08; o.connect(g); g.connect(sound.destination); o.start(); o.stop(sound.currentTime + 0.35);
+  };
+
+  function draw() {
+    let fired = false;
+    for (const a of alerts) if (a.m === market().id && !a.hit && reached(a, price(a.s))) { a.hit = price(a.s); fired = true; $('alb').innerHTML += `<p>Price alert: ${text(a)}. Price ${money(a.hit)}.</p>`; }
+    if (fired) { save(); beep(); $('alp').hidden = false; }
+    const html = alerts.filter((a) => a.m === market().id).map((a) => `<li><p>${text(a)}</p><small>${a.hit ? `Reached at ${money(a.hit)}` : 'Waiting'}</small><button type="button" data-id="${a.id}">Remove</button></li>`).join('');
+    if (html !== shown) $('all').innerHTML = shown = html;
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const s = form.stock.value.trim().toUpperCase(), at = parseFloat(form.at.value), now = price(s);
+    $('aln').textContent = !now ? 'Type a stock code listed in this market.' : !(at > 0) || at === now ? `Type a price other than the current one, ${money(now)}.` : '';
+    if ($('aln').textContent) return;
+    try { sound ||= new AudioContext(); sound.resume(); } catch {}
+    alerts.unshift({ id: Date.now(), m: market().id, s, at, above: at > now });
+    form.reset(); save(); draw();
+  });
+  $('all').addEventListener('click', (e) => { const b = e.target.closest('button[data-id]'); if (!b) return; alerts = alerts.filter((a) => a.id !== +b.dataset.id); save(); draw(); });
+  $('alx').addEventListener('click', () => { $('alp').hidden = true; $('alb').innerHTML = ''; });
+  return { draw };
+}

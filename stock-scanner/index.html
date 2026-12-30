@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..150,400..900&family=Hanken+Grotesk:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="/ui.css?v=1">
-<link rel="stylesheet" href="loom.css?v=3">
+<link rel="stylesheet" href="loom.css?v=4">
 </head>
 <body>
 <a class="skip" href="#app">Skip to the scanner</a>
@@ -94,6 +94,18 @@
   </div>
   <p class="fine">No real order is placed and no money is used. Practice trades stay in this browser only. They do not close by themselves, and brokerage, taxes and price gaps are not counted, so real results are worse. A stop loss is not a promise: a price can jump past it. This is for learning, not advice.</p>
 </section>
+<section id="al" aria-labelledby="alh">
+  <div class="sh"><h2 id="alh">Price alerts</h2><p>Get a sound and a message when a stock reaches your price.</p></div>
+  <form id="alf" autocomplete="off">
+    <label>Stock<input name="stock" list="names" placeholder="Type a stock code"></label>
+    <label>Price<input name="at" type="number" min="0" step="any" inputmode="decimal"></label>
+    <button type="submit">Set alert</button>
+  </form>
+  <p id="aln" role="status"></p>
+  <ul id="all"></ul>
+  <p class="fine">Alerts work only while this page is open on your screen, for the market you are viewing. They stop if you switch apps or lock the phone. Prices can be a minute or more behind, so do not depend on an alert for a real trade.</p>
+</section>
+<div id="alp" role="alert" hidden><div id="alb"></div><button type="button" id="alx">OK</button></div>
 <section class="how">
   <div><h2>How to read it</h2><p>Each thread is one stock's move from the previous close. Threads end in the column, ranked by move. The strongest scores flow into the green and red walls. Tap any tile for its live chart.</p></div>
   <div><h2>What the score uses</h2><p id="uses"></p></div>
