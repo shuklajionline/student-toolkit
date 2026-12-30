@@ -469,6 +469,8 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:480px){.hero{padding-top:88px}.hero-stats{gap:18px}.results-header{flex-direction:column}.view-toggle{margin-left:0}}
 </style>
+<style>/* phone: wide tables scroll inside themselves instead of widening the page */
+@media(max-width:700px){article,section{min-width:0}table{display:block;max-width:100%;overflow-x:auto}}</style>
 </head>
 <body>
 <a class="skip-link" href="#predictorPanel">Skip to the predictor</a>
