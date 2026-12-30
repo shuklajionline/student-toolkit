@@ -22,7 +22,7 @@ Phase 2 (one per shift, in this order)
 - [x] salary (30 December, PR #3; salary guide figures corrected too)
 - [x] attendance (30 December, PR #4; law-student line in the attendance guide corrected too)
 - [x] CGPA (30 December, PR #6)
-- [ ] college predictor (with the NLU Delhi and DU score mistakes)
+- [x] college predictor (30 December, PR #8)
 - [ ] resume tools
 - [x] letter writer (30 December, PR #5)
 - [x] study abroad finder (30 December, PR #7; UK, Australia and New Zealand guides regenerated with it)
@@ -68,3 +68,8 @@ SHARED WORK (30 December 2026, ordered by the Boss): Antigravity researches fact
 - Main topic of /tools/study-abroad-finder.html: "study abroad finder: which country fits your budget", with visa money in rupees. Each /study-abroad/ guide keeps its own country.
 - Rebuild only with `--only=` until all guides are refreshed; charts: `node scripts/build-study-abroad-images.js`.
 - Recheck: UK, Canada (September), Germany blocked amount for late 2027, exchange rates. Canada amount seen only in reports.
+
+## College predictor SEO research (30 December; web search only, no Search Console or Analytics access)
+- Searches "college predictor by score CUET CLAT percentile India 2027" (Careers360, Shiksha, KollegeApply and others; percentile or rank predictors, mostly one exam each) and DU 2026 cutoff queries: students ask for the score needed at SRCC, SSCBS, Hindu, Hansraj.
+- Main topic of /tools/college-predictor.html: "college predictor 2027 by score or rank". Added: DU 2026 round 1 score table and chart, what is loaded per exam, FAQ.
+- Recheck: CLAT counselling (court date 7 January 2027); DU rows against the opened official PDF; AILET against NLU Delhi merit lists; JEE, CAT, IPMAT, MH-CET, NIFT are still unsourced estimates.

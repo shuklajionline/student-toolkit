@@ -4,7 +4,7 @@ Take the first line that says `open`.
 
 - attendance calculator (`tools/attendance.html`; also `tools/attendance-dashboard.html` if it is the same tool's second page): done, PR #4
 - CGPA calculator (`tools/cgpa.html`): done, PR #6
-- college predictor (`tools/college-predictor.html`, with the NLU Delhi and DU score mistakes): claimed 30 Dec 22:17 IST claude/company-2026-12-30-college-predictor
+- college predictor (`tools/college-predictor.html`, with the NLU Delhi and DU score mistakes): done, PR #8
 - resume tools (`tools/ai-resume-checker.html`, `tools/ai-resume-generator.html`): nothing to rebuild: both pages are redirect stubs, the tools were retired by the Boss on 7 Nov 2026 (792d895); do not bring them back without the Boss
 - letter writer (`tools/letter-writer.html`): done, PR #5 (homepage and tools hub still say "36 formats"; make it 37 in the tools hub piece)
 - study abroad finder (`tools/study-abroad-finder.html`): done, PR #7

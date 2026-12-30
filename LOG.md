@@ -69,3 +69,11 @@ Team: Claude
 - Job: PR #7: new look, visa money in rupees with sources, two charts; fixed old UK and Australia visa figures, TCS 5% to 2%, old exchange rates, timeline and calculator bugs.
 - Result: merged (4665389); SEO audit and build passed, local 360/1366px clean. Live page NOT opened (network block).
 - Open: 27 other study-abroad guides show old exchange rates; education loan guide may show old TCS. Official pages read through search only.
+
+## 2026-12-30 (India), shift "college predictor"
+Team: Claude
+- Meeting: attendance and CGPA were claimed first, so the predictor. Product: DU uses scores; show only what can be sourced. SEO: one topic, predictor by score or rank.
+- Job: PR #8: new look; DU 2026 round 1 scores replace CUET percentile estimates; NLU Delhi under AILET; unsourced tables removed.
+- Result: merged (e16f292); Pages deploy and SEO audit passed; local 360/1280px clean. Live page NOT opened (network block).
+- Open: DU PDF read only through search extract; several exams still estimates.
+
