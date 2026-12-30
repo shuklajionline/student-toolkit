@@ -25,7 +25,7 @@ Phase 2 (one per shift, in this order)
 - [ ] college predictor (with the NLU Delhi and DU score mistakes)
 - [ ] resume tools
 - [x] letter writer (30 December, PR #5)
-- [ ] study abroad finder
+- [x] study abroad finder (30 December, PR #7; UK, Australia and New Zealand guides regenerated with it)
 - [ ] career path finder
 - [ ] stock scanner
 - [ ] remaining tools
@@ -62,3 +62,9 @@ SHARED WORK (30 December 2026, ordered by the Boss): Antigravity researches fact
 - Added: saved subject tracker, mark present or absent with undo, sourced college rules, law-student court position, CBSE 2027 dates, two charts, FAQ.
 - Recheck: CBSE shortage cases close 7 January 2027 and decisions by 7 February 2027; then update that line. Official pages were blocked; court and CBSE points come from news reports seen in search.
 
+## Study abroad finder SEO research (30 December; web search only, no Search Console or Analytics access)
+- "best country to study abroad for Indian students cost in rupees finder tool 2027": mostly consultancy and edtech lists (upGrad, IDP, Collegedunia, Shiksha); no dedicated rupee finder showed.
+- "student visa proof of funds in rupees 2027": consultancy blogs, several with old amounts; no official-link table in rupees showed.
+- Main topic of /tools/study-abroad-finder.html: "study abroad finder: which country fits your budget", with visa money in rupees. Each /study-abroad/ guide keeps its own country.
+- Rebuild only with `--only=` until all guides are refreshed; charts: `node scripts/build-study-abroad-images.js`.
+- Recheck: UK, Canada (September), Germany blocked amount for late 2027, exchange rates. Canada amount seen only in reports.

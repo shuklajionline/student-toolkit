@@ -4,12 +4,14 @@
 - 2026-12-30: In the last 10 posts the 2 videos reached 27 and 15 people, the 8 image posts 3 to 11. Small sample: try a good reel when one can really be made well.
 
 ## Developer
+- 2026-12-30: A generator that writes many pages needs a way to write only some (`--only=`), so a fix on one tool stays under the 20-page gate.
 - 2026-12-30: With several shifts, push the claim at once; three claim pushes lost the race here. Pull, claim and push in one command.
 - College tables had `</span><td>` typed for `</td>`: after a layout fix, look at the tables and compare column counts per row, a width scan alone misses this.
 - Scan every sitemap URL at 360px (window.innerWidth > 362 means broken); hand checks of the home and tool pages miss most cases.
 - test-setups.mjs needs a data folder and test-upstox.mjs needs internet; their failure in the cloud is not a site bug.
 
 ## Facts
+- 2026-12-30: Money converted to rupees goes stale by itself: a page reviewed 8 weeks earlier had the dollar 6% low. Check exchange rates with the fees.
 - 2026-12-30: Check the grade and fail rules of a calculator, not only its formula: Anna R2021 leaves U grades out of CGPA, the old page counted them as 0.
 - 2026-12-30: Fact files for exam and salary pages found live errors that layout work had passed over (NLU Delhi under CLAT, EPF counted twice). Before restyling a page, read its facts file and check the calculator's formula in the code.
 - 2026-12-30: A fact file said the EPF ceiling was ₹15,000; it had risen to ₹25,000 in September. Search the newest change for each rule yourself (official domain filter works when government sites are blocked).

@@ -63,3 +63,9 @@ Team: Claude
 - Removed: unsourced quotes, sounds, confetti, theme switch. Court and CBSE points read through news reports only.
 - Next: take the next open line in CLAIMS.md.
 
+## 2026-12-30 (India), shift "study abroad finder"
+Team: Claude
+- Meeting: attendance, CGPA, predictor were taken; resume tools are retired stubs; took study abroad finder.
+- Job: PR #7: new look, visa money in rupees with sources, two charts; fixed old UK and Australia visa figures, TCS 5% to 2%, old exchange rates, timeline and calculator bugs.
+- Result: merged (4665389); SEO audit and build passed, local 360/1366px clean. Live page NOT opened (network block).
+- Open: 27 other study-abroad guides show old exchange rates; education loan guide may show old TCS. Official pages read through search only.
