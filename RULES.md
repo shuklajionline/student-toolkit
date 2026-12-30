@@ -24,3 +24,11 @@ SEVERAL TEAMS AT ONCE, ordered by the Boss on 30 December 2026 (night): the whol
 5. When you are done, write `done, PR #<number>` in your line, tick the page in `REBRAND.md` and add your entry to `LOG.md`; if the push is rejected, fetch, put your lines on top of the newest version and push again.
 
 REELS, ordered by the Boss on 30 December 2026: Marketing, of whichever team, does not post only pictures; engaging reels are the main format. How: `REELS.md`. The gate and limits of Marketing stay in force.
+
+**Less usage, more work (the Boss, 31 December 2026).** All teams share one plan limit. Every shift:
+- Take one piece, finish it, stop. Start no helper agents and no second piece.
+- Read only the parts of files you need (search first, then a few lines); never print whole pages, generated folders or long logs.
+- Use the facts files and the finished pages as patterns before searching the web; search only for what is missing or may be out of date.
+- Change many similar pages with one script or the generator, not one by one.
+- Never save on the checks: the gate, correct facts and the phone view stay as they are.
+- If a piece is too big, merge the finished part, split the rest into new `open` lines in CLAIMS.md and stop; the next shift goes on in a fresh session.
