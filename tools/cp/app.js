@@ -14,25 +14,25 @@
 
   /* ───────── Exams ───────── */
   const EXAMS = {
-    cuet:   { data: 'cuet', label: 'CUET UG', def: { type: 'score', max: null }, official: 'https://ugadmission.uod.ac.in', info: '<strong>CUET UG</strong>: Delhi University colleges admit through CSAS using normalised CUET scores, round by round, not percentiles. Sourced scores are shown where we have them; older percentile figures are unsourced estimates.' },
+    cuet:   { data: 'cuet', label: 'CUET UG', def: { type: 'score', max: null }, official: 'https://ugadmission.uod.ac.in', info: '<strong>CUET UG</strong>: Delhi University allots seats through CSAS on CUET scores out of 1000, not on percentiles. Loaded here: 2026 round 1 scores for a few B.Com (Hons) and BBA (FIA) seats. Colleges with their own test (NMIMS, Christ, Symbiosis) are not predicted from CUET.' },
     jee:    { data: 'jee-main', label: 'JEE Main', def: { type: 'rank', max: null }, official: 'https://josaa.admissions.nic.in', info: '<strong>JEE Main</strong>: NIT, IIIT and GFTI seats are allotted by JoSAA on rank, with home-state and other-state quotas. Rank data is not loaded yet; the percentile figures are unsourced estimates from the earlier version.' },
     jeeadv: { data: 'jee-adv', label: 'JEE Advanced', def: { type: 'rank', max: null }, official: 'https://josaa.admissions.nic.in', info: '<strong>JEE Advanced</strong>: IIT seats are allotted by JoSAA using JEE Advanced rank. No cutoff data is loaded yet.' },
     cat:    { data: 'cat', label: 'CAT', def: { type: 'percentile', max: 100 }, info: '<strong>CAT</strong>: IIMs shortlist in stages using CAT percentile, sectional cutoffs, academics and more, so one percentile is only a rough guide. Figures here are unsourced estimates.' },
     ipmat:  { data: 'ipmat', label: 'IPMAT', def: { type: 'score', max: null }, info: '<strong>IPMAT</strong>: the IIM Indore and Rohtak five-year programmes. Merit uses scores, not percentiles. Figures here are unsourced estimates.' },
     jipmat: { data: 'jipmat', label: 'JIPMAT', def: { type: 'score', max: null }, info: '<strong>JIPMAT</strong>: the NTA test used for the IIM Jammu and Bodh Gaya five-year programmes. No data is loaded yet.' },
-    xat:    { data: 'xat', label: 'XAT', def: { type: 'percentile', max: 100 }, info: '<strong>XAT</strong>: conducted for XLRI and member schools. Figures here are unsourced estimates.' },
-    nmat:   { data: 'nmat', label: 'NMAT', def: { type: 'score', max: 360 }, info: '<strong>NMAT by GMAC</strong>: a total score, not a percentile. The 360 maximum is carried over from the earlier version and is not yet confirmed. Figures are unsourced estimates.' },
+    xat:    { data: 'xat', label: 'XAT', def: { type: 'percentile', max: 100 }, info: '<strong>XAT</strong>: conducted for XLRI and member schools. No cutoff data is loaded yet.' },
+    nmat:   { data: 'nmat', label: 'NMAT', def: { type: 'score', max: 360 }, info: '<strong>NMAT by GMAC</strong>: a total score, not a percentile. No cutoff data is loaded yet.' },
     mhcet:  { data: 'mah-mba-cet', label: 'MAH-MBA CET', def: { type: 'percentile', max: 100 }, info: '<strong>MAH-MBA/MMS CET</strong>: Maharashtra MBA seats are filled through CAP rounds. Figures here are unsourced estimates.' },
     mhtcet: { data: 'mht-cet', label: 'MHT-CET', def: { type: 'percentile', max: 100 }, info: '<strong>MHT-CET</strong>: Maharashtra engineering and pharmacy admissions through CAP rounds. No data is loaded yet.' },
-    clat:   { data: 'clat', label: 'CLAT', def: { type: 'rank', max: null }, official: 'https://consortiumofnlus.ac.in', info: '<strong>CLAT UG</strong>: the Consortium NLUs allot seats by CLAT rank over five rounds. A lower rank is better. NLU Delhi is not in the consortium; it uses AILET.' },
-    ailet:  { data: 'ailet', label: 'AILET', def: { type: 'rank', max: null }, info: '<strong>AILET</strong>: NLU Delhi\'s own entrance test. Figures here are unsourced estimates.' },
+    clat:   { data: 'clat', label: 'CLAT', def: { type: 'rank', max: null }, official: 'https://consortiumofnlus.ac.in', info: '<strong>CLAT UG</strong>: the Consortium NLUs allot seats by CLAT rank over five rounds. A lower rank is better. NLU Delhi is not in the consortium; it uses AILET. CLAT 2027 counselling is on hold while the Delhi High Court hears answer key cases, next on 7 January 2027 (<a href="https://www.aninews.in/news/national/general-news/clat-2027-consortium-tells-delhi-high-court-it-will-not-proceed-with-counselling-amid-challenge-to-final-answer-key20261221143629/" target="_blank" rel="noopener">ANI, 21 December</a>).' },
+    ailet:  { data: 'ailet', label: 'AILET', def: { type: 'rank', max: null }, info: '<strong>AILET</strong>: NLU Delhi\'s own entrance test. Loaded here: 2026 General closing ranks.' },
     nift:   { data: 'nift', label: 'NIFT', def: { type: 'rank', max: null }, info: '<strong>NIFT</strong>: admission is rank-based. Figures here are unsourced estimates.' }
   };
   const RANK_MAX = { jee: 1500000, jeeadv: 60000, clat: 70000, ailet: 15000, nift: 20000 };
   const TIERS = {
-    safe:     { label: '✅ Safe',     cls: 'safe',     group: '✅ Safe: likely admission' },
-    target:   { label: '🎯 Target',   cls: 'target',   group: '🎯 Target: realistic, apply' },
-    reach:    { label: '🚀 Reach',    cls: 'reach',    group: '🚀 Reach: worth a try' },
+    safe:     { label: 'Safe',     cls: 'safe',     group: 'Safe: likely admission' },
+    target:   { label: 'Target',   cls: 'target',   group: 'Target: realistic, apply' },
+    reach:    { label: 'Reach',    cls: 'reach',    group: 'Reach: worth a try' },
     unlikely: { label: 'Unlikely',    cls: 'unlikely', group: 'Unlikely on current data' }
   };
   const STATUS_LABEL = { official: 'Official', cited: 'Cited', estimated: 'Estimated' };
@@ -192,6 +192,7 @@
     const cf = $('courseFilter').value, tf = $('typeFilter').value, ff = $('feesFilter').value, pf = parseFloat($('pkgFilter').value) || 0;
     let unknownFee = 0;
     const out = list.filter(c => {
+      if (c.womenOnly && $('gender').value !== 'female') return false;
       const cl = String(c.course || '').toLowerCase();
       if (cf === 'bba' && !/bba|bms/.test(cl)) return false;
       if (cf === 'bcom' && !/b\.com|bcom/.test(cl)) return false;
@@ -238,7 +239,7 @@
     if (res.errors.length) { setFormError(res.errors[0]); return; }
     S.results = res.results.map(r => Object.assign({}, r, { college: S.byId.get(r.id) }));
     renderResults(profile, rec); showResultsArea(opts);
-    syncUrl();
+    if (!opts.noSync) syncUrl();
     if (!opts.silent) {
       const c = t => S.results.filter(r => r.tier === t).length;
       track('predict_run', { exam: S.exam, mode: S.mode.type, safe: c('safe'), target: c('target'), reach: c('reach') });
@@ -275,13 +276,13 @@
     return '<article class="college-card chance-' + t.cls + '-card' + (saved ? ' saved-card' : '') + (inCmp ? ' selected' : '') + '" id="' + esc(cid) + '" aria-label="' + esc(r.name) + '">' +
       '<div class="cc-main"><div class="cc-rank" aria-hidden="true">' + i + '</div>' +
       '<div class="cc-body"><div class="cc-name">' + esc(r.name) + typeTag + badge(r) + '</div>' +
-      '<div class="cc-sub"><span>' + esc(r.course) + '</span>' + (c.city ? '<span>📍 ' + esc(c.city) + '</span>' : '') + (claims ? '<span>' + esc(claims) + '</span>' : '') + '</div>' +
+      '<div class="cc-sub"><span>' + esc(r.course) + '</span>' + (c.city ? '<span>' + esc(c.city) + '</span>' : '') + (claims ? '<span>' + esc(claims) + '</span>' : '') + '</div>' +
       '<p class="cc-why">' + esc(r.explanation) + '</p><p class="cc-need">' + esc(needText(r)) + '</p></div>' +
       '<div class="cc-right"><div><div class="cc-cutoff">' + esc(cutoffText(r)) + '</div><div class="cc-cutoff-lbl">Expected cutoff</div></div>' +
       '<div><span class="cc-chance chance-' + t.cls + '">' + t.label + '</span><div class="cc-prob">' + pctText(r) + '</div></div></div></div>' +
-      '<div class="cc-card-actions"><button type="button" class="cc-action-btn" data-action="details" data-id="' + esc(r.id) + '">📈 Details &amp; history</button>' +
+      '<div class="cc-card-actions"><button type="button" class="cc-action-btn" data-action="details" data-id="' + esc(r.id) + '">Details &amp; history</button>' +
       '<button type="button" class="cc-action-btn" data-action="save" data-id="' + esc(r.id) + '" aria-pressed="' + saved + '">' + (saved ? '★ Saved' : '☆ Save') + '<span class="sr-only"> ' + esc(r.name) + '</span></button>' +
-      '<button type="button" class="cc-action-btn compare-add" data-action="compare" data-id="' + esc(r.id) + '" aria-pressed="' + inCmp + '">' + (inCmp ? '✓ In compare' : '⚖️ Compare') + '<span class="sr-only"> ' + esc(r.name) + '</span></button></div></article>';
+      '<button type="button" class="cc-action-btn compare-add" data-action="compare" data-id="' + esc(r.id) + '" aria-pressed="' + inCmp + '">' + (inCmp ? '✓ In compare' : 'Compare') + '<span class="sr-only"> ' + esc(r.name) + '</span></button></div></article>';
   }
   function compactHTML(r, i) {
     const t = TIERS[r.tier];
@@ -293,16 +294,16 @@
     const list = $('collegeList'), exam = EXAMS[S.exam], s0 = profile.scores[0];
     $('resultsTitle').textContent = exam.label + ' ' + fmtVal(s0.value) + (R.unit === 'rank' ? ' (rank)' : R.unit === '%ile' ? ' %ile' : ' ' + R.unit) + ': your college matches';
     if (rec.state === 'error') { $('resultsMeta').textContent = ''; $('resultsChips').innerHTML = '';
-      list.innerHTML = '<div class="no-results"><span class="icon" aria-hidden="true">⚠️</span><strong>We could not load the data</strong><span>Check your connection and try again.</span><br/><button type="button" class="cc-action-btn" data-action="retry">Try again</button></div>'; return; }
+      list.innerHTML = '<div class="no-results"><strong>We could not load the data</strong><span>Check your connection and try again.</span><br/><button type="button" class="cc-action-btn" data-action="retry">Try again</button></div>'; return; }
     if (rec.state === 'empty') { $('resultsMeta').textContent = ''; $('resultsChips').innerHTML = '';
       const link = exam.official ? ' Official source: <a href="' + esc(exam.official) + '" target="_blank" rel="noopener">' + esc(exam.official.replace('https://', '')) + '</a>.' : '';
-      list.innerHTML = '<div class="no-results"><span class="icon" aria-hidden="true">🗂️</span><strong>No cutoff data for ' + esc(exam.label) + ' yet</strong><span>We only show numbers we can source, so there is nothing to predict from.' + link + '</span></div>'; return; }
+      list.innerHTML = '<div class="no-results"><strong>No cutoff data for ' + esc(exam.label) + ' yet</strong><span>We only show numbers we can source, so there is nothing to predict from.' + link + '</span></div>'; return; }
     const cat = $('category').options[$('category').selectedIndex].text;
     const ok = S.results.filter(r => r.status === 'ok'), inc = S.results.filter(r => r.status === 'incomparable'), nod = S.results.filter(r => r.status === 'nodata').length;
     const cnt = t => ok.filter(r => r.tier === t).length;
     $('resultsMeta').textContent = cat + (profile.pwd ? ' + PwD' : '') + ' · ' + (profile.gender === 'female' ? 'female' : 'male/other') + ' · ' + ok.length + ' colleges predicted' + (S.lastFilterNote ? ' · ' + S.lastFilterNote : '') + (nod ? ' · ' + nod + ' without data' : '');
     $('resultsChips').innerHTML = ['safe', 'target', 'reach', 'unlikely'].filter(t => cnt(t)).map(t => '<span class="results-chip chip-' + (t === 'target' ? 'target' : t === 'unlikely' ? 'unlikely' : t) + '">' + TIERS[t].label + ' ' + cnt(t) + '</span>').join('');
-    if (!ok.length && !inc.length) { list.innerHTML = '<div class="no-results"><span class="icon" aria-hidden="true">🔎</span><strong>No colleges match these filters</strong><span>Loosen the course, type or fee filters.</span></div>'; return; }
+    if (!ok.length && !inc.length) { list.innerHTML = '<div class="no-results"><strong>No colleges match these filters</strong><span>Loosen the course, type or fee filters.</span></div>'; return; }
     const sorted = sortResults(ok); let html = '';
     if (S.view === 'compact') html += sorted.map((r, i) => compactHTML(r, i + 1)).join('');
     else ['safe', 'target', 'reach'].forEach(t => { const g = sorted.filter(r => r.tier === t); if (g.length) html += '<section class="tier-group" aria-label="' + esc(TIERS[t].group) + '"><h3 class="tier-label">' + esc(TIERS[t].group) + ' · ' + g.length + '</h3>' + g.map((r, i) => cardHTML(r, i + 1)).join('') + '</section>'; });
@@ -350,7 +351,7 @@
 
   /* ───────── Dialogs (focus trap, Esc, restore focus) ───────── */
   const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
-  const BACKGROUND = ['nav', '.hero', '.predictor-wrap', '.legacy-notice', '.seo-section', 'footer'];
+  const BACKGROUND = ['.top', 'main', 'footer'];
   function setBackground(inert) { BACKGROUND.forEach(sel => qsa(sel).forEach(n => { if (inert) { n.setAttribute('inert', ''); n.setAttribute('aria-hidden', 'true'); } else { n.removeAttribute('inert'); n.removeAttribute('aria-hidden'); } })); }
   function openDialog(el, backdrop, opener) {
     if (S.dialog) closeDialog();
@@ -436,7 +437,7 @@
       (c.notes ? '<h3>Notes</h3><p>' + esc(c.notes) + '</p>' : '') +
       '<p class="field-help">Last checked: ' + esc(c.lastChecked || 'unknown') + (safeUrl(c.officialUrl) ? ' · <a href="' + esc(safeUrl(c.officialUrl)) + '" target="_blank" rel="noopener noreferrer">Official site ↗</a>' : '') + '</p>' +
       '<div class="drawer-actions"><button type="button" class="cc-action-btn" data-action="save" data-id="' + esc(r.id) + '" aria-pressed="' + isSaved(c) + '">' + (isSaved(c) ? '★ Saved' : '☆ Save') + '</button>' +
-      '<button type="button" class="cc-action-btn" data-action="calc" data-id="' + esc(r.id) + '">💰 Use in calculator</button></div>';
+      '<button type="button" class="cc-action-btn" data-action="calc" data-id="' + esc(r.id) + '">Use in calculator</button></div>';
   }
   function openDrawer(id, opener) { const r = S.results.find(x => x.id === id); if (!r) return; $('drawerTitle').textContent = r.name; $('drawerBody').innerHTML = drawerHTML(r); openDialog($('drawer'), $('drawerBackdrop'), opener); }
 
@@ -602,6 +603,7 @@
     const p = new URLSearchParams(location.search), start = p.has('e') && EXAMS[p.get('e')] ? p.get('e') : 'cuet';
     await switchExam(start, { initial: true }); updateRemOfficial();
     if (p.has('e')) await applyParams(p);
+    else { $('scoreInput').value = '900'; onNumberQuiet(); await predict({ silent: true, noSync: true }); }   // filled example on first screen
     const origSwitch = switchExam; // keep reminder help text in sync with the tab
     qsa('.exam-tab').forEach(t => t.addEventListener('click', () => setTimeout(updateRemOfficial, 0)));
   }

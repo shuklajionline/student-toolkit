@@ -84,11 +84,10 @@
     }
    ],
    "legacyClaims": {
-    "feesLakh": 35,
+    "feesLakh": 27.5,
     "feesNote": "unit and basis unverified; may be per year or total",
-    "avgPackageLpa": 35,
-    "internalUrl": "../colleges/mba/iim-ahmedabad.html",
-    "oldNote": "NIRF #1. India's most prestigious."
+    "avgPackageLpa": 35.5,
+    "internalUrl": "../colleges/mba/iim-ahmedabad.html"
    },
    "notes": "Estimated: carried over from the previous version of this tool with no source. Year and round are unknown (2025 is a placeholder).",
    "officialUrl": "",
@@ -174,11 +173,8 @@
     }
    ],
    "legacyClaims": {
-    "feesLakh": 26.5,
     "feesNote": "unit and basis unverified; may be per year or total",
-    "avgPackageLpa": 34.8,
-    "internalUrl": "../colleges/mba/iim-bangalore.html",
-    "oldNote": "NIRF #2. Tech & consulting powerhouse."
+    "internalUrl": "../colleges/mba/iim-bangalore.html"
    },
    "notes": "Estimated: carried over from the previous version of this tool with no source. Year and round are unknown (2025 is a placeholder).",
    "officialUrl": "",
@@ -264,11 +260,8 @@
     }
    ],
    "legacyClaims": {
-    "feesLakh": 33.5,
     "feesNote": "unit and basis unverified; may be per year or total",
-    "avgPackageLpa": 34.2,
-    "internalUrl": "../colleges/mba/iim-calcutta.html",
-    "oldNote": "NIRF #7. Finance #1."
+    "internalUrl": "../colleges/mba/iim-calcutta.html"
    },
    "notes": "Estimated: carried over from the previous version of this tool with no source. Year and round are unknown (2025 is a placeholder).",
    "officialUrl": "",
@@ -354,11 +347,10 @@
     }
    ],
    "legacyClaims": {
-    "feesLakh": 2.3,
+    "feesLakh": 2.43,
     "feesNote": "unit and basis unverified; may be per year or total",
-    "avgPackageLpa": 32,
-    "internalUrl": "../colleges/mba/fms-delhi.html",
-    "oldNote": "Best MBA ROI India. ₹2.3L fees."
+    "avgPackageLpa": 32.27,
+    "internalUrl": "../colleges/mba/fms-delhi.html"
    },
    "notes": "Estimated: carried over from the previous version of this tool with no source. Year and round are unknown (2025 is a placeholder).",
    "officialUrl": "",
@@ -444,11 +436,8 @@
     }
    ],
    "legacyClaims": {
-    "feesLakh": 20,
     "feesNote": "unit and basis unverified; may be per year or total",
-    "avgPackageLpa": 28,
-    "internalUrl": "../colleges/mba/iim-lucknow.html",
-    "oldNote": "NIRF #5. FMCG & marketing #1."
+    "internalUrl": "../colleges/mba/iim-lucknow.html"
    },
    "notes": "Estimated: carried over from the previous version of this tool with no source. Year and round are unknown (2025 is a placeholder).",
    "officialUrl": "",
@@ -534,11 +523,8 @@
     }
    ],
    "legacyClaims": {
-    "feesLakh": 21,
     "feesNote": "unit and basis unverified; may be per year or total",
-    "avgPackageLpa": 26,
-    "internalUrl": "../colleges/mba/iim-kozhikode.html",
-    "oldNote": "NIRF #3."
+    "internalUrl": "../colleges/mba/iim-kozhikode.html"
    },
    "notes": "Estimated: carried over from the previous version of this tool with no source. Year and round are unknown (2025 is a placeholder).",
    "officialUrl": "",
@@ -624,11 +610,8 @@
     }
    ],
    "legacyClaims": {
-    "feesLakh": 18,
     "feesNote": "unit and basis unverified; may be per year or total",
-    "avgPackageLpa": 25,
-    "internalUrl": "../colleges/mba/iim-indore.html",
-    "oldNote": "NIRF #8. Lowest-fee old IIM."
+    "internalUrl": "../colleges/mba/iim-indore.html"
    },
    "notes": "Estimated: carried over from the previous version of this tool with no source. Year and round are unknown (2025 is a placeholder).",
    "officialUrl": "",
@@ -899,96 +882,6 @@
     "avgPackageLpa": 20,
     "internalUrl": "../colleges/mba/jbims-mumbai.html",
     "oldNote": "MH-CET primary. CAT also accepted. Best ROI Mumbai."
-   },
-   "notes": "Estimated: carried over from the previous version of this tool with no source. Year and round are unknown (2025 is a placeholder).",
-   "officialUrl": "",
-   "lastChecked": "2026-10-10"
-  },
-  {
-   "id": "legacy-cat-nmims-mumbai-mba",
-   "name": "NMIMS Mumbai",
-   "course": "MBA",
-   "exam": "cat",
-   "city": "Mumbai",
-   "state": "maharashtra",
-   "type": "pvt",
-   "seats": null,
-   "fees": null,
-   "avgPackage": null,
-   "medianPackage": null,
-   "placementRate": null,
-   "cutoffHistory": [
-    {
-     "year": 2025,
-     "round": "unknown",
-     "stage": "closing",
-     "category": "UR",
-     "gender": "any",
-     "quota": "AI",
-     "value": 85,
-     "scale": {
-      "type": "percentile",
-      "max": 100
-     },
-     "verified": false,
-     "status": "estimated",
-     "legacy": true
-    },
-    {
-     "year": 2025,
-     "round": "unknown",
-     "stage": "closing",
-     "category": "OBC",
-     "gender": "any",
-     "quota": "AI",
-     "value": 78,
-     "scale": {
-      "type": "percentile",
-      "max": 100
-     },
-     "verified": false,
-     "status": "estimated",
-     "legacy": true
-    },
-    {
-     "year": 2025,
-     "round": "unknown",
-     "stage": "closing",
-     "category": "SC",
-     "gender": "any",
-     "quota": "AI",
-     "value": 68,
-     "scale": {
-      "type": "percentile",
-      "max": 100
-     },
-     "verified": false,
-     "status": "estimated",
-     "legacy": true
-    },
-    {
-     "year": 2025,
-     "round": "unknown",
-     "stage": "closing",
-     "category": "ST",
-     "gender": "any",
-     "quota": "AI",
-     "value": 62,
-     "scale": {
-      "type": "percentile",
-      "max": 100
-     },
-     "verified": false,
-     "status": "estimated",
-     "legacy": true
-    }
-   ],
-   "legacyClaims": {
-    "feesLakh": 24,
-    "feesNote": "unit and basis unverified; may be per year or total",
-    "avgPackageLpa": 19,
-    "internalUrl": "../colleges/mba/nmims-mumbai.html",
-    "oldNote": "NIRF #24. Also accepts NMAT."
    },
    "notes": "Estimated: carried over from the previous version of this tool with no source. Year and round are unknown (2025 is a placeholder).",
    "officialUrl": "",
