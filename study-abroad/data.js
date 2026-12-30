@@ -10,11 +10,13 @@
  */
 (function (root) {
   const REVIEWED = '2026-11-06';
+  // Exchange rates, the MONEY table and India money rules were checked separately (newer than REVIEWED).
+  const CHECKED = '2026-12-30';
 
-  // Approximate INR per 1 unit of currency. Users can edit the rate inside the calculator.
+  // Approximate INR per 1 unit of currency, rounded from reference rates of 29 December 2026. Users can edit the rate inside the calculator.
   const FX = {
-    USD: 88, GBP: 117, EUR: 102, CAD: 63, AUD: 58, NZD: 51, SEK: 9.3, DKK: 13.7, NOK: 8.7,
-    PLN: 24, CHF: 110, SGD: 68, JPY: 0.58, KRW: 0.063, AED: 24, MYR: 20.5, HKD: 11.3
+    USD: 93.6, GBP: 119.6, EUR: 99.9, CAD: 65, AUD: 60.9, NZD: 50.2, SEK: 8.9, DKK: 13.4, NOK: 9.4,
+    PLN: 22.5, CHF: 108, SGD: 72, JPY: 0.575, KRW: 0.07, AED: 25.5, MYR: 22.5, HKD: 12
   };
 
   const SYM = { USD:'$', GBP:'£', EUR:'€', CAD:'C$', AUD:'A$', NZD:'NZ$', SEK:'SEK ', DKK:'DKK ', NOK:'NOK ',
@@ -29,6 +31,18 @@
   };
 
   /* level: score 1–5 used by the matcher (5 = best). Text fields are shown to students. */
+  /* Living money to show for a student visa, one year, single student. tuition:true = first-year fees are shown on top.
+     official:false = the amount comes from reports, not from the text of the official page. */
+  const MONEY = [
+    { slug:'uk', label:'UK, London', amount:14130, note:'9 months, applications from 30 November 2026', tuition:true, official:true, url:'https://www.gov.uk/student-visa/money' },
+    { slug:'uk', label:'UK, outside London', amount:10827, note:'9 months, applications from 30 November 2026', tuition:true, official:true, url:'https://www.gov.uk/student-visa/money' },
+    { slug:'canada', label:'Canada (not Quebec)', amount:23448, note:'applications from 1 September 2026; travel money extra', tuition:true, official:false, url:'https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html' },
+    { slug:'australia', label:'Australia', amount:29710, note:'12 months; travel money extra', tuition:true, official:true, url:'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500' },
+    { slug:'new-zealand', label:'New Zealand', amount:20000, note:'each year of study', tuition:true, official:true, url:'https://www.immigration.govt.nz/process-to-apply/applying-for-a-visa/providing-evidence-and-documents-to-support-your-visa-application/student-fund-requirements/' },
+    { slug:'germany', label:'Germany (blocked account)', amount:11904, note:'€992 a month; check again for late 2027 intakes', tuition:false, official:true, url:'https://italien.diplo.de/it-de/service/2696574-2696574' },
+    { slug:'ireland', label:'Ireland', amount:10000, note:'each year of study', tuition:true, official:true, url:'https://www.irishimmigration.ie/coming-to-study-in-ireland/frequently-asked-questions-for-students/' }
+  ];
+
   const COUNTRIES = [
   {
     slug:'usa', code:'us', name:'United States', short:'USA', region:'North America', cur:'USD',
@@ -37,7 +51,7 @@
     tuition:{ ug:[25000,65000], pg:[20000,60000], note:'Public universities charge out-of-state rates to international students ($25k–45k). Private universities typically $45k–65k. A 2-year MS usually costs $40k–100k in total tuition; MBA $120k–170k.' },
     living:[1000,2500], livingNote:'Midwest/South college towns ~$1,000–1,400; New York, Bay Area, Boston, Seattle $1,800–2,500+.',
     funds:{ amount:null, text:'No fixed government figure. Show one year of tuition + living as stated on your I-20 (bank statements, loan sanction letters, sponsor affidavits).' },
-    visa:{ name:'F-1 student visa (I-20 from university)', fee:185, feeText:'$185 visa (MRV) fee + $350 SEVIS I-901 fee. A $250 “visa integrity fee” was legislated in 2025 — check travel.state.gov for whether it is being collected at your post.', time:'Interview wait times vary by consulate (Delhi, Mumbai, Chennai, Hyderabad, Kolkata); book as soon as you get your I-20.' },
+    visa:{ name:'F-1 student visa (I-20 from university)', fee:185, extra:350, extraName:'SEVIS', feeText:'$185 visa (MRV) fee + $350 SEVIS I-901 fee. A $250 “visa integrity fee” was legislated in 2025 — check travel.state.gov for whether it is being collected at your post.', time:'Interview wait times vary by consulate (Delhi, Mumbai, Chennai, Hyderabad, Kolkata); book as soon as you get your I-20.' },
     insurance:{ amount:2000, text:'University health plans usually $1,500–3,500 per year (often mandatory).' },
     work:{ hours:20, text:'Up to 20 hrs/week on-campus during term; full-time in breaks. Off-campus work only via CPT/OPT.' },
     psw:{ months:36, text:'OPT: 12 months after graduation. STEM degrees get a 24-month STEM OPT extension (36 months total).' },
@@ -58,8 +72,9 @@
     tagline:'1-year master’s, Graduate Route work visa, strong global brand',
     strong:['biz','fin','law','data','cs','eng','health','design','hum'],
     tuition:{ ug:[15000,38000], pg:[16000,40000], note:'Most taught master’s last 12 months, so total cost is often lower than a 2-year degree elsewhere. MBA £35k–90k+. Medicine/clinical degrees cost more.' },
-    living:[1100,1700], livingNote:'Visa rules use £1,483/month in London and £1,136/month elsewhere (up to 9 months). Real costs in London are usually higher.',
-    funds:{ amount:10224, text:'Course fees for year one (minus any deposit paid) plus living funds: £1,483/month in London or £1,136/month outside London, for up to 9 months, held for 28 consecutive days.' },
+    living:[1100,1700], livingNote:'Visa rules use £1,570/month in London and £1,203/month elsewhere (up to 9 months) for applications from 30 November 2026. Real costs in London are usually higher.',
+    funds:{ amount:10827, amountHigh:14130, text:'Course fees for year one (minus any deposit paid) plus living funds: £1,570/month in London or £1,203/month outside London, for up to 9 months (£14,130 or £10,827), held for 28 consecutive days. These rates apply to applications made on or after 30 November 2026.' },
+    checked:'2026-12-30', checkedNote:'visa money, visa fee and Graduate visa length',
     visa:{ name:'Student visa (CAS from university)', fee:558, feeText:'£558 visa fee (from 8 April 2026) + Immigration Health Surcharge, charged per year of visa (widely reported as £776/year for students — confirm on GOV.UK).', time:'About 3 weeks from biometrics outside the UK; priority services available.' },
     insurance:{ amount:776, text:'Paid upfront as the Immigration Health Surcharge (IHS); gives NHS access.' },
     work:{ hours:20, text:'Up to 20 hrs/week in term for degree-level study; full-time in official vacations.' },
@@ -106,7 +121,8 @@
     tuition:{ ug:[30000,50000], pg:[32000,55000], note:'Group of Eight (Go8) universities are at the top end. Medicine/veterinary programs cost far more.' },
     living:[1800,2800], livingNote:'Sydney and Melbourne are the most expensive; Adelaide, Perth, Brisbane and regional cities cost less.',
     funds:{ amount:29710, text:'A$29,710 for 12 months of living costs for the student, plus tuition and travel (more for family members).' },
-    visa:{ name:'Student visa (subclass 500, with CoE)', fee:2000, feeText:'A$2,000 visa application charge (from 1 July 2025).', time:'Weeks to a few months; Genuine Student (GS) assessment applies.' },
+    checked:'2026-12-30', checkedNote:'visa fee and money to show,',
+    visa:{ name:'Student visa (subclass 500, with CoE)', fee:2500, feeText:'A$2,500 visa application charge (from 1 July 2026). Some applications made inside Australia pay an extra charge from 28 November 2026.', time:'Weeks to a few months; Genuine Student (GS) assessment applies.' },
     insurance:{ amount:700, text:'Overseas Student Health Cover (OSHC) is mandatory, about A$600–900 per year for a single student.' },
     work:{ hours:24, text:'48 hours per fortnight during term; unlimited in scheduled course breaks.' },
     psw:{ months:24, text:'Temporary Graduate visa (subclass 485): 2 years for bachelor’s/master’s coursework, 3 years for PhD. Age limit 35 (with exceptions). Fee is high (reported A$4,600+); check Home Affairs.' },
@@ -128,7 +144,7 @@
     strong:['eng','cs','data','sci','biz','fin'],
     tuition:{ ug:[0,3000], pg:[0,6000], note:'Most public universities charge only a semester contribution (€150–400 per semester). Baden-Württemberg charges non-EU students €1,500 per semester; TU Munich charges non-EU students tuition (about €2,000–6,000 per semester). Private universities €10k–20k+ per year.' },
     living:[900,1300], livingNote:'Munich, Frankfurt, Hamburg and Stuttgart cost the most; eastern cities (Leipzig, Dresden) are cheaper.',
-    funds:{ amount:11904, text:'€11,904 per year (€992/month) in a blocked account for 2026, unless you have a scholarship or formal sponsor. The amount is reviewed yearly — check the Federal Foreign Office.' },
+    funds:{ amount:11904, text:'€11,904 per year (€992/month) in a blocked account, unless you have a scholarship or formal sponsor. The amount is reviewed yearly — check the Federal Foreign Office.' },
     visa:{ name:'National (D) visa for study', fee:75, feeText:'€75 visa fee + blocked-account provider fees.', time:'Appointment waits in India can be long — book early through the German missions/VFS.' },
     insurance:{ amount:1680, text:'Public student health insurance about €140/month (rises with age 30+).' },
     work:{ hours:20, text:'140 full days or 280 half days per year; student-assistant (HiWi) jobs at the university don’t count toward the limit.' },
@@ -175,7 +191,8 @@
     tuition:{ ug:[25000,45000], pg:[28000,50000], note:'All 8 universities are ranked internationally; PhD students pay domestic fees (about NZ$7k–9k).' },
     living:[1600,2400], livingNote:'Auckland and Wellington cost the most.',
     funds:{ amount:20000, text:'NZ$20,000 per year of study (or NZ$1,667 per month for shorter courses), plus tuition.' },
-    visa:{ name:'Fee Paying Student Visa', fee:850, feeText:'Recent guides report fees from NZ$375 to NZ$850 — confirm on Immigration New Zealand.', time:'Several weeks; apply online.' },
+    checked:'2026-12-30', checkedNote:'visa fee and money to show,',
+    visa:{ name:'Fee Paying Student Visa', fee:850, extra:100, extraName:'visitor levy', feeText:'From NZ$850, plus the NZ$100 International Visitor Levy. Confirm your amount on Immigration New Zealand.', time:'Several weeks; apply online.' },
     insurance:{ amount:700, text:'Approved medical and travel insurance required, about NZ$500–900 per year.' },
     work:{ hours:25, text:'Up to 25 hrs/week in term for eligible students (from 3 Nov 2025); full-time in scheduled breaks.' },
     psw:{ months:36, text:'Post-study work visa up to 3 years for eligible bachelor’s and master’s graduates; PhD students’ partners can get open work visas.' },
@@ -679,8 +696,8 @@
 
   // India-side money rules every student should know (no API — reviewed manually).
   const INDIA_NOTES = [
-    ['Education loan interest is tax-deductible','Interest on an education loan can be deducted under Section 80E of the Income Tax Act for up to 8 years (no upper limit on the amount).'],
-    ['TCS on money sent abroad for education','Under LRS, remittances for education funded by a loan from a specified financial institution attract no TCS. Self-funded education remittances above ₹10 lakh a year attract TCS (5% on the amount above ₹10 lakh). TCS can be claimed back when you file your ITR.'],
+    ['Education loan interest is tax-deductible','Interest on an education loan can be deducted only in the old tax regime: Section 80E of the 1961 Act, now Section 129 of the Income-tax Act, 2025, for up to 8 years.'],
+    ['TCS on money sent abroad for education','Under LRS, there is no TCS on money sent for education from a loan of a specified financial institution. Self-funded education remittances above ₹10 lakh a year attract 2% TCS on the amount above ₹10 lakh (it was 5% before Budget 2026). You can claim it back in your income tax return.'],
     ['Collateral-free loan limits','Public-sector banks typically lend up to about ₹7.5 lakh without collateral; NBFCs and some banks offer more (often ₹40–75 lakh+) for top universities, at higher interest.'],
     ['Register on MADAD','The Government of India’s MADAD portal lets Indian students abroad register and request consular help.'],
     ['Forex & cards','Use a forex card or student account for living costs; wire tuition through your bank (A2 form) for lower charges.']
@@ -710,7 +727,7 @@
   const ENGLISH_LIFE = ['usa','uk','canada','australia','ireland','new-zealand','singapore','uae','malaysia','hong-kong'];
   COUNTRIES.forEach(c => { c.englishLife = ENGLISH_LIFE.includes(c.slug); });
 
-  const DATA = { REVIEWED, FX, SYM, FIELDS, COUNTRIES, INDIA_NOTES, ENGLISH_TABLE };
+  const DATA = { REVIEWED, CHECKED, MONEY, FX, SYM, FIELDS, COUNTRIES, INDIA_NOTES, ENGLISH_TABLE };
   if (typeof module !== 'undefined' && module.exports) module.exports = DATA;
   else root.SA_DATA = DATA;
 })(typeof window !== 'undefined' ? window : this);
