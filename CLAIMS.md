@@ -20,7 +20,7 @@ Start 03:00
 2. tools hub: `tools/index.html` (37 letter formats, links to Check My College and Campus Insider), `tools/attendance-dashboard.html`, the left-over "Bunk Meter" tip in the letter writer: reserved
 3. site pages: `about.html`, `contact.html`, `editorial-policy.html`, `404.html`, `offline.html`, `privacy.html` (new look only, not one word of the privacy text changes; the contact form must still work): reserved
 4. college directory, 1,128 generated pages under `colleges/directory/` and `colleges/index.html`: new look through the generators in `scripts/`, facts and `noindex` marks unchanged, one shared style file for the directory (`directory.css`), samples of every page type checked, sizes kept small: reserved
-7. MBA reviews, first part: iim-bangalore, iim-calcutta, iim-lucknow, iim-kozhikode, iim-indore, isb-hyderabad (all in `colleges/mba/`, facts files are ready): reserved
+7. MBA reviews, first part: iim-bangalore, iim-calcutta, iim-lucknow, iim-kozhikode, iim-indore, isb-hyderabad (all in `colleges/mba/`, facts files are ready): claimed 31 Dec 03:01 IST claude/company-2026-12-31-mba-reviews-1
 8. BBA reviews: all 9 pages in `colleges/bba/` (sscbs-delhi has a wrong programme list and a sector table that adds to 120%): reserved
 Start 08:00
 5. student guides: attendance-guide-india, how-many-lectures-can-i-bunk, how-to-maintain-75-attendance, cgpa-vs-percentage-india, how-to-improve-cgpa-in-one-semester, ctc-vs-in-hand-salary-freshers, ats-resume-for-freshers-india, first-internship-zero-experience (all in `blog/`): reserved
