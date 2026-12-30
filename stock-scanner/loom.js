@@ -7,6 +7,7 @@ import { techPanel, latest, past } from './techpanel.js';
 import { patterns, readings, verdict, PATTERNS } from './technicals.js';
 import { loadEvents, nextResults, warnings, soon } from './events.js';
 import { pickExpiry, perLot, table } from './fno.js';
+import { startFlows, apply } from './flows.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -307,6 +308,7 @@ function giftText() {
 }
 function showFlow() {
   const f = F(), b = f.base, out = [], early = id === 'in' && f.isEarly();
+  apply(b);
   // The index of this loom comes first.
   const names = Object.keys(f.indices || {}).sort((a, b) => (b === main()) - (a === main()));
   for (const n of names) { const x = indexNow(n), c = (x.price / x.prev - 1) * 100; out.push(`<div data-i="${esc(n)}"${n === main() ? ' class="main"' : ''}><span>${esc(n)}${x.est ? ', calculated live' : x.late ? ', 15 min late' : ''}${early && f.local(x.time).day === f.local(Date.now() / 1000).day ? ', pre-open' : ''}</span><b>${x.price.toLocaleString(f.m.locale, { maximumFractionDigits: 2 })}</b> <small class="${ud(c)}">${pct(c)}</small></div>`); }
@@ -340,7 +342,7 @@ function render() {
   const inMarket = f.ready && (!main() || !!idx);
   chain.show(inMarket && main() && v.slot === null ? vk : '');
   $('msg').hidden = inMarket; $('walls').style.visibility = $('sectors').style.visibility = inMarket ? '' : 'hidden';
-  if (!inMarket) { tech.draw(''); snap = null; deals = []; $('setups').hidden = $('jump').hidden = true; links = []; $('counts').textContent = ''; $('flow').innerHTML = '<div><span>Loading market data</span><b>…</b></div>'; const c = $('loom'); c.getContext('2d').setTransform(1, 0, 0, 1, 0, 0); c.getContext('2d').clearRect(0, 0, c.width, c.height); return; }
+  if (!inMarket) { tech.draw(''); snap = null; deals = []; $('setups').hidden = $('jump').hidden = $('fd').hidden = document.querySelector('.fdj').hidden = true; links = []; $('counts').textContent = ''; $('flow').innerHTML = '<div><span>Loading market data</span><b>…</b></div>'; const c = $('loom'); c.getContext('2d').setTransform(1, 0, 0, 1, 0, 0); c.getContext('2d').clearRect(0, 0, c.width, c.height); return; }
   if (v.slot !== null && v.slot >= f.end && !playing) v.slot = null;
   snap = view(v.slot); deals = f.setups(v.slot).filter((q) => !main() || own().includes(q.s));
   const by = (a, b) => b.score - a.score || Math.abs(b.chg) - Math.abs(a.chg), inS = (r) => !v.sector || r.sector === v.sector;
@@ -394,7 +396,7 @@ async function readFno() {
 const when = (q) => F().clock(F().local(q.t + 300).min);
 function showSetups() {
   const f = F(), m = f.money.bind(f), on = deals.filter(running), done = deals.filter((q) => !running(q)), t = TESTED[id];
-  $('setups').hidden = $('jump').hidden = false;
+  $('setups').hidden = $('jump').hidden = false; $('fd').hidden = document.querySelector('.fdj').hidden = id === 'us';
   $('jump').textContent = `Setups ${on.length || deals.length}`;
   $('sn').textContent = V().slot !== null ? `As they stood at ${f.clock(f.m.open + V().slot * 5)}` : f.isOpen() ? `${on.length} running, ${done.length} finished today` : `Market closed. These are from ${dayName(f.day)}`;
   $('tested').innerHTML = `<b>Read this first.</b> Tested on the last 60 trading days, these rules won ${t.won}% of ${t.trades} trades and ${t.avg > 0 ? 'made' : 'lost'} on average ${Math.abs(t.avg).toFixed(2)} times the risk per trade after costs. ${t.verdict} Use this to learn, not as advice to trade.`;
@@ -607,3 +609,5 @@ const tech = techPanel($('tech'), {
 });
 loadIndexes(); setInterval(() => chain.refresh(), 500);
 render(); refresh();
+// The US market has no FII or DII figures, so the panel is only for India.
+startFlows(() => { if (F().ready) showFlow(); });
