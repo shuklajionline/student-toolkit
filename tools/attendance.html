@@ -1,994 +1,308 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bunk Meter: Attendance Calculator for the 75% Rule</title>
-<meta name="description" content="See how many classes you can skip and still stay above 75%, or how many you need to recover. Official college rules with sources, and a plan-to-miss simulator."/>
-<meta name="keywords" content="bunk meter, bunk calculator, bunkometer, attendance calculator, attendance meter, 75% attendance calculator, how many classes can I bunk, attendance recovery calculator">
-<meta name="author" content="Student Toolkit">
-<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<link rel="canonical" href="https://studenttoolkit.online/tools/attendance.html"/>
-
-<!-- Open Graph -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Attendance Calculator: 75% Bunk Calculator by Subject</title>
+<meta name="description" content="How many classes can you skip and stay above 75%, or how many must you attend to recover? Track every subject, plan the semester, check sourced college rules.">
+<link rel="canonical" href="https://studenttoolkit.online/tools/attendance.html">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta name="theme-color" content="#010614">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Bunk Meter: Attendance Calculator for the 75% Rule">
-<meta property="og:description" content="See how many classes you can skip and still stay above 75%, or how many you need to recover. Official college rules with sources, and a plan-to-miss simulator.">
+<meta property="og:title" content="Attendance Calculator: 75% Bunk Calculator by Subject">
+<meta property="og:description" content="How many classes can you skip and stay above 75%, or how many must you attend to recover? Track every subject, plan the semester, check sourced college rules.">
+<meta property="og:url" content="https://studenttoolkit.online/tools/attendance.html">
+<meta property="og:image" content="https://studenttoolkit.online/images/tools/attendance-75-percent-worked-example.webp">
 <meta property="og:site_name" content="Student Toolkit">
-
-<!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Bunk Meter: Attendance Calculator for the 75% Rule">
-<meta name="twitter:description" content="See how many classes you can skip and still stay above 75%, or how many you need to recover. Official college rules with sources, and a plan-to-miss simulator.">
-
-<!-- Schema -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Bunk Meter: Attendance Calculator",
-  "url": "https://studenttoolkit.online/tools/attendance.html",
-  "description": "Free attendance calculator for Indian students. Shows how many classes you can skip, how many you must attend to recover, and what a planned absence does to your percentage.",
-  "dateModified": "2026-12-30",
-  "applicationCategory": "EducationalApplication",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" }
-}
-</script>
-
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many classes can I bunk with 75% attendance?","acceptedAnswer":{"@type":"Answer","text":"Divide the classes you have attended by 0.75, subtract the classes held so far, and round down. If you attended 80 of 100 classes, 80 ÷ 0.75 = 106.67, so you can miss the next 6 classes and still be at 75.47%."}},{"@type":"Question","name":"My attendance is below 75%. How many classes do I need to attend?","acceptedAnswer":{"@type":"Answer","text":"Multiply classes held by 0.75, subtract classes attended, divide by 0.25 and round up. At 60 of 100 that is (75 − 60) ÷ 0.25 = 60 classes in a row without a miss."}},{"@type":"Question","name":"Does UGC make 75% attendance compulsory?","acceptedAnswer":{"@type":"Answer","text":"Not any more as a national rule. The UGC regulations of 2025 leave the minimum attendance to each university, with the approval of its statutory bodies. The older 2003 regulations said ordinarily not less than 75%, and many colleges still use that number, so check your own handbook."}},{"@type":"Question","name":"Which colleges ask for more than 75% attendance?","acceptedAnswer":{"@type":"Answer","text":"IIT Madras (BTech) and Christ University ask for 85%. VTU's 2022 scheme also sets 85%, of which up to 10% can be condoned. Medical students need 75% in theory and 80% in practicals under the National Medical Commission rules."}},{"@type":"Question","name":"Do cancelled classes count in attendance?","acceptedAnswer":{"@type":"Answer","text":"Usually only classes that were actually held count. If your portal still includes cancelled lectures, switch on the cancelled classes option and enter them, and the calculator removes them from the total."}}]}</script>
-
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Attendance Calculator (Bunk Meter)","url":"https://studenttoolkit.online/tools/attendance.html","description":"How many classes can you skip and stay above 75%, or how many must you attend to recover? Track every subject, plan the semester, check sourced college rules.","image":"https://studenttoolkit.online/images/tools/attendance-75-percent-worked-example.webp","applicationCategory":"EducationalApplication","dateModified":"2026-12-30","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many classes can I bunk with 75% attendance?","acceptedAnswer":{"@type":"Answer","text":"Divide the classes you have attended by 0.75, subtract the classes held so far, and round down. If you attended 80 of 100 classes, 80 ÷ 0.75 = 106.67, so you can miss the next 6 classes and still be at 75.47%."}},{"@type":"Question","name":"My attendance is below 75%. How many classes do I need to attend?","acceptedAnswer":{"@type":"Answer","text":"Multiply classes held by 0.75, subtract classes attended, divide by 0.25 and round up. At 60 of 100 that is (75 − 60) ÷ 0.25 = 60 classes in a row without a miss."}},{"@type":"Question","name":"Is 75% attendance counted subject-wise or overall?","acceptedAnswer":{"@type":"Answer","text":"It depends on the college. VTU and VIT count each course, while the Delhi University rule we read counts all subjects together. Read your handbook, and if it is per course, add each subject to the tracker on this page."}},{"@type":"Question","name":"Does UGC make 75% attendance compulsory?","acceptedAnswer":{"@type":"Answer","text":"Not as a single national rule any more. The UGC regulations of 2025 leave the minimum attendance to each university, with the approval of its statutory bodies. Many colleges still use 75%, so check your own handbook."}},{"@type":"Question","name":"Which colleges ask for more than 75% attendance?","acceptedAnswer":{"@type":"Answer","text":"IIT Madras (BTech) and Christ University ask for 85%. VTU's 2022 scheme also sets 85%, of which up to 10% can be condoned. Medical students need 75% in theory and 80% in practicals under the National Medical Commission rules."}},{"@type":"Question","name":"Do cancelled classes count in attendance?","acceptedAnswer":{"@type":"Answer","text":"Usually only classes that were actually held count. If your portal total still includes cancelled lectures, open \"Cancelled classes and semester plan\" and enter them, and the calculator removes them from the total."}}]}</script>
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-J60HJ54DY0"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-J60HJ54DY0');</script>
-
 <!-- Meta Pixel -->
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1248976636881567');fbq('track','PageView');</script>
-
+<link rel="icon" href="/logo-icon.png">
+<link rel="apple-touch-icon" href="/logo-icon.png">
+<link rel="manifest" href="/manifest.json?v=4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
-
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..150,400..900&family=Hanken+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/ui.css?v=1">
 <style>
-/* ═══════════════════════════════════════════
-   PREMIUM DESIGN SYSTEM v3.0
-═══════════════════════════════════════════ */
-:root {
-  --bg-primary: #f8f7f4;
-  --bg-secondary: #ffffff;
-  --bg-tertiary: #f0eee8;
-  --border-primary: #e6e3dc;
-  --border-secondary: #d9d5cc;
-  --text-primary: #1a1a1a;
-  --text-secondary: #5c5c5c;
-  --text-tertiary: #949494;
-  --accent-primary: #ff6b35;
-  --accent-hover: #e55a2b;
-  --accent-light: #fff3ee;
-  --accent-glow: rgba(255,107,53,0.15);
-  --green-primary: #0d9488;
-  --green-light: #e6f7f5;
-  --green-glow: rgba(13,148,136,0.12);
-  --red-primary: #ef4444;
-  --red-light: #fef2f2;
-  --red-glow: rgba(239,68,68,0.1);
-  --gold-primary: #f59e0b;
-  --gold-light: #fffbeb;
-  --gold-glow: rgba(245,158,11,0.12);
-  --blue-primary: #3b82f6;
-  --blue-light: #eff6ff;
-  --blue-glow: rgba(59,130,246,0.12);
-  --purple-primary: #8b5cf6;
-  --purple-light: #f5f3ff;
-  --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
-  --shadow-md: 0 8px 24px rgba(0,0,0,0.06);
-  --shadow-lg: 0 16px 48px rgba(0,0,0,0.08);
-  --radius-sm: 12px;
-  --radius-md: 16px;
-  --radius-lg: 20px;
-  --radius-xl: 24px;
-  --radius-2xl: 32px;
-  --radius-full: 9999px;
-  --font-body: 'Plus Jakarta Sans', sans-serif;
-  --font-display: 'Sora', sans-serif;
-  --font-hindi: 'Noto Sans Devanagari', sans-serif;
-  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.dark-mode {
-  --bg-primary: #0a0a0f;
-  --bg-secondary: #111118;
-  --bg-tertiary: #1a1a24;
-  --border-primary: rgba(255,255,255,0.06);
-  --border-secondary: rgba(255,255,255,0.1);
-  --text-primary: #f5f5f7;
-  --text-secondary: #a1a1aa;
-  --text-tertiary: #71717a;
-  --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
-  --shadow-md: 0 8px 24px rgba(0,0,0,0.4);
-  --shadow-lg: 0 16px 48px rgba(0,0,0,0.5);
-}
-
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  font-family:var(--font-body);
-  background:var(--bg-primary);
-  color:var(--text-primary);
-  line-height:1.6;
-  -webkit-font-smoothing:antialiased;
-  transition:background var(--transition-smooth),color var(--transition-smooth);
-  overflow-x:hidden;
-}
-.container{max-width:1200px;margin:0 auto;padding:0 24px}
-
-/* ═══════ AMBIENT ═══════ */
-.ambient-bg{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:0;overflow:hidden}
-.ambient-orb{position:absolute;border-radius:50%;filter:blur(120px);opacity:0.4;animation:float 20s ease-in-out infinite}
-.ambient-orb.orb-1{width:600px;height:600px;background:radial-gradient(circle,rgba(255,107,53,0.15),transparent 70%);top:-200px;right:-100px}
-.ambient-orb.orb-2{width:500px;height:500px;background:radial-gradient(circle,rgba(13,148,136,0.1),transparent 70%);bottom:-150px;left:-100px;animation-delay:-7s}
-.ambient-orb.orb-3{width:400px;height:400px;background:radial-gradient(circle,rgba(139,92,246,0.08),transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);animation-delay:-14s}
-@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-30px) scale(1.05)}66%{transform:translate(-20px,20px) scale(0.95)}}
-
-/* ═══════ NAV ═══════ */
-.glass-nav{position:sticky;top:16px;z-index:100;margin:0 auto;max-width:1200px;padding:0 24px}
-.glass-nav-inner{background:var(--bg-secondary);border:1px solid var(--border-primary);border-radius:var(--radius-xl);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(20px);box-shadow:var(--shadow-sm);transition:all var(--transition-smooth)}
-.nav-brand{font-family:var(--font-display);font-weight:800;font-size:20px;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text-primary)}
-.nav-brand-dot{width:10px;height:10px;border-radius:50%;background:var(--accent-primary);box-shadow:0 0 12px var(--accent-glow);animation:pulse-dot 2s ease-in-out infinite}
-@keyframes pulse-dot{0%,100%{box-shadow:0 0 0 0 var(--accent-glow)}50%{box-shadow:0 0 0 12px transparent}}
-.nav-brand span{color:var(--accent-primary)}
-.nav-actions{display:flex;align-items:center;gap:8px}
-.nav-btn{padding:8px 16px;border-radius:var(--radius-full);font-size:13px;font-weight:600;color:var(--text-secondary);text-decoration:none;transition:all var(--transition-fast);border:none;background:none;cursor:pointer;font-family:var(--font-body)}
-.nav-btn:hover{background:var(--bg-tertiary);color:var(--text-primary)}
-.nav-btn.primary-btn{background:var(--accent-primary);color:#fff;padding:9px 20px;font-weight:700;box-shadow:0 2px 8px var(--accent-glow)}
-.nav-btn.primary-btn:hover{background:var(--accent-hover);transform:translateY(-1px)}
-.sound-toggle{width:40px;height:40px;border-radius:var(--radius-full);border:1px solid var(--border-primary);background:var(--bg-secondary);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all var(--transition-fast)}
-.sound-toggle:hover{border-color:var(--border-secondary)}
-.theme-toggle{width:40px;height:40px;border-radius:var(--radius-full);border:1px solid var(--border-primary);background:var(--bg-secondary);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all var(--transition-fast)}
-.theme-toggle:hover{border-color:var(--border-secondary)}
-
-/* ═══════ HERO ═══════ */
-.hero-section{padding:48px 0 32px;text-align:center;position:relative;z-index:1}
-.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;background:var(--green-light);border:1px solid rgba(13,148,136,0.2);border-radius:var(--radius-full);font-size:12px;font-weight:700;color:var(--green-primary);margin-bottom:20px}
-.hero-badge-dot{width:7px;height:7px;border-radius:50%;background:var(--green-primary);animation:pulse-dot 2s ease-in-out infinite}
-.hero-title{font-family:var(--font-display);font-size:clamp(32px,6vw,52px);font-weight:800;line-height:1.08;letter-spacing:-1.5px;margin-bottom:16px}
-.hero-title .highlight{background:linear-gradient(135deg,var(--accent-primary),#f97316,#fdba74);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.hero-subtitle{font-size:17px;color:var(--text-secondary);max-width:550px;margin:0 auto 20px;line-height:1.7}
-
-/* ═══════ MULTILINGUAL MOTIVATION ═══════ */
-.motivation-banner{background:linear-gradient(135deg,var(--accent-light),var(--purple-light),#fff7ed);border:1px solid var(--border-primary);border-radius:var(--radius-xl);padding:20px 28px;margin-bottom:24px;display:flex;align-items:center;gap:16px;position:relative;z-index:1;transition:all var(--transition-smooth);cursor:pointer;box-shadow:var(--shadow-sm);overflow:hidden}
-.motivation-banner:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
-.motivation-icon{font-size:40px;flex-shrink:0;animation:float 4s ease-in-out infinite}
-.motivation-content{flex:1}
-.motivation-quote{font-family:var(--font-display);font-size:15px;font-weight:700;color:var(--text-primary);margin-bottom:4px;letter-spacing:-0.3px;line-height:1.5}
-.motivation-quote.hindi{font-family:var(--font-hindi);font-size:16px}
-.motivation-author{font-size:12px;color:var(--text-tertiary);font-weight:500}
-.motivation-lang{display:inline-block;padding:2px 8px;border-radius:var(--radius-full);font-size:10px;font-weight:700;background:var(--accent-light);color:var(--accent-primary);margin-top:4px}
-.motivation-refresh{font-size:12px;color:var(--text-tertiary);cursor:pointer;padding:4px 8px;border-radius:var(--radius-full);transition:all var(--transition-fast);white-space:nowrap;flex-shrink:0}
-.motivation-refresh:hover{color:var(--accent-primary);background:var(--accent-light)}
-
-/* ═══════ COLLEGE RULES ═══════ */
-.college-rules-bar{background:var(--bg-secondary);border:1px solid var(--border-primary);border-radius:var(--radius-xl);padding:16px 20px;margin-bottom:24px;position:relative;z-index:1;box-shadow:var(--shadow-sm)}
-.college-rules-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px}
-.college-rules-title{font-family:var(--font-display);font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
-.college-search{padding:8px 14px;border:1px solid var(--border-primary);border-radius:var(--radius-full);font-size:12px;font-weight:500;font-family:var(--font-body);background:var(--bg-tertiary);color:var(--text-primary);outline:none;width:220px;transition:all var(--transition-fast)}
-.college-search:focus{border-color:var(--accent-primary);box-shadow:0 0 0 3px var(--accent-glow)}
-.college-chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;flex-wrap:wrap}
-.college-chips::-webkit-scrollbar{display:none}
-.college-chip{padding:8px 16px;border:1px solid var(--border-primary);border-radius:var(--radius-full);font-size:11px;font-weight:600;white-space:nowrap;cursor:pointer;transition:all var(--transition-fast);background:var(--bg-secondary);color:var(--text-secondary);flex-shrink:0}
-.college-chip:hover{border-color:var(--accent-primary);background:var(--accent-light);color:var(--accent-primary)}
-.college-chip.selected{background:var(--accent-primary);color:#fff;border-color:var(--accent-primary);box-shadow:0 2px 8px var(--accent-glow)}
-.rule-detail{margin-top:10px;padding:12px 14px;border:1px solid var(--border-primary);border-radius:12px;background:var(--bg-secondary);font-size:13px;line-height:1.6;color:var(--text-secondary)}
-.rule-detail a{color:var(--accent-primary);text-decoration:underline}
-.att-table{width:100%;border-collapse:collapse;font-size:14px}
-.att-table th,.att-table td{padding:10px 12px;border-bottom:1px solid var(--border-primary);text-align:left;color:var(--text-secondary);vertical-align:top}
-.att-table th{color:var(--text-primary);font-size:12px}
-.att-table a{color:var(--accent-primary);text-decoration:underline}
-.att-wrap{overflow-x:auto;margin:12px 0 28px;-webkit-overflow-scrolling:touch}
-.att-guide{max-width:860px;margin:0 auto}
-.att-guide h2{font-family:var(--font-display);font-size:24px;margin:34px 0 10px}
-.att-guide h3{font-size:16px;margin:18px 0 4px}
-.att-guide p{color:var(--text-secondary);line-height:1.75;font-size:15px;margin-bottom:12px}
-.college-chip{font-family:inherit}
-.college-count{font-size:11px;color:var(--text-tertiary);text-align:center;margin-top:8px}
-
-/* ═══════ MAIN GRID ═══════ */
-.main-grid{display:grid;grid-template-columns:420px 1fr;gap:24px;align-items:start;padding-bottom:48px;position:relative;z-index:1}
-@media(max-width:960px){.main-grid{grid-template-columns:1fr;max-width:500px;margin:0 auto}}
-
-/* ═══════ INPUT CARD ═══════ */
-.input-card{background:var(--bg-secondary);border:1px solid var(--border-primary);border-radius:var(--radius-2xl);padding:28px;box-shadow:var(--shadow-sm);position:sticky;top:100px;transition:all var(--transition-smooth)}
-.input-card:hover{box-shadow:var(--shadow-md)}
-@media(max-width:960px){.input-card{position:static}}
-.input-card-header{margin-bottom:24px}
-.input-card-title{font-family:var(--font-display);font-size:20px;font-weight:700;margin-bottom:4px}
-.input-card-subtitle{font-size:13px;color:var(--text-tertiary)}
-
-.streak-badge{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--green-light);border:1px solid rgba(13,148,136,0.2);border-radius:var(--radius-full);font-size:11px;font-weight:700;color:var(--green-primary);margin-bottom:16px;animation:glowPulse 3s ease-in-out infinite}
-@keyframes glowPulse{0%,100%{box-shadow:0 0 0 0 rgba(13,148,136,0.2)}50%{box-shadow:0 0 0 8px rgba(13,148,136,0)}}
-
-.quick-actions{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
-.quick-action{flex:1;min-width:80px;padding:10px;border:1px solid var(--border-primary);border-radius:var(--radius-sm);background:var(--bg-tertiary);font-size:11px;font-weight:600;color:var(--text-secondary);cursor:pointer;transition:all var(--transition-fast);font-family:var(--font-body);display:flex;align-items:center;justify-content:center;gap:5px}
-.quick-action:hover{background:var(--bg-secondary);border-color:var(--accent-primary);color:var(--accent-primary)}
-
-.form-group{margin-bottom:18px}
-.form-label{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:var(--text-secondary);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.8px}
-.form-label .badge{font-size:10px;font-weight:600;padding:3px 8px;border-radius:var(--radius-full);background:var(--bg-tertiary);color:var(--text-tertiary);text-transform:none;letter-spacing:0}
-.form-input{width:100%;padding:14px 16px;background:var(--bg-tertiary);border:2px solid transparent;border-radius:var(--radius-md);font-size:16px;font-weight:600;color:var(--text-primary);font-family:var(--font-body);outline:none;transition:all var(--transition-fast)}
-.form-input::placeholder{color:var(--text-placeholder, #bfbfbf);font-weight:400}
-.form-input:focus{background:var(--bg-secondary);border-color:var(--accent-primary);box-shadow:0 0 0 4px var(--accent-glow)}
-.form-input.error{border-color:var(--red-primary);animation:shake 0.5s ease}
-@keyframes shake{0%,100%{transform:translateX(0)}15%{transform:translateX(-6px)}30%{transform:translateX(6px)}45%{transform:translateX(-4px)}60%{transform:translateX(4px)}75%{transform:translateX(-2px)}90%{transform:translateX(2px)}}
-
-.toggle-card{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--bg-tertiary);border:1px solid var(--border-primary);border-radius:var(--radius-md);cursor:pointer;margin-bottom:14px;transition:all var(--transition-fast);user-select:none}
-.toggle-card:hover{background:var(--bg-secondary);border-color:var(--border-secondary)}
-.toggle-info{flex:1}
-.toggle-title{font-size:13px;font-weight:700}
-.toggle-desc{font-size:11px;color:var(--text-tertiary);margin-top:2px}
-.toggle-track{width:48px;height:28px;background:var(--border-secondary);border-radius:14px;position:relative;transition:all var(--transition-smooth);flex-shrink:0;margin-left:12px}
-.toggle-track::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;background:#fff;border-radius:50%;transition:all 0.5s cubic-bezier(0.34,1.56,0.64,1);box-shadow:0 2px 4px rgba(0,0,0,0.15)}
-.toggle-track.active{background:var(--green-primary)}
-.toggle-track.active::after{left:23px}
-.toggle-track.blue.active{background:var(--blue-primary)}
-.toggle-collapse{display:none;margin-bottom:14px;animation:slideDown 0.3s ease}
-.toggle-collapse.open{display:block}
-@keyframes slideDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
-
-.plan-inputs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:480px){.plan-inputs{grid-template-columns:1fr}}
-
-.target-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px}
-.target-option{padding:12px 8px;border:2px solid var(--border-primary);border-radius:var(--radius-sm);background:var(--bg-secondary);font-size:14px;font-weight:700;color:var(--text-secondary);cursor:pointer;transition:all var(--transition-fast);font-family:var(--font-body);text-align:center}
-.target-option:hover{border-color:var(--border-secondary);background:var(--bg-tertiary)}
-.target-option.active{border-color:var(--accent-primary);background:var(--accent-light);color:var(--accent-primary);box-shadow:0 0 0 4px var(--accent-glow)}
-.custom-target-wrap{display:none;margin-top:8px}
-.custom-target-wrap.open{display:block}
-
-.calculate-btn{width:100%;padding:16px;background:linear-gradient(135deg,var(--accent-primary),#f97316);color:#fff;border:none;border-radius:var(--radius-md);font-size:16px;font-weight:700;cursor:pointer;font-family:var(--font-body);transition:all var(--transition-smooth);position:relative;overflow:hidden}
-.calculate-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(255,255,255,0.1),transparent);transform:translateX(-100%);transition:transform 0.6s ease}
-.calculate-btn:hover::before{transform:translateX(100%)}
-.calculate-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px var(--accent-glow)}
-.reset-btn{width:100%;padding:12px;background:transparent;border:none;color:var(--text-tertiary);font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font-body);margin-top:8px;transition:all var(--transition-fast)}
-.reset-btn:hover{color:var(--accent-primary)}
-
-/* ═══════ RESULTS ═══════ */
-.results-area{display:none;flex-direction:column;gap:16px}
-.results-area.show{display:flex}
-.empty-state{background:var(--bg-secondary);border:2px dashed var(--border-primary);border-radius:var(--radius-2xl);padding:60px 30px;text-align:center}
-.empty-icon{font-size:64px;margin-bottom:16px;animation:float 6s ease-in-out infinite}
-.empty-title{font-family:var(--font-display);font-size:18px;font-weight:700;margin-bottom:6px}
-.empty-text{font-size:14px;color:var(--text-tertiary)}
-
-.gauge-card{background:var(--bg-secondary);border:1px solid var(--border-primary);border-radius:var(--radius-2xl);padding:32px;text-align:center;box-shadow:var(--shadow-sm);position:relative;overflow:hidden}
-.gauge-card::before{content:'';position:absolute;top:-100px;right:-100px;width:300px;height:300px;border-radius:50%;pointer-events:none}
-.gauge-card.safe::before{background:radial-gradient(circle,var(--green-glow),transparent 70%)}
-.gauge-card.warning::before{background:radial-gradient(circle,var(--gold-glow),transparent 70%)}
-.gauge-card.danger::before{background:radial-gradient(circle,var(--red-glow),transparent 70%)}
-.gauge-container{width:160px;height:160px;margin:0 auto 18px;position:relative}
-.gauge-svg{transform:rotate(-90deg)}
-.gauge-bg{fill:none;stroke:var(--border-primary);stroke-width:8}
-.gauge-fill{fill:none;stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset 1.2s cubic-bezier(0.25,0.46,0.45,0.94),stroke 0.3s}
-.gauge-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
-.gauge-percentage{font-family:var(--font-display);font-size:42px;font-weight:800;line-height:1}
-.gauge-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-tertiary);margin-top:4px}
-.status-chip{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border-radius:var(--radius-full);font-size:13px;font-weight:700;margin-bottom:10px}
-.status-chip.safe{background:var(--green-light);color:var(--green-primary)}
-.status-chip.warning{background:var(--gold-light);color:var(--gold-primary)}
-.status-chip.danger{background:var(--red-light);color:var(--red-primary)}
-
-.warning-banner{background:var(--red-light);border:1px solid rgba(239,68,68,0.2);border-radius:var(--radius-md);padding:12px 16px;display:none;align-items:center;gap:10px;font-size:12px;font-weight:600;color:var(--red-primary);animation:slideDown 0.3s ease}
-.warning-banner.show{display:flex}
-
-.info-card{background:var(--bg-secondary);border:1px solid var(--border-primary);border-radius:var(--radius-2xl);padding:26px;box-shadow:var(--shadow-sm)}
-.info-card-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.info-card-icon{width:44px;height:44px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:20px}
-.info-card-icon.green{background:var(--green-light)}
-.info-card-icon.red{background:var(--red-light)}
-.info-card-icon.blue{background:var(--blue-light)}
-.info-card-title{font-family:var(--font-display);font-size:15px;font-weight:700}
-.info-card-subtitle{font-size:11px;color:var(--text-tertiary);margin-top:1px}
-.big-number{font-family:var(--font-display);font-size:clamp(42px,7vw,64px);font-weight:800;line-height:1;margin-bottom:4px}
-.big-number.green{color:var(--green-primary)}
-.big-number.red{color:var(--red-primary)}
-.big-number.blue{color:var(--blue-primary)}
-.big-label{font-size:13px;color:var(--text-tertiary);margin-bottom:14px}
-
-.progress-wrap{margin:14px 0}
-.progress-header{display:flex;justify-content:space-between;font-size:11px;font-weight:600;color:var(--text-tertiary);margin-bottom:6px}
-.progress-track{height:8px;background:var(--bg-tertiary);border-radius:4px;overflow:hidden}
-.progress-bar{height:100%;border-radius:4px;transition:width 1s cubic-bezier(0.25,0.46,0.45,0.94)}
-.progress-bar.green{background:linear-gradient(90deg,var(--green-primary),#14b8a6)}
-.progress-bar.gold{background:linear-gradient(90deg,var(--gold-primary),#fbbf24)}
-.progress-bar.red{background:linear-gradient(90deg,var(--red-primary),#f87171)}
-.progress-bar.blue{background:linear-gradient(90deg,var(--blue-primary),#60a5fa)}
-
-.tip-box{display:flex;gap:10px;padding:14px 16px;background:var(--bg-tertiary);border:1px solid var(--border-primary);border-radius:var(--radius-md);font-size:12px;color:var(--text-secondary);line-height:1.6}
-
-.stats-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.stat-mini{background:var(--bg-secondary);border:1px solid var(--border-primary);border-radius:var(--radius-lg);padding:18px 14px;text-align:center;box-shadow:var(--shadow-sm);transition:all var(--transition-fast)}
-.stat-mini:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
-.stat-mini-value{font-family:var(--font-display);font-size:28px;font-weight:800;margin-bottom:2px}
-.stat-mini-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-tertiary)}
-
-.timeline-card{background:var(--bg-secondary);border:1px solid var(--border-primary);border-radius:var(--radius-2xl);padding:26px;box-shadow:var(--shadow-sm)}
-.timeline-bar-wrap{height:48px;background:var(--bg-tertiary);border-radius:var(--radius-sm);position:relative;overflow:hidden;margin:12px 0;display:flex}
-.timeline-segment{height:100%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;transition:width 0.8s cubic-bezier(0.25,0.46,0.45,0.94)}
-.timeline-segment.present{background:linear-gradient(135deg,var(--green-primary),#14b8a6)}
-.timeline-segment.absent{background:linear-gradient(135deg,var(--red-primary),#f87171)}
-.timeline-segment.remaining{background:var(--border-primary);color:var(--text-tertiary);flex:1}
-
-.share-row{display:flex;gap:10px}
-.share-btn{flex:1;padding:12px;border:1px solid var(--border-primary);border-radius:var(--radius-md);background:var(--bg-secondary);font-size:12px;font-weight:700;cursor:pointer;transition:all var(--transition-fast);font-family:var(--font-body);display:flex;align-items:center;justify-content:center;gap:6px;color:var(--text-secondary)}
-.share-btn:hover{border-color:var(--border-secondary);box-shadow:var(--shadow-sm)}
-.share-btn.wa-btn{background:#dcf8c6;border-color:#25d366;color:#075e54}
-
-/* ═══════ CONFETTI ═══════ */
-.confetti-container{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:999}
-.confetti-piece{position:absolute;animation:confetti-fall 3s ease-in forwards}
-@keyframes confetti-fall{0%{transform:translateY(-100vh) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
-
-/* ═══════ QUOTES SECTION ═══════ */
-.quotes-section{padding:60px 0;position:relative;z-index:1}
-.quotes-title{font-family:var(--font-display);font-size:clamp(24px,4vw,32px);font-weight:800;text-align:center;margin-bottom:12px}
-.quotes-subtitle{text-align:center;color:var(--text-secondary);margin-bottom:32px;font-size:14px}
-.quotes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
-.quote-card{background:var(--bg-secondary);border:1px solid var(--border-primary);border-radius:var(--radius-xl);padding:28px;position:relative;transition:all var(--transition-smooth);overflow:hidden}
-.quote-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-4px)}
-.quote-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-primary),var(--purple-primary),var(--green-primary))}
-.quote-lang-badge{display:inline-block;padding:3px 10px;border-radius:var(--radius-full);font-size:10px;font-weight:700;margin-bottom:12px}
-.quote-lang-badge.en{background:var(--blue-light);color:var(--blue-primary)}
-.quote-lang-badge.hi{background:var(--accent-light);color:var(--accent-primary)}
-.quote-lang-badge.motivation{background:var(--purple-light);color:var(--purple-primary)}
-.quote-text{font-size:15px;font-weight:600;color:var(--text-primary);line-height:1.6;margin-bottom:12px}
-.quote-text.hindi{font-family:var(--font-hindi);font-size:16px;line-height:1.8}
-.quote-author{font-size:12px;color:var(--text-tertiary);font-weight:500}
-
-/* ═══════ SEO CONTENT ═══════ */
-.seo-section{padding:60px 0;position:relative;z-index:1}
-.seo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
-.seo-card{background:var(--bg-secondary);border:1px solid var(--border-primary);border-radius:var(--radius-xl);padding:28px;transition:all var(--transition-smooth)}
-.seo-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-4px)}
-.seo-card-icon{font-size:40px;margin-bottom:16px}
-.seo-card h3{font-family:var(--font-display);font-size:18px;font-weight:700;margin-bottom:12px}
-.seo-card p{font-size:14px;color:var(--text-secondary);line-height:1.7}
-.seo-card ul{list-style:none;padding:0}
-.seo-card ul li{padding:6px 0;font-size:13px;color:var(--text-secondary);border-bottom:1px solid var(--border-primary)}
-.seo-card ul li:last-child{border-bottom:none}
-.seo-card ul li::before{content:'•';color:var(--accent-primary);font-weight:700;margin-right:8px}
-
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--text-primary);color:var(--bg-primary);padding:12px 24px;border-radius:var(--radius-full);font-size:13px;font-weight:600;z-index:1000;animation:toastIn 0.4s cubic-bezier(0.34,1.56,0.64,1);box-shadow:0 16px 48px rgba(0,0,0,0.2)}
-.dark-mode .toast{background:var(--bg-secondary);color:var(--text-primary);border:1px solid var(--border-primary)}
-@keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(16px) scale(0.95)}to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
-
-.footer{border-top:1px solid var(--border-primary);padding:24px 0;text-align:center;font-size:12px;color:var(--text-tertiary);position:relative;z-index:1}
-
-@media(max-width:640px){
-  .container{padding:0 16px}
-  .hero-title{font-size:28px}
-  .gauge-container{width:130px;height:130px}
-  .gauge-percentage{font-size:34px}
-  .big-number{font-size:40px}
-  .plan-inputs{grid-template-columns:1fr}
-}
+.first{padding-top:92px;padding-bottom:40px;background:linear-gradient(#041341,var(--bg) 620px)}
+.first h1{font-weight:850;font-size:clamp(28px,4vw,50px);line-height:1.05}.first .lead{margin-top:10px}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 40px;margin-top:26px;align-items:start}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:start}.wide{grid-column:1/-1}
+fieldset{border:0;padding:0}legend,label{display:block;margin-bottom:6px;font-size:16px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;padding:0 14px;font-size:16px}.chips button[aria-pressed=true]{background:var(--blue)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.big{font-family:var(--display);font-stretch:122%;font-weight:850;font-size:clamp(52px,8vw,96px);letter-spacing:-.035em;line-height:1.05;color:var(--ice)}
+.verdict{margin-top:8px;color:var(--good);font-weight:700}.verdict.low{color:var(--warn)}
+.dim{color:var(--dim);font-size:15px}
+.meter{position:relative;height:14px;border-radius:9px;background:#020B2A;margin:16px 0 8px;border:1px solid var(--line)}.meter i{position:absolute;inset:0 auto 0 0;border-radius:9px;background:var(--blue-hi);max-width:100%}.meter b{position:absolute;top:-6px;bottom:-6px;width:3px;margin-left:-1px;background:var(--ink)}
+#plan{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.more{padding-top:48px;padding-bottom:48px}.more h2{font-size:clamp(26px,3vw,40px)}
+.add{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:20px 0 14px}.add div{flex:1 1 240px;max-width:420px}
+.subs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px;margin-top:8px}
+.subs h3{overflow-wrap:anywhere}.subs .row .btn{font-size:16px;padding:0 14px}
+.read{background:#F2F6FF;color:#04123A}.read .in{max-width:860px}.read h2{font-size:clamp(26px,3vw,38px);margin:44px 0 14px}.read h2:first-child{margin-top:0}
+.read h3{margin:20px 0 6px}.read p{margin-bottom:12px}.read a{text-decoration:underline;color:#0B46B8}
+.read ul{list-style:disc;padding-left:20px}.read ol{list-style:decimal;padding-left:22px}.read li{margin-bottom:6px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px;margin-bottom:12px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #C5D4F2;vertical-align:top}
+figure{margin:22px 0}figure img{border-radius:16px;width:100%}figcaption{font-size:15px;margin-top:8px}
+@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.pt thead{display:none}.pt tr{display:block;padding:10px 0;border-bottom:1px solid #C5D4F2}.pt th,.pt td{display:block;border:0;padding:2px 0}}
 </style>
-<style>/* phone: keep the top bar inside the screen */
-@media(max-width:480px){.glass-nav{padding:0 10px}.glass-nav-inner{padding:10px 12px;gap:8px}.nav-brand{font-size:16px;gap:6px}.nav-actions{gap:4px}.nav-btn.primary-btn{padding:8px 10px;font-size:12px;white-space:nowrap}.nav-actions button{padding:6px}}
-@media(max-width:374px){.nav-brand-dot,.sound-toggle{display:none}.nav-brand{font-size:15px}.nav-btn.primary-btn{padding:8px;font-size:11px}}</style>
 </head>
 <body>
-
-<div class="ambient-bg">
-  <div class="ambient-orb orb-1"></div>
-  <div class="ambient-orb orb-2"></div>
-  <div class="ambient-orb orb-3"></div>
+<a class="skip" href="#calc">Skip to the calculator</a>
+<header class="top solid" id="top">
+<a class="logo" href="/">Student Toolkit</a>
+<nav aria-label="Main"><a href="/colleges/">Colleges</a><a href="/study-abroad/">Study abroad</a><a href="/blog/">Guides</a></nav>
+<a class="btn" href="/tools/">All tools</a>
+<details class="menu"><summary>Menu</summary><div><a href="/tools/">All tools</a><a href="/tools/college-predictor.html">College predictor</a><a href="/colleges/">College reviews</a><a href="/study-abroad/">Study abroad</a><a href="/blog/">Guides</a><a href="#faq">Questions</a></div></details>
+</header>
+<main>
+<section class="band first" id="calc"><div class="in">
+<h1>Attendance calculator for the 75% rule</h1>
+<p class="lead">See how many classes you can skip, or how many you must attend to get back.</p>
+<div class="tool">
+<form id="f" class="fields" onsubmit="return false" novalidate>
+<div><label for="held">Classes held</label><input id="held" type="number" inputmode="numeric" min="0" value="100"></div>
+<div><label for="attended">Classes attended</label><input id="attended" type="number" inputmode="numeric" min="0" value="80"></div>
+<fieldset class="wide"><legend>Minimum your college asks for</legend><div class="chips"><button type="button" class="btn alt" data-t="75" aria-pressed="true">75%</button><button type="button" class="btn alt" data-t="80" aria-pressed="false">80%</button><button type="button" class="btn alt" data-t="85" aria-pressed="false">85%</button><button type="button" class="btn alt" data-t="custom" aria-pressed="false">Other</button></div></fieldset>
+<div class="wide" id="customBox" hidden><label for="custom">Your minimum (%)</label><input id="custom" type="number" inputmode="decimal" min="1" max="100" step="0.01"></div>
+<details class="wide" id="more"><summary class="btn alt">Cancelled classes and semester plan</summary><div class="fields" style="margin-top:14px">
+<div class="wide"><label for="cancelled">Cancelled classes counted in the total</label><input id="cancelled" type="number" inputmode="numeric" min="0"></div>
+<div><label for="left">Classes still to come</label><input id="left" type="number" inputmode="numeric" min="0"></div>
+<div><label for="skip">Of those, you plan to skip</label><input id="skip" type="number" inputmode="numeric" min="0"></div>
+</div></details>
+<p class="wide" id="example">These are example numbers. Type your own.</p>
+</form>
+<div class="out panel">
+<div aria-live="polite">
+<p id="label">Classes you can skip now</p>
+<p class="big" id="big">6</p>
+<p class="verdict" id="verdict">You are at 80%. After skipping 6 you will be at 75.47%.</p>
+<div class="meter"><i id="fill" style="width:80%"></i><b id="mark" style="left:75%"></b></div>
+<p id="facts" class="dim">80 attended, 20 missed, 100 held. The line marks 75%.</p>
+<div id="plan" hidden></div>
 </div>
-
-<div class="confetti-container" id="confettiContainer"></div>
-
-<nav class="glass-nav">
-  <div class="glass-nav-inner">
-    <a href="/" class="nav-brand"><div class="nav-brand-dot"></div>Student<span>Toolkit</span></a>
-    <div class="nav-actions">
-      <button class="sound-toggle" id="soundToggle" onclick="toggleSound()">🔊</button>
-      <button class="theme-toggle" onclick="toggleTheme()">🌓</button>
-      <a href="/tools/college-predictor.html" class="nav-btn primary-btn">College Predictor →</a>
-    </div>
-  </div>
-</nav>
-
-<section class="hero-section">
-  <div class="container">
-    <div class="hero-badge"><div class="hero-badge-dot"></div>75% · 80% · 85% · any target · Free, no sign-up</div>
-    <h1 class="hero-title"><span class="highlight">Bunk Meter</span>: Attendance Calculator</h1>
-    <p class="hero-subtitle">Enter classes held and classes attended. See how many you can skip and stay above 75%, or how many you must attend to get back.</p>
-  </div>
-</section>
-
-<div class="container">
-  <!-- College Rules -->
-  <div class="college-rules-bar">
-    <div class="college-rules-header">
-      <div class="college-rules-title">🏛️ Official rules, with source: tap to set your target</div>
-      <input type="text" class="college-search" id="collegeSearch" placeholder="🔍 Search a rule..." aria-label="Search college rules" oninput="filterColleges()">
-    </div>
-    <div class="college-chips" id="collegeChips"></div>
-    <div class="rule-detail" id="ruleDetail" hidden></div>
-    <div class="college-count" id="collegeCount">College not here? Most use 75%. Check your handbook, then set the target below.</div>
-  </div>
-
-  <div class="main-grid">
-    <!-- INPUT PANEL -->
-    <div class="input-card">
-      <div class="input-card-header">
-        <div class="input-card-title">Class Details</div>
-        <div class="input-card-subtitle">Your attendance, your control</div>
-      </div>
-
-      <div class="streak-badge" id="streakBadge" style="display:none;">🔥 <span id="streakCount">0</span> Days Since Last Bunk!</div>
-
-      <div class="quick-actions">
-        <button class="quick-action" onclick="fillDemo()">📝 Demo</button>
-        <button class="quick-action" onclick="clearAll()">🔄 Clear</button>
-        <button class="quick-action" onclick="markPresentToday()">✅ Attended Today!</button>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Total Classes Held<span class="badge">This Semester</span></label>
-        <input type="number" id="totalInput" class="form-input" placeholder="e.g. 120" min="1" inputmode="numeric">
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Classes Attended<span class="badge">Present</span></label>
-        <input type="number" id="attendedInput" class="form-input" placeholder="e.g. 94" min="0" inputmode="numeric">
-      </div>
-
-      <!-- Ghost Classes -->
-      <div class="toggle-card" onclick="toggleGhost()">
-        <div class="toggle-info"><div class="toggle-title">👻 Cancelled/Ghost Classes</div><div class="toggle-desc">Lectures that never happened</div></div>
-        <div class="toggle-track" id="ghostSwitch"></div>
-      </div>
-      <div class="toggle-collapse" id="ghostCollapse">
-        <input type="number" id="ghostInput" class="form-input" placeholder="How many cancelled? e.g. 5" min="0" inputmode="numeric">
-      </div>
-
-      <!-- Plan to Miss - NEW -->
-      <div class="toggle-card" onclick="togglePlan()">
-        <div class="toggle-info"><div class="toggle-title">📅 Plan to Miss</div><div class="toggle-desc">Simulate future absences</div></div>
-        <div class="toggle-track blue" id="planSwitch"></div>
-      </div>
-      <div class="toggle-collapse" id="planCollapse">
-        <div class="plan-inputs">
-          <div class="form-group">
-            <label class="form-label">Classes Remaining</label>
-            <input type="number" id="remainingInput" class="form-input" placeholder="e.g. 30" min="0" inputmode="numeric">
-          </div>
-          <div class="form-group">
-            <label class="form-label">Plan to Skip</label>
-            <input type="number" id="skipInput" class="form-input" placeholder="e.g. 5" min="0" inputmode="numeric">
-          </div>
-        </div>
-        <div class="tip-box" style="margin-top:8px;border-color:rgba(59,130,246,0.15)"><span class="tip-icon">📊</span><span>Enter how many classes are left and how many you're thinking of skipping. We'll show your projected final attendance.</span></div>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Minimum Required</label>
-        <div class="target-grid">
-          <button class="target-option active" onclick="setTarget(75,this)">75%</button>
-          <button class="target-option" onclick="setTarget(80,this)">80%</button>
-          <button class="target-option" onclick="setTarget(85,this)">85%</button>
-          <button class="target-option" onclick="setTarget('custom',this)">Custom</button>
-        </div>
-        <div class="custom-target-wrap" id="customTargetWrap">
-          <input type="number" id="customTargetInput" class="form-input" placeholder="Enter % (e.g. 70)" min="1" max="100" step="0.01" inputmode="decimal">
-        </div>
-      </div>
-
-      <button class="calculate-btn" onclick="calculate()">📊 Calculate Attendance</button>
-      <button class="reset-btn" onclick="clearAll()">↺ Reset Everything</button>
-    </div>
-
-    <!-- RESULTS -->
-    <div>
-      <div class="empty-state" id="emptyState">
-        <div class="empty-icon">📊</div>
-        <div class="empty-title">Ready to Calculate</div>
-        <p class="empty-text">Enter your class numbers and hit Calculate to see your complete breakdown with bunk meter, projections, and recovery plan.</p>
-      </div>
-
-      <div class="results-area" id="resultsArea">
-        <div class="warning-banner" id="warningBanner"><span>⚠️</span><span id="warningText"></span></div>
-
-        <div class="gauge-card" id="gaugeCard">
-          <div class="gauge-container">
-            <svg class="gauge-svg" viewBox="0 0 160 160" width="160" height="160">
-              <circle cx="80" cy="80" r="68" class="gauge-bg"/>
-              <circle cx="80" cy="80" r="68" class="gauge-fill" id="gaugeProgress" stroke-dasharray="427" stroke-dashoffset="427"/>
-            </svg>
-            <div class="gauge-center"><div class="gauge-percentage" id="gaugePct">0%</div><div class="gauge-label">Attendance</div></div>
-          </div>
-          <div class="status-chip" id="statusChip"><span id="statusEmoji">📊</span><span id="statusText">Enter data</span></div>
-          <div id="gaugeDetail" style="font-size:14px;color:var(--text-secondary);"></div>
-        </div>
-
-        <div class="stats-mini">
-          <div class="stat-mini"><div class="stat-mini-value" id="statTotal">—</div><div class="stat-mini-label">Total</div></div>
-          <div class="stat-mini"><div class="stat-mini-value" id="statPresent">—</div><div class="stat-mini-label">Present</div></div>
-          <div class="stat-mini"><div class="stat-mini-value" id="statAbsent">—</div><div class="stat-mini-label">Absent</div></div>
-        </div>
-
-        <!-- Bunk Meter -->
-        <div class="info-card">
-          <div class="info-card-header"><div class="info-card-icon green">🎯</div><div><div class="info-card-title">Bunk Meter</div></div></div>
-          <div class="big-number green" id="bunkNumber">—</div><div class="big-label" id="bunkLabel">enter data</div>
-          <div class="progress-wrap"><div class="progress-header"><span>Budget Used</span><span id="bunkPct">—</span></div><div class="progress-track"><div class="progress-bar green" id="bunkFill" style="width:0%"></div></div></div>
-          <div class="tip-box"><span class="tip-icon">💡</span><span id="bunkTip">Fill in numbers to see safe bunks.</span></div>
-        </div>
-
-        <!-- Plan Projection -->
-        <div class="info-card" id="planCard" style="display:none;">
-          <div class="info-card-header"><div class="info-card-icon blue">📅</div><div><div class="info-card-title" style="color:var(--blue-primary)">Plan to Miss — Projection</div><div class="info-card-subtitle">What happens if you follow your plan</div></div></div>
-          <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px;flex-wrap:wrap;justify-content:center">
-            <div style="text-align:center"><div style="font-size:11px;color:var(--text-tertiary);text-transform:uppercase;font-weight:700;">Current</div><div style="font-family:var(--font-display);font-size:28px;font-weight:800;" id="planCurrentPct">0%</div></div>
-            <div style="font-size:24px;color:var(--text-tertiary)">→</div>
-            <div style="text-align:center"><div style="font-size:11px;color:var(--blue-primary);text-transform:uppercase;font-weight:700;">After Plan</div><div style="font-family:var(--font-display);font-size:28px;font-weight:800;color:var(--blue-primary);" id="planFuturePct">0%</div></div>
-          </div>
-          <div class="progress-wrap"><div class="progress-header"><span>Projected Attendance</span><span id="planBarPct">0%</span></div><div class="progress-track"><div class="progress-bar blue" id="planBarFill" style="width:0%"></div></div></div>
-          <div id="planVerdict" style="padding:12px 16px;border-radius:var(--radius-md);font-size:13px;font-weight:600;margin-bottom:12px;"></div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-            <div style="padding:10px;background:var(--bg-tertiary);border-radius:var(--radius-sm);"><div style="font-size:10px;color:var(--text-tertiary);font-weight:600;">You'll Attend</div><div style="font-family:var(--font-display);font-size:18px;font-weight:700;" id="planWillAttend">0</div></div>
-            <div style="padding:10px;background:var(--bg-tertiary);border-radius:var(--radius-sm);"><div style="font-size:10px;color:var(--text-tertiary);font-weight:600;">Max Safe to Skip</div><div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--green-primary);" id="planMaxSkip">0</div></div>
-          </div>
-        </div>
-
-        <!-- Recovery -->
-        <div class="info-card" id="recoveryCard" style="display:none;">
-          <div class="info-card-header"><div class="info-card-icon red">🚨</div><div><div class="info-card-title">Recovery Mode</div></div></div>
-          <div class="big-number red" id="recoveryNumber">0</div><div class="big-label">consecutive classes needed</div>
-          <div class="tip-box"><span class="tip-icon">⚠️</span><span id="recoveryTip"></span></div>
-        </div>
-
-        <div class="timeline-card">
-          <h3 style="font-family:var(--font-display);font-size:15px;font-weight:700;margin-bottom:12px;">📈 Semester Progress</h3>
-          <div class="timeline-bar-wrap"><div class="timeline-segment present" id="timelinePresent" style="width:0%"></div><div class="timeline-segment absent" id="timelineAbsent" style="width:0%"></div><div class="timeline-segment remaining" id="timelineRemaining">Remaining</div></div>
-        </div>
-
-        <div class="share-row">
-          <button class="share-btn wa-btn" onclick="shareWhatsApp()">💬 WhatsApp</button>
-          <button class="share-btn" onclick="copyResults()">📋 Copy</button>
-        </div>
-      </div>
-    </div>
-  </div>
+<div class="row"><button type="button" class="btn" id="present">Present today</button><button type="button" class="btn alt" id="absent">Missed today</button><button type="button" class="btn alt" id="undo" hidden>Undo</button></div>
+<div class="row"><button type="button" class="btn alt" id="wa">Share on WhatsApp</button><button type="button" class="btn alt" id="copy">Copy</button><button type="button" class="btn alt" id="clear">Clear</button></div>
+<p id="done" role="status" style="margin-top:8px"></p>
 </div>
-
-<div class="container" style="margin-top:32px">
-  <!-- Motivation Banner -->
-  <div class="motivation-banner" id="motivationBanner" onclick="refreshQuote()">
-    <div class="motivation-icon" id="motivationIcon">💪</div>
-    <div class="motivation-content">
-      <div class="motivation-quote" id="motivationQuote">"Success is the sum of small efforts, repeated day in and day out."</div>
-      <div class="motivation-author" id="motivationAuthor">— Robert Collier <span class="motivation-lang">English</span></div>
-    </div>
-    <div class="motivation-refresh">🔄 New</div>
-  </div>
 </div>
+</div></section>
 
-<!-- Multilingual Quotes Section -->
-<section class="quotes-section">
-  <div class="container">
-    <h2 class="quotes-title">🌟 Wisdom Across <span style="color:var(--accent-primary);">Languages</span></h2>
-    <p class="quotes-subtitle">Motivation, discipline & success — in English, Hindi, and timeless words from great minds</p>
-    <div class="quotes-grid" id="quotesGrid"></div>
-  </div>
-</section>
+<section class="band more" id="subjects"><div class="in">
+<h2>Track every subject</h2>
+<p class="lead">A good overall figure can hide one short subject. Save each subject here and mark it after class. It stays on this device only.</p>
+<form id="addForm" class="add"><div><label for="subName">Subject name</label><input id="subName" maxlength="40" placeholder="e.g. Accounts"></div><button class="btn" type="submit">Save the numbers above</button></form>
+<p id="subEmpty" class="dim">No subjects saved yet. Fill in one subject's numbers above, give it a name and save it.</p>
+<ul id="subList" class="subs"></ul>
+<p id="subAll" class="verdict"></p>
+</div></section>
 
-<!-- Guide -->
-<section class="seo-section">
-  <div class="container"><div class="att-guide">
-    <h2>How the bunk meter works</h2>
-    <p><strong>Classes you can skip now</strong> = classes attended ÷ target, minus classes held, rounded down. With 80 attended out of 100 and a 75% target: 80 ÷ 0.75 = 106.67, so you can miss 6. After that you are at 80 ÷ 106 = 75.47%.</p>
-    <p><strong>Classes you need to recover</strong> = (target × classes held − attended) ÷ (1 − target), rounded up. At 60 out of 100 you need (75 − 60) ÷ 0.25 = 60 classes in a row. Recovery is slow, so check early in the semester.</p>
-    <p>Many colleges count attendance subject by subject. If yours does, run the numbers separately for each subject, because a safe overall figure can hide one short subject.</p>
+<section class="band more" id="rules"><div class="in">
+<h2>College rules, with source</h2>
+<p class="lead">Tap one to use its minimum in the calculator.</p>
+<label for="search" style="margin-top:18px">Search a college or course</label><input id="search" type="search" style="max-width:420px">
+<div class="chips" id="ruleChips" style="margin-top:14px"></div>
+<div class="panel" id="ruleBox" hidden style="margin-top:14px" aria-live="polite"></div>
+<p id="noRule" class="dim" style="margin-top:12px">College not here? Check your handbook, then set the minimum above.</p>
+</div></section>
 
-    <h2>How many classes can you miss in a semester?</h2>
-    <p>Find the total number of classes planned for a subject. The other columns show the most you can miss from the first class to the last.</p>
-    <div class="att-wrap"><table class="att-table"><thead><tr><th>Total classes</th><th>75% rule</th><th>80% rule</th><th>85% rule</th></tr></thead><tbody><tr><td>30</td><td>7</td><td>6</td><td>4</td></tr><tr><td>40</td><td>10</td><td>8</td><td>6</td></tr><tr><td>45</td><td>11</td><td>9</td><td>6</td></tr><tr><td>60</td><td>15</td><td>12</td><td>9</td></tr><tr><td>80</td><td>20</td><td>16</td><td>12</td></tr><tr><td>100</td><td>25</td><td>20</td><td>15</td></tr><tr><td>120</td><td>30</td><td>24</td><td>18</td></tr><tr><td>150</td><td>37</td><td>30</td><td>22</td></tr></tbody></table></div>
-
-    <h2>Is 75% attendance a UGC rule?</h2>
-    <p>Not as a single national rule any more. The UGC regulations of 2025 say each university decides its minimum attendance, with approval from its statutory bodies (<a href="https://daa.uok.edu.in/Files/358d2f43-9d2b-4d45-aa03-618b7d58f8e7/Link/ugc_regulations_2025_UGPG_64d93f47-f833-4b42-b58f-4d654764b004.pdf" target="_blank" rel="noopener">clause 8</a>). The 2003 regulations they replaced said ordinarily not less than 75%. That is why most colleges still use 75%, and why the number can differ in yours.</p>
-    <p>Law students: the Bar Council of India rule was 70%, but the Delhi High Court set that rule aside in November 2025 (<a href="https://www.barandbench.com/columns/abolishing-mandatory-attendance-in-law-schools-a-great-leap-forward-or-setting-the-clock-back" target="_blank" rel="noopener">Bar and Bench</a>). Ask your college what it applies now.</p>
-
-    <h2>Attendance rules we have checked</h2>
-    <div class="att-wrap"><table class="att-table"><thead><tr><th>College or course</th><th>Minimum</th><th>What the rule says</th></tr></thead><tbody><tr><td><strong>Delhi University (UG)</strong></td><td>Two-thirds (66.67%)</td><td>Two-thirds of lectures, practicals and tutorials, all subjects taken together. Between 40% and two-thirds, the Principal may let you sit the exam and make up the shortfall. The wording we read is for the older three-year degrees, so confirm it for your batch. <a href="https://shyamlale.du.ac.in/wp-content/uploads/2024/12/Rules-Attendance.pdf" target="_blank" rel="noopener">Source</a></td></tr><tr><td><strong>VTU (2022 scheme)</strong></td><td>85%</td><td>85% in each course. Up to 10% may be condoned for medical, NSS, NCC or sports reasons, so 75% is the real floor. <a href="https://www.acsce.edu.in/acsce/wp-content/uploads/2025/08/View-2022-Scheme-Regulations.pdf" target="_blank" rel="noopener">Source</a></td></tr><tr><td><strong>Anna University (R2021)</strong></td><td>75%</td><td>75% overall. From 65% to 74% you can be allowed on medical or sports grounds with a certificate. Newer regulations may differ. <a href="https://rcet.org.in/uploads/files/COE/Regulation/PG%20Regulation%202021.pdf" target="_blank" rel="noopener">Source</a></td></tr><tr><td><strong>IIT Madras (BTech)</strong></td><td>85%</td><td>Below 85% you cannot sit the end-semester exam, and casual absence is not condoned. <a href="https://www.iitm.ac.in/sites/default/files/Ordinances/b.tech-2015.pdf" target="_blank" rel="noopener">Source</a></td></tr><tr><td><strong>VIT</strong></td><td>75%</td><td>75% in each course. Students with a CGPA of 9 or more and no backlog are exempt. <a href="https://vit.ac.in/sites/default/files/academic/Academic-Regulations.pdf" target="_blank" rel="noopener">Source</a></td></tr><tr><td><strong>Christ University</strong></td><td>85%</td><td>85% to write the exams. You can apply for leave credit only if your actual attendance is above 75%. <a href="https://christuniversity.in/general-regulations" target="_blank" rel="noopener">Source</a></td></tr><tr><td><strong>BITS Pilani</strong></td><td>No fixed minimum</td><td>The academic regulations set no minimum attendance percentage. Teachers may still take regularity into account. <a href="https://www.bits-pilani.ac.in/wp-content/uploads/AR_28_04_2023.pdf" target="_blank" rel="noopener">Source</a></td></tr><tr><td><strong>MBBS theory</strong></td><td>75%</td><td>75% in theory, and 80% in practical and clinical training. <a href="https://nmc.org.in/whats-new/download/546" target="_blank" rel="noopener">Source</a></td></tr><tr><td><strong>CBSE Class 10 and 12</strong></td><td>75%</td><td>75% to sit the board exams. CBSE can relax up to 25% for serious illness, sports and similar cases with documents. <a href="https://news.careers360.com/cbse-board-exams-2027-guidelines-schools-attendance-shortage-submission-sports-olympiad-students-exam-rescheduling-class-10th-12th" target="_blank" rel="noopener">Source</a></td></tr></tbody></table></div>
-    <p>Last checked: 30 December 2026. We list a rule only after reading a source. Rules can change by batch, so your own handbook decides. Know a rule we should add? <a href="/contact.html" style="color:var(--accent-primary);text-decoration:underline">Send us the link</a>.</p>
-
-    <h2>Short on attendance? Do this first</h2>
-    <p>1. Check the portal for classes marked absent by mistake, and for cancelled classes that were counted. 2. Ask the department for the condonation rule and its last date. 3. Collect documents now: a medical certificate, or a letter for sports, NCC or a college event. 4. Submit in writing before the exam form or hall ticket date, and keep a copy.</p>
-
-    <h2>Questions students ask</h2>
-    <h3>How many classes can I bunk with 75% attendance?</h3><p>Divide the classes you have attended by 0.75, subtract the classes held so far, and round down. If you attended 80 of 100 classes, 80 ÷ 0.75 = 106.67, so you can miss the next 6 classes and still be at 75.47%.</p><h3>My attendance is below 75%. How many classes do I need to attend?</h3><p>Multiply classes held by 0.75, subtract classes attended, divide by 0.25 and round up. At 60 of 100 that is (75 − 60) ÷ 0.25 = 60 classes in a row without a miss.</p><h3>Does UGC make 75% attendance compulsory?</h3><p>Not any more as a national rule. The UGC regulations of 2025 leave the minimum attendance to each university, with the approval of its statutory bodies. The older 2003 regulations said ordinarily not less than 75%, and many colleges still use that number, so check your own handbook.</p><h3>Which colleges ask for more than 75% attendance?</h3><p>IIT Madras (BTech) and Christ University ask for 85%. VTU's 2022 scheme also sets 85%, of which up to 10% can be condoned. Medical students need 75% in theory and 80% in practicals under the National Medical Commission rules.</p><h3>Do cancelled classes count in attendance?</h3><p>Usually only classes that were actually held count. If your portal still includes cancelled lectures, switch on the cancelled classes option and enter them, and the calculator removes them from the total.</p>
-  </div></div>
-</section>
-
-<section data-related-guides style="max-width:900px;margin:32px auto;padding:0 16px"><h2 style="font-size:20px;margin-bottom:8px">Related guides</h2><ul style="line-height:1.9;padding-left:18px"><li><a href="/blog/attendance-guide-india.html">Attendance guide: rules, condonation and recovery</a></li><li><a href="/tools/cgpa.html">CGPA calculator and percentage converter</a></li><li><a href="/blog/how-to-check-college-is-genuine.html">Is your college genuine? 21-point check before paying fees</a></li><li><a href="/blog/ats-resume-for-freshers-india.html">ATS-friendly resume for freshers: format, examples, checklist</a></li></ul></section>
-<footer class="footer">
-  <p>© 2026 Student Toolkit · Bunk Meter · Free for Indian Students 🇮🇳 · <a href="/" style="color:var(--accent-primary);">Home</a></p>
-<div style="font-size:12px;opacity:.75;text-align:center;padding:14px 16px;clear:both"><a href="/tools/" style="color:inherit">All Tools</a> · <a href="/colleges/" style="color:inherit">Colleges</a> · <a href="/blog/" style="color:inherit">Blog</a> · <a href="/about.html" style="color:inherit">About</a> · <a href="/contact.html" style="color:inherit">Contact</a> · <a href="/editorial-policy.html" style="color:inherit">Editorial Policy</a> · <a href="/privacy.html" style="color:inherit">Privacy</a></div></footer>
-
+<section class="band read"><div class="in">
+<h2>How the attendance calculator works</h2>
+<p><strong>Classes you can skip now</strong> = classes attended ÷ minimum, minus classes held, rounded down. With 80 attended out of 100 and a 75% minimum: 80 ÷ 0.75 = 106.67, so you can miss 6. After that you are at 80 ÷ 106 = 75.47%.</p>
+<p><strong>Classes you need to recover</strong> = (minimum × classes held − attended) ÷ (1 − minimum), rounded up. At 60 out of 100 you need (75 − 60) ÷ 0.25 = 60 classes in a row. Recovery is slow, so check early in the semester.</p>
+<figure><img src="/images/tools/attendance-75-percent-worked-example.webp" width="1200" height="900" loading="lazy" alt="Two worked examples of the 75% rule: at 80 of 100 classes you can skip the next 6, at 60 of 100 classes you must attend the next 60"><figcaption>The same 75% minimum, seen from above and from below.</figcaption></figure>
+<h2>How many classes can you miss in a semester?</h2>
+<p>Find the total number of classes planned for a subject. The other columns show the most you can miss from the first class to the last.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Total classes</th><th scope="col">75% rule</th><th scope="col">80% rule</th><th scope="col">85% rule</th></tr></thead><tbody><tr><th scope="row">30</th><td>7</td><td>6</td><td>4</td></tr><tr><th scope="row">40</th><td>10</td><td>8</td><td>6</td></tr><tr><th scope="row">45</th><td>11</td><td>9</td><td>6</td></tr><tr><th scope="row">60</th><td>15</td><td>12</td><td>9</td></tr><tr><th scope="row">80</th><td>20</td><td>16</td><td>12</td></tr><tr><th scope="row">100</th><td>25</td><td>20</td><td>15</td></tr><tr><th scope="row">120</th><td>30</td><td>24</td><td>18</td></tr><tr><th scope="row">150</th><td>37</td><td>30</td><td>22</td></tr></tbody></table></div>
+<figure><img src="/images/tools/attendance-classes-you-can-miss-chart.webp" width="1200" height="900" loading="lazy" alt="Bar chart of classes you can miss: in a 60 class subject, 15 at 75%, 12 at 80% and 9 at 85%"><figcaption>Every 5 points added to the minimum takes away many skips.</figcaption></figure>
+<h2>Is 75% attendance a UGC rule?</h2>
+<p>Not as a single national rule any more. The UGC regulations of 2025 say each university decides its minimum attendance, with approval from its statutory bodies (<a href="https://daa.uok.edu.in/Files/358d2f43-9d2b-4d45-aa03-618b7d58f8e7/Link/ugc_regulations_2025_UGPG_64d93f47-f833-4b42-b58f-4d654764b004.pdf" rel="noopener">clause 8</a>). The 2003 regulations they replaced said ordinarily not less than 75%. That is why many colleges still use 75%, and why the number can differ in yours.</p>
+<h2>Law students: what changed in 2026</h2>
+<p>In November 2025 the Delhi High Court said law students should not be stopped from exams only for short attendance. On 26 May 2026 the Supreme Court <a href="https://www.barandbench.com/news/supreme-court-stays-delhi-hc-direction-allowing-law-students-with-low-attendance-to-sit-for-exams" rel="noopener">stayed that direction</a> for the time after its order. On 17 December 2026, in an LL.M. student's case, it said <a href="https://www.verdictum.in/supreme-court/ankita-j-sonawale-v-maharashtra-national-law-university-chhatrapati-sambhajinagar-2026-insc-1388-1628020" rel="noopener">condonation of a shortage is at the university's discretion</a>, not a right. So do not count on skipping: ask your college what minimum applies to you now.</p>
+<h2>Attendance rules we have checked</h2>
+<table class="pt"><thead><tr><th scope="col">College or course</th><th scope="col">Minimum</th><th scope="col">What the rule says</th></tr></thead><tbody>
+<tr><th scope="row">Delhi University (UG)</th><td>Two-thirds (66.67%)</td><td>Two-thirds of lectures, practicals and tutorials, all subjects taken together. Between 40% and two-thirds, the Principal may let you sit the exam and make up the shortfall. The wording we read is for the older three-year degrees, so confirm it for your batch. <a href="https://shyamlale.du.ac.in/wp-content/uploads/2024/12/Rules-Attendance.pdf" rel="noopener">Source</a></td></tr>
+<tr><th scope="row">VTU (2022 scheme)</th><td>85%</td><td>85% in each course. Up to 10% may be condoned for medical, NSS, NCC or sports reasons, so 75% is the real floor. <a href="https://www.acsce.edu.in/acsce/wp-content/uploads/2025/08/View-2022-Scheme-Regulations.pdf" rel="noopener">Source</a></td></tr>
+<tr><th scope="row">Anna University (R2021)</th><td>75%</td><td>75% overall. From 65% to 74% you can be allowed on medical or sports grounds with a certificate. Newer regulations may differ. <a href="https://rcet.org.in/uploads/files/COE/Regulation/PG%20Regulation%202021.pdf" rel="noopener">Source</a></td></tr>
+<tr><th scope="row">IIT Madras (BTech)</th><td>85%</td><td>Below 85% you cannot sit the end-semester exam, and casual absence is not condoned. <a href="https://www.iitm.ac.in/sites/default/files/Ordinances/b.tech-2015.pdf" rel="noopener">Source</a></td></tr>
+<tr><th scope="row">VIT</th><td>75%</td><td>75% in each course. Students with a CGPA of 9 or more and no backlog are exempt. <a href="https://vit.ac.in/sites/default/files/academic/Academic-Regulations.pdf" rel="noopener">Source</a></td></tr>
+<tr><th scope="row">Christ University</th><td>85%</td><td>85% to write the exams. You can apply for leave credit only if your actual attendance is above 75%. <a href="https://christuniversity.in/general-regulations" rel="noopener">Source</a></td></tr>
+<tr><th scope="row">BITS Pilani</th><td>No fixed minimum</td><td>The academic regulations set no minimum attendance percentage. Teachers may still take regularity into account. <a href="https://www.bits-pilani.ac.in/wp-content/uploads/AR_28_04_2023.pdf" rel="noopener">Source</a></td></tr>
+<tr><th scope="row">MBBS theory</th><td>75%</td><td>75% in theory, and 80% in practical and clinical training. <a href="https://nmc.org.in/whats-new/download/546" rel="noopener">Source</a></td></tr>
+<tr><th scope="row">CBSE Class 10 and 12</th><td>75%</td><td>75% to sit the 2027 board exams, counted up to 1 January 2027. CBSE can relax up to 25% for serious illness, sports and similar cases with documents, but this is not automatic. Schools send shortage cases by 7 January 2027. <a href="https://news.aglasem.com/cbse-board-exam-2027-attendance-shortage-january-7/" rel="noopener">Source</a></td></tr>
+</tbody></table>
+<p>Last checked: 30 December 2026. Rules can change by batch, so your own handbook decides. Know a rule we should add? <a href="/contact.html">Send us the link</a>.</p>
+<h2>Short on attendance? Do this first</h2>
+<ol><li>Check the portal for classes marked absent by mistake, and for cancelled classes that were counted.</li><li>Ask your department for the condonation rule and its last date.</li><li>Collect documents now: a medical certificate, or a letter for sports, NCC or a college event.</li><li>Apply in writing before the last date and keep a copy. The <a href="/tools/letter-writer.html">letter writer</a> can help you draft it.</li></ol>
+<h2 id="faq">Questions students ask</h2>
+<h3>How many classes can I bunk with 75% attendance?</h3><p>Divide the classes you have attended by 0.75, subtract the classes held so far, and round down. If you attended 80 of 100 classes, 80 ÷ 0.75 = 106.67, so you can miss the next 6 classes and still be at 75.47%.</p><h3>My attendance is below 75%. How many classes do I need to attend?</h3><p>Multiply classes held by 0.75, subtract classes attended, divide by 0.25 and round up. At 60 of 100 that is (75 − 60) ÷ 0.25 = 60 classes in a row without a miss.</p><h3>Is 75% attendance counted subject-wise or overall?</h3><p>It depends on the college. VTU and VIT count each course, while the Delhi University rule we read counts all subjects together. Read your handbook, and if it is per course, add each subject to the tracker on this page.</p><h3>Does UGC make 75% attendance compulsory?</h3><p>Not as a single national rule any more. The UGC regulations of 2025 leave the minimum attendance to each university, with the approval of its statutory bodies. Many colleges still use 75%, so check your own handbook.</p><h3>Which colleges ask for more than 75% attendance?</h3><p>IIT Madras (BTech) and Christ University ask for 85%. VTU's 2022 scheme also sets 85%, of which up to 10% can be condoned. Medical students need 75% in theory and 80% in practicals under the National Medical Commission rules.</p><h3>Do cancelled classes count in attendance?</h3><p>Usually only classes that were actually held count. If your portal total still includes cancelled lectures, open "Cancelled classes and semester plan" and enter them, and the calculator removes them from the total.</p>
+<h2>Read next</h2>
+<ul><li><a href="/blog/attendance-guide-india.html">Attendance guide: rules, condonation and recovery</a></li><li><a href="/tools/cgpa.html">CGPA calculator and percentage converter</a></li><li><a href="/blog/how-to-check-college-is-genuine.html">Is your college genuine? 21-point check before paying fees</a></li></ul>
+</div></section>
+</main>
+<footer class="foot"><div class="in"><div class="cols">
+<div><a class="logo" href="/" style="color:var(--ink)">Student Toolkit</a><p style="margin:12px 0 18px;max-width:22em">Free tools and honest college reviews for students in India.</p></div>
+<div><h3>Tools</h3><ul><li><a href="/tools/attendance.html">Attendance</a></li><li><a href="/tools/cgpa.html">CGPA</a></li><li><a href="/tools/college-predictor.html">College predictor</a></li><li><a href="/tools/salary-calculator.html">Salary</a></li><li><a href="/stock-scanner/">Stock scanner</a></li><li><a href="/tools/">All tools</a></li></ul></div>
+<div><h3>Colleges</h3><ul><li><a href="/colleges/">BBA and MBA reviews</a></li><li><a href="/colleges/directory/">College directory</a></li><li><a href="/study-abroad/">Study abroad guides</a></li></ul></div>
+<div><h3>Guides</h3><ul><li><a href="/blog/career-path-finder-india.html">Career paths by stream</a></li><li><a href="/blog/cgpa-vs-percentage-india.html">CGPA vs percentage</a></li><li><a href="/blog/mba-scam-colleges-india-2026.html">MBA scam colleges</a></li><li><a href="/blog/fraud-bba-colleges-india-2026.html">Fraud BBA colleges</a></li><li><a href="/blog/earn-with-ai-before-its-too-late.html">Earn with AI</a></li></ul></div>
+<div><h3>About</h3><ul><li><a href="/about.html">About us</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/editorial-policy.html">Editorial policy</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="https://instagram.com/studenttoolkit" rel="noopener">Instagram</a></li><li><a href="https://twitter.com/StudentToolkitIN" rel="noopener">X</a></li></ul></div>
+</div><div class="end"><span>© 2026 Student Toolkit</span></div></div></footer>
 <script>
-// ═══════════════════════════════════════════
-// SOUND ENGINE
-// ═══════════════════════════════════════════
-let soundEnabled = true;
-const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-function playSound(type) {
-  if (!soundEnabled) return;
-  const osc = audioCtx.createOscillator();
-  const gain = audioCtx.createGain();
-  osc.connect(gain); gain.connect(audioCtx.destination);
-  switch(type) {
-    case 'click': osc.frequency.setValueAtTime(800, audioCtx.currentTime); osc.frequency.exponentialRampToValueAtTime(400, audioCtx.currentTime+0.1); gain.gain.setValueAtTime(0.1, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime+0.1); osc.start(audioCtx.currentTime); osc.stop(audioCtx.currentTime+0.1); break;
-    case 'success': osc.type='sine'; osc.frequency.setValueAtTime(523, audioCtx.currentTime); osc.frequency.setValueAtTime(659, audioCtx.currentTime+0.1); osc.frequency.setValueAtTime(784, audioCtx.currentTime+0.2); gain.gain.setValueAtTime(0.15, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime+0.4); osc.start(audioCtx.currentTime); osc.stop(audioCtx.currentTime+0.4); break;
-    case 'warning': osc.type='square'; osc.frequency.setValueAtTime(200, audioCtx.currentTime); gain.gain.setValueAtTime(0.08, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime+0.3); osc.start(audioCtx.currentTime); osc.stop(audioCtx.currentTime+0.3); break;
-    case 'celebration': [523,659,784,1047].forEach((f,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.type='sine';o.frequency.setValueAtTime(f,audioCtx.currentTime+i*0.1);g.gain.setValueAtTime(0.1,audioCtx.currentTime+i*0.1);g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+i*0.1+0.3);o.start(audioCtx.currentTime+i*0.1);o.stop(audioCtx.currentTime+i*0.1+0.3);}); break;
-  }
+/* attendance maths: tested by scripts/test-attendance.mjs */
+const Attendance={
+// share of classes required; 66.67 stands for the two-thirds rule
+share:pct=>Math.abs(pct-66.67)<0.005?2/3:pct/100,
+// percentage rounded down, so 74.999 never shows as 75
+pct:(a,h)=>h>0?Math.floor(a/h*10000+1e-7)/100:0,
+status(a,h,t){
+if(!(h>0)||a<0||a>h||!(t>0&&t<=1))return null;
+const ok=a>=t*h-1e-9;
+return{ok,pct:this.pct(a,h),skip:ok?Math.max(0,Math.floor(a/t-h+1e-9)):0,need:ok?0:t>=1?Infinity:Math.ceil((t*h-a)/(1-t)-1e-9)};
+},
+plan(a,h,t,left,skip){
+const total=h+left,must=Math.max(0,Math.ceil(t*total-a-1e-9));
+return{end:this.pct(a+left-skip,total),ok:a+left-skip>=t*total-1e-9,maxSkip:left-must,best:this.pct(a+left,total)};
 }
-function toggleSound(){soundEnabled=!soundEnabled;document.getElementById('soundToggle').textContent=soundEnabled?'🔊':'🔇';localStorage.setItem('soundEnabled',soundEnabled);showToast(soundEnabled?'🔊 Sound ON':'🔇 Sound OFF');}
-if(localStorage.getItem('soundEnabled')==='false'){soundEnabled=false;document.getElementById('soundToggle').textContent='🔇';}
-
-// ═══════════════════════════════════════════
-// MULTILINGUAL QUOTES (English + Hindi + Famous Speeches)
-// ═══════════════════════════════════════════
-const allQuotes = [
-  // English
-  {text:"Success is the sum of small efforts, repeated day in and day out.",author:"Robert Collier",lang:"en",icon:"💪"},
-  {text:"The secret of getting ahead is getting started.",author:"Mark Twain",lang:"en",icon:"🚀"},
-  {text:"Don't watch the clock; do what it does. Keep going.",author:"Sam Levenson",lang:"en",icon:"⏰"},
-  {text:"Education is the passport to the future, for tomorrow belongs to those who prepare for it today.",author:"Malcolm X",lang:"en",icon:"📚"},
-  {text:"The beautiful thing about learning is that no one can take it away from you.",author:"B.B. King",lang:"en",icon:"🧠"},
-  {text:"Your future is created by what you do today, not tomorrow.",author:"Robert Kiyosaki",lang:"en",icon:"🎯"},
-  {text:"It always seems impossible until it's done.",author:"Nelson Mandela",lang:"en",icon:"✨"},
-  {text:"The only way to do great work is to love what you do.",author:"Steve Jobs",lang:"en",icon:"❤️"},
-  {text:"Small daily improvements over time lead to stunning results.",author:"Robin Sharma",lang:"en",icon:"📈"},
-  {text:"Discipline is the bridge between goals and accomplishment.",author:"Jim Rohn",lang:"en",icon:"🌉"},
-  {text:"The expert in anything was once a beginner.",author:"Helen Hayes",lang:"en",icon:"🌱"},
-  {text:"Wake up with determination. Go to bed with satisfaction.",author:"George Lorimer",lang:"en",icon:"☀️"},
-  {text:"Your attitude, not your aptitude, will determine your altitude.",author:"Zig Ziglar",lang:"en",icon:"🦅"},
-  {text:"The pain you feel today will be the strength you feel tomorrow.",author:"Arnold Schwarzenegger",lang:"en",icon:"💎"},
-  {text:"Believe you can and you're halfway there.",author:"Theodore Roosevelt",lang:"en",icon:"🌟"},
-  {text:"Success is not final, failure is not fatal: it is the courage to continue that counts.",author:"Winston Churchill",lang:"en",icon:"🛡️"},
-  {text:"The future depends on what you do today.",author:"Mahatma Gandhi",lang:"en",icon:"🕊️"},
-  {text:"Arise, awake, and stop not till the goal is reached.",author:"Swami Vivekananda",lang:"en",icon:"🔥"},
-  // Hindi
-  {text:"कामयाबी छोटे-छोटे प्रयासों का नतीजा होती है, जो रोज़ दोहराए जाते हैं।",author:"रॉबर्ट कोलियर",lang:"hi",icon:"💪"},
-  {text:"मंज़िल उन्हीं को मिलती है, जिनके सपनों में जान होती है। पंखों से कुछ नहीं होता, हौसलों से उड़ान होती है।",author:"डॉ. एपीजे अब्दुल कलाम",lang:"hi",icon:"🚀"},
-  {text:"शिक्षा सबसे शक्तिशाली हथियार है जिससे आप दुनिया बदल सकते हैं।",author:"नेल्सन मंडेला",lang:"hi",icon:"📚"},
-  {text:"उठो, जागो और तब तक मत रुको जब तक लक्ष्य प्राप्त न हो जाए।",author:"स्वामी विवेकानंद",lang:"hi",icon:"🔥"},
-  {text:"सपने वो नहीं जो हम सोते वक्त देखते हैं, सपने वो हैं जो हमें सोने नहीं देते।",author:"डॉ. एपीजे अब्दुल कलाम",lang:"hi",icon:"✨"},
-  {text:"अगर आप अपनी कमजोरियों को जानते हैं, तो आप मजबूत बन सकते हैं।",author:"स्वामी विवेकानंद",lang:"hi",icon:"💎"},
-  {text:"मेहनत इतनी खामोशी से करो कि सफलता शोर मचा दे।",author:"अज्ञात",lang:"hi",icon:"🤫"},
-  {text:"जो जीतने के लिए पागल नहीं होता, वो कभी नहीं जीत सकता।",author:"महेंद्र सिंह धोनी",lang:"hi",icon:"🏆"},
-  // Famous Speeches & Motivation
-  {text:"You have to dream before your dreams can come true.",author:"Dr. APJ Abdul Kalam",lang:"en",icon:"💭"},
-  {text:"Don't take rest after your first victory because if you fail in second, more lips are waiting to say that your first victory was just luck.",author:"Dr. APJ Abdul Kalam",lang:"en",icon:"🏅"},
-  {text:"All of us do not have equal talent. But, all of us have an equal opportunity to develop our talents.",author:"Dr. APJ Abdul Kalam",lang:"en",icon:"⚖️"},
-  {text:"Excellence is a continuous process and not an accident.",author:"Dr. APJ Abdul Kalam",lang:"en",icon:"📈"},
-  {text:"Take up one idea. Make that one idea your life – think of it, dream of it, live on that idea.",author:"Swami Vivekananda",lang:"en",icon:"💡"},
-  {text:"We are what our thoughts have made us; so take care about what you think.",author:"Swami Vivekananda",lang:"en",icon:"🧠"},
-  {text:"In a gentle way, you can shake the world.",author:"Mahatma Gandhi",lang:"en",icon:"🌍"},
-  {text:"Be the change that you wish to see in the world.",author:"Mahatma Gandhi",lang:"en",icon:"🔄"},
-  {text:"अपने लक्ष्य को इतना बड़ा बनाओ कि उसे पाने के लिए खुद को बड़ा बनाना पड़े।",author:"संदीप माहेश्वरी",lang:"hi",icon:"🎯"},
-  {text:"जिंदगी में दो चीजें कभी मत छोड़ना – एक तुम्हारा सपना और दूसरा तुम्हारा आत्मविश्वास।",author:"अज्ञात",lang:"hi",icon:"💫"},
-];
-
-const bannerQuotes = allQuotes.slice(0, 25);
-const quoteIcons = ["💪","🚀","📚","🧠","🎯","✨","❤️","🌟","🔥","💎","🦅","🌈","⚡","🎓","🏆","🌻","🕊️","💡","🌍","🏅"];
-
-function refreshQuote(){
-  const q = bannerQuotes[Math.floor(Math.random()*bannerQuotes.length)];
-  const icon = quoteIcons[Math.floor(Math.random()*quoteIcons.length)];
-  document.getElementById('motivationQuote').textContent = `"${q.text}"`;
-  document.getElementById('motivationQuote').className = 'motivation-quote' + (q.lang==='hi'?' hindi':'');
-  document.getElementById('motivationAuthor').innerHTML = `— ${q.author} <span class="motivation-lang">${q.lang==='hi'?'हिंदी':'English'}</span>`;
-  document.getElementById('motivationIcon').textContent = icon;
-  playSound('click');
+};
+if(typeof document!=='undefined'){
+const $=i=>document.getElementById(i),RULES=[{"name":"Usual college rule","min":75,"state":"Most common","note":"The number most Indian colleges use. Your college may set its own, so check the handbook.","url":"https://daa.uok.edu.in/Files/358d2f43-9d2b-4d45-aa03-618b7d58f8e7/Link/ugc_regulations_2025_UGPG_64d93f47-f833-4b42-b58f-4d654764b004.pdf","src":"UGC Regulations 2025, clause 8"},{"name":"Delhi University (UG)","min":66.67,"state":"Delhi","note":"Two-thirds of lectures, practicals and tutorials, all subjects taken together. Between 40% and two-thirds, the Principal may let you sit the exam and make up the shortfall. The wording we read is for the older three-year degrees, so confirm it for your batch.","url":"https://shyamlale.du.ac.in/wp-content/uploads/2024/12/Rules-Attendance.pdf","src":"DU Ordinance VII.2"},{"name":"VTU (2022 scheme)","min":85,"state":"Karnataka","note":"85% in each course. Up to 10% may be condoned for medical, NSS, NCC or sports reasons, so 75% is the real floor.","url":"https://www.acsce.edu.in/acsce/wp-content/uploads/2025/08/View-2022-Scheme-Regulations.pdf","src":"VTU regulation 22OB 3.7"},{"name":"Anna University (R2021)","min":75,"state":"Tamil Nadu","note":"75% overall. From 65% to 74% you can be allowed on medical or sports grounds with a certificate. Newer regulations may differ.","url":"https://rcet.org.in/uploads/files/COE/Regulation/PG%20Regulation%202021.pdf","src":"Anna University Regulations 2021"},{"name":"IIT Madras (BTech)","min":85,"state":"Tamil Nadu","note":"Below 85% you cannot sit the end-semester exam, and casual absence is not condoned.","url":"https://www.iitm.ac.in/sites/default/files/Ordinances/b.tech-2015.pdf","src":"IIT Madras BTech ordinances, R.14"},{"name":"VIT","min":75,"state":"Tamil Nadu","note":"75% in each course. Students with a CGPA of 9 or more and no backlog are exempt.","url":"https://vit.ac.in/sites/default/files/academic/Academic-Regulations.pdf","src":"VIT FFCS regulations, section 8"},{"name":"Christ University","min":85,"state":"Karnataka","note":"85% to write the exams. You can apply for leave credit only if your actual attendance is above 75%.","url":"https://christuniversity.in/general-regulations","src":"Christ University general regulations"},{"name":"BITS Pilani","min":null,"state":"Rajasthan","note":"The academic regulations set no minimum attendance percentage. Teachers may still take regularity into account.","url":"https://www.bits-pilani.ac.in/wp-content/uploads/AR_28_04_2023.pdf","src":"BITS academic regulations, 1.17"},{"name":"MBBS theory","min":75,"state":"Medical, NMC","note":"75% in theory, and 80% in practical and clinical training.","url":"https://nmc.org.in/whats-new/download/546","src":"National Medical Commission FAQ"},{"name":"MBBS practical","min":80,"state":"Medical, NMC","note":"80% in practical and clinical training, and 75% in theory.","url":"https://nmc.org.in/whats-new/download/546","src":"National Medical Commission FAQ"},{"name":"CBSE Class 10 and 12","min":75,"state":"School","note":"75% to sit the 2027 board exams, counted up to 1 January 2027. CBSE can relax up to 25% for serious illness, sports and similar cases with documents, but this is not automatic. Schools send shortage cases by 7 January 2027.","url":"https://news.aglasem.com/cbse-board-exam-2027-attendance-shortage-january-7/","src":"AglaSem on the CBSE circular of December 2026"}];
+const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const num=i=>Math.max(0,Math.floor(+$(i).value||0));
+const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+let target=75,streak=0,last=null,text='',subs=(get('attSubjects')||[]).filter(s=>s&&typeof s.name==='string');
+const minimum=()=>target==='custom'?+$('custom').value:target;
+const fmt=x=>String(Math.round(x*100)/100);
+const many=(n,w)=>n+' '+w+(n===1?'':'es');
+function say(s){$('done').textContent=s}
+function blank(msg){$('label').textContent='Classes you can skip now';$('big').textContent='–';$('verdict').textContent=msg;$('verdict').className='verdict low';$('fill').style.width='0';$('facts').textContent='';$('plan').hidden=true;text=''}
+// same storage key and shape as the earlier page, so saved numbers are kept
+function save(){put('attStateV3',{total:num('held'),attended:num('attended'),ghost:num('cancelled'),remaining:num('left'),planSkip:num('skip'),target,customTarget:target==='custom'?+$('custom').value:null,ghostOn:!!num('cancelled'),planOn:!!num('left'),streakDays:streak})}
+function show(){
+document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===String(target)));
+$('customBox').hidden=target!=='custom';
+const raw=num('held'),x=num('cancelled'),h=raw-x,a=num('attended'),m=minimum(),t=Attendance.share(m);
+$('mark').style.left=Math.min(100,Math.max(0,m||0))+'%';
+if(!raw)return blank('Enter the classes held and the classes you attended.');
+if(!(m>0&&m<=100))return blank('Enter your minimum, from 1 to 100%.');
+if(h<=0)return blank('Cancelled classes must be fewer than the classes held.');
+if(a>h)return blank('Attended classes cannot be more than the classes actually held.');
+const s=Attendance.status(a,h,t),min=fmt(m)+'%';
+let v;
+if(s.ok){
+$('label').textContent='Classes you can skip now';$('big').textContent=s.skip;
+v=s.skip?'You are at '+s.pct+'%. After skipping '+s.skip+' you will be at '+Attendance.pct(a,h+s.skip)+'%.':'You are at '+s.pct+'%. Missing the next class takes you below '+min+'.';
+}else{
+$('label').textContent='Classes to attend in a row';
+$('big').textContent=s.need===Infinity?'–':s.need;
+v=s.need===Infinity?'You are at '+s.pct+'%. After one missed class, 100% is no longer possible.':'You are at '+s.pct+'%, below '+min+'. Attend the next '+many(s.need,'class')+' to reach '+Attendance.pct(a+s.need,h+s.need)+'%.';
 }
-
-function renderQuotesGrid(){
-  const grid = document.getElementById('quotesGrid');
-  const shuffled = [...allQuotes].sort(()=>Math.random()-0.5).slice(0, 9);
-  grid.innerHTML = shuffled.map(q=>`
-    <div class="quote-card">
-      <div class="quote-lang-badge ${q.lang==='hi'?'hi':q.lang==='en'?'en':'motivation'}">${q.lang==='hi'?'हिंदी':q.lang==='en'?'English':'Motivation'}</div>
-      <div class="quote-text${q.lang==='hi'?' hindi':''}">${q.text}</div>
-      <div class="quote-author">— ${q.author}</div>
-    </div>
-  `).join('');
+$('verdict').textContent=v;$('verdict').className='verdict'+(s.ok&&s.skip?'':' low');
+$('fill').style.width=s.pct+'%';
+$('facts').textContent=a+' attended, '+(h-a)+' missed, '+h+' held'+(x?' ('+x+' cancelled left out)':'')+'. The line marks '+min+'.';
+const left=num('left'),skip=num('skip'),box=$('plan');
+box.hidden=!left;
+if(left){
+if(skip>left)box.textContent='You cannot plan to skip more classes than are still to come.';
+else{
+const p=Attendance.plan(a,h,t,left,skip);
+box.textContent='Semester plan: you finish at '+p.end+'%. '+(p.maxSkip<0?'Even with no more misses you finish at '+p.best+'%, so ask about condonation now.':p.ok?'You can skip up to '+p.maxSkip+' of the '+left+'.':'Skip at most '+p.maxSkip+' of the '+left+' to reach '+min+'.');
 }
-
-// ═══════════════════════════════════════════
-// COLLEGE RULES: only rules read in an official or named source
-// ═══════════════════════════════════════════
-const collegeRules = [
-  {"name": "Usual college rule", "min": 75, "state": "Most common", "note": "The number most Indian colleges use. Your college may set its own, so check the handbook.", "url": "https://daa.uok.edu.in/Files/358d2f43-9d2b-4d45-aa03-618b7d58f8e7/Link/ugc_regulations_2025_UGPG_64d93f47-f833-4b42-b58f-4d654764b004.pdf", "src": "UGC Regulations 2025, clause 8"},
-  {"name": "Delhi University (UG)", "min": 66.67, "state": "Delhi", "note": "Two-thirds of lectures, practicals and tutorials, all subjects taken together. Between 40% and two-thirds, the Principal may let you sit the exam and make up the shortfall. The wording we read is for the older three-year degrees, so confirm it for your batch.", "url": "https://shyamlale.du.ac.in/wp-content/uploads/2024/12/Rules-Attendance.pdf", "src": "DU Ordinance VII.2"},
-  {"name": "VTU (2022 scheme)", "min": 85, "state": "Karnataka", "note": "85% in each course. Up to 10% may be condoned for medical, NSS, NCC or sports reasons, so 75% is the real floor.", "url": "https://www.acsce.edu.in/acsce/wp-content/uploads/2025/08/View-2022-Scheme-Regulations.pdf", "src": "VTU regulation 22OB 3.7"},
-  {"name": "Anna University (R2021)", "min": 75, "state": "Tamil Nadu", "note": "75% overall. From 65% to 74% you can be allowed on medical or sports grounds with a certificate. Newer regulations may differ.", "url": "https://rcet.org.in/uploads/files/COE/Regulation/PG%20Regulation%202021.pdf", "src": "Anna University Regulations 2021"},
-  {"name": "IIT Madras (BTech)", "min": 85, "state": "Tamil Nadu", "note": "Below 85% you cannot sit the end-semester exam, and casual absence is not condoned.", "url": "https://www.iitm.ac.in/sites/default/files/Ordinances/b.tech-2015.pdf", "src": "IIT Madras BTech ordinances, R.14"},
-  {"name": "VIT", "min": 75, "state": "Tamil Nadu", "note": "75% in each course. Students with a CGPA of 9 or more and no backlog are exempt.", "url": "https://vit.ac.in/sites/default/files/academic/Academic-Regulations.pdf", "src": "VIT FFCS regulations, section 8"},
-  {"name": "Christ University", "min": 85, "state": "Karnataka", "note": "85% to write the exams. You can apply for leave credit only if your actual attendance is above 75%.", "url": "https://christuniversity.in/general-regulations", "src": "Christ University general regulations"},
-  {"name": "BITS Pilani", "min": null, "state": "Rajasthan", "note": "The academic regulations set no minimum attendance percentage. Teachers may still take regularity into account.", "url": "https://www.bits-pilani.ac.in/wp-content/uploads/AR_28_04_2023.pdf", "src": "BITS academic regulations, 1.17"},
-  {"name": "MBBS theory", "min": 75, "state": "Medical, NMC", "note": "75% in theory, and 80% in practical and clinical training.", "url": "https://nmc.org.in/whats-new/download/546", "src": "National Medical Commission FAQ"},
-  {"name": "MBBS practical", "min": 80, "state": "Medical, NMC", "note": "80% in practical and clinical training, and 75% in theory.", "url": "https://nmc.org.in/whats-new/download/546", "src": "National Medical Commission FAQ"},
-  {"name": "CBSE Class 10 and 12", "min": 75, "state": "School", "note": "75% to sit the board exams. CBSE can relax up to 25% for serious illness, sports and similar cases with documents.", "url": "https://news.careers360.com/cbse-board-exams-2027-guidelines-schools-attendance-shortage-submission-sports-olympiad-students-exam-rescheduling-class-10th-12th", "src": "Careers360 on the CBSE 2027 notice"}
-];
-
-let selectedCollege = null;
-
-function renderCollegeChips(filter=''){
-  const q=filter.trim().toLowerCase();
-  const list=collegeRules.map((c,i)=>({c,i})).filter(({c})=>!q||(c.name+' '+c.state).toLowerCase().includes(q));
-  document.getElementById('collegeChips').innerHTML=list.map(({c,i})=>`<button type="button" class="college-chip ${selectedCollege===c?'selected':''}" onclick="selectCollege(${i})">${c.name} (${c.min===null?'no fixed minimum':c.min+'%'})</button>`).join('');
-  document.getElementById('collegeCount').textContent=list.length
-    ?'College not here? Most use 75%. Check your handbook, then set the target below.'
-    :'We have not verified a rule for this college yet. Check your handbook, then set the target below.';
 }
-
-function filterColleges(){renderCollegeChips(document.getElementById('collegeSearch').value);}
-
-function selectCollege(i){
-  const college=collegeRules[i];
-  if(!college)return;
-  selectedCollege=college;
-  const box=document.getElementById('ruleDetail');
-  box.hidden=false;
-  box.innerHTML=`<strong>${college.name}:</strong> ${college.note} <a href="${college.url}" target="_blank" rel="noopener">Source: ${college.src}</a>`;
-  if(college.min!==null){
-    const btn=[75,80,85].includes(college.min)?document.querySelector(`.target-option[onclick*="(${college.min},"]`):null;
-    if(btn)setTarget(college.min,btn);
-    else{
-      setTarget('custom',document.querySelector('.target-option[onclick*="custom"]'));
-      document.getElementById('customTargetInput').value=college.min;
-      state.customTarget=college.min;saveState();
-      if(state.total>0)calculate(true);
-    }
-  }
-  renderCollegeChips(document.getElementById('collegeSearch').value);
+text='My attendance: '+s.pct+'% ('+a+' of '+h+'). '+(s.ok?'I can skip '+many(s.skip,'class')+' and stay at '+min+'.':s.need===Infinity?'100% is no longer possible.':'I must attend the next '+many(s.need,'class')+' to reach '+min+'.')+'\nhttps://studenttoolkit.online/tools/attendance.html';
 }
-
-// ═══════════════════════════════════════════
-// CONFETTI
-// ═══════════════════════════════════════════
-function triggerConfetti(){
-  const container = document.getElementById('confettiContainer');
-  const colors = ['#ff6b35','#0d9488','#f59e0b','#8b5cf6','#ef4444','#3b82f6','#ec4899','#10b981'];
-  for(let i=0;i<60;i++){
-    const piece=document.createElement('div');piece.className='confetti-piece';
-    piece.style.left=Math.random()*100+'%';piece.style.top=-(Math.random()*20)+'px';
-    piece.style.backgroundColor=colors[Math.floor(Math.random()*colors.length)];
-    piece.style.width=(Math.random()*8+6)+'px';piece.style.height=(Math.random()*8+6)+'px';
-    piece.style.animationDuration=(Math.random()*2+2)+'s';piece.style.animationDelay=Math.random()*0.5+'s';
-    container.appendChild(piece);setTimeout(()=>piece.remove(),3500);
-  }
-  playSound('celebration');
+function edited(){last=null;$('undo').hidden=true;$('example').hidden=true;say('');save();show()}
+function mark(came){
+const h=num('held'),a=num('attended');
+if(h&&a>h-num('cancelled'))return say('Correct the numbers first.');
+last={held:$('held').value,attended:$('attended').value,streak,example:$('example').hidden};
+$('held').value=h+1;if(came)$('attended').value=a+1;
+streak=came?streak+1:0;
+$('example').hidden=true;$('undo').hidden=false;save();show();
+say(came?'Marked present. '+(streak>1?streak+' classes in a row.':''):'Marked absent.');
 }
+$('f').addEventListener('input',edited);
+document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{target=b.dataset.t==='custom'?'custom':+b.dataset.t;save();show();if(target==='custom')$('custom').focus()}));
+$('present').addEventListener('click',()=>mark(true));
+$('absent').addEventListener('click',()=>mark(false));
+$('undo').addEventListener('click',()=>{if(!last)return;$('held').value=last.held;$('attended').value=last.attended;streak=last.streak;$('example').hidden=last.example;last=null;$('undo').hidden=true;save();show();say('Undone.')});
+$('clear').addEventListener('click',()=>{$('f').reset();['held','attended'].forEach(i=>$(i).value='');target=75;streak=0;$('more').open=false;edited();say('Cleared. Saved subjects are kept.')});
+$('wa').addEventListener('click',()=>{if(text)open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener')});
+$('copy').addEventListener('click',()=>{if(text)navigator.clipboard.writeText(text).then(()=>say('Copied.')).catch(()=>say('Copy did not work in this browser.'))});
 
-// ═══════════════════════════════════════════
-// STATE
-// ═══════════════════════════════════════════
-let state={total:0,attended:0,ghost:0,remaining:0,planSkip:0,target:75,customTarget:null,ghostOn:false,planOn:false,streakDays:0,lastBunkDate:null,calendarData:{},calendarMonth:new Date().getMonth(),calendarYear:new Date().getFullYear()};
-
-function loadState(){
-  try{const s=localStorage.getItem('attStateV3');if(s)state={...state,...JSON.parse(s)};const c=localStorage.getItem('attCalendar');if(c)state.calendarData=JSON.parse(c);}catch(e){}
+function subjects(){
+$('subEmpty').hidden=!!subs.length;
+let A=0,H=0;
+$('subList').innerHTML=subs.map((s,i)=>{
+const m=s.min,r=Attendance.status(s.a,s.h,Attendance.share(m));A+=s.a;H+=s.h;
+const line=!r?'No classes held yet.':r.ok?'Can skip '+many(r.skip,'class')+'.':r.need===Infinity?'100% is no longer possible.':'Attend the next '+many(r.need,'class')+'.';
+return '<li class="panel"><h3>'+esc(s.name)+'</h3><p class="verdict'+(r&&r.ok&&r.skip?'':' low')+'">'+(r?r.pct+'% · ':'')+line+'</p><p class="dim">'+s.a+' of '+s.h+' attended, minimum '+fmt(m)+'%</p><div class="row">'+[['p','Present'],['a','Absent'],['u','Undo'],['x','Remove']].map(([k,l])=>'<button type="button" class="btn '+(k==='p'?'':'alt')+'" data-k="'+k+'" data-i="'+i+'"'+(k==='u'&&!s.prev?' disabled':'')+' aria-label="'+l+': '+esc(s.name)+'">'+l+'</button>').join('')+'</div></li>';
+}).join('');
+$('subAll').textContent=subs.length>1&&H?'All subjects together: '+Attendance.pct(A,H)+'% ('+A+' of '+H+').':'';
 }
-function saveState(){
-  try{localStorage.setItem('attStateV3',JSON.stringify({total:state.total,attended:state.attended,ghost:state.ghost,remaining:state.remaining,planSkip:state.planSkip,target:state.target,customTarget:state.customTarget,ghostOn:state.ghostOn,planOn:state.planOn,streakDays:state.streakDays,lastBunkDate:state.lastBunkDate,calendarMonth:state.calendarMonth,calendarYear:state.calendarYear}));localStorage.setItem('attCalendar',JSON.stringify(state.calendarData));}catch(e){}
-}
-
-function init(){
-  if(localStorage.getItem('theme')==='dark')document.body.classList.add('dark-mode');
-  loadState();syncUI();renderCollegeChips();renderQuotesGrid();updateStreakDisplay();
-  if(state.total>0)calculate(true);
-}
-
-function syncUI(){
-  document.getElementById('totalInput').value=state.total||'';
-  document.getElementById('attendedInput').value=state.attended||'';
-  if(state.ghostOn){document.getElementById('ghostSwitch').classList.add('active');document.getElementById('ghostCollapse').classList.add('open');document.getElementById('ghostInput').value=state.ghost||'';}
-  if(state.planOn){document.getElementById('planSwitch').classList.add('active');document.getElementById('planCollapse').classList.add('open');document.getElementById('remainingInput').value=state.remaining||'';document.getElementById('skipInput').value=state.planSkip||'';}
-  document.querySelectorAll('.target-option').forEach(b=>b.classList.remove('active'));
-  if(state.target==='custom'&&state.customTarget){document.querySelector('[onclick*="custom"]').classList.add('active');document.getElementById('customTargetWrap').classList.add('open');document.getElementById('customTargetInput').value=state.customTarget;}
-  else{const btn=document.querySelector(`[onclick*="'${state.target}'"]`)||document.querySelector(`[onclick*='${state.target}']`);if(btn)btn.classList.add('active');document.getElementById('customTargetWrap').classList.remove('open');}
-}
-
-function updateStreakDisplay(){
-  const b=document.getElementById('streakBadge');
-  if(state.streakDays>0){b.style.display='inline-flex';document.getElementById('streakCount').textContent=state.streakDays;}
-  else{b.style.display='none';}
-}
-
-// ═══════════════════════════════════════════
-// ACTIONS
-// ═══════════════════════════════════════════
-function markPresentToday(){
-  const today=new Date();
-  const todayKey=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
-  state.calendarData[todayKey]='present';state.total+=1;state.attended+=1;
-  if(state.lastBunkDate){state.streakDays=Math.floor((today-new Date(state.lastBunkDate))/(1000*60*60*24));}
-  else{state.streakDays+=1;}
-  syncUI();saveState();updateStreakDisplay();calculate(true);playSound('success');showToast('✅ Marked present for today!');
-}
-
-function toggleGhost(){state.ghostOn=!state.ghostOn;document.getElementById('ghostSwitch').classList.toggle('active',state.ghostOn);document.getElementById('ghostCollapse').classList.toggle('open',state.ghostOn);if(!state.ghostOn){state.ghost=0;document.getElementById('ghostInput').value='';}saveState();playSound('click');if(state.total>0)calculate(true);}
-
-function togglePlan(){state.planOn=!state.planOn;document.getElementById('planSwitch').classList.toggle('active',state.planOn);document.getElementById('planCollapse').classList.toggle('open',state.planOn);if(!state.planOn){state.remaining=0;state.planSkip=0;document.getElementById('remainingInput').value='';document.getElementById('skipInput').value='';}saveState();playSound('click');if(state.total>0)calculate(true);}
-
-function setTarget(target,btn){
-  document.querySelectorAll('.target-option').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
-  if(target==='custom'){document.getElementById('customTargetWrap').classList.add('open');document.getElementById('customTargetInput').focus();state.target='custom';}
-  else{document.getElementById('customTargetWrap').classList.remove('open');state.target=target;state.customTarget=null;}
-  playSound('click');saveState();if(state.total>0)calculate(true);
-}
-
-document.getElementById('customTargetInput')?.addEventListener('input',function(){const v=parseFloat(this.value);if(v>0&&v<=100){state.customTarget=v;state.target='custom';saveState();if(state.total>0)calculate(true);}});
-
-// ═══════════════════════════════════════════
-// INPUTS
-// ═══════════════════════════════════════════
-let db;
-['totalInput','attendedInput','ghostInput','remainingInput','skipInput'].forEach(id=>{
-  document.getElementById(id).addEventListener('input',function(){
-    const v=parseInt(this.value)||0;
-    if(id==='totalInput')state.total=v;else if(id==='attendedInput')state.attended=v;else if(id==='ghostInput')state.ghost=v;else if(id==='remainingInput')state.remaining=v;else if(id==='skipInput')state.planSkip=v;
-    saveState();clearTimeout(db);if(state.total>0)db=setTimeout(()=>calculate(true),400);
-  });
-  document.getElementById(id).addEventListener('keydown',function(e){if(e.key==='Enter'){clearTimeout(db);calculate();}});
+const keep=()=>{put('attSubjects',subs);subjects()};
+$('addForm').addEventListener('submit',e=>{
+e.preventDefault();
+const name=$('subName').value.trim(),h=num('held')-num('cancelled'),a=num('attended'),m=minimum();
+const no=!name?'Give the subject a name.':!(h>0)||a>h||!(m>0&&m<=100)?'Correct the numbers in the calculator first.':'';
+$('subEmpty').hidden=false;
+if(no){$('subEmpty').textContent=no;return}
+const old=subs.findIndex(s=>s.name.toLowerCase()===name.toLowerCase()),s={name,a,h,min:m};
+if(old<0)subs.push(s);else subs[old]=s;
+$('subName').value='';$('subEmpty').textContent='No subjects saved yet.';keep();
+});
+$('subList').addEventListener('click',e=>{
+const b=e.target.closest('button[data-k]');if(!b)return;
+const i=+b.dataset.i,k=b.dataset.k,s=subs[i];
+if(k==='x'){if(!confirm('Remove '+s.name+'?'))return;subs.splice(i,1)}
+else if(k==='u'){Object.assign(s,s.prev);delete s.prev}
+else{s.prev={a:s.a,h:s.h};s.h++;if(k==='p')s.a++}
+keep();
+const next=$('subList').querySelector('[data-k="'+k+'"][data-i="'+i+'"]');if(next&&!next.disabled)next.focus();
 });
 
-// ═══════════════════════════════════════════
-// CALCULATION
-// ═══════════════════════════════════════════
-function calculate(silent=false){
-  state.total=parseInt(document.getElementById('totalInput').value)||0;
-  state.attended=parseInt(document.getElementById('attendedInput').value)||0;
-  state.ghost=state.ghostOn?(parseInt(document.getElementById('ghostInput').value)||0):0;
-  state.remaining=state.planOn?(parseInt(document.getElementById('remainingInput').value)||0):0;
-  state.planSkip=state.planOn?(parseInt(document.getElementById('skipInput').value)||0):0;
-  
-  const effTotal=state.total-state.ghost;
-  if(state.total<=0){if(!silent)showError('totalInput');return;}
-  if(state.attended<0||state.attended>state.total){if(!silent)showError('attendedInput');return;}
-  if(effTotal<=0){if(!silent)showToast('⚠️ Cancelled classes must be fewer than the total');return;}
-  if(state.attended>effTotal){if(!silent)showToast('⚠️ Attended classes cannot be more than the classes actually held');return;}
-  if(state.planOn&&state.planSkip>state.remaining){if(!silent)showError('skipInput');return;}
-  
-  const td=getTargetDecimal();
-  const pct=(state.attended/effTotal)*100;
-  const pctR=Math.floor(pct*100+1e-6)/100; // rounded down, so 74.99 never shows as 75
-  const below=pct<td*100-1e-9;
-  const absent=effTotal-state.attended;
-  
-  document.getElementById('emptyState').style.display='none';
-  document.getElementById('resultsArea').classList.add('show');
-  
-  updateGauge(pct,pctR,td);
-  document.getElementById('statTotal').textContent=effTotal;
-  document.getElementById('statPresent').textContent=state.attended;
-  document.getElementById('statAbsent').textContent=absent;
-  document.getElementById('gaugeDetail').textContent=`${state.attended} present of ${effTotal}${state.ghost>0?' ('+state.ghost+' cancelled)':''} · ${absent} absent`;
-  
-  updateBunkMeter(effTotal,td);
-  updateWarningBanner(pct,td,effTotal);
-  updatePlanProjection(effTotal,pctR,td);
-  if(below)updateRecovery(effTotal,td);else document.getElementById('recoveryCard').style.display='none';
-  updateTimeline(effTotal);
-  saveState();
-  if(pctR>=90&&!silent){triggerConfetti();showToast('🎉 Amazing! 90%+ attendance!');}
+let chosen=-1;
+function rules(){
+const q=$('search').value.trim().toLowerCase();
+const list=RULES.map((c,i)=>[c,i]).filter(([c])=>(c.name+' '+c.state).toLowerCase().includes(q));
+$('ruleChips').innerHTML=list.map(([c,i])=>'<button type="button" class="btn alt" data-r="'+i+'" aria-pressed="'+(i===chosen)+'">'+c.name+' ('+(c.min===null?'no fixed minimum':c.min+'%')+')</button>').join('');
+$('noRule').textContent=list.length?'College not here? Check your handbook, then set the minimum above.':'We have not verified a rule for this college yet. Check your handbook, then set the minimum above.';
 }
-
-// 66.67 stands for the two-thirds rule, so use the exact fraction
-function getTargetDecimal(){if(state.target==='custom'&&Math.abs((state.customTarget||0)-66.67)<0.005)return 2/3;return state.target==='custom'&&state.customTarget?state.customTarget/100:(typeof state.target==='number'?state.target:75)/100;}
-
-function updateGauge(pct,shown,td){
-  const circle=document.getElementById('gaugeProgress');
-  const circ=2*Math.PI*68;
-  circle.style.strokeDasharray=circ;
-  circle.style.strokeDashoffset=circ-(Math.min(pct,100)/100)*circ;
-  const card=document.getElementById('gaugeCard'),chip=document.getElementById('statusChip'),pctEl=document.getElementById('gaugePct');
-  card.className='gauge-card';chip.className='status-chip';
-  const tp=td*100-1e-9;
-  if(pct>=tp){card.classList.add('safe');chip.classList.add('safe');circle.style.stroke='#0d9488';pctEl.style.color='#0d9488';document.getElementById('statusEmoji').textContent='✅';document.getElementById('statusText').textContent='Above Target — Safe!';}
-  else if(pct>=tp-5){card.classList.add('warning');chip.classList.add('warning');circle.style.stroke='#f59e0b';pctEl.style.color='#f59e0b';document.getElementById('statusEmoji').textContent='⚠️';document.getElementById('statusText').textContent='Borderline — Be Careful';playSound('warning');}
-  else{card.classList.add('danger');chip.classList.add('danger');circle.style.stroke='#ef4444';pctEl.style.color='#ef4444';document.getElementById('statusEmoji').textContent='🚨';document.getElementById('statusText').textContent='Below Target!';playSound('warning');}
-  animateValue(pctEl,shown,'%');
+$('search').addEventListener('input',rules);
+$('ruleChips').addEventListener('click',e=>{
+const b=e.target.closest('[data-r]');if(!b)return;
+chosen=+b.dataset.r;const c=RULES[chosen];
+let used='';
+if(c.min!==null){
+if([75,80,85].includes(c.min))target=c.min;else{target='custom';$('custom').value=c.min}
+save();show();used=' <p style="margin-top:10px"><a href="#calc" style="text-decoration:underline">The calculator now uses '+c.min+'%. Go to it.</a></p>';
 }
+$('ruleBox').hidden=false;
+$('ruleBox').innerHTML='<strong>'+c.name+':</strong> '+c.note+' <a href="'+c.url+'" rel="noopener" style="text-decoration:underline">Source: '+c.src+'</a>'+used;
+rules();
+$('ruleChips').querySelector('[data-r="'+chosen+'"]').focus();
+});
 
-function fmtPct(x){return String(Math.round(x*100)/100);}
-function bunksLeft(total,td){return Math.max(0,Math.floor(state.attended/td-total+1e-9));}
-
-function updateWarningBanner(pct,td,total){
-  const banner=document.getElementById('warningBanner'),tp=td*100,text=document.getElementById('warningText');
-  const gap=tp-pct;
-  if(gap>1e-9){
-    banner.classList.add('show');
-    text.textContent=gap<=3
-      ?`⚠️ You are ${Math.max(0.01,gap).toFixed(2)} points below ${fmtPct(tp)}%. Attend every class until you are back above it.`
-      :`🚨 You are below ${fmtPct(tp)}%. Attend all classes from now on, and ask your department about condonation.`;
-  }else if(bunksLeft(total,td)===0){
-    banner.classList.add('show');text.textContent=`⚡ You are at the limit. Missing the next class takes you below ${fmtPct(tp)}%.`;
-  }else{banner.classList.remove('show');}
+const st=get('attStateV3');
+if(st&&st.total>0){
+$('held').value=st.total;$('attended').value=st.attended;
+if(st.ghostOn&&st.ghost)$('cancelled').value=st.ghost;
+if(st.planOn&&st.remaining){$('left').value=st.remaining;$('skip').value=st.planSkip||''}
+if([75,80,85].includes(st.target))target=st.target;else if(st.target==='custom'&&st.customTarget){target='custom';$('custom').value=st.customTarget}
+streak=st.streakDays||0;$('example').hidden=true;
 }
-
-function updateBunkMeter(total,td){
-  const bunkable=bunksLeft(total,td);
-  const el=document.getElementById('bunkNumber'),label=document.getElementById('bunkLabel'),fill=document.getElementById('bunkFill'),pctLbl=document.getElementById('bunkPct'),tip=document.getElementById('bunkTip');
-  if(bunkable>0){el.className='big-number green';el.textContent=bunkable;label.textContent=bunkable===1?'class you can safely skip':'classes you can safely skip';
-    const maxB=Math.floor((total/td)-total),used=Math.max(0,maxB-bunkable),usedP=maxB>0?Math.round((used/maxB)*100):100;
-    fill.style.width=usedP+'%';fill.className='progress-bar '+(usedP<50?'green':usedP<80?'gold':'red');pctLbl.textContent=usedP+'% budget used';
-    tip.textContent=bunkable>=15?'🎉 Lots of room! Plan wisely.':bunkable>=8?'👍 Good buffer. Save for real needs.':bunkable>=4?'⚠️ Limited. Think before skipping.':'🔥 Almost gone! Only for emergencies.';}
-  else{el.className='big-number red';el.textContent='0';label.textContent='No safe bunks remaining';fill.style.width='100%';fill.className='progress-bar red';pctLbl.textContent='100% used';
-    tip.textContent=state.attended/total<td-1e-9?'🚨 Already below target! Attend every class.':'🚨 On the edge. Zero margin for error.';}
+const menu=document.querySelector('.menu');document.addEventListener('click',e=>{if(!menu.contains(e.target)||e.target.closest('.menu a'))menu.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape')menu.open=false});
+show();subjects();rules();
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/service-worker.js?v=4').catch(()=>{}));
 }
-
-function updatePlanProjection(effTotal,currentPct,td){
-  const card=document.getElementById('planCard');
-  if(!state.planOn||state.remaining<=0){card.style.display='none';return;}
-  card.style.display='block';
-  const futureTotal=effTotal+state.remaining;
-  const willAttend=state.remaining-state.planSkip;
-  const futureAttended=state.attended+willAttend;
-  const futurePct=(futureAttended/futureTotal)*100;
-  const futurePctR=Math.floor(futurePct*100+1e-6)/100;
-  const minNeeded=Math.max(0,Math.ceil((td*futureTotal)-state.attended-1e-9));
-  const maxSkip=Math.max(0,state.remaining-minNeeded);
-  const target=fmtPct(td*100),safe=futurePct>=td*100-1e-9;
-  
-  document.getElementById('planCurrentPct').textContent=currentPct.toFixed(1)+'%';
-  document.getElementById('planCurrentPct').style.color=currentPct>=td*100?'#0d9488':currentPct>=td*100-5?'#f59e0b':'#ef4444';
-  document.getElementById('planFuturePct').textContent=futurePctR+'%';
-  document.getElementById('planFuturePct').style.color=futurePct>=td*100?'#0d9488':futurePct>=td*100-5?'#f59e0b':'#ef4444';
-  document.getElementById('planBarFill').style.width=Math.min(futurePct,100)+'%';
-  document.getElementById('planBarPct').textContent=futurePctR+'%';
-  document.getElementById('planWillAttend').textContent=willAttend;
-  document.getElementById('planMaxSkip').textContent=maxSkip;
-  
-  const verdict=document.getElementById('planVerdict');
-  if(safe){verdict.style.background='var(--green-light)';verdict.style.color='var(--green-primary)';verdict.style.border='1px solid rgba(13,148,136,0.2)';verdict.textContent='✅ SAFE! Your plan ends at '+futurePctR+'%, at or above '+target+'%. You can skip up to '+maxSkip+' of these classes.';}
-  else if(futurePct>=td*100-5){verdict.style.background='var(--gold-light)';verdict.style.color='var(--gold-primary)';verdict.style.border='1px solid rgba(245,158,11,0.2)';verdict.textContent='⚠️ RISKY! You\'ll be at '+futurePctR+'% — just under '+target+'%. '+(minNeeded>state.remaining?'Even full attendance will not reach the target.':'Skip '+(state.planSkip-maxSkip)+' fewer to be safe.');}
-  else{verdict.style.background='var(--red-light)';verdict.style.color='var(--red-primary)';verdict.style.border='1px solid rgba(239,68,68,0.2)';verdict.textContent='🚨 NOT SAFE! You\'ll drop to '+futurePctR+'% — below '+target+'%. '+(minNeeded>state.remaining?'Even full attendance will not reach the target, so ask about condonation now.':'Skip at most '+maxSkip+'.');}
-}
-
-function updateRecovery(total,td){
-  document.getElementById('recoveryCard').style.display='block';
-  if(td>=1){document.getElementById('recoveryNumber').textContent='–';document.getElementById('recoveryTip').textContent='After one missed class, 100% is no longer possible.';return;}
-  const needed=Math.ceil((td*total-state.attended)/(1-td)-1e-9);
-  document.getElementById('recoveryNumber').textContent=needed;
-  const nT=total+needed,nA=state.attended+needed;
-  document.getElementById('recoveryTip').textContent=`Attend next ${needed} classes without missing ANY. After: ${nA}/${nT}=${Math.round((nA/nT)*10000)/100}% ✓`;
-}
-
-function updateTimeline(total){
-  const abs=total-state.attended;
-  const pPct=(state.attended/total)*100,aPct=(abs/total)*100;
-  document.getElementById('timelinePresent').style.width=pPct+'%';
-  document.getElementById('timelinePresent').textContent=pPct>8?Math.round(pPct)+'%':'';
-  document.getElementById('timelineAbsent').style.width=aPct+'%';
-  document.getElementById('timelineAbsent').textContent=aPct>8?Math.round(aPct)+'%':'';
-}
-
-// ═══════════════════════════════════════════
-// UTILITIES
-// ═══════════════════════════════════════════
-function fillDemo(){state.total=120;state.attended=94;state.ghost=3;state.ghostOn=true;state.remaining=30;state.planSkip=5;state.planOn=true;state.target=75;state.customTarget=null;syncUI();saveState();updateStreakDisplay();calculate(true);showToast('📝 Demo loaded! 120 total, 94 attended, 3 cancelled, planning to skip 5 of 30 remaining');playSound('click');}
-function clearAll(){state.total=0;state.attended=0;state.ghost=0;state.remaining=0;state.planSkip=0;state.ghostOn=false;state.planOn=false;state.target=75;state.customTarget=null;state.streakDays=0;state.lastBunkDate=null;syncUI();document.getElementById('resultsArea').classList.remove('show');document.getElementById('emptyState').style.display='';document.getElementById('recoveryCard').style.display='none';document.getElementById('planCard').style.display='none';document.getElementById('warningBanner').classList.remove('show');document.getElementById('streakBadge').style.display='none';document.getElementById('gaugeProgress').style.strokeDashoffset='427';document.getElementById('ghostSwitch').classList.remove('active');document.getElementById('ghostCollapse').classList.remove('open');document.getElementById('planSwitch').classList.remove('active');document.getElementById('planCollapse').classList.remove('open');saveState();showToast('🔄 All cleared!');playSound('click');}
-function showError(id){const el=document.getElementById(id);el.classList.add('error');el.focus();setTimeout(()=>el.classList.remove('error'),600);}
-function animateValue(el,target,suffix){let c=0,step=0,steps=25,inc=target/steps;const int=setInterval(()=>{step++;c=inc*step;if(step>=steps){c=target;clearInterval(int);}el.textContent=(target%1===0?Math.round(c):c.toFixed(2))+suffix;},16);}
-function shareWhatsApp(){const p=document.getElementById('gaugePct').textContent,b=document.getElementById('bunkNumber').textContent;window.open('https://wa.me/?text='+encodeURIComponent(`📊 My Attendance: ${p}\n🎯 Can bunk: ${b} classes\n\nCheck yours: https://studenttoolkit.online/tools/attendance.html`),'_blank');}
-function copyResults(){const p=document.getElementById('gaugePct').textContent,b=document.getElementById('bunkNumber').textContent;navigator.clipboard.writeText(`📊 ${p} | Bunks: ${b} | studenttoolkit.online`).then(()=>showToast('📋 Copied!'));}
-function toggleTheme(){document.body.classList.toggle('dark-mode');localStorage.setItem('theme',document.body.classList.contains('dark-mode')?'dark':'light');playSound('click');}
-function showToast(msg){const ex=document.querySelector('.toast');if(ex)ex.remove();const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2500);}
-document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();calculate();}});
-
-init();
 </script>
 </body>
 </html>
