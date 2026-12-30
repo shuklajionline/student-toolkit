@@ -42,7 +42,7 @@ export class Feed {
   clock(min) { return `${((Math.floor(min / 60) + 11) % 12) + 1}:${String(min % 60).padStart(2, '0')} ${min < 720 ? 'am' : 'pm'}`; }
 
   async batch(i, range) {
-    const r = await fetch(`${API}?market=${this.m.id}&batch=${i}&range=${range}`);
+    const r = await fetch(`${API}?market=${this.m.id}&batch=${i}&range=${range}`, { cache: 'no-store', signal: AbortSignal.timeout(20000) });
     if (!r.ok) throw new Error(`price feed error ${r.status}`);
     const d = await r.json();
     this.batches = d.batches;
@@ -60,7 +60,7 @@ export class Feed {
   // Returns how many stocks did not refresh.
   async load() {
     if (!API) throw new Error('the live price service is not connected yet');
-    this.base = await fetch(this.m.base).then((r) => { if (!r.ok) throw new Error('stock list missing'); return r.json(); });
+    this.base = await fetch(this.m.base, { signal: AbortSignal.timeout(20000) }).then((r) => { if (!r.ok) throw new Error('stock list missing'); return r.json(); });
     const range = this.ready ? '1d' : '5d';
     let lost = await this.batch(0, range);
     const rest = await Promise.allSettled(Array.from({ length: this.batches - 1 }, (_, i) => this.batch(i + 1, range)));
@@ -72,7 +72,7 @@ export class Feed {
 
   // Fresh 1-minute candles for one stock. They also replace today's 5-minute candles, so its score follows.
   async loadStock(s) {
-    const r = await fetch(`${API}?market=${this.m.id}&stock=${encodeURIComponent(s)}`);
+    const r = await fetch(`${API}?market=${this.m.id}&stock=${encodeURIComponent(s)}`, { cache: 'no-store', signal: AbortSignal.timeout(12000) });
     if (!r.ok) throw new Error(`price feed error ${r.status}`);
     const d = readYahoo(await r.json(), s), old = this.raw[s];
     if (!old || !d || !d.bars.length || d.time < old.time) return;

@@ -438,9 +438,9 @@ async function refresh() {
   clearTimeout(listTimer); const f = F(), mine = id;
   if (!document.hidden || !f.ready) {
     try { if (STREAM && mine === 'in') fetch('/api/broker').then((r) => r.json()).then((d) => { broker = d.upstox; if (id === 'in' && f.ready) { showFlow(); about(); } }).catch(() => {}); const lost = await f.load(); note = lost ? `. ${lost} stocks did not refresh` : ''; if (mine === id && !playing) render(); }
-    catch (e) { note = `. Could not refresh: ${e.message}`; if (mine === id && !f.ready) { $('msg').textContent = `Prices could not be loaded: ${e.message}. Trying again in a minute.`; $('status').textContent = 'Not connected'; } else status(); }
+    catch (e) { note = `. Could not refresh: ${e.message}`; if (mine === id && !f.ready) { $('msg').textContent = `Prices could not be loaded: ${e.message}. Trying again in a few seconds.`; $('status').textContent = 'Not connected'; } else status(); }
   }
-  if (mine === id) { clearTimeout(listTimer); listTimer = setTimeout(tick, LIST_MS); }
+  if (mine === id) { clearTimeout(listTimer); listTimer = setTimeout(tick, f.ready ? LIST_MS : 8000); }
 }
 function tick() { if (F().isOpen() || !F().ready) refresh(); else { status(); listTimer = setTimeout(tick, LIST_MS); } }
 function stop() { clearTimeout(playing); playing = 0; $('play').textContent = 'Replay the day'; }
