@@ -50,7 +50,7 @@ const sortKey = n => nice(n).toLowerCase().replace(/^the\s+/, '').replace(/^[^a-
 const byName = (a, b) => sortKey(a[1]).localeCompare(sortKey(b[1]), 'en');
 const byText = (a, b) => String(a).localeCompare(String(b), 'en');
 
-module.exports = function buildAishe({ ROOT, OUT, SITE, UPD, UPD_H, shell, curated }) {
+module.exports = function buildAishe({ ROOT, OUT, SITE, UPD, UPD_H, shell, curated, CHECK_FIG }) {
   const file = path.join(ROOT, 'scripts', 'data', 'aishe-institutions.json');
   if (!fs.existsSync(file)) return null;
   const { rows } = JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -97,13 +97,11 @@ module.exports = function buildAishe({ ROOT, OUT, SITE, UPD, UPD_H, shell, curat
 
   const FILTER = `<div class="card filt"><div class="row"><div class="field"><label for="fq">Find in this list</label><input id="fq" type="search" placeholder="Type a name…" autocomplete="off"></div><div class="field"><label for="fm">Management</label><select id="fm"><option value="">All</option><option value="g">Government / aided / university</option><option value="p">Private</option></select></div></div><p class="meta-line" id="fc" aria-live="polite"></p></div>`;
   const FILTER_JS = `<script>(function(){var q=document.getElementById('fq'),m=document.getElementById('fm'),c=document.getElementById('fc'),secs=[].slice.call(document.querySelectorAll('.lsec'));function a(){var w=q.value.toLowerCase().trim(),tot=0,all=0;secs.forEach(function(s){var n=0,rows=s.querySelectorAll('tbody tr');rows.forEach(function(r){var ok=(!w||r.dataset.n.indexOf(w)>-1)&&(!m.value||r.dataset.m===m.value);r.hidden=!ok;if(ok)n++;});all+=rows.length;tot+=n;s.hidden=!n;var k=s.querySelector('.cnt');if(k)k.textContent=n===rows.length?rows.length.toLocaleString('en-IN'):n+' of '+rows.length;});c.textContent=(w||m.value)?tot+' of '+all+' institutions match':'';}[q,m].forEach(function(e){e.addEventListener('input',a);e.addEventListener('change',a);});if(location.hash){var t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t){t.classList.add('hl');setTimeout(function(){t.scrollIntoView({block:'center'});},50);}}a();})();</script>`;
-  const STYLE = `<style>.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0}.stats-row div{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:12px 14px}.stats-row b{display:block;font-family:'Syne',sans-serif;font-size:22px;color:var(--ink)}.stats-row span{font-size:12.5px;color:var(--ink3)}
-.jump{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}.jump a{background:var(--bg2);border:1px solid var(--border2);border-radius:99px;padding:6px 12px;font-size:13px;text-decoration:none;color:var(--ink2)}.jump a:hover{border-color:var(--accent);color:var(--ink)}
-.filt{margin:14px 0}.lsec h2{display:flex;align-items:center;gap:10px}.cnt{font:600 13px 'DM Sans',sans-serif;background:var(--abg);color:var(--a2);padding:3px 10px;border-radius:99px}
-table.lt td small{font-size:11.5px}table.lt td:first-child{min-width:240px}tr.hl td{background:rgba(249,115,22,.14)}
-.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}.dgrid a{display:flex;justify-content:space-between;gap:8px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:9px 12px;text-decoration:none;color:var(--ink2);font-size:14px}.dgrid a:hover{border-color:var(--accent);color:var(--ink)}.dgrid a span{color:var(--ink3);font-variant-numeric:tabular-nums}</style>`;
   const stats = (k, extra) => `<div class="stats-row"><div><b>${fmt(k.n)}</b><span>institutions</span></div><div><b>${fmt(k.u)}</b><span>universities</span></div><div><b>${fmt(k.c)}</b><span>colleges</span></div><div><b>${fmt(k.s)}</b><span>standalone institutions</span></div><div><b>${k.n ? Math.round(k.p / k.n * 100) : 0}%</b><span>privately managed</span></div>${extra || ''}</div>`;
   const jump = k => `<nav class="jump" aria-label="Jump to section">${k.u ? `<a href="#h-universities">Universities (${fmt(k.u)})</a>` : ''}${k.c ? `<a href="#h-colleges">Colleges (${fmt(k.c)})</a>` : ''}${k.s ? `<a href="#h-standalone">Standalone (${fmt(k.s)})</a>` : ''}</nav>`;
+
+  // Shorter search titles written by hand (the built one was too long); social tags keep the full one.
+  const HAND = { 'the-dadra-and-nagar-haveli-and-daman-and-diu/dadra-and-nagar-haveli': { pageTitle: 'Colleges in Dadra and Nagar Haveli: Full List | Student Toolkit', pageDesc: 'Complete list of colleges, universities and institutions in Dadra and Nagar Haveli from the official AISHE directory, with type and management.' } };
 
   const written = { states: 0, districts: 0, indexable: [] };
   const stateSummary = [];
@@ -122,26 +120,25 @@ table.lt td small{font-size:11.5px}table.lt td:first-child{min-width:240px}tr.hl
       const url = `${SITE}/colleges/directory/${ss}/${ds}.html`;
       const title = `Colleges in ${d}, ${st}: List of ${fmt(list.length)}`;
       const desc = `All ${fmt(list.length)} colleges, universities and institutes in ${d} district, ${st}, sorted A–Z — type, management, year, affiliating university and website (AISHE data).`;
-      const body = `${STYLE}
-  <header class="hero" style="text-align:left;margin:0;max-width:none;padding-bottom:6px">
-    <div class="badge">${esc(st)} · District directory</div>
-    <h1>Colleges in <span>${esc(d)}</span>, ${esc(st)}</h1>
-    <p class="lead" style="margin:0">Every higher-education institution in ${esc(d)} district from the Ministry of Education’s AISHE directory, grouped by kind and sorted A–Z.</p>
-  </header>
+      const body = `
+    <h1>Colleges in ${esc(d)}, ${esc(st)}</h1>
+    <p class="lead">Every higher-education institution in ${esc(d)} district from the Ministry of Education’s AISHE directory, grouped by kind and sorted A–Z.</p>
+    <p class="kicker">${esc(st)} · District directory</p><!--/hero-->
   ${stats(k)}
   ${jump(k)}
   ${FILTER}
   ${sectionHTML(list)}
-  <p class="meta-line" style="margin-top:12px">${SRC}</p>
-  <section aria-labelledby="chk"><h2 id="chk">Before you take admission</h2><p>An AISHE listing means the institution reports data to the Ministry of Education — it is not, by itself, approval of every course. Check the course on its regulator’s list (AICTE, NMC, BCI, PCI, INC, NCTE, COA) and the university on UGC’s lists. Use our <a href="/blog/how-to-check-college-is-genuine.html">21-point college check</a> and the <a href="/tools/college-predictor.html">College Predictor</a>.</p></section>
+  <p class="meta-line">${SRC}</p>
+  <section aria-labelledby="chk"><h2 id="chk">Before you take admission</h2><p>An AISHE listing means the institution reports data to the Ministry of Education — it is not, by itself, approval of every course. Check the course on its regulator’s list (AICTE, NMC, BCI, PCI, INC, NCTE, COA) and the university on UGC’s lists. Use our <a href="/blog/how-to-check-college-is-genuine.html">21-point college check</a> and the <a href="/tools/college-predictor.html">College Predictor</a>.</p>
+  ${CHECK_FIG}</section>
   ${dists.length > 1 ? `<section aria-labelledby="od"><h2 id="od">Other districts in ${esc(st)}</h2>${dgrid(d)}</section>` : ''}
   <p><a href="/colleges/directory/${ss}/">← ${esc(st)} overview</a> · <a href="/colleges/directory/">All states</a></p>
   ${FILTER_JS}`;
       const schema = [
-        { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `Colleges in ${d}, ${st}`, url, description: desc, inLanguage: 'en-IN', dateModified: UPD, isBasedOn: 'https://aishe.gov.in/' },
+        { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `Colleges in ${d}, ${st}`, url, description: desc, inLanguage: 'en-IN', dateModified: UPD, image: SITE + '/images/directory/check-college-before-admission.webp', isBasedOn: 'https://aishe.gov.in/' },
         { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'College Directory', item: SITE + '/colleges/directory/' }, { '@type': 'ListItem', position: 2, name: st, item: `${SITE}/colleges/directory/${ss}/` }, { '@type': 'ListItem', position: 3, name: d, item: url }] }
       ];
-      fs.writeFileSync(path.join(dir, ds + '.html'), shell({ title, desc, url, robots: 'noindex,follow', schema, body, crumbs: `<a href="/">Home</a> › <a href="/colleges/directory/">College Directory</a> › <a href="/colleges/directory/${ss}/">${esc(st)}</a> › ${esc(d)}` }));
+      fs.writeFileSync(path.join(dir, ds + '.html'), shell({ title, desc, url, robots: 'noindex,follow', schema, body, ...HAND[`${ss}/${ds}`], crumbs: `<a href="/">Home</a> › <a href="/colleges/directory/">College Directory</a> › <a href="/colleges/directory/${ss}/">${esc(st)}</a> › ${esc(d)}` }));
       written.districts++;
     });
 
@@ -156,21 +153,20 @@ table.lt td small{font-size:11.5px}table.lt td:first-child{min-width:240px}tr.hl
     const title = `Colleges in ${st}: All ${fmt(all.length)} Institutions`;
     const desc = `All ${fmt(all.length)} universities, colleges and institutes in ${st}, by district: ${fmt(k.u)} universities, ${fmt(k.c)} colleges, ${fmt(k.s)} standalone institutions (AISHE data).`;
     const curatedHere = curated.filter(c => c.state === st).sort((a, b) => byText(a.n, b.n));
-    const body = `${STYLE}
-  <header class="hero" style="text-align:left;margin:0;max-width:none;padding-bottom:6px">
-    <div class="badge">State directory · AISHE data</div>
-    <h1>Colleges in <span>${esc(st)}</span></h1>
-    <p class="lead" style="margin:0">Every higher-education institution in ${esc(st)}, organised by district. Largest districts: ${top.map(d => `${esc(d)} (${fmt(dmap.get(d).length)})`).join(', ')}.</p>
-  </header>
+    const body = `
+    <h1>Colleges in ${esc(st)}</h1>
+    <p class="lead">Every higher-education institution in ${esc(st)}, organised by district. Largest districts: ${top.map(d => `${esc(d)} (${fmt(dmap.get(d).length)})`).join(', ')}.</p>
+    <p class="kicker">State directory · AISHE data</p><!--/hero-->
   ${stats(k, `<div><b>${dists.length}</b><span>districts</span></div>`)}
   <section aria-labelledby="dl"><h2 id="dl">Districts (A–Z)</h2>${dgrid(null)}</section>
   ${curatedHere.length ? `<section aria-labelledby="cp"><h2 id="cp">Detailed profiles in ${esc(st)} <span class="cnt">${curatedHere.length}</span></h2><div class="dgrid">${curatedHere.map(c => `<a href="/colleges/directory/${c.s}.html">${esc(c.n)}<span>${esc(c.city)}</span></a>`).join('')}</div></section>` : ''}
   <section aria-labelledby="h-universities" class="lsec"><h2 id="h-universities">Universities in ${esc(st)} <span class="cnt">${unis.length}</span></h2>
   <div class="tbl-wrap"><table class="lt"><thead><tr><th>University</th><th>District</th><th>Established</th><th>Website</th></tr></thead><tbody>${unis.map(r => `<tr><td>${nameCell(r)}</td><td><a href="/colleges/directory/${ss}/${slug(r[4])}.html#${esc(r[0])}">${esc(r[4])}</a></td><td class="num">${r[6] || '—'}</td><td>${webCell(r)}</td></tr>`).join('')}</tbody></table></div></section>
-  <p class="meta-line" style="margin-top:12px">${SRC}</p>
+  ${CHECK_FIG}
+  <p class="meta-line">${SRC}</p>
   <p><a href="/colleges/directory/">← All states</a> · <a href="/blog/how-to-check-college-is-genuine.html">How to check a college is genuine</a> · <a href="/tools/college-predictor.html">College Predictor</a></p>`;
     const schema = [
-      { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `Colleges in ${st}`, url, description: desc, inLanguage: 'en-IN', dateModified: UPD, isBasedOn: 'https://aishe.gov.in/' },
+      { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `Colleges in ${st}`, url, description: desc, inLanguage: 'en-IN', dateModified: UPD, image: SITE + '/images/directory/check-college-before-admission.webp', isBasedOn: 'https://aishe.gov.in/' },
       { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'College Directory', item: SITE + '/colleges/directory/' }, { '@type': 'ListItem', position: 2, name: st, item: url }] }
     ];
     fs.writeFileSync(path.join(dir, 'index.html'), shell({ title, desc, url, robots: 'index,follow', schema, body, crumbs: `<a href="/">Home</a> › <a href="/colleges/directory/">College Directory</a> › ${esc(st)}` }));

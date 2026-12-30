@@ -22,288 +22,38 @@
 <meta property="og:description" content="Independent college directory: fees, published placements, no sponsored rankings. 30 BBA & MBA colleges reviewed."/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://studenttoolkit.online/colleges/"/>
-<meta property="og:image" content="https://studenttoolkit.online/og-image.png"/>
+<meta property="og:image" content="https://studenttoolkit.online/images/directory/check-college-before-admission.webp"/>
 <meta name="twitter:card" content="summary_large_image"/>
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"BBA & MBA College Directory India 2026","description":"A directory of BBA and MBA colleges — fees, published placements, NIRF 2025 data, no sponsored rankings.","url":"https://studenttoolkit.online/colleges/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"BBA & MBA College Directory India 2026","description":"A directory of BBA and MBA colleges — fees, published placements, NIRF 2025 data, no sponsored rankings.","url":"https://studenttoolkit.online/colleges/","image":"https://studenttoolkit.online/images/directory/check-college-before-admission.webp"}</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cabinet+Grotesk:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"/>
-
-<style>
-:root{
-  --void:#060608;--pit:#0d0d10;--coal:#141418;--ash:#1e1e24;
-  --fog:rgba(255,255,255,.06);--mist:rgba(255,255,255,.11);--haze:rgba(255,255,255,.22);
-  --chalk:#f2ede6;--cream:#ede7dc;--paper:#e5ddd2;--paper2:#d8d0c4;
-  --fire:#e63000;--ember:#ff4517;--gold:#f0a500;--lime:#7fff6e;--cyan:#00e5d4;
-  --green:#22c55e;--blue:#3b82f6;
-  --t1-bg:rgba(59,130,246,.08);--t1-c:#60a5fa;--t1-b:rgba(59,130,246,.2);
-  --t2-bg:rgba(34,197,94,.08);--t2-c:#4ade80;--t2-b:rgba(34,197,94,.2);
-  --t3-bg:rgba(240,165,0,.08);--t3-c:#fbbf24;--t3-b:rgba(240,165,0,.2);
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Cabinet Grotesk',sans-serif;background:var(--void);color:var(--chalk);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{text-decoration:none;color:inherit}
-img{max-width:100%;display:block}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
-
-/* SCANLINES */
-body::after{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
-  background-image:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.06) 2px,rgba(0,0,0,.06) 4px);opacity:.35}
-
-/* NAV */
-.nav{position:sticky;top:0;z-index:200;height:58px;
-  background:rgba(6,6,8,.9);backdrop-filter:blur(24px);
-  border-bottom:1px solid var(--fog);
-  display:flex;align-items:center;justify-content:space-between;padding:0 40px}
-.nav-brand{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.08em;color:var(--chalk)}
-.nav-brand span{color:var(--fire)}
-.nav-links{display:flex;gap:4px;list-style:none}
-.nav-links a{font-size:12.5px;font-weight:600;color:rgba(242,237,230,.45);padding:6px 13px;border-radius:6px;transition:all .15s}
-.nav-links a:hover{color:var(--chalk);background:var(--fog)}
-.nav-cta{background:var(--fire)!important;color:#fff!important;font-weight:700!important}
-@media(max-width:720px){.nav{padding:0 20px}.nav-links{display:none}}
-
-/* HERO */
-.hero{background:var(--pit);position:relative;overflow:hidden;padding:72px 40px 56px}
-.hero::before{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);
-  width:900px;height:500px;
-  background:radial-gradient(ellipse at 50% 0%,rgba(230,48,0,.12) 0%,transparent 65%);pointer-events:none}
-.hero-bg{position:absolute;bottom:-20px;right:-30px;
-  font-family:'Bebas Neue',sans-serif;font-size:clamp(140px,20vw,280px);
-  line-height:.85;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.03);
-  pointer-events:none;user-select:none;letter-spacing:.04em}
-.hero-inner{max-width:1200px;margin:0 auto;position:relative;z-index:1}
-.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;
-  font-family:'Fira Code',monospace;font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--fire);margin-bottom:20px}
-.hero-eyebrow::before{content:'▶';font-size:8px}
-.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,8vw,110px);
-  line-height:.9;letter-spacing:.03em;color:var(--chalk);margin-bottom:8px}
-.hero h1 .fire{color:var(--fire)}
-.hero h1 .stroke{color:transparent;-webkit-text-stroke:2px rgba(242,237,230,.3)}
-.hero-desc{font-size:16px;font-weight:400;color:rgba(242,237,230,.5);
-  line-height:1.7;max-width:620px;margin:20px 0 32px}
-.hero-desc strong{color:var(--chalk);font-weight:700}
-.hero-trust{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
-.ht-pill{display:inline-flex;align-items:center;gap:5px;
-  background:var(--fog);border:1px solid var(--fog);color:rgba(242,237,230,.4);
-  padding:5px 12px;border-radius:20px;
-  font-family:'Fira Code',monospace;font-size:10px;letter-spacing:.03em}
-
-/* HERO STATS */
-.hero-stats{display:flex;gap:0;margin-top:36px;border-top:1px solid var(--fog);padding-top:28px;flex-wrap:wrap}
-.hs{padding-right:36px;margin-right:36px;border-right:1px solid var(--fog)}
-.hs:last-child{border-right:none}
-.hs-n{font-family:'Bebas Neue',sans-serif;font-size:42px;letter-spacing:.03em;color:var(--chalk);line-height:1}
-.hs-n span{color:var(--fire)}
-.hs-l{font-family:'Fira Code',monospace;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,237,230,.28);margin-top:3px}
-@media(max-width:560px){.hero{padding:52px 24px 40px}.hs{padding-right:20px;margin-right:20px}.hs-n{font-size:32px}}
-
-/* SECTION WRAP */
-.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
-@media(max-width:640px){.wrap{padding:0 24px}}
-.sec-pad{padding:64px 0}
-
-/* SECTION HEADER */
-.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:32px}
-.sec-kicker{font-family:'Fira Code',monospace;font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(242,237,230,.28);display:flex;align-items:center;gap:8px;margin-bottom:10px}
-.sec-kicker::before{content:'▶';color:var(--fire);font-size:8px}
-.sec-h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(32px,5vw,60px);letter-spacing:.03em;line-height:.95;color:var(--chalk)}
-.sec-h2 em{font-style:normal;color:var(--fire)}
-.sec-sub{font-size:14px;color:rgba(242,237,230,.4);line-height:1.6;margin-top:8px;max-width:560px}
-.sec-link{font-family:'Fira Code',monospace;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(242,237,230,.3);border:1px solid var(--fog);padding:8px 16px;border-radius:5px;transition:all .15s;white-space:nowrap;align-self:flex-end}
-.sec-link:hover{border-color:var(--mist);color:var(--chalk)}
-
-/* FILTER BAR */
-.filter-bar{background:var(--pit);border-top:1px solid var(--fog);border-bottom:1px solid var(--fog);padding:0}
-.filter-inner{max-width:1200px;margin:0 auto;padding:0 40px;display:flex;align-items:center;gap:0;overflow-x:auto;scrollbar-width:none}
-.filter-inner::-webkit-scrollbar{display:none}
-.filter-btn{padding:14px 20px;font-family:'Fira Code',monospace;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(242,237,230,.38);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;transition:all .15s}
-.filter-btn:hover{color:var(--chalk)}
-.filter-btn.active{color:var(--chalk);border-bottom-color:var(--fire)}
-@media(max-width:640px){.filter-inner{padding:0 24px}}
-
-/* COLLEGE CARD */
-.colleges-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--fog);border:1px solid var(--fog);border-radius:12px;overflow:hidden}
-.coll-card[style*="display: none"]{display:none!important;grid-column:unset!important}
-.coll-card{
-  background:var(--pit);padding:26px 24px;
-  display:flex;flex-direction:column;gap:14px;
-  text-decoration:none;color:inherit;
-  transition:background .18s;position:relative;overflow:hidden;
-}
-.coll-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--fire);transform:scaleX(0);transform-origin:left;transition:transform .3s}
-.coll-card:hover{background:var(--coal)}
-.coll-card:hover::after{transform:scaleX(1)}
-.coll-card.featured{grid-column:1/3;background:var(--void)}
-.coll-card.featured:hover{background:#0a0a0d}
-
-/* Tier badge */
-.tier-tag{font-family:'Fira Code',monospace;font-size:9px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;padding:3px 9px;border-radius:3px;border:1px solid;display:inline-flex;align-items:center;gap:5px}
-.tt-1{background:var(--t1-bg);color:var(--t1-c);border-color:var(--t1-b)}
-.tt-2{background:var(--t2-bg);color:var(--t2-c);border-color:var(--t2-b)}
-.tt-3{background:var(--t3-bg);color:var(--t3-c);border-color:var(--t3-b)}
-
-.coll-name{font-family:'Cabinet Grotesk',sans-serif;font-size:17px;font-weight:800;letter-spacing:-.02em;color:var(--chalk);line-height:1.25}
-.coll-card.featured .coll-name{font-size:22px}
-.coll-sub{font-family:'Fira Code',monospace;font-size:10px;color:rgba(242,237,230,.28);letter-spacing:.06em;margin-top:2px}
-
-.coll-stats{display:flex;gap:0;border-top:1px solid var(--fog);padding-top:14px;flex-wrap:wrap}
-.cs{padding-right:16px;margin-right:16px;border-right:1px solid var(--fog)}
-.cs:last-child{border-right:none}
-.cs-v{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.03em;color:var(--chalk);line-height:1}
-.coll-card.featured .cs-v{font-size:28px}
-.cs-l{font-family:'Fira Code',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:rgba(242,237,230,.25);margin-top:2px}
-
-.nirf-badge{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:.06em;
-  background:rgba(230,48,0,.12);border:1px solid rgba(230,48,0,.25);color:var(--fire);
-  padding:3px 10px;border-radius:4px;display:inline-block}
-
-.verdict-tag{font-family:'Fira Code',monospace;font-size:9px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:3px;border:1px solid;margin-top:2px;display:inline-block}
-.vt-must{background:rgba(127,255,110,.07);color:var(--lime);border-color:rgba(127,255,110,.2)}
-.vt-good{background:rgba(0,229,212,.07);color:var(--cyan);border-color:rgba(0,229,212,.2)}
-.vt-ok{background:rgba(240,165,0,.07);color:var(--gold);border-color:rgba(240,165,0,.2)}
-.vt-skip{background:rgba(230,48,0,.08);color:var(--fire);border-color:rgba(230,48,0,.2)}
-
-.coll-footer{display:flex;align-items:center;justify-content:space-between;margin-top:auto;gap:8px}
-.coll-arrow{width:28px;height:28px;border-radius:50%;border:1px solid var(--mist);display:flex;align-items:center;justify-content:center;color:rgba(242,237,230,.3);font-size:12px;transition:all .18s}
-.coll-card:hover .coll-arrow{border-color:var(--fire);color:var(--fire);background:rgba(230,48,0,.1)}
-
-@media(max-width:900px){.colleges-grid{grid-template-columns:1fr 1fr}.coll-card.featured{grid-column:1/-1}}
-@media(max-width:560px){.colleges-grid{grid-template-columns:1fr}}
-
-/* COMPARISON TABLE */
-.comp-table-wrap{overflow-x:auto;border:1px solid var(--fog);border-radius:12px;margin-top:0}
-table.comp-table{width:100%;border-collapse:collapse;font-size:13px}
-.comp-table th{background:var(--coal);padding:12px 16px;text-align:left;font-family:'Fira Code',monospace;font-size:9.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(242,237,230,.35);border-bottom:1px solid var(--fog);white-space:nowrap}
-.comp-table td{padding:14px 16px;border-bottom:1px solid var(--fog);color:rgba(242,237,230,.7);vertical-align:middle}
-.comp-table tr:last-child td{border-bottom:none}
-.comp-table tr:hover td{background:rgba(255,255,255,.025)}
-.comp-table td:first-child{font-weight:700;color:var(--chalk)}
-.comp-table a{color:var(--fire);font-weight:600}
-.comp-table a:hover{text-decoration:underline}
-.td-green{color:var(--lime)!important;font-weight:700}
-.td-amber{color:var(--gold)!important}
-.td-red{color:var(--fire)!important}
-
-/* WHY SECTION */
-.why-band{background:var(--chalk)}
-.why-band .sec-kicker{color:#9a9288}
-.why-band .sec-kicker::before{content:'▶';color:#0a0a0a}
-.why-band .sec-h2{color:var(--void)}
-.why-band .sec-h2 em{color:var(--fire)}
-.why-band .sec-sub{color:#6a6258}
-.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--paper2);border:1px solid var(--paper2);border-radius:12px;overflow:hidden}
-.why-card{background:var(--cream);padding:32px 28px;display:flex;flex-direction:column;gap:12px}
-.wc-n{font-family:'Bebas Neue',sans-serif;font-size:52px;letter-spacing:.03em;color:var(--paper2);line-height:1}
-.wc-title{font-size:17px;font-weight:800;letter-spacing:-.02em;color:var(--void);line-height:1.25}
-.wc-body{font-size:13.5px;color:#6a6258;line-height:1.72}
-@media(max-width:720px){.why-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:480px){.why-grid{grid-template-columns:1fr}}
-
-/* SEARCH BAR */
-.search-wrap{position:relative;max-width:640px;margin-bottom:32px}
-.search-input{width:100%;background:var(--ash);border:1px solid var(--fog);border-radius:8px;
-  padding:14px 48px 14px 18px;font-size:14px;color:var(--chalk);
-  font-family:'Cabinet Grotesk',sans-serif;outline:none;transition:border-color .15s}
-.search-input::placeholder{color:rgba(242,237,230,.3)}
-.search-input:focus{border-color:var(--mist)}
-.search-icon{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:rgba(242,237,230,.3);font-size:16px;pointer-events:none}
-
-/* CTA BAND */
-.cta-band{background:var(--fire);position:relative;overflow:hidden}
-.cta-band::before{content:'';position:absolute;inset:0;
-  background:repeating-linear-gradient(90deg,transparent,transparent 100px,rgba(0,0,0,.05) 100px,rgba(0,0,0,.05) 101px)}
-.cta-inner{max-width:1200px;margin:0 auto;padding:52px 40px;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;position:relative}
-.cta-text h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,4vw,48px);letter-spacing:.04em;color:#fff;line-height:1}
-.cta-text p{font-size:14px;color:rgba(255,255,255,.7);margin-top:6px}
-.cta-btns{display:flex;gap:10px;flex-wrap:wrap}
-.cta-btn-w{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--fire);padding:13px 24px;border-radius:7px;font-family:'Cabinet Grotesk',sans-serif;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;transition:opacity .15s}
-.cta-btn-w:hover{opacity:.9}
-.cta-btn-t{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.2);color:#fff;padding:13px 24px;border-radius:7px;border:1px solid rgba(255,255,255,.3);font-size:14px;font-weight:600;transition:background .15s}
-.cta-btn-t:hover{background:rgba(0,0,0,.3)}
-@media(max-width:640px){.cta-inner{padding:40px 24px}}
-
-/* FOOTER */
-footer{background:#050507;border-top:1px solid var(--fog);padding:48px 40px 28px}
-.foot-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px}
-.foot-brand{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.08em;color:rgba(242,237,230,.4)}
-.foot-brand span{color:var(--fire)}
-.foot-links{display:flex;gap:20px;flex-wrap:wrap}
-.foot-links a{font-size:13px;color:rgba(242,237,230,.35);transition:color .15s}
-.foot-links a:hover{color:var(--chalk)}
-.foot-copy{max-width:1200px;margin:24px auto 0;padding-top:20px;border-top:1px solid var(--fog);font-family:'Fira Code',monospace;font-size:10.5px;color:rgba(242,237,230,.2);text-align:center;letter-spacing:.06em}
-@media(max-width:640px){footer{padding:40px 24px 24px}}
-
-/* FADE UP */
-@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-.fade-up{opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease}
-.fade-up.visible{opacity:1;transform:translateY(0)}
-.d1{transition-delay:.07s}.d2{transition-delay:.14s}.d3{transition-delay:.21s}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..150,400..900&family=Hanken+Grotesk:wght@400;600;700&display=swap"/>
+<meta name="theme-color" content="#010614"/>
+<link rel="icon" href="/logo-icon.png"/>
+<link rel="stylesheet" href="/ui.css?v=1"/>
+<link rel="stylesheet" href="/colleges/directory/directory.css?v=1"/>
 </head>
-
 <body>
-
-<!-- NAV -->
-<nav class="nav" aria-label="Main navigation">
-  <a href="https://studenttoolkit.online/" class="nav-brand">STUDENT<span>.</span>TOOLKIT</a>
-  <ul class="nav-links" role="list">
-    <li><a href="https://studenttoolkit.online/#tools">Tools</a></li>
-    <li></li>
-    <li><a href="https://studenttoolkit.online/blog/index.html">Blog</a></li>
-    <li><a href="#mba-colleges">MBA</a></li>
-    <li><a href="#bba-colleges">BBA</a></li>
-    <li><a href="https://studenttoolkit.online/tools/college-predictor.html" class="nav-cta">College Predictor →</a></li>
-  </ul>
-</nav>
-
-<main>
-
-<!-- BREADCRUMB -->
-<div style="background:var(--pit);border-bottom:1px solid var(--fog);padding:10px 40px">
-  <nav style="max-width:1200px;margin:0 auto" aria-label="breadcrumb">
-    <ol style="display:flex;gap:8px;list-style:none;font-family:'Fira Code',monospace;font-size:11px;color:rgba(242,237,230,.3);flex-wrap:wrap">
-      <li><a href="https://studenttoolkit.online/" style="color:var(--fire)">Home</a></li>
-      <li style="color:rgba(242,237,230,.2)">›</li>
-      <li><span style="color:var(--chalk)">College Directory</span></li>
-    </ol>
-  </nav>
-</div>
-
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-bg" aria-hidden="true">RANK</div>
-  <div class="hero-inner">
-    <div class="hero-eyebrow">Independent College Directory · Updated 2026</div>
-    <h1>
-      BBA &amp; MBA<br/>
-      <span class="fire">Colleges</span><br/>
-      <span class="stroke">India 2026</span>
-    </h1>
-    <p class="hero-desc">
-      <strong>30 colleges. Fees and published placements.</strong> No sponsored rankings, no college pays us. Every college gets an honest verdict — including the ones you should avoid.
-    </p>
-    <div class="hero-trust">
-      <span class="ht-pill">✓ NIRF 2025 Data</span>
-      <span class="ht-pill">✓ No Sponsored Rankings</span>
-      <span class="ht-pill">✓ Published Placement Data</span>
-      <span class="ht-pill">🆓 100% Free</span>
-    </div>
-    <div class="hero-stats">
-      <div class="hs"><div class="hs-n">22</div><div class="hs-l">MBA Colleges</div></div>
-      <div class="hs"><div class="hs-n">8</div><div class="hs-l">BBA Colleges</div></div>
-      <div class="hs"><div class="hs-n">0<span>₹</span></div><div class="hs-l">College Pays Us</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- FILTER BAR -->
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top solid">
+<a class="logo" href="/">Student Toolkit</a>
+<nav aria-label="Main"><a href="/colleges/">Colleges</a><a href="/study-abroad/">Study abroad</a><a href="/blog/">Guides</a></nav>
+<a class="btn" href="/tools/">All tools</a>
+<details class="menu"><summary>Menu</summary><div><a href="/tools/">All tools</a><a href="/tools/college-predictor.html">College predictor</a><a href="/colleges/directory/">College directory</a><a href="/colleges/">College reviews</a><a href="/study-abroad/">Study abroad</a><a href="/blog/">Guides</a></div></details>
+</header>
+<main id="main">
+<div class="dhero"><div class="in">
+<nav class="crumbs" aria-label="breadcrumb"><a href="/">Home</a> › College Directory</nav>
+<h1>BBA &amp; MBA Colleges India 2026</h1>
+<p class="lead"><strong>30 colleges. Fees and published placements.</strong> No sponsored rankings, no college pays us. Every college gets an honest verdict — including the ones you should avoid.</p>
+<p class="kicker">MBA Colleges: 22 · BBA Colleges: 8 · College Pays Us: 0₹</p>
+<p class="kicker">Independent College Directory · Updated 2026 · NIRF 2025 Data · No Sponsored Rankings · Published Placement Data · 100% Free</p>
+</div></div>
+<div class="dbody"><div class="in">
 <div class="filter-bar">
-  <div class="filter-inner">
+  <div class="filter-inner" role="group" aria-label="Filter colleges">
     <button class="filter-btn active" onclick="filterColleges('all')" data-filter="all">All Colleges</button>
     <button class="filter-btn" onclick="filterColleges('mba')" data-filter="mba">MBA Colleges</button>
     <button class="filter-btn" onclick="filterColleges('bba')" data-filter="bba">BBA Colleges</button>
@@ -314,30 +64,28 @@ footer{background:#050507;border-top:1px solid var(--fog);padding:48px 40px 28px
   </div>
 </div>
 
-<!-- ==================== MBA SECTION (28+ COLLEGES) ==================== -->
-<section style="padding:28px 0 0"><div style="max-width:1100px;margin:0 auto;padding:0 20px"><a href="/colleges/directory/" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:linear-gradient(135deg,rgba(249,115,22,.15),rgba(96,165,250,.06));border:1px solid rgba(249,115,22,.35);border-radius:16px;padding:18px 20px;text-decoration:none;color:inherit"><span style="font-size:28px">🏛</span><span style="flex:1;min-width:220px"><b style="display:block;font-size:18px">New: The Grand College Directory</b><span style="opacity:.75;font-size:14px">Search 326+ Indian colleges — IITs, NITs, IIMs, AIIMS, NLUs, central universities and more — by state, stream and type.</span></span><span style="background:#f97316;color:#fff;padding:9px 14px;border-radius:9px;font-weight:600;font-size:14px">Search colleges →</span></a></div></section>
-<section id="mba-colleges" style="background:var(--void);padding:64px 0">
+<p class="note"><a href="/colleges/directory/"><b>New: The Grand College Directory</b></a><br>Search 326+ Indian colleges — IITs, NITs, IIMs, AIIMS, NLUs, central universities and more — by state, stream and type. <a href="/colleges/directory/">Search colleges →</a></p>
+<p class="jump"><a href="#mba-colleges">MBA</a><a href="#bba-colleges">BBA</a></p>
+<section id="mba-colleges">
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="sec-kicker">MBA · PGDM · Postgraduate Management</div>
-        <h2 class="sec-h2">Top MBA Colleges<br/><em>India 2026</em></h2>
-        <p class="sec-sub">22 colleges, with NIRF 2025 ranks where available · Published placements · Honest pros & cons</p>
+        <h2 class="sec-h2">Top MBA Colleges <em>India 2026</em></h2>
+        <p class="sec-sub">MBA · PGDM · Postgraduate Management. 22 colleges, with NIRF 2025 ranks where available · Published placements · Honest pros & cons</p>
       </div>
       <a href="https://studenttoolkit.online/blog/bba-mba-colleges-india.html" class="sec-link">Full Rankings Guide →</a>
     </div>
 
     <div class="search-wrap">
-      <input type="text" class="search-input" id="mba-search" placeholder="Search MBA colleges... IIM, XLRI, FMS, MDI, SIBM..." oninput="searchColleges('mba', this.value)"/>
+      <input type="text" class="search-input" aria-label="Search colleges by name" id="mba-search" placeholder="Search MBA colleges... IIM, XLRI, FMS, MDI, SIBM..." oninput="searchColleges('mba', this.value)"/>
       <span class="search-icon" aria-hidden="true">⌕</span>
     </div>
 
     <div class="colleges-grid" id="mba-grid">
 
-      <!-- IIM AHMEDABAD -->
-      <a href="mba/iim-ahmedabad.html" class="coll-card featured fade-up" data-tier="tier1" data-type="mba" data-govt="true">
-        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-          <span class="tier-tag tt-1">⭐ Tier 1</span>
+      <a href="mba/iim-ahmedabad.html" class="coll-card featured" data-tier="tier1" data-type="mba" data-govt="true">
+        <div>
+          <span class="tier-tag tt-1">Tier 1</span>
           <span class="nirf-badge">NIRF #1 · 2025</span>
           <span class="verdict-tag vt-must">Must Apply</span>
         </div>
@@ -345,279 +93,246 @@ footer{background:#050507;border-top:1px solid var(--fog);padding:48px 40px 28px
           <div class="coll-name">IIM Ahmedabad</div>
           <div class="coll-sub">Indian Institute of Management · Ahmedabad · Government · Est. 1961</div>
         </div>
-        <p style="font-size:14px;color:rgba(242,237,230,.45);line-height:1.65">Ranked first in NIRF 2025. Audited 2025 median ₹34.6 lakh, of which ₹25.3 lakh is fixed. BCG, Accenture Strategy and Bain hired the most.</p>
+        <p>Ranked first in NIRF 2025. Audited 2025 median ₹34.6 lakh, of which ₹25.3 lakh is fixed. BCG, Accenture Strategy and Bain hired the most.</p>
         <div class="coll-stats">
-          <div class="cs"><div class="cs-v">₹35.5<span style="font-size:14px">L</span></div><div class="cs-l">Avg Placement</div></div>
-          <div class="cs"><div class="cs-v">₹27.5<span style="font-size:14px">L</span></div><div class="cs-l">Total Fees</div></div>
-          <div class="cs"><div class="cs-v">95<span style="font-size:14px">%ile</span></div><div class="cs-l">CAT Minimum</div></div>
+          <div class="cs"><div class="cs-v">₹35.5<span>L</span></div><div class="cs-l">Avg Placement</div></div>
+          <div class="cs"><div class="cs-v">₹27.5<span>L</span></div><div class="cs-l">Total Fees</div></div>
+          <div class="cs"><div class="cs-v">95<span>%ile</span></div><div class="cs-l">CAT Minimum</div></div>
         </div>
         <div class="coll-footer">
-          <span style="font-size:12px;color:rgba(242,237,230,.3);font-family:'Fira Code',monospace">Entrance: CAT · GMAT (Int'l)</span>
+          <span>Entrance: CAT · GMAT (Int'l)</span>
           <div class="coll-arrow">→</div>
         </div>
       </a>
 
-      <!-- IIM BANGALORE -->
-      <a href="mba/iim-bangalore.html" class="coll-card fade-up d1" data-tier="tier1" data-type="mba" data-govt="true">
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-          <span class="tier-tag tt-1">⭐ Tier 1</span>
+      <a href="mba/iim-bangalore.html" class="coll-card" data-tier="tier1" data-type="mba" data-govt="true">
+        <div>
+          <span class="tier-tag tt-1">Tier 1</span>
           <span class="nirf-badge">NIRF #2</span>
           <span class="verdict-tag vt-must">Must Apply</span>
         </div>
         <div class="coll-name">IIM Bangalore</div>
         <div class="coll-sub">IIM · Bengaluru · Government · Est. 1973</div>
-        <p style="font-size:13px;color:rgba(242,237,230,.4);line-height:1.6">Held NIRF #1 for 4 consecutive years. Tech + consulting powerhouse. India's best B-school for entrepreneurship.</p>
-        <div class="coll-stats"><div class="cs"><div class="cs-v">₹34.8<span style="font-size:12px">L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">₹26.5<span style="font-size:12px">L</span></div><div class="cs-l">Fees</div></div><div class="cs"><div class="cs-v">99<span style="font-size:12px">%ile</span></div><div class="cs-l">CAT</div></div></div>
-        <div class="coll-footer"><span style="font-size:11px;color:rgba(242,237,230,.25)">EPGP · MBA · PGPEM</span><div class="coll-arrow">→</div></div>
+        <p>Held NIRF #1 for 4 consecutive years. Tech + consulting powerhouse. India's best B-school for entrepreneurship.</p>
+        <div class="coll-stats"><div class="cs"><div class="cs-v">₹34.8<span>L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">₹26.5<span>L</span></div><div class="cs-l">Fees</div></div><div class="cs"><div class="cs-v">99<span>%ile</span></div><div class="cs-l">CAT</div></div></div>
+        <div class="coll-footer"><span>EPGP · MBA · PGPEM</span><div class="coll-arrow">→</div></div>
       </a>
 
-      <!-- IIM CALCUTTA -->
-      <a href="mba/iim-calcutta.html" class="coll-card fade-up d2" data-tier="tier1" data-type="mba" data-govt="true">
-        <div style="display:flex;align-items:center;gap:8px"><span class="tier-tag tt-1">⭐ Tier 1</span><span class="nirf-badge">NIRF #7</span></div>
+      <a href="mba/iim-calcutta.html" class="coll-card" data-tier="tier1" data-type="mba" data-govt="true">
+        <div><span class="tier-tag tt-1">Tier 1</span><span class="nirf-badge">NIRF #7</span></div>
         <div class="coll-name">IIM Calcutta</div>
         <div class="coll-sub">IIM · Kolkata · Government · Est. 1961</div>
-        <p style="font-size:13px;color:rgba(242,237,230,.4);line-height:1.6">India's #1 Finance MBA. Goldman Sachs, JPMorgan, Citi recruit here. The "IIM-C" brand in financial services is unmatched.</p>
-        <div class="coll-stats"><div class="cs"><div class="cs-v">₹34.2<span style="font-size:12px">L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">₹33.5<span style="font-size:12px">L</span></div><div class="cs-l">Fees</div></div><div class="cs"><div class="cs-v">99<span style="font-size:12px">%ile</span></div><div class="cs-l">CAT</div></div></div>
-        <div class="coll-footer"><span style="font-size:11px;color:rgba(242,237,230,.25)">Finance · Strategy · Consulting</span><div class="coll-arrow">→</div></div>
+        <p>India's #1 Finance MBA. Goldman Sachs, JPMorgan, Citi recruit here. The "IIM-C" brand in financial services is unmatched.</p>
+        <div class="coll-stats"><div class="cs"><div class="cs-v">₹34.2<span>L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">₹33.5<span>L</span></div><div class="cs-l">Fees</div></div><div class="cs"><div class="cs-v">99<span>%ile</span></div><div class="cs-l">CAT</div></div></div>
+        <div class="coll-footer"><span>Finance · Strategy · Consulting</span><div class="coll-arrow">→</div></div>
       </a>
 
-      <!-- IIM LUCKNOW - NEW -->
-      <a href="mba/iim-lucknow.html" class="coll-card fade-up" data-tier="tier1" data-type="mba" data-govt="true">
-        <div style="display:flex;align-items:center;gap:8px"><span class="tier-tag tt-1">⭐ Tier 1</span><span class="nirf-badge">NIRF #5</span><span class="verdict-tag vt-must">FMCG Powerhouse</span></div>
+      <a href="mba/iim-lucknow.html" class="coll-card" data-tier="tier1" data-type="mba" data-govt="true">
+        <div><span class="tier-tag tt-1">Tier 1</span><span class="nirf-badge">NIRF #5</span><span class="verdict-tag vt-must">FMCG Powerhouse</span></div>
         <div class="coll-name">IIM Lucknow</div>
         <div class="coll-sub">IIM · Lucknow · Government · Est. 1984</div>
-        <p style="font-size:13px;color:rgba(242,237,230,.4);line-height:1.6">NIRF #5 in 2025. Best IIM for FMCG and marketing placements. HUL, P&G, Nestle recruit heavily. Beautiful 200-acre campus.</p>
-        <div class="coll-stats"><div class="cs"><div class="cs-v">₹28<span style="font-size:12px">L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">₹20<span style="font-size:12px">L</span></div><div class="cs-l">Fees</div></div><div class="cs"><div class="cs-v">97<span style="font-size:12px">%ile</span></div><div class="cs-l">CAT</div></div></div>
-        <div class="coll-footer"><span style="font-size:11px;color:rgba(242,237,230,.25)">FMCG · Marketing · NIRF #5</span><div class="coll-arrow">→</div></div>
+        <p>NIRF #5 in 2025. Best IIM for FMCG and marketing placements. HUL, P&G, Nestle recruit heavily. Beautiful 200-acre campus.</p>
+        <div class="coll-stats"><div class="cs"><div class="cs-v">₹28<span>L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">₹20<span>L</span></div><div class="cs-l">Fees</div></div><div class="cs"><div class="cs-v">97<span>%ile</span></div><div class="cs-l">CAT</div></div></div>
+        <div class="coll-footer"><span>FMCG · Marketing · NIRF #5</span><div class="coll-arrow">→</div></div>
       </a>
 
-      <!-- IIM MUMBAI - NEW (formerly NITIE) -->
-      <a href="mba/iim-mumbai.html" class="coll-card fade-up d1" data-tier="tier1" data-type="mba" data-govt="true">
-        <div style="display:flex;align-items:center;gap:8px"><span class="tier-tag tt-1">⭐ Tier 1</span><span class="nirf-badge">NIRF #6</span><span class="verdict-tag vt-good">#1 Operations</span></div>
+      <a href="mba/iim-mumbai.html" class="coll-card" data-tier="tier1" data-type="mba" data-govt="true">
+        <div><span class="tier-tag tt-1">Tier 1</span><span class="nirf-badge">NIRF #6</span><span class="verdict-tag vt-good">#1 Operations</span></div>
         <div class="coll-name">IIM Mumbai</div>
         <div class="coll-sub">Indian Institute of Management Mumbai · Government · Est. 1963 (as NITIE)</div>
-        <p style="font-size:13px;color:rgba(242,237,230,.4);line-height:1.6">India's #1 for Operations & Supply Chain Management. Recently converted to IIM status. Mumbai location + PSU and corporate recruitment.</p>
-        <div class="coll-stats"><div class="cs"><div class="cs-v">₹25<span style="font-size:12px">L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">₹17<span style="font-size:12px">L</span></div><div class="cs-l">Fees</div></div><div class="cs"><div class="cs-v">96<span style="font-size:12px">%ile</span></div><div class="cs-l">CAT</div></div></div>
-        <div class="coll-footer"><span style="font-size:11px;color:rgba(242,237,230,.25)">Operations · Supply Chain · Mumbai</span><div class="coll-arrow">→</div></div>
+        <p>India's #1 for Operations & Supply Chain Management. Recently converted to IIM status. Mumbai location + PSU and corporate recruitment.</p>
+        <div class="coll-stats"><div class="cs"><div class="cs-v">₹25<span>L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">₹17<span>L</span></div><div class="cs-l">Fees</div></div><div class="cs"><div class="cs-v">96<span>%ile</span></div><div class="cs-l">CAT</div></div></div>
+        <div class="coll-footer"><span>Operations · Supply Chain · Mumbai</span><div class="coll-arrow">→</div></div>
       </a>
 
-      <!-- FMS DELHI -->
-      <a href="mba/fms-delhi.html" class="coll-card fade-up d2" data-tier="tier1" data-type="mba" data-govt="true" data-roi="true">
-        <div style="display:flex;align-items:center;gap:8px"><span class="tier-tag tt-1">⭐ Tier 1</span><span style="font-family:'Fira Code',monospace;font-size:9px;background:rgba(127,255,110,.1);color:var(--lime);border:1px solid rgba(127,255,110,.25);padding:2px 8px;border-radius:3px">🏆 Best ROI India</span></div>
+      <a href="mba/fms-delhi.html" class="coll-card" data-tier="tier1" data-type="mba" data-govt="true" data-roi="true">
+        <div><span class="tier-tag tt-1">Tier 1</span><span>Best ROI India</span></div>
         <div class="coll-name">FMS Delhi</div>
         <div class="coll-sub">Faculty of Management Studies · Delhi University · Government · Est. 1954</div>
-        <p style="font-size:13px;color:rgba(242,237,230,.4);line-height:1.6">India's best MBA ROI — ₹2.43L total fees, IIM ABC-level placements. Payback period under 1 month. Delhi location.</p>
-        <div class="coll-stats"><div class="cs"><div class="cs-v">₹32<span style="font-size:12px">L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">₹2.3<span style="font-size:12px">L</span></div><div class="cs-l">Fees</div></div><div class="cs"><div class="cs-v">98<span style="font-size:12px">%ile</span></div><div class="cs-l">CAT</div></div></div>
-        <div class="coll-footer"><span style="font-size:11px;color:var(--lime)">ROI: 0.07 years payback</span><div class="coll-arrow">→</div></div>
+        <p>India's best MBA ROI — ₹2.43L total fees, IIM ABC-level placements. Payback period under 1 month. Delhi location.</p>
+        <div class="coll-stats"><div class="cs"><div class="cs-v">₹32<span>L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">₹2.3<span>L</span></div><div class="cs-l">Fees</div></div><div class="cs"><div class="cs-v">98<span>%ile</span></div><div class="cs-l">CAT</div></div></div>
+        <div class="coll-footer"><span>ROI: 0.07 years payback</span><div class="coll-arrow">→</div></div>
       </a>
 
-      <!-- XLRI -->
-      <a href="mba/xlri-jamshedpur.html" class="coll-card fade-up" data-tier="tier1" data-type="mba">
-        <div style="display:flex;align-items:center;gap:8px"><span class="tier-tag tt-1">⭐ Tier 1</span><span class="nirf-badge">NIRF #10</span><span class="verdict-tag vt-must">HR #1 India</span></div>
+      <a href="mba/xlri-jamshedpur.html" class="coll-card" data-tier="tier1" data-type="mba">
+        <div><span class="tier-tag tt-1">Tier 1</span><span class="nirf-badge">NIRF #10</span><span class="verdict-tag vt-must">HR #1 India</span></div>
         <div class="coll-name">XLRI Jamshedpur</div>
         <div class="coll-sub">Xavier Labour Relations Institute · Private · Est. 1949</div>
-        <p style="font-size:13px;color:rgba(242,237,230,.4);line-height:1.6">A top choice for HR, with a two-year HRM programme. Business management runs in Jamshedpur and Delhi-NCR.</p>
-        <div class="coll-stats"><div class="cs"><div class="cs-v">₹31.4<span style="font-size:12px">L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">₹30.6<span style="font-size:12px">L</span></div><div class="cs-l">Fees</div></div><div class="cs"><div class="cs-v">95<span style="font-size:12px">%ile</span></div><div class="cs-l">XAT</div></div></div>
-        <div class="coll-footer"><span style="font-size:11px;color:rgba(242,237,230,.25)">Entrance: XAT</span><div class="coll-arrow">→</div></div>
+        <p>A top choice for HR, with a two-year HRM programme. Business management runs in Jamshedpur and Delhi-NCR.</p>
+        <div class="coll-stats"><div class="cs"><div class="cs-v">₹31.4<span>L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">₹30.6<span>L</span></div><div class="cs-l">Fees</div></div><div class="cs"><div class="cs-v">95<span>%ile</span></div><div class="cs-l">XAT</div></div></div>
+        <div class="coll-footer"><span>Entrance: XAT</span><div class="coll-arrow">→</div></div>
       </a>
 
-      
-
-      <!-- IIT BOMBAY SJMSOM - NEW -->
-      <a href="mba/iit-bombay-sjmsom.html" class="coll-card fade-up d2" data-tier="tier1" data-type="mba" data-govt="true">
-        <div style="display:flex;align-items:center;gap:8px"><span class="tier-tag tt-1">⭐ Tier 1</span><span class="verdict-tag vt-good">Top IIT MBA</span></div>
+      <a href="mba/iit-bombay-sjmsom.html" class="coll-card" data-tier="tier1" data-type="mba" data-govt="true">
+        <div><span class="tier-tag tt-1">Tier 1</span><span class="verdict-tag vt-good">Top IIT MBA</span></div>
         <div class="coll-name">IIT Bombay — SJMSOM</div>
         <div class="coll-sub">Shailesh J. Mehta School of Management · IIT Bombay · Government</div>
-        <p style="font-size:13px;color:rgba(242,237,230,.4);line-height:1.6">Premier IIT MBA. Mumbai location advantage. Strong in finance, operations, and product management. IIT brand opens doors.</p>
-        <div class="coll-stats"><div class="cs"><div class="cs-v">₹28<span style="font-size:12px">L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">₹12<span style="font-size:12px">L</span></div><div class="cs-l">Fees</div></div><div class="cs"><div class="cs-v">98<span style="font-size:12px">%ile</span></div><div class="cs-l">CAT</div></div></div>
-        <div class="coll-footer"><span style="font-size:11px;color:rgba(242,237,230,.25)">Mumbai · IIT Brand</span><div class="coll-arrow">→</div></div>
+        <p>Premier IIT MBA. Mumbai location advantage. Strong in finance, operations, and product management. IIT brand opens doors.</p>
+        <div class="coll-stats"><div class="cs"><div class="cs-v">₹28<span>L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">₹12<span>L</span></div><div class="cs-l">Fees</div></div><div class="cs"><div class="cs-v">98<span>%ile</span></div><div class="cs-l">CAT</div></div></div>
+        <div class="coll-footer"><span>Mumbai · IIT Brand</span><div class="coll-arrow">→</div></div>
       </a>
 
-      <!-- IIM KOZHIKODE -->
-      <a href="mba/iim-kozhikode.html" class="coll-card fade-up" data-tier="tier1" data-type="mba" data-govt="true">
-        <div style="display:flex;align-items:center;gap:8px"><span class="tier-tag tt-1">⭐ Tier 1</span><span class="nirf-badge">NIRF #3</span></div>
+      <a href="mba/iim-kozhikode.html" class="coll-card" data-tier="tier1" data-type="mba" data-govt="true">
+        <div><span class="tier-tag tt-1">Tier 1</span><span class="nirf-badge">NIRF #3</span></div>
         <div class="coll-name">IIM Kozhikode</div>
         <div class="coll-sub">IIM · Kozhikode · Kerala · Government</div>
-        <p style="font-size:13px;color:rgba(242,237,230,.4);line-height:1.6">Hit NIRF #3 in 2025 — its highest ever. Lower fees than IIM-B or IIM-C. India's most scenic B-school campus.</p>
-        <div class="coll-stats"><div class="cs"><div class="cs-v">₹26<span style="font-size:12px">L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">₹21<span style="font-size:12px">L</span></div><div class="cs-l">Fees</div></div><div class="cs"><div class="cs-v">96<span style="font-size:12px">%ile</span></div><div class="cs-l">CAT</div></div></div>
-        <div class="coll-footer"><span style="font-size:11px;color:rgba(242,237,230,.25)">Kerala campus · NIRF #3</span><div class="coll-arrow">→</div></div>
+        <p>Hit NIRF #3 in 2025 — its highest ever. Lower fees than IIM-B or IIM-C. India's most scenic B-school campus.</p>
+        <div class="coll-stats"><div class="cs"><div class="cs-v">₹26<span>L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">₹21<span>L</span></div><div class="cs-l">Fees</div></div><div class="cs"><div class="cs-v">96<span>%ile</span></div><div class="cs-l">CAT</div></div></div>
+        <div class="coll-footer"><span>Kerala campus · NIRF #3</span><div class="coll-arrow">→</div></div>
       </a>
 
-      <!-- IIM INDORE -->
-      <a href="mba/iim-indore.html" class="coll-card fade-up d1" data-tier="tier1" data-type="mba" data-govt="true">
-        <div style="display:flex;align-items:center;gap:8px"><span class="tier-tag tt-1">⭐ Tier 1</span><span class="nirf-badge">NIRF #8</span></div>
+      <a href="mba/iim-indore.html" class="coll-card" data-tier="tier1" data-type="mba" data-govt="true">
+        <div><span class="tier-tag tt-1">Tier 1</span><span class="nirf-badge">NIRF #8</span></div>
         <div class="coll-name">IIM Indore</div>
         <div class="coll-sub">IIM · Indore · Government</div>
-        <p style="font-size:13px;color:rgba(242,237,230,.4);line-height:1.6">Lowest PGP fees of older IIMs (₹18L). Best 5-year IPM programme after Class 12. ROI payback 0.72 years.</p>
-        <div class="coll-stats"><div class="cs"><div class="cs-v">₹25<span style="font-size:12px">L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">₹18<span style="font-size:12px">L</span></div><div class="cs-l">Fees</div></div><div class="cs"><div class="cs-v">95<span style="font-size:12px">%ile</span></div><div class="cs-l">CAT</div></div></div>
-        <div class="coll-footer"><span style="font-size:11px;color:rgba(242,237,230,.25)">IPM after Class 12 · 450-acre campus</span><div class="coll-arrow">→</div></div>
+        <p>Lowest PGP fees of older IIMs (₹18L). Best 5-year IPM programme after Class 12. ROI payback 0.72 years.</p>
+        <div class="coll-stats"><div class="cs"><div class="cs-v">₹25<span>L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">₹18<span>L</span></div><div class="cs-l">Fees</div></div><div class="cs"><div class="cs-v">95<span>%ile</span></div><div class="cs-l">CAT</div></div></div>
+        <div class="coll-footer"><span>IPM after Class 12 · 450-acre campus</span><div class="coll-arrow">→</div></div>
       </a>
 
-      <!-- SPJIMR -->
-      <a href="mba/spjimr-mumbai.html" class="coll-card fade-up d2" data-tier="tier1" data-type="mba">
-        <div style="display:flex;align-items:center;gap:8px"><span class="tier-tag tt-1">⭐ Tier 1</span></div>
+      <a href="mba/spjimr-mumbai.html" class="coll-card" data-tier="tier1" data-type="mba">
+        <div><span class="tier-tag tt-1">Tier 1</span></div>
         <div class="coll-name">SPJIMR Mumbai</div>
         <div class="coll-sub">S.P. Jain Institute of Management & Research · Private · Mumbai</div>
-        <p style="font-size:13px;color:rgba(242,237,230,.4);line-height:1.6">Best private MBA in Mumbai. Social consciousness focus. With work experience, beats lower IIMs on ROI.</p>
-        <div class="coll-stats"><div class="cs"><div class="cs-v">₹28<span style="font-size:12px">L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">₹27<span style="font-size:12px">L</span></div><div class="cs-l">Fees</div></div><div class="cs"><div class="cs-v">95<span style="font-size:12px">%ile</span></div><div class="cs-l">CAT</div></div></div>
-        <div class="coll-footer"><span style="font-size:11px;color:rgba(242,237,230,.25)">PGDM · Mumbai Location</span><div class="coll-arrow">→</div></div>
+        <p>Best private MBA in Mumbai. Social consciousness focus. With work experience, beats lower IIMs on ROI.</p>
+        <div class="coll-stats"><div class="cs"><div class="cs-v">₹28<span>L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">₹27<span>L</span></div><div class="cs-l">Fees</div></div><div class="cs"><div class="cs-v">95<span>%ile</span></div><div class="cs-l">CAT</div></div></div>
+        <div class="coll-footer"><span>PGDM · Mumbai Location</span><div class="coll-arrow">→</div></div>
       </a>
 
-      <!-- ISB -->
-      <a href="mba/isb-hyderabad.html" class="coll-card fade-up" data-tier="tier1" data-type="mba">
-        <div style="display:flex;align-items:center;gap:8px"><span class="tier-tag tt-1">⭐ Tier 1</span><span style="font-family:'Fira Code',monospace;font-size:9px;background:rgba(0,229,212,.08);color:var(--cyan);border:1px solid rgba(0,229,212,.2);padding:2px 8px;border-radius:3px">FT Global Top 50</span></div>
+      <a href="mba/isb-hyderabad.html" class="coll-card" data-tier="tier1" data-type="mba">
+        <div><span class="tier-tag tt-1">Tier 1</span><span>FT Global Top 50</span></div>
         <div class="coll-name">ISB Hyderabad</div>
         <div class="coll-sub">Indian School of Business · Private · AACSB · EQUIS · AMBA</div>
-        <p style="font-size:13px;color:rgba(242,237,230,.4);line-height:1.6">India's only global Top 50 MBA. 1-year programme for experienced professionals. Triple accreditation.</p>
-        <div class="coll-stats"><div class="cs"><div class="cs-v">₹34<span style="font-size:12px">L+</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">₹40<span style="font-size:12px">L+</span></div><div class="cs-l">Fees</div></div><div class="cs"><div class="cs-v">700<span style="font-size:12px">+</span></div><div class="cs-l">GMAT</div></div></div>
-        <div class="coll-footer"><span style="font-size:11px;color:rgba(242,237,230,.25)">1-yr MBA · 2+ yrs exp required</span><div class="coll-arrow">→</div></div>
+        <p>India's only global Top 50 MBA. 1-year programme for experienced professionals. Triple accreditation.</p>
+        <div class="coll-stats"><div class="cs"><div class="cs-v">₹34<span>L+</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">₹40<span>L+</span></div><div class="cs-l">Fees</div></div><div class="cs"><div class="cs-v">700<span>+</span></div><div class="cs-l">GMAT</div></div></div>
+        <div class="coll-footer"><span>1-yr MBA · 2+ yrs exp required</span><div class="coll-arrow">→</div></div>
       </a>
 
-      <!-- MDI GURGAON -->
-      <a href="mba/mdi-gurgaon.html" class="coll-card fade-up d1" data-tier="tier1" data-type="mba">
-        <div style="display:flex;align-items:center;gap:8px"><span class="tier-tag tt-1">⭐ Tier 1</span><span class="nirf-badge">NIRF #9</span></div>
+      <a href="mba/mdi-gurgaon.html" class="coll-card" data-tier="tier1" data-type="mba">
+        <div><span class="tier-tag tt-1">Tier 1</span><span class="nirf-badge">NIRF #9</span></div>
         <div class="coll-name">MDI Gurgaon</div>
         <div class="coll-sub">Management Development Institute · Private · Gurgaon</div>
-        <p style="font-size:13px;color:rgba(242,237,230,.4);line-height:1.6">India's highest-ranked private MBA 2025. Gurgaon = India's corporate capital is next door.</p>
-        <div class="coll-stats"><div class="cs"><div class="cs-v">₹25<span style="font-size:12px">L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">₹23<span style="font-size:12px">L</span></div><div class="cs-l">Fees</div></div><div class="cs"><div class="cs-v">95<span style="font-size:12px">%ile</span></div><div class="cs-l">CAT</div></div></div>
-        <div class="coll-footer"><span style="font-size:11px;color:rgba(242,237,230,.25)">PGPM · PGDM · Delhi NCR</span><div class="coll-arrow">→</div></div>
+        <p>India's highest-ranked private MBA 2025. Gurgaon = India's corporate capital is next door.</p>
+        <div class="coll-stats"><div class="cs"><div class="cs-v">₹25<span>L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">₹23<span>L</span></div><div class="cs-l">Fees</div></div><div class="cs"><div class="cs-v">95<span>%ile</span></div><div class="cs-l">CAT</div></div></div>
+        <div class="coll-footer"><span>PGPM · PGDM · Delhi NCR</span><div class="coll-arrow">→</div></div>
       </a>
 
-      <!-- SIBM PUNE - NEW -->
-      <a href="mba/sibm-pune.html" class="coll-card fade-up d2" data-tier="tier1" data-type="mba">
-        <div style="display:flex;align-items:center;gap:8px"><span class="tier-tag tt-1">⭐ Tier 1</span><span class="nirf-badge">Symbiosis Flagship</span></div>
+      <a href="mba/sibm-pune.html" class="coll-card" data-tier="tier1" data-type="mba">
+        <div><span class="tier-tag tt-1">Tier 1</span><span class="nirf-badge">Symbiosis Flagship</span></div>
         <div class="coll-name">SIBM Pune</div>
         <div class="coll-sub">Symbiosis Institute of Business Management · Pune · Private</div>
-        <p style="font-size:13px;color:rgba(242,237,230,.4);line-height:1.6">Symbiosis group's flagship MBA college. Strong in marketing and FMCG. SNAP entrance (easier than CAT). Pune campus advantage.</p>
-        <div class="coll-stats"><div class="cs"><div class="cs-v">₹25<span style="font-size:12px">L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">₹22<span style="font-size:12px">L</span></div><div class="cs-l">Fees</div></div><div class="cs"><div class="cs-v">96<span style="font-size:12px">%ile</span></div><div class="cs-l">SNAP</div></div></div>
-        <div class="coll-footer"><span style="font-size:11px;color:rgba(242,237,230,.25)">Marketing · FMCG · Pune</span><div class="coll-arrow">→</div></div>
+        <p>Symbiosis group's flagship MBA college. Strong in marketing and FMCG. SNAP entrance (easier than CAT). Pune campus advantage.</p>
+        <div class="coll-stats"><div class="cs"><div class="cs-v">₹25<span>L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">₹22<span>L</span></div><div class="cs-l">Fees</div></div><div class="cs"><div class="cs-v">96<span>%ile</span></div><div class="cs-l">SNAP</div></div></div>
+        <div class="coll-footer"><span>Marketing · FMCG · Pune</span><div class="coll-arrow">→</div></div>
       </a>
 
-      <!-- IMT GHAZIABAD - NEW -->
-      <a href="mba/imt-ghaziabad.html" class="coll-card fade-up" data-tier="tier2" data-type="mba">
-        <div style="display:flex;align-items:center;gap:8px"><span class="tier-tag tt-2">Tier 2</span><span class="verdict-tag vt-good">Marketing Strong</span></div>
+      <a href="mba/imt-ghaziabad.html" class="coll-card" data-tier="tier2" data-type="mba">
+        <div><span class="tier-tag tt-2">Tier 2</span><span class="verdict-tag vt-good">Marketing Strong</span></div>
         <div class="coll-name">IMT Ghaziabad</div>
         <div class="coll-sub">Institute of Management Technology · Ghaziabad · Private</div>
-        <p style="font-size:13px;color:rgba(242,237,230,.4);line-height:1.6">Best Tier 2 private MBA for marketing and sales roles. Delhi NCR location = corporate access. Good ROI.</p>
-        <div class="coll-stats"><div class="cs"><div class="cs-v">₹18<span style="font-size:12px">L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">₹19<span style="font-size:12px">L</span></div><div class="cs-l">Fees</div></div><div class="cs"><div class="cs-v">90<span style="font-size:12px">%ile</span></div><div class="cs-l">CAT</div></div></div>
-        <div class="coll-footer"><span style="font-size:11px;color:rgba(242,237,230,.25)">Marketing · Delhi NCR</span><div class="coll-arrow">→</div></div>
+        <p>Best Tier 2 private MBA for marketing and sales roles. Delhi NCR location = corporate access. Good ROI.</p>
+        <div class="coll-stats"><div class="cs"><div class="cs-v">₹18<span>L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">₹19<span>L</span></div><div class="cs-l">Fees</div></div><div class="cs"><div class="cs-v">90<span>%ile</span></div><div class="cs-l">CAT</div></div></div>
+        <div class="coll-footer"><span>Marketing · Delhi NCR</span><div class="coll-arrow">→</div></div>
       </a>
 
-      <!-- JBIMS -->
-      <a href="mba/jbims-mumbai.html" class="coll-card fade-up d1" data-tier="tier2" data-type="mba" data-govt="true" data-roi="true">
-        <div style="display:flex;align-items:center;gap:8px"><span class="tier-tag tt-2">Tier 2</span><span style="font-family:'Fira Code',monospace;font-size:9px;background:rgba(127,255,110,.1);color:var(--lime);border:1px solid rgba(127,255,110,.25);padding:2px 8px;border-radius:3px">2nd Best ROI</span></div>
+      <a href="mba/jbims-mumbai.html" class="coll-card" data-tier="tier2" data-type="mba" data-govt="true" data-roi="true">
+        <div><span class="tier-tag tt-2">Tier 2</span><span>2nd Best ROI</span></div>
         <div class="coll-name">JBIMS Mumbai</div>
         <div class="coll-sub">Jamnalal Bajaj Institute · Mumbai University · Government</div>
-        <p style="font-size:13px;color:rgba(242,237,230,.4);line-height:1.6">2nd best MBA ROI after FMS. Govt fees ₹2.5L, ₹20+ LPA placements. Maharashtra domicile needed for most seats.</p>
-        <div class="coll-stats"><div class="cs"><div class="cs-v">₹20<span style="font-size:12px">L+</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">₹2.5<span style="font-size:12px">L</span></div><div class="cs-l">Fees</div></div><div class="cs"><div class="cs-v">MH-CET</div><div class="cs-l">Entrance</div></div></div>
-        <div class="coll-footer"><span style="font-size:11px;color:var(--lime)">ROI: 0.13 years payback</span><div class="coll-arrow">→</div></div>
+        <p>2nd best MBA ROI after FMS. Govt fees ₹2.5L, ₹20+ LPA placements. Maharashtra domicile needed for most seats.</p>
+        <div class="coll-stats"><div class="cs"><div class="cs-v">₹20<span>L+</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">₹2.5<span>L</span></div><div class="cs-l">Fees</div></div><div class="cs"><div class="cs-v">MH-CET</div><div class="cs-l">Entrance</div></div></div>
+        <div class="coll-footer"><span>ROI: 0.13 years payback</span><div class="coll-arrow">→</div></div>
       </a>
 
-      <!-- NMIMS MUMBAI -->
-      <a href="mba/nmims-mumbai.html" class="coll-card fade-up d2" data-tier="tier2" data-type="mba">
-        <div style="display:flex;align-items:center;gap:8px"><span class="tier-tag tt-2">Tier 2</span><span class="nirf-badge">NIRF #24</span></div>
+      <a href="mba/nmims-mumbai.html" class="coll-card" data-tier="tier2" data-type="mba">
+        <div><span class="tier-tag tt-2">Tier 2</span><span class="nirf-badge">NIRF #24</span></div>
         <div class="coll-name">NMIMS Mumbai — MBA</div>
         <div class="coll-sub">Narsee Monjee Institute · Private · Mumbai · NAAC A+</div>
-        <p style="font-size:13px;color:rgba(242,237,230,.4);line-height:1.6">Mumbai's most accessible Tier 2 MBA. NMAT entrance, lower competition than CAT. NAAC A+ accredited.</p>
-        <div class="coll-stats"><div class="cs"><div class="cs-v">₹19<span style="font-size:12px">L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">₹24<span style="font-size:12px">L</span></div><div class="cs-l">Fees</div></div><div class="cs"><div class="cs-v">NMAT</div><div class="cs-l">Entrance</div></div></div>
-        <div class="coll-footer"><span style="font-size:11px;color:rgba(242,237,230,.25)">PGDM · MBA · Mumbai</span><div class="coll-arrow">→</div></div>
+        <p>Mumbai's most accessible Tier 2 MBA. NMAT entrance, lower competition than CAT. NAAC A+ accredited.</p>
+        <div class="coll-stats"><div class="cs"><div class="cs-v">₹19<span>L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">₹24<span>L</span></div><div class="cs-l">Fees</div></div><div class="cs"><div class="cs-v">NMAT</div><div class="cs-l">Entrance</div></div></div>
+        <div class="coll-footer"><span>PGDM · MBA · Mumbai</span><div class="coll-arrow">→</div></div>
       </a>
 
-      <!-- GREAT LAKES CHENNAI - NEW -->
-      <a href="mba/great-lakes-chennai.html" class="coll-card fade-up" data-tier="tier2" data-type="mba">
-        <div style="display:flex;align-items:center;gap:8px"><span class="tier-tag tt-2">Tier 2</span><span class="verdict-tag vt-good">1-Year PGDM Option</span></div>
+      <a href="mba/great-lakes-chennai.html" class="coll-card" data-tier="tier2" data-type="mba">
+        <div><span class="tier-tag tt-2">Tier 2</span><span class="verdict-tag vt-good">1-Year PGDM Option</span></div>
         <div class="coll-name">Great Lakes Chennai</div>
         <div class="coll-sub">Great Lakes Institute of Management · Chennai · Private</div>
-        <p style="font-size:13px;color:rgba(242,237,230,.4);line-height:1.6">Known for 1-year PGDM for experienced professionals. Good ROI. Chennai location, decent analytics placements.</p>
-        <div class="coll-stats"><div class="cs"><div class="cs-v">₹16<span style="font-size:12px">L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">₹18<span style="font-size:12px">L</span></div><div class="cs-l">Fees</div></div><div class="cs"><div class="cs-v">85<span style="font-size:12px">%ile</span></div><div class="cs-l">CAT</div></div></div>
-        <div class="coll-footer"><span style="font-size:11px;color:rgba(242,237,230,.25)">1-year PGDM · Analytics</span><div class="coll-arrow">→</div></div>
+        <p>Known for 1-year PGDM for experienced professionals. Good ROI. Chennai location, decent analytics placements.</p>
+        <div class="coll-stats"><div class="cs"><div class="cs-v">₹16<span>L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">₹18<span>L</span></div><div class="cs-l">Fees</div></div><div class="cs"><div class="cs-v">85<span>%ile</span></div><div class="cs-l">CAT</div></div></div>
+        <div class="coll-footer"><span>1-year PGDM · Analytics</span><div class="coll-arrow">→</div></div>
       </a>
 
-      <!-- TAPMI MANIPAL - NEW -->
-      <a href="mba/tapmi-manipal.html" class="coll-card fade-up d1" data-tier="tier2" data-type="mba">
-        <div style="display:flex;align-items:center;gap:8px"><span class="tier-tag tt-2">Tier 2</span><span class="verdict-tag vt-good">Finance Focus</span></div>
+      <a href="mba/tapmi-manipal.html" class="coll-card" data-tier="tier2" data-type="mba">
+        <div><span class="tier-tag tt-2">Tier 2</span><span class="verdict-tag vt-good">Finance Focus</span></div>
         <div class="coll-name">TAPMI Manipal</div>
         <div class="coll-sub">TA Pai Management Institute · Manipal · Private</div>
-        <p style="font-size:13px;color:rgba(242,237,230,.4);line-height:1.6">Strong finance and banking placements. Manipal location. Good ROI among Tier 2 private B-schools.</p>
-        <div class="coll-stats"><div class="cs"><div class="cs-v">₹15<span style="font-size:12px">L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">₹17<span style="font-size:12px">L</span></div><div class="cs-l">Fees</div></div><div class="cs"><div class="cs-v">85<span style="font-size:12px">%ile</span></div><div class="cs-l">CAT</div></div></div>
-        <div class="coll-footer"><span style="font-size:11px;color:rgba(242,237,230,.25)">Finance · Banking</span><div class="coll-arrow">→</div></div>
+        <p>Strong finance and banking placements. Manipal location. Good ROI among Tier 2 private B-schools.</p>
+        <div class="coll-stats"><div class="cs"><div class="cs-v">₹15<span>L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">₹17<span>L</span></div><div class="cs-l">Fees</div></div><div class="cs"><div class="cs-v">85<span>%ile</span></div><div class="cs-l">CAT</div></div></div>
+        <div class="coll-footer"><span>Finance · Banking</span><div class="coll-arrow">→</div></div>
       </a>
 
-      <!-- IIM UDAIPUR - NEW -->
-      <a href="mba/iim-udaipur.html" class="coll-card fade-up d2" data-tier="tier2" data-type="mba" data-govt="true">
-        <div style="display:flex;align-items:center;gap:8px"><span class="tier-tag tt-2">Tier 2</span><span class="nirf-badge">NIRF #21</span></div>
+      <a href="mba/iim-udaipur.html" class="coll-card" data-tier="tier2" data-type="mba" data-govt="true">
+        <div><span class="tier-tag tt-2">Tier 2</span><span class="nirf-badge">NIRF #21</span></div>
         <div class="coll-name">IIM Udaipur</div>
         <div class="coll-sub">Indian Institute of Management Udaipur · Government</div>
-        <p style="font-size:13px;color:rgba(242,237,230,.4);line-height:1.6">Newer IIM with a modern campus. NIRF #21 in 2025.</p>
-        <div class="coll-stats"><div class="cs"><div class="cs-v">₹22<span style="font-size:12px">L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">₹18<span style="font-size:12px">L</span></div><div class="cs-l">Fees</div></div><div class="cs"><div class="cs-v">94<span style="font-size:12px">%ile</span></div><div class="cs-l">CAT</div></div></div>
-        <div class="coll-footer"><span style="font-size:11px;color:rgba(242,237,230,.25)">New IIM · Growing fast</span><div class="coll-arrow">→</div></div>
+        <p>Newer IIM with a modern campus. NIRF #21 in 2025.</p>
+        <div class="coll-stats"><div class="cs"><div class="cs-v">₹22<span>L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">₹18<span>L</span></div><div class="cs-l">Fees</div></div><div class="cs"><div class="cs-v">94<span>%ile</span></div><div class="cs-l">CAT</div></div></div>
+        <div class="coll-footer"><span>New IIM · Growing fast</span><div class="coll-arrow">→</div></div>
       </a>
 
-      <!-- IIM TRICHY - NEW -->
-      <a href="mba/iim-trichy.html" class="coll-card fade-up" data-tier="tier2" data-type="mba" data-govt="true">
-        <div style="display:flex;align-items:center;gap:8px"><span class="tier-tag tt-2">Tier 2</span><span class="nirf-badge">NIRF #16</span></div>
+      <a href="mba/iim-trichy.html" class="coll-card" data-tier="tier2" data-type="mba" data-govt="true">
+        <div><span class="tier-tag tt-2">Tier 2</span><span class="nirf-badge">NIRF #16</span></div>
         <div class="coll-name">IIM Trichy</div>
         <div class="coll-sub">Indian Institute of Management Tiruchirappalli · Government</div>
-        <p style="font-size:13px;color:rgba(242,237,230,.4);line-height:1.6">Solid placement trajectory among new IIMs. Tamil Nadu location. Good ROI, lower fees than older IIMs.</p>
-        <div class="coll-stats"><div class="cs"><div class="cs-v">₹21<span style="font-size:12px">L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">₹17<span style="font-size:12px">L</span></div><div class="cs-l">Fees</div></div><div class="cs"><div class="cs-v">93<span style="font-size:12px">%ile</span></div><div class="cs-l">CAT</div></div></div>
-        <div class="coll-footer"><span style="font-size:11px;color:rgba(242,237,230,.25)">New IIM · Tamil Nadu</span><div class="coll-arrow">→</div></div>
+        <p>Solid placement trajectory among new IIMs. Tamil Nadu location. Good ROI, lower fees than older IIMs.</p>
+        <div class="coll-stats"><div class="cs"><div class="cs-v">₹21<span>L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">₹17<span>L</span></div><div class="cs-l">Fees</div></div><div class="cs"><div class="cs-v">93<span>%ile</span></div><div class="cs-l">CAT</div></div></div>
+        <div class="coll-footer"><span>New IIM · Tamil Nadu</span><div class="coll-arrow">→</div></div>
       </a>
 
-      <!-- IIM RANCHI - NEW -->
-      <a href="mba/iim-ranchi.html" class="coll-card fade-up d1" data-tier="tier2" data-type="mba" data-govt="true">
-        <div style="display:flex;align-items:center;gap:8px"><span class="tier-tag tt-2">Tier 2</span><span class="verdict-tag vt-good">HR Specialty</span></div>
+      <a href="mba/iim-ranchi.html" class="coll-card" data-tier="tier2" data-type="mba" data-govt="true">
+        <div><span class="tier-tag tt-2">Tier 2</span><span class="verdict-tag vt-good">HR Specialty</span></div>
         <div class="coll-name">IIM Ranchi</div>
         <div class="coll-sub">Indian Institute of Management Ranchi · Government</div>
-        <p style="font-size:13px;color:rgba(242,237,230,.4);line-height:1.6">Known for HR specialization among new IIMs. Growing corporate connections. Eastern India's best new IIM.</p>
-        <div class="coll-stats"><div class="cs"><div class="cs-v">₹20<span style="font-size:12px">L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">₹16<span style="font-size:12px">L</span></div><div class="cs-l">Fees</div></div><div class="cs"><div class="cs-v">92<span style="font-size:12px">%ile</span></div><div class="cs-l">CAT</div></div></div>
-        <div class="coll-footer"><span style="font-size:11px;color:rgba(242,237,230,.25)">HR · New IIM</span><div class="coll-arrow">→</div></div>
+        <p>Known for HR specialization among new IIMs. Growing corporate connections. Eastern India's best new IIM.</p>
+        <div class="coll-stats"><div class="cs"><div class="cs-v">₹20<span>L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">₹16<span>L</span></div><div class="cs-l">Fees</div></div><div class="cs"><div class="cs-v">92<span>%ile</span></div><div class="cs-l">CAT</div></div></div>
+        <div class="coll-footer"><span>HR · New IIM</span><div class="coll-arrow">→</div></div>
       </a>
-
-      
-
-      
-
-      
-
-      
 
     </div>
 
-    <div style="text-align:center;padding:32px 0">
-      <a href="https://studenttoolkit.online/blog/bba-mba-colleges-india.html" style="display:inline-flex;align-items:center;gap:8px;background:var(--fog);border:1px solid var(--mist);color:var(--chalk);padding:13px 28px;border-radius:7px;font-size:14px;font-weight:700">View All 28+ MBA Colleges →</a>
+    <div>
+      <a href="https://studenttoolkit.online/blog/bba-mba-colleges-india.html">View All 28+ MBA Colleges →</a>
     </div>
   </div>
 </section>
 
-<!-- MBA COMPARISON TABLE (Expanded) -->
-<section style="background:var(--pit);padding:64px 0;border-top:1px solid var(--fog)">
+<section>
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="sec-kicker">Quick Compare</div>
-        <h2 class="sec-h2">MBA Colleges<br/><em>Side by Side</em></h2>
-        <p class="sec-sub">Fees, placement, CAT cutoff — all in one table. Sorted by NIRF 2025.</p>
+        <h2 class="sec-h2">MBA Colleges <em>Side by Side</em></h2>
+        <p class="sec-sub">Quick Compare. Fees, placement, CAT cutoff — all in one table. Sorted by NIRF 2025.</p>
       </div>
     </div>
-    <div class="comp-table-wrap">
+    <div class="tbl-wrap">
       <table class="comp-table">
         <thead><tr><th>College</th><th>NIRF</th><th>Avg Placement</th><th>Total Fees</th><th>CAT/Entrance</th><th>ROI Payback</th><th>Best For</th></tr></thead>
         <tbody>
-          <tr><td><a href="mba/iim-ahmedabad.html">IIM Ahmedabad</a></td><td><span style="color:var(--fire);font-weight:700">#1</span></td><td class="td-green">₹35.5 LPA</td><td>₹27.5 L</td><td>95 %ile minimum</td><td class="td-green">~0.8 yr</td><td>Consulting · PE</td></tr>
-          <tr><td><a href="mba/iim-bangalore.html">IIM Bangalore</a></td><td><span style="color:var(--fire);font-weight:700">#2</span></td><td class="td-green">₹34.9 LPA</td><td>₹26.5 L</td><td>99 %ile</td><td class="td-green">~0.78 yr</td><td>Tech · Startup</td></tr>
-          <tr><td><a href="mba/iim-kozhikode.html">IIM Kozhikode</a></td><td><span style="color:var(--fire);font-weight:700">#3</span></td><td class="td-green">₹26 LPA</td><td>₹21 L</td><td>96 %ile</td><td class="td-green">~0.81 yr</td><td>Scenic campus · Value</td></tr>
-          <tr><td>IIT Delhi DMS</td><td><span style="color:var(--fire);font-weight:700">#4</span></td><td class="td-green">₹27 LPA</td><td>₹12 L</td><td>98 %ile</td><td class="td-green">~0.44 yr</td><td>Tech MBA</td></tr>
-          <tr><td><a href="mba/iim-lucknow.html">IIM Lucknow</a></td><td><span style="color:var(--fire);font-weight:700">#5</span></td><td class="td-green">₹28 LPA</td><td>₹20 L</td><td>97 %ile</td><td class="td-green">~0.71 yr</td><td>FMCG · Marketing</td></tr>
-          <tr><td><a href="mba/iim-mumbai.html">IIM Mumbai</a></td><td><span style="color:var(--fire);font-weight:700">#6</span></td><td class="td-green">₹25 LPA</td><td>₹17 L</td><td>96 %ile</td><td class="td-green">~0.68 yr</td><td>Operations #1</td></tr>
-          <tr><td><a href="mba/iim-calcutta.html">IIM Calcutta</a></td><td><span style="color:var(--fire);font-weight:700">#7</span></td><td class="td-green">₹34.2 LPA</td><td>₹33.5 L</td><td>99 %ile</td><td class="td-green">~0.98 yr</td><td>Finance · IB</td></tr>
-          <tr><td><a href="mba/iim-indore.html">IIM Indore</a></td><td><span style="color:var(--fire);font-weight:700">#8</span></td><td class="td-green">₹25 LPA</td><td>₹18 L</td><td>95 %ile</td><td class="td-green">~0.72 yr</td><td>IPM · Value</td></tr>
-          <tr><td><a href="mba/mdi-gurgaon.html">MDI Gurgaon</a></td><td><span style="color:var(--fire);font-weight:700">#9</span></td><td class="td-amber">₹25 LPA</td><td>₹23 L</td><td>95 %ile</td><td class="td-amber">~0.92 yr</td><td>Private #1 · NCR</td></tr>
-          <tr><td><a href="mba/xlri-jamshedpur.html">XLRI Jamshedpur</a></td><td><span style="color:var(--fire);font-weight:700">#10</span></td><td class="td-green">₹31.4 LPA</td><td>₹30.6 L</td><td>94–96 %ile XAT (BM, men)</td><td class="td-green">~1 yr</td><td>HR #1 · BM</td></tr>
-          <tr style="background:rgba(127,255,110,.04)"><td><a href="mba/fms-delhi.html">FMS Delhi 🏆</a></td><td>–</td><td class="td-green">₹32 LPA</td><td class="td-green">₹2.43 L</td><td>98 %ile</td><td class="td-green">0.07 yr ← Best</td><td>All sectors · #1 ROI</td></tr>
+          <tr><td><a href="mba/iim-ahmedabad.html">IIM Ahmedabad</a></td><td><span>#1</span></td><td class="td-green">₹35.5 LPA</td><td>₹27.5 L</td><td>95 %ile minimum</td><td class="td-green">~0.8 yr</td><td>Consulting · PE</td></tr>
+          <tr><td><a href="mba/iim-bangalore.html">IIM Bangalore</a></td><td><span>#2</span></td><td class="td-green">₹34.9 LPA</td><td>₹26.5 L</td><td>99 %ile</td><td class="td-green">~0.78 yr</td><td>Tech · Startup</td></tr>
+          <tr><td><a href="mba/iim-kozhikode.html">IIM Kozhikode</a></td><td><span>#3</span></td><td class="td-green">₹26 LPA</td><td>₹21 L</td><td>96 %ile</td><td class="td-green">~0.81 yr</td><td>Scenic campus · Value</td></tr>
+          <tr><td>IIT Delhi DMS</td><td><span>#4</span></td><td class="td-green">₹27 LPA</td><td>₹12 L</td><td>98 %ile</td><td class="td-green">~0.44 yr</td><td>Tech MBA</td></tr>
+          <tr><td><a href="mba/iim-lucknow.html">IIM Lucknow</a></td><td><span>#5</span></td><td class="td-green">₹28 LPA</td><td>₹20 L</td><td>97 %ile</td><td class="td-green">~0.71 yr</td><td>FMCG · Marketing</td></tr>
+          <tr><td><a href="mba/iim-mumbai.html">IIM Mumbai</a></td><td><span>#6</span></td><td class="td-green">₹25 LPA</td><td>₹17 L</td><td>96 %ile</td><td class="td-green">~0.68 yr</td><td>Operations #1</td></tr>
+          <tr><td><a href="mba/iim-calcutta.html">IIM Calcutta</a></td><td><span>#7</span></td><td class="td-green">₹34.2 LPA</td><td>₹33.5 L</td><td>99 %ile</td><td class="td-green">~0.98 yr</td><td>Finance · IB</td></tr>
+          <tr><td><a href="mba/iim-indore.html">IIM Indore</a></td><td><span>#8</span></td><td class="td-green">₹25 LPA</td><td>₹18 L</td><td>95 %ile</td><td class="td-green">~0.72 yr</td><td>IPM · Value</td></tr>
+          <tr><td><a href="mba/mdi-gurgaon.html">MDI Gurgaon</a></td><td><span>#9</span></td><td class="td-amber">₹25 LPA</td><td>₹23 L</td><td>95 %ile</td><td class="td-amber">~0.92 yr</td><td>Private #1 · NCR</td></tr>
+          <tr><td><a href="mba/xlri-jamshedpur.html">XLRI Jamshedpur</a></td><td><span>#10</span></td><td class="td-green">₹31.4 LPA</td><td>₹30.6 L</td><td>94–96 %ile XAT (BM, men)</td><td class="td-green">~1 yr</td><td>HR #1 · BM</td></tr>
+          <tr><td><a href="mba/fms-delhi.html">FMS Delhi</a></td><td>–</td><td class="td-green">₹32 LPA</td><td class="td-green">₹2.43 L</td><td>98 %ile</td><td class="td-green">0.07 yr ← Best</td><td>All sectors · #1 ROI</td></tr>
           <tr><td><a href="mba/isb-hyderabad.html">ISB Hyderabad</a></td><td>–</td><td class="td-green">₹34 LPA</td><td>₹40 L</td><td>700+ GMAT</td><td class="td-amber">~1.18 yr</td><td>Experienced pros</td></tr>
           <tr><td><a href="mba/spjimr-mumbai.html">SPJIMR Mumbai</a></td><td>–</td><td class="td-amber">₹28 LPA</td><td>₹27 L</td><td>95 %ile</td><td class="td-amber">~0.96 yr</td><td>Mumbai · FMCG</td></tr>
           <tr><td><a href="mba/sibm-pune.html">SIBM Pune</a></td><td>–</td><td class="td-amber">₹25 LPA</td><td>₹22 L</td><td>96 %ile SNAP</td><td class="td-amber">~0.88 yr</td><td>Marketing · FMCG</td></tr>
-          <tr style="background:rgba(127,255,110,.04)"><td><a href="mba/jbims-mumbai.html">JBIMS Mumbai 🏆</a></td><td>–</td><td class="td-green">₹20+ LPA</td><td class="td-green">₹2.5 L</td><td>MH-CET</td><td class="td-green">0.13 yr ← 2nd</td><td>Maharashtra · Finance</td></tr>
+          <tr><td><a href="mba/jbims-mumbai.html">JBIMS Mumbai</a></td><td>–</td><td class="td-green">₹20+ LPA</td><td class="td-green">₹2.5 L</td><td>MH-CET</td><td class="td-green">0.13 yr ← 2nd</td><td>Maharashtra · Finance</td></tr>
           <tr><td><a href="mba/imt-ghaziabad.html">IMT Ghaziabad</a></td><td>–</td><td class="td-amber">₹18 LPA</td><td>₹19 L</td><td>90 %ile</td><td class="td-amber">~1.06 yr</td><td>Marketing · NCR</td></tr>
           <tr><td><a href="mba/nmims-mumbai.html">NMIMS Mumbai</a></td><td>#24</td><td class="td-amber">₹19 LPA</td><td>₹24 L</td><td>NMAT</td><td class="td-amber">~1.26 yr</td><td>Finance · Pharma</td></tr>
         </tbody>
@@ -626,134 +341,108 @@ footer{background:#050507;border-top:1px solid var(--fog);padding:48px 40px 28px
   </div>
 </section>
 
-<!-- ==================== BBA SECTION (20+ COLLEGES) ==================== -->
-<section id="bba-colleges" style="background:var(--void);padding:64px 0;border-top:1px solid var(--fog)">
+<section id="bba-colleges">
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="sec-kicker">BBA · BMS · Undergraduate Management</div>
-        <h2 class="sec-h2">Top BBA Colleges<br/><em>India 2026</em></h2>
-        <p class="sec-sub">8 BBA colleges ranked by ROI, placement quality and honest outcomes.</p>
+        <h2 class="sec-h2">Top BBA Colleges <em>India 2026</em></h2>
+        <p class="sec-sub">BBA · BMS · Undergraduate Management. 8 BBA colleges ranked by ROI, placement quality and honest outcomes.</p>
       </div>
       <a href="https://studenttoolkit.online/blog/bba-mba-colleges-india.html#bba" class="sec-link">Full BBA Rankings →</a>
     </div>
 
     <div class="colleges-grid" id="bba-grid">
 
-      <!-- SSCBS DELHI -->
-      <a href="bba/sscbs-delhi.html" class="coll-card featured fade-up" data-tier="tier1" data-type="bba" data-govt="true" data-roi="true">
-        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-          <span class="tier-tag tt-1">⭐ Tier 1</span>
-          <span style="font-family:'Fira Code',monospace;font-size:9px;background:rgba(127,255,110,.1);color:var(--lime);border:1px solid rgba(127,255,110,.25);padding:2px 8px;border-radius:3px">🏆 India's #1 BBA ROI</span>
+      <a href="bba/sscbs-delhi.html" class="coll-card featured" data-tier="tier1" data-type="bba" data-govt="true" data-roi="true">
+        <div>
+          <span class="tier-tag tt-1">Tier 1</span>
+          <span>India's #1 BBA ROI</span>
           <span class="verdict-tag vt-must">Must Apply</span>
         </div>
         <div class="coll-name">SSCBS — Shaheed Sukhdev College of Business Studies</div>
         <div class="coll-sub">Delhi University · Government · New Delhi</div>
-        <p style="font-size:14px;color:rgba(242,237,230,.45);line-height:1.65">India's single best BBA by every metric. ₹72,000 total fees, ₹7–9 LPA average placement. Payback under 2 months. Requires Maths in Class 12.</p>
-        <div class="coll-stats"><div class="cs"><div class="cs-v">₹72<span style="font-size:14px">K</span></div><div class="cs-l">Fees (3yr)</div></div><div class="cs"><div class="cs-v">₹8<span style="font-size:14px">L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">95<span style="font-size:14px">+%ile</span></div><div class="cs-l">CUET</div></div><div class="cs"><div class="cs-v">&lt;2<span style="font-size:14px">mo</span></div><div class="cs-l">Payback</div></div></div>
-        <div class="coll-footer"><span style="font-size:12px;color:var(--lime)">DU Affiliated · Maths Required · CUET</span><div class="coll-arrow">→</div></div>
+        <p>India's single best BBA by every metric. ₹72,000 total fees, ₹7–9 LPA average placement. Payback under 2 months. Requires Maths in Class 12.</p>
+        <div class="coll-stats"><div class="cs"><div class="cs-v">₹72<span>K</span></div><div class="cs-l">Fees (3yr)</div></div><div class="cs"><div class="cs-v">₹8<span>L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">95<span>+%ile</span></div><div class="cs-l">CUET</div></div><div class="cs"><div class="cs-v">&lt;2<span>mo</span></div><div class="cs-l">Payback</div></div></div>
+        <div class="coll-footer"><span>DU Affiliated · Maths Required · CUET</span><div class="coll-arrow">→</div></div>
       </a>
 
-      
-
-      
-
-      
-
-      <!-- DDU DELHI -->
-      <a href="bba/ddu-delhi.html" class="coll-card fade-up" data-tier="tier1" data-type="bba" data-govt="true" data-roi="true">
-        <div style="display:flex;align-items:center;gap:8px"><span class="tier-tag tt-1">⭐ Tier 1</span><span class="nirf-badge">DU Govt · 2nd Best</span></div>
+      <a href="bba/ddu-delhi.html" class="coll-card" data-tier="tier1" data-type="bba" data-govt="true" data-roi="true">
+        <div><span class="tier-tag tt-1">Tier 1</span><span class="nirf-badge">DU Govt · 2nd Best</span></div>
         <div class="coll-name">DDU Delhi — BBA</div>
         <div class="coll-sub">Deen Dayal Upadhyaya College · Delhi University · Govt</div>
-        <p style="font-size:13px;color:rgba(242,237,230,.4);line-height:1.6">DU's 2nd best BBA after SSCBS. ₹1.77L total fees, no Maths requirement. CUET 88–93 cutoff — perfect fallback.</p>
-        <div class="coll-stats"><div class="cs"><div class="cs-v">₹1.77<span style="font-size:12px">L</span></div><div class="cs-l">Fees (3yr)</div></div><div class="cs"><div class="cs-v">₹6<span style="font-size:12px">L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">88–93</div><div class="cs-l">CUET %ile</div></div></div>
-        <div class="coll-footer"><span style="font-size:11px;color:rgba(242,237,230,.25)">No Maths req · DU · Delhi NCR</span><div class="coll-arrow">→</div></div>
+        <p>DU's 2nd best BBA after SSCBS. ₹1.77L total fees, no Maths requirement. CUET 88–93 cutoff — perfect fallback.</p>
+        <div class="coll-stats"><div class="cs"><div class="cs-v">₹1.77<span>L</span></div><div class="cs-l">Fees (3yr)</div></div><div class="cs"><div class="cs-v">₹6<span>L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">88–93</div><div class="cs-l">CUET %ile</div></div></div>
+        <div class="coll-footer"><span>No Maths req · DU · Delhi NCR</span><div class="coll-arrow">→</div></div>
       </a>
 
-      <!-- NMIMS BBA -->
-      <a href="bba/nmims-bba.html" class="coll-card fade-up d1" data-tier="tier1" data-type="bba">
-        <div style="display:flex;align-items:center;gap:8px"><span class="tier-tag tt-1">⭐ Tier 1</span><span class="nirf-badge">NPAT Entrance</span></div>
+      <a href="bba/nmims-bba.html" class="coll-card" data-tier="tier1" data-type="bba">
+        <div><span class="tier-tag tt-1">Tier 1</span><span class="nirf-badge">NPAT Entrance</span></div>
         <div class="coll-name">NMIMS ASMSOC Mumbai</div>
         <div class="coll-sub">Anil Surendra Modi School of Commerce · Private · Mumbai · NAAC A+</div>
-        <p style="font-size:13px;color:rgba(242,237,230,.4);line-height:1.6">Best private BBA for Finance and Commerce. Mumbai location is a major plus. NPAT entrance is less competitive than CUET.</p>
-        <div class="coll-stats"><div class="cs"><div class="cs-v">₹12<span style="font-size:12px">L</span></div><div class="cs-l">Fees (3yr)</div></div><div class="cs"><div class="cs-v">₹6.8<span style="font-size:12px">L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">NPAT</div><div class="cs-l">Entrance</div></div></div>
-        <div class="coll-footer"><span style="font-size:11px;color:rgba(242,237,230,.25)">Commerce · Finance · Mumbai</span><div class="coll-arrow">→</div></div>
+        <p>Best private BBA for Finance and Commerce. Mumbai location is a major plus. NPAT entrance is less competitive than CUET.</p>
+        <div class="coll-stats"><div class="cs"><div class="cs-v">₹12<span>L</span></div><div class="cs-l">Fees (3yr)</div></div><div class="cs"><div class="cs-v">₹6.8<span>L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">NPAT</div><div class="cs-l">Entrance</div></div></div>
+        <div class="coll-footer"><span>Commerce · Finance · Mumbai</span><div class="coll-arrow">→</div></div>
       </a>
 
-      <!-- CHRIST BANGALORE -->
-      <a href="bba/christ-university-bba.html" class="coll-card fade-up d2" data-tier="tier1" data-type="bba">
-        <div style="display:flex;align-items:center;gap:8px"><span class="tier-tag tt-1">⭐ Tier 1</span><span class="nirf-badge">NAAC A+</span></div>
+      <a href="bba/christ-university-bba.html" class="coll-card" data-tier="tier1" data-type="bba">
+        <div><span class="tier-tag tt-1">Tier 1</span><span class="nirf-badge">NAAC A+</span></div>
         <div class="coll-name">Christ University — BBA</div>
         <div class="coll-sub">Christ (Deemed University) · Bangalore · Private</div>
-        <p style="font-size:13px;color:rgba(242,237,230,.4);line-height:1.6">Most popular BBA in South India. NAAC A+, NIRF #69 overall. Strong for FMCG, marketing, consulting prep.</p>
-        <div class="coll-stats"><div class="cs"><div class="cs-v">₹8.7<span style="font-size:12px">L</span></div><div class="cs-l">Fees (3yr)</div></div><div class="cs"><div class="cs-v">₹6<span style="font-size:12px">L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">CUET+</div><div class="cs-l">Entrance</div></div></div>
-        <div class="coll-footer"><span style="font-size:11px;color:rgba(242,237,230,.25)">Bangalore · NAAC A+</span><div class="coll-arrow">→</div></div>
+        <p>Most popular BBA in South India. NAAC A+, NIRF #69 overall. Strong for FMCG, marketing, consulting prep.</p>
+        <div class="coll-stats"><div class="cs"><div class="cs-v">₹8.7<span>L</span></div><div class="cs-l">Fees (3yr)</div></div><div class="cs"><div class="cs-v">₹6<span>L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">CUET+</div><div class="cs-l">Entrance</div></div></div>
+        <div class="coll-footer"><span>Bangalore · NAAC A+</span><div class="coll-arrow">→</div></div>
       </a>
 
-      
-
-      
-
-      <!-- SYMBIOSIS SCMS PUNE -->
-      <a href="bba/symbiosis-scms-pune.html" class="coll-card fade-up d2" data-tier="tier1" data-type="bba">
-        <div style="display:flex;align-items:center;gap:8px"><span class="tier-tag tt-1">⭐ Tier 1</span><span class="nirf-badge">NAAC A+</span></div>
+      <a href="bba/symbiosis-scms-pune.html" class="coll-card" data-tier="tier1" data-type="bba">
+        <div><span class="tier-tag tt-1">Tier 1</span><span class="nirf-badge">NAAC A+</span></div>
         <div class="coll-name">Symbiosis SCMS Pune</div>
         <div class="coll-sub">Symbiosis Centre for Management Studies · SIU · Pune · NAAC A+</div>
-        <p style="font-size:13px;color:rgba(242,237,230,.4);line-height:1.6">Best BBA for FMCG and marketing careers. Natural pipeline to SIBM/SCMHRD MBA via SNAP.</p>
-        <div class="coll-stats"><div class="cs"><div class="cs-v">₹9.1<span style="font-size:12px">L</span></div><div class="cs-l">Fees (3yr)</div></div><div class="cs"><div class="cs-v">₹6.5<span style="font-size:12px">L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">SET</div><div class="cs-l">Entrance</div></div></div>
-        <div class="coll-footer"><span style="font-size:11px;color:rgba(242,237,230,.25)">Symbiosis · Pune</span><div class="coll-arrow">→</div></div>
+        <p>Best BBA for FMCG and marketing careers. Natural pipeline to SIBM/SCMHRD MBA via SNAP.</p>
+        <div class="coll-stats"><div class="cs"><div class="cs-v">₹9.1<span>L</span></div><div class="cs-l">Fees (3yr)</div></div><div class="cs"><div class="cs-v">₹6.5<span>L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">SET</div><div class="cs-l">Entrance</div></div></div>
+        <div class="coll-footer"><span>Symbiosis · Pune</span><div class="coll-arrow">→</div></div>
       </a>
 
-      <!-- ST XAVIERS MUMBAI -->
-      <a href="bba/st-xaviers-mumbai.html" class="coll-card fade-up" data-tier="tier1" data-type="bba" data-roi="true">
-        <div style="display:flex;align-items:center;gap:8px"><span class="tier-tag tt-1">⭐ Tier 1</span><span class="nirf-badge">155 yr Legacy</span></div>
+      <a href="bba/st-xaviers-mumbai.html" class="coll-card" data-tier="tier1" data-type="bba" data-roi="true">
+        <div><span class="tier-tag tt-1">Tier 1</span><span class="nirf-badge">155 yr Legacy</span></div>
         <div class="coll-name">St. Xavier's College Mumbai</div>
         <div class="coll-sub">BMS · Mumbai University · Autonomous · Est. 1869</div>
-        <p style="font-size:13px;color:rgba(242,237,230,.4);line-height:1.6">Outstanding ROI — ₹2.3L fees, ₹5–6.5 LPA. 155-year legacy, Mumbai network, NAAC A.</p>
-        <div class="coll-stats"><div class="cs"><div class="cs-v">₹2.3<span style="font-size:12px">L</span></div><div class="cs-l">Fees (3yr)</div></div><div class="cs"><div class="cs-v">₹5.5<span style="font-size:12px">L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">Mumbai</div><div class="cs-l">Advantage</div></div></div>
-        <div class="coll-footer"><span style="font-size:11px;color:rgba(242,237,230,.25)">BMS · Mumbai · Legacy</span><div class="coll-arrow">→</div></div>
+        <p>Outstanding ROI — ₹2.3L fees, ₹5–6.5 LPA. 155-year legacy, Mumbai network, NAAC A.</p>
+        <div class="coll-stats"><div class="cs"><div class="cs-v">₹2.3<span>L</span></div><div class="cs-l">Fees (3yr)</div></div><div class="cs"><div class="cs-v">₹5.5<span>L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">Mumbai</div><div class="cs-l">Advantage</div></div></div>
+        <div class="coll-footer"><span>BMS · Mumbai · Legacy</span><div class="coll-arrow">→</div></div>
       </a>
 
-      
-
-      
-
-      <!-- LOYOLA CHENNAI -->
-      <a href="bba/loyola-college-bba.html" class="coll-card fade-up" data-tier="tier2" data-type="bba">
-        <div style="display:flex;align-items:center;gap:8px"><span class="tier-tag tt-2">Tier 2</span><span class="nirf-badge">NAAC A+</span></div>
+      <a href="bba/loyola-college-bba.html" class="coll-card" data-tier="tier2" data-type="bba">
+        <div><span class="tier-tag tt-2">Tier 2</span><span class="nirf-badge">NAAC A+</span></div>
         <div class="coll-name">Loyola College Chennai</div>
         <div class="coll-sub">Autonomous · Chennai · NAAC A+ · Est. 1925</div>
-        <p style="font-size:13px;color:rgba(242,237,230,.4);line-height:1.6">Best BBA in Tamil Nadu. 100-year legacy, NAAC A+. ₹70K fees — excellent ROI for South India students.</p>
-        <div class="coll-stats"><div class="cs"><div class="cs-v">₹70<span style="font-size:12px">K</span></div><div class="cs-l">Fees (3yr)</div></div><div class="cs"><div class="cs-v">₹4.5<span style="font-size:12px">L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">Chennai</div><div class="cs-l">Location</div></div></div>
-        <div class="coll-footer"><span style="font-size:11px;color:rgba(242,237,230,.25)">South India's best value BBA</span><div class="coll-arrow">→</div></div>
+        <p>Best BBA in Tamil Nadu. 100-year legacy, NAAC A+. ₹70K fees — excellent ROI for South India students.</p>
+        <div class="coll-stats"><div class="cs"><div class="cs-v">₹70<span>K</span></div><div class="cs-l">Fees (3yr)</div></div><div class="cs"><div class="cs-v">₹4.5<span>L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">Chennai</div><div class="cs-l">Location</div></div></div>
+        <div class="coll-footer"><span>South India's best value BBA</span><div class="coll-arrow">→</div></div>
       </a>
 
-      <!-- KIIT BHUBANESWAR -->
-      <a href="bba/kiit-bba.html" class="coll-card fade-up d1" data-tier="tier2" data-type="bba">
-        <div style="display:flex;align-items:center;gap:8px"><span class="tier-tag tt-2">Tier 2</span><span class="nirf-badge">NAAC A++ · East India</span></div>
+      <a href="bba/kiit-bba.html" class="coll-card" data-tier="tier2" data-type="bba">
+        <div><span class="tier-tag tt-2">Tier 2</span><span class="nirf-badge">NAAC A++ · East India</span></div>
         <div class="coll-name">KIIT — BBA Bhubaneswar</div>
         <div class="coll-sub">KIIT School of Management · Private · Bhubaneswar · NAAC A++</div>
-        <p style="font-size:13px;color:rgba(242,237,230,.4);line-height:1.6">NAAC A++ — India's highest accreditation grade. Best BBA for Odisha and East India students.</p>
-        <div class="coll-stats"><div class="cs"><div class="cs-v">₹7.5<span style="font-size:12px">L</span></div><div class="cs-l">Fees (3yr)</div></div><div class="cs"><div class="cs-v">₹5<span style="font-size:12px">L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">A++</div><div class="cs-l">NAAC Grade</div></div></div>
-        <div class="coll-footer"><span style="font-size:11px;color:rgba(242,237,230,.25)">Best BBA East India · NAAC A++</span><div class="coll-arrow">→</div></div>
+        <p>NAAC A++ — India's highest accreditation grade. Best BBA for Odisha and East India students.</p>
+        <div class="coll-stats"><div class="cs"><div class="cs-v">₹7.5<span>L</span></div><div class="cs-l">Fees (3yr)</div></div><div class="cs"><div class="cs-v">₹5<span>L</span></div><div class="cs-l">Avg Pkg</div></div><div class="cs"><div class="cs-v">A++</div><div class="cs-l">NAAC Grade</div></div></div>
+        <div class="coll-footer"><span>Best BBA East India · NAAC A++</span><div class="coll-arrow">→</div></div>
       </a>
 
     </div>
 
-    <div style="text-align:center;padding:32px 0">
-      <a href="https://studenttoolkit.online/blog/bba-mba-colleges-india.html" style="display:inline-flex;align-items:center;gap:8px;background:var(--fog);border:1px solid var(--mist);color:var(--chalk);padding:13px 28px;border-radius:7px;font-size:14px;font-weight:700">View Full BBA Rankings Guide →</a>
+    <div>
+      <a href="https://studenttoolkit.online/blog/bba-mba-colleges-india.html">View Full BBA Rankings Guide →</a>
     </div>
   </div>
 </section>
 
-<!-- WHY SECTION -->
-<section class="why-band" style="padding:64px 0">
+<section class="why-band">
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="sec-kicker">Why Student Toolkit</div>
-        <h2 class="sec-h2">Different from <em>Shiksha.</em><br/>Different from everyone.</h2>
-        <p class="sec-sub">Every other college directory takes money from colleges to boost rankings. We don't.</p>
+        <h2 class="sec-h2">Different from <em>Shiksha.</em> Different from everyone.</h2>
+        <p class="sec-sub">Why Student Toolkit. Every other college directory takes money from colleges to boost rankings. We don't.</p>
       </div>
     </div>
     <div class="why-grid">
@@ -767,36 +456,29 @@ footer{background:#050507;border-top:1px solid var(--fog);padding:48px 40px 28px
   </div>
 </section>
 
-<!-- CTA BAND -->
 <div class="cta-band">
   <div class="cta-inner">
     <div class="cta-text">
-      <h2>Find Colleges<br/>You Can Actually Get</h2>
+      <h2>Find Colleges You Can Actually Get</h2>
       <p>Free college predictor. Enter your CAT, XAT, CUET or IPMAT score and see realistic options.</p>
     </div>
     <div class="cta-btns">
-      <a href="https://studenttoolkit.online/tools/college-predictor.html" class="cta-btn-w">🎯 Predict My College →</a>
+      <a href="https://studenttoolkit.online/tools/college-predictor.html" class="cta-btn-w">Predict My College →</a>
       <a href="https://studenttoolkit.online/blog/bba-mba-colleges-india.html" class="cta-btn-t">Full Rankings Guide →</a>
     </div>
   </div>
 </div>
-
+<figure class="fig"><img src="/images/directory/check-college-before-admission.webp" width="1200" height="900" loading="lazy" alt="Four checks before paying a college fee: regulator list, NIRF data, NAAC grade and talking to students"><figcaption class="figc">Before you pay: the regulator’s list, the NIRF data, the NAAC grade, then current students. <a href="/blog/how-to-check-college-is-genuine.html">All 21 checks</a>.</figcaption></figure>
+<section data-related-guides><h2>Related guides</h2><ul><li><a href="/blog/how-to-check-college-is-genuine.html">Is your college genuine? 21-point check before paying fees</a></li><li><a href="/blog/what-to-do-after-12th.html">What to do after 12th: every stream, course and exam (2027)</a></li></ul></section>
+</div></div>
 </main>
-
-<section data-related-guides style="max-width:900px;margin:32px auto;padding:0 16px"><h2 style="font-size:20px;margin-bottom:8px">Related guides</h2><ul style="line-height:1.9;padding-left:18px"><li><a href="/blog/how-to-check-college-is-genuine.html">Is your college genuine? 21-point check before paying fees</a></li><li><a href="/blog/what-to-do-after-12th.html">What to do after 12th: every stream, course and exam (2027)</a></li></ul></section>
-<footer>
-  <div class="foot-inner">
-    <div class="foot-brand">STUDENT<span>.</span>TOOLKIT</div>
-    <div class="foot-links">
-      <a href="https://studenttoolkit.online/">Home</a>
-      <a href="https://studenttoolkit.online/tools/attendance.html">Attendance Calc</a>
-      <a href="https://studenttoolkit.online/blog/bba-mba-colleges-india.html">Rankings Blog</a>
-      
-    </div>
-  </div>
-  <div class="foot-copy">© 2026 STUDENT TOOLKIT · FREE BBA & MBA COLLEGE DIRECTORY INDIA · 30 COLLEGES · NO SPONSORED RANKINGS</div>
-<div style="font-size:12px;opacity:.75;text-align:center;padding:14px 16px;clear:both"><a href="/tools/" style="color:inherit">All Tools</a> · <a href="/colleges/" style="color:inherit">Colleges</a> · <a href="/blog/" style="color:inherit">Blog</a> · <a href="/about.html" style="color:inherit">About</a> · <a href="/contact.html" style="color:inherit">Contact</a> · <a href="/editorial-policy.html" style="color:inherit">Editorial Policy</a> · <a href="/privacy.html" style="color:inherit">Privacy</a></div></footer>
-
+<footer class="foot"><div class="in"><div class="cols">
+<div><a class="logo" href="/" style="color:var(--ink)">Student Toolkit</a><p style="margin:12px 0 18px;max-width:22em">Free tools and honest college reviews for students in India.</p></div>
+<div><h3>Tools</h3><ul><li><a href="/tools/attendance.html">Attendance</a></li><li><a href="/tools/cgpa.html">CGPA</a></li><li><a href="/tools/college-predictor.html">College predictor</a></li><li><a href="/tools/salary-calculator.html">Salary</a></li><li><a href="/stock-scanner/">Stock scanner</a></li><li><a href="/tools/">All tools</a></li></ul></div>
+<div><h3>Colleges</h3><ul><li><a href="/colleges/">BBA and MBA reviews</a></li><li><a href="/colleges/directory/">College directory</a></li><li><a href="/study-abroad/">Study abroad guides</a></li></ul></div>
+<div><h3>Guides</h3><ul><li><a href="/blog/career-path-finder-india.html">Career paths by stream</a></li><li><a href="/blog/cgpa-vs-percentage-india.html">CGPA vs percentage</a></li><li><a href="/blog/mba-scam-colleges-india-2026.html">MBA scam colleges</a></li><li><a href="/blog/fraud-bba-colleges-india-2026.html">Fraud BBA colleges</a></li><li><a href="/blog/earn-with-ai-before-its-too-late.html">Earn with AI</a></li></ul></div>
+<div><h3>About</h3><ul><li><a href="/about.html">About us</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/editorial-policy.html">Editorial policy</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="https://instagram.com/studenttoolkit" rel="noopener">Instagram</a></li><li><a href="https://twitter.com/StudentToolkitIN" rel="noopener">X</a></li></ul></div>
+</div><div class="end"><span>© 2026 Student Toolkit</span></div></div></footer>
 <script>
 function filterColleges(type) {
   document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === type));
@@ -825,12 +507,7 @@ function searchColleges(type, q) {
     card.style.display = (!query || text.includes(query)) ? '' : 'none';
   });
 }
-
-const io = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
-}, { threshold: 0.07 });
-document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
 </script>
-
+<script>{const m=document.querySelector('.menu');document.addEventListener('click',e=>{if(!m.contains(e.target))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape')m.open=false})}</script>
 </body>
 </html>
