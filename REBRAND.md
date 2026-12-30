@@ -38,3 +38,5 @@ Phase 3
 - [ ] hubs
 Phase 4
 - [ ] generated directory pages
+
+SHARED WORK (30 December 2026, ordered by the Boss): Antigravity researches facts and photos page by page, see `FACTS-JOB.md`; results are in `facts/` on branch `antigravity/company-facts`. Before a page is rebuilt, read its file there if there is one, open the sources once more, and use it. Claude teams do not repeat that research. `facts/` is never merged to `main`.
