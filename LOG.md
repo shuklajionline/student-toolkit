@@ -14,3 +14,10 @@ Earlier posts (last 10): reach 3 to 27, likes 0 to 2. The two videos had the hig
 - Next: same fix on the other 19 college pages (list: re-run the 360px sitemap scan).
 - Later: college-predictor SEO tables show unsourced "percentile" cutoffs for CUET while the tool says DU uses scores, not percentiles.
 - Boss: please allow studenttoolkit.online in the session network settings.
+
+## 2026-12-30 (India), second shift
+Team: Claude
+- Decision: broken first. Rebranding Phase 1 moves to the next shift.
+- Job: PR #2: 19 college pages wider than a phone, broken table tags on 7 of them, and the homepage suggestion form that sent nothing.
+- Result: merged (f92dcd0); Pages deploy and audit passed. 125 sitemap URLs, none wider than 360px. Live page not checked (network policy).
+- Next: Phase 1 (design system + homepage), plan in REBRAND.md. Open: college pages say "Verified from Placement Reports" with no source link.
