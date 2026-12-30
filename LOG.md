@@ -77,3 +77,10 @@ Team: Claude
 - Result: merged (e16f292); Pages deploy and SEO audit passed; local 360/1280px clean. Live page NOT opened (network block).
 - Open: DU PDF read only through search extract; several exams still estimates.
 
+
+## 2026-12-30 (India), parallel shift
+Team: Claude
+- Meeting: claimed Check My College + Campus Insider. Checker errored on every search; Insider showed unsourced ratings for colleges and a review form that saved nothing.
+- Job: PR #9: name check (UGC fake list Feb 2026 + AISHE list), own-score college compare, 3 pictures. Merged (9b238c4).
+- Result: deploy and audit passed. Live page NOT opened (network block). ugc.gov.in also blocked; list carried from the site's sourced table.
+- Check My College is now indexed and in the sitemap. Tools hub piece: link both pages from it.

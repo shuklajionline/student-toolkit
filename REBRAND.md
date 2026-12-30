@@ -28,6 +28,7 @@ Phase 2 (one per shift, in this order)
 - [x] study abroad finder (30 December, PR #7; UK, Australia and New Zealand guides regenerated with it)
 - [ ] career path finder
 - [ ] stock scanner
+- [x] check my college, campus insider (30 December, PR #9)
 - [ ] remaining tools
 - [ ] tools hub
 Phase 3
@@ -73,3 +74,8 @@ SHARED WORK (30 December 2026, ordered by the Boss): Antigravity researches fact
 - Searches "college predictor by score CUET CLAT percentile India 2027" (Careers360, Shiksha, KollegeApply and others; percentile or rank predictors, mostly one exam each) and DU 2026 cutoff queries: students ask for the score needed at SRCC, SSCBS, Hindu, Hansraj.
 - Main topic of /tools/college-predictor.html: "college predictor 2027 by score or rank". Added: DU 2026 round 1 score table and chart, what is loaded per exam, FAQ.
 - Recheck: CLAT counselling (court date 7 January 2027); DU rows against the opened official PDF; AILET against NLU Delhi merit lists; JEE, CAT, IPMAT, MH-CET, NIFT are still unsourced estimates.
+
+## Check My College SEO research (30 December; web search only, no Search Console or Analytics access)
+- "check university is fake or not by name" and "UGC fake university list 2026": result pages are mostly static lists and articles (careers360, verifybg, collegesgyan); no name checker seen among those shown. They note that a name missing from the fake list does not prove a college is genuine.
+- Main topic of /tools/check-my-college.html: check a college by name against the UGC fake list and AISHE. The guide /blog/how-to-check-college-is-genuine.html keeps the 21-point checklist and links to the tool.
+- /tools/campus-insider.html stays noindex (a personal compare sheet). Recheck the UGC list when a newer one than February 2026 appears.
