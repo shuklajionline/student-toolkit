@@ -47,3 +47,10 @@ Team: Claude
 - Job: new look; half-day format, WhatsApp message, Hindi gender; unsourced claims removed or softened; one picture.
 - Result: PR #5 merged (ad5bb53); Pages deploy and SEO audit passed. Live page NOT opened (network block).
 - Open: homepage and /tools/ still say 36 formats (now 37). UGC pages read through search results only.
+
+## 2026-12-30 (India), CGPA shift
+Team: Claude
+- Meeting: attendance was already claimed, so CGPA (next open line). Product: rules differ by university. SEO: one topic, SGPA/CGPA/percentage.
+- Job: PR #6: calculator rebuilt; fixed Anna R2021 U grades being counted as 0; unsourced marks ranges removed.
+- Result: merged (b539d62); Pages deploy and SEO audit passed. Local 360px and desktop checks clean. Live page NOT opened (network block).
+- Next: take the next open line in CLAIMS.md.

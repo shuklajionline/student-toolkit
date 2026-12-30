@@ -21,7 +21,7 @@ Phase 1
 Phase 2 (one per shift, in this order)
 - [x] salary (30 December, PR #3; salary guide figures corrected too)
 - [ ] attendance
-- [ ] CGPA
+- [x] CGPA (30 December, PR #6)
 - [ ] college predictor (with the NLU Delhi and DU score mistakes)
 - [ ] resume tools
 - [x] letter writer (30 December, PR #5)
@@ -49,3 +49,9 @@ SHARED WORK (30 December 2026, ordered by the Boss): Antigravity researches fact
 - "application writer for students free online leave application generator Hindi English": generators exist (trendingaitools, sahildubey.com, EducarePB), mostly leave only; one asks gender for correct Hindi.
 - Main topic of /tools/letter-writer.html: leave application and letter writer for students. Added: example-filled preview, half-day format, WhatsApp message, Hindi gender, layout picture, FAQ.
 - Recheck each year: UGC fee refund notice (page cites 2025-26; no 2026-27 notice found on ugc.gov.in by search).
+
+## CGPA calculator SEO research (30 December; web search only, no Search Console or Analytics access)
+- Searches "CGPA to percentage calculator 10 point scale India 2026" and a required-SGPA query: many converter pages give one multiplier (often 9.5) with no official source; target calculators seen were mostly GPA-style or assumed equal credits.
+- Main topic of /tools/cgpa.html: "CGPA calculator: SGPA, CGPA and percentage". /blog/cgpa-vs-percentage-india.html keeps "CGPA vs percentage".
+- Added: university grade rules (Anna R2021 leaves U out), decimal credits, required SGPA, percentage to CGPA, saved on the phone, one worked-example picture.
+- Open: official PDFs were read only through search (hosts blocked); no official Mumbai 2026 circular found; KTU grade letters not built in.
