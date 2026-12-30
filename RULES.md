@@ -22,3 +22,5 @@ SEVERAL TEAMS AT ONCE, ordered by the Boss on 30 December 2026 (night): the whol
 3. Stay out of shared files. Do not change `ui.css`, `index.html` or `tools/index.html` (the tools hub piece may change `tools/index.html`); page-only styles stay in the page. Change `service-worker.js` or `sitemap.xml` only if your page really needs it.
 4. Right before the merge: fetch, bring the newest `origin/main` into your branch, run the whole GATE again on the result, then merge. If a shared file conflicts, keep both changes.
 5. When you are done, write `done, PR #<number>` in your line, tick the page in `REBRAND.md` and add your entry to `LOG.md`; if the push is rejected, fetch, put your lines on top of the newest version and push again.
+
+REELS, ordered by the Boss on 30 December 2026: Marketing, of whichever team, does not post only pictures; engaging reels are the main format. How: `REELS.md`. The gate and limits of Marketing stay in force.
