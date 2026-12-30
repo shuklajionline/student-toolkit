@@ -1,19 +1,20 @@
 module.exports = {
   slug: 'what-to-do-after-12th',
-  title: 'What to Do After 12th (2027): Courses & Exams by Stream',
+  title: 'What to Do After 12th (2027): Courses, Exams & Dates',
   crumb: 'What to do after 12th',
   h1: 'What to Do After 12th in 2027: <em>Every Stream, Course and Entrance Exam</em>',
   dek: 'PCM, PCB, Commerce or Arts — a clear map of degrees, the exams that unlock them, when they happen, what they cost, and how to choose without following the crowd.',
-  desc: 'Confused after 12th? Courses and entrance exams for PCM, PCB, Commerce and Arts in 2027 — JEE, NEET, CUET, CLAT, IPMAT, NIFT — plus a decision framework.',
+  desc: 'Courses after 12th for PCM, PCB, Commerce and Arts, with 2027 entrance exam dates checked at official sources and a simple way to choose.',
   kicker: 'After Class 12',
   section: 'Careers',
   keywords: 'what to do after 12th, courses after 12th, career options after 12th, courses after 12th pcm, courses after 12th pcb, courses after 12th commerce, courses after 12th arts, entrance exams after 12th 2027, best course after 12th',
-  published: '2026-11-07', modified: '2026-11-07',
+  published: '2026-11-07', modified: '2026-12-31', checked: '2026-12-31',
+  image: '/images/guides/after-12th-exam-dates-2027.webp',
   cta: ['/tools/career-path-finder.html', 'Find my path →'],
   tldr: [
     'Your stream decides <b>which doors are open</b>, not which one you must walk through. Many top courses (law, design, management, economics, journalism, hotel management) accept every stream.',
     'Most admissions now run through <b>entrance exams</b>: JEE (engineering), NEET-UG (medicine), CUET-UG (central and many state/private universities), CLAT (law), IPMAT (5-year management), NIFT/NID/UCEED (design), NCHM JEE (hotel management), NDA (defence).',
-    'Register early: many forms close <b>between November and March</b> for admissions starting July–August 2027.',
+    'As of 31 December 2026, the next big dates are <b>NIFT on 10 January, UCEED on 17 January and JEE Main from 20 January 2027</b>. NEET-UG and CUET-UG 2027 dates are not announced yet.',
     'Choose with four filters: <b>interest you can sustain</b>, <b>entry exam you can realistically crack</b>, <b>total cost vs likely salary</b>, and <b>a backup plan</b>.',
     'Use the <a href="/tools/career-path-finder.html">Career Path Finder</a> to shortlist, and the <a href="/tools/college-predictor.html">College Predictor</a> to see which colleges your score can get.'
   ],
@@ -23,32 +24,29 @@ module.exports = {
     <ol class="steps">
       <li><b>What can I work on for years without hating it?</b> Not your “passion” — the kind of problems you don’t mind spending hours on: numbers, people, machines, living things, words, visuals, law and arguments, money.</li>
       <li><b>Which entrance exam can I realistically clear?</b> JEE Advanced and NEET-UG are extremely competitive. Know your mock-test level and have a second exam ready.</li>
-      <li><b>What will the full course cost, and what does it typically pay?</b> A ₹20 lakh private degree with weak placements can be a worse deal than a ₹2 lakh government-college degree. Look at total cost, not yearly fees.</li>
+      <li><b>What will the full course cost, and what does it typically pay?</b> A costly private degree with weak placements can be a worse deal than a cheaper government-college degree. Look at total cost, not yearly fees.</li>
       <li><b>What is my backup if Plan A fails?</b> A drop year, a parallel CUET application, a state-university option — decide now, not in June.</li>
     </ol>
-    <a class="tool-cta" href="/tools/career-path-finder.html"><span class="i">🧭</span><div><b>Not sure where you fit?</b><span>Answer a few questions and compare careers for your stream — exams, salaries and roadmaps.</span></div><em>Find my path →</em></a>
+    <a class="tool-cta" href="/tools/career-path-finder.html"><div><b>Not sure where you fit?</b><span>Answer a few questions and compare careers for your stream, with their entry rules and exams.</span></div><em>Find my path →</em></a>
 
-    <h2 id="exams">Major entrance exams after 12th (2027 cycle)</h2>
-    <p>Months below are the usual pattern from recent years. Exact dates are announced by each body — always confirm on the official website.</p>
+    <h2 id="exams">Entrance exam dates for 2027 admission</h2>
+    <p>Checked on 31 December 2026. Dates can be revised, so open the official notice before you plan travel or fees.</p>
+    <figure><img src="/images/guides/after-12th-exam-dates-2027.webp" width="1200" height="1320" alt="Timeline of 2027 entrance exam dates: NIFT 10 January, UCEED 17 January, JEE Main 20 to 28 January and 2 to 7 April, NDA 11 April, IPMAT Indore 24 April; NEET and CUET not announced" loading="lazy" decoding="async"><figcaption>The announced 2027 dates in order. Sources are linked in the table below.</figcaption></figure>
     <div class="tbl"><table>
-      <thead><tr><th>Exam</th><th>For</th><th>Who can take it</th><th>Usually held</th></tr></thead>
+      <thead><tr><th>Exam</th><th>Date and source</th><th>For</th><th>Who can take it</th></tr></thead>
       <tbody>
-        <tr><td><b>JEE Main</b> (NTA)</td><td>B.Tech/B.E. at NITs, IIITs, GFTIs, many state & private colleges; B.Arch/B.Planning (Paper 2)</td><td>PCM</td><td>January & April</td></tr>
-        <tr><td><b>JEE Advanced</b></td><td>IITs</td><td>Top JEE Main qualifiers</td><td>May</td></tr>
-        <tr><td><b>BITSAT</b> and private university tests (VITEEE, SRMJEEE, MET, etc.)</td><td>B.Tech at those institutes</td><td>PCM</td><td>April–June</td></tr>
-        <tr><td><b>State CETs</b> (MHT CET, KCET, WBJEE, AP/TS EAPCET, etc.)</td><td>Engineering, pharmacy, agriculture in the state</td><td>PCM/PCB</td><td>April–May</td></tr>
-        <tr><td><b>NEET-UG</b> (NTA)</td><td>MBBS, BDS, BAMS, BHMS, BUMS, BSMS, B.V.Sc. & AH; some nursing</td><td>PCB</td><td>May</td></tr>
-        <tr><td><b>CUET-UG</b> (NTA)</td><td>UG courses at central universities (DU, BHU, JNU, AMU…) and many state, deemed and private universities</td><td>All streams (subject choices matter)</td><td>May–June</td></tr>
-        <tr><td><b>CLAT</b></td><td>5-year integrated law (BA LLB etc.) at National Law Universities</td><td>All streams</td><td>December (CLAT 2027 is expected in Dec 2026)</td></tr>
-        <tr><td><b>AILET</b></td><td>NLU Delhi</td><td>All streams</td><td>December</td></tr>
-        <tr><td><b>IPMAT</b></td><td>5-year Integrated Programme in Management at IIM Indore, IIM Rohtak and others</td><td>All streams (maths-based paper)</td><td>May</td></tr>
-        <tr><td><b>NIFT</b>, <b>NID DAT</b>, <b>UCEED</b></td><td>Fashion, product, communication design (NIFT, NIDs, IITs)</td><td>All streams</td><td>January–February</td></tr>
-        <tr><td><b>NCHM JEE</b></td><td>B.Sc Hospitality & Hotel Administration at IHMs</td><td>All streams</td><td>April</td></tr>
-        <tr><td><b>NDA & NA</b> (UPSC)</td><td>Army, Navy, Air Force officer training</td><td>Army wing: any stream; Navy/Air Force: Physics & Maths in 12th</td><td>April & September</td></tr>
-        <tr><td><b>ICAR via CUET</b></td><td>Agriculture and allied B.Sc. at agricultural universities</td><td>PCB/PCM/PCMB</td><td>With CUET</td></tr>
-        <tr><td><b>CA Foundation</b> (ICAI)</td><td>Chartered Accountancy route</td><td>After 12th (any stream; commerce helps)</td><td>Multiple attempts a year</td></tr>
+        <tr><td><b>JEE Main</b></td><td>20–24 and 28 January; again 2–7 April (register 5 January to 3 February)<br><a href="https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/202610241890224107.pdf" rel="noopener" target="_blank">NTA bulletin</a></td><td>B.Tech at NITs, IIITs and many other colleges; B.Arch and B.Planning</td><td>PCM</td></tr>
+        <tr><td><b>NIFT entrance</b></td><td>10 January<br><a href="https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/10/202610161124929715.pdf" rel="noopener" target="_blank">NIFT bulletin</a></td><td>Fashion and design at NIFT</td><td>All streams</td></tr>
+        <tr><td><b>UCEED</b></td><td>17 January (registration closed)<br><a href="https://www.uceed.iitb.ac.in/2027/" rel="noopener" target="_blank">IIT Bombay</a></td><td>B.Des at IITs and other institutes</td><td>All streams</td></tr>
+        <tr><td><b>NDA &amp; NA (I)</b></td><td>11 April (applications closed)<br><a href="https://www.upsc.gov.in/active-examinations/national-defence-academy-and-naval-academy-examination-i-2027/" rel="noopener" target="_blank">UPSC</a></td><td>Army, Navy and Air Force officer training</td><td>Army: any stream; Navy and Air Force: Physics and Maths</td></tr>
+        <tr><td><b>IPMAT Indore</b></td><td>24 April<br><a href="https://iimidr.ac.in/programmes/academic-programmes/five-year-integrated-programme-in-management-ipm/ipm-admissions-details/" rel="noopener" target="_blank">IIM Indore</a></td><td>5-year management programme at IIM Indore</td><td>All streams (has a maths section)</td></tr>
+        <tr><td><b>NEET-UG</b></td><td>Not announced yet. Usually May<br><a href="https://nta.ac.in/Download/Notice/ExamcalendarRevised.pdf" rel="noopener" target="_blank">NTA calendar</a></td><td>MBBS, BDS, AYUSH, veterinary, some nursing</td><td>PCB</td></tr>
+        <tr><td><b>CUET-UG</b></td><td>Not announced yet. Usually May–June<br><a href="https://nta.ac.in/Download/Notice/ExamcalendarRevised.pdf" rel="noopener" target="_blank">NTA calendar</a></td><td>Central and many state and private universities</td><td>All streams (subject choice matters)</td></tr>
+        <tr><td><b>CLAT 2027</b></td><td>Held 6 December 2026. Next chance: CLAT 2028<br><a href="https://consortiumofnlus.ac.in/clat-2027/index.html" rel="noopener" target="_blank">Consortium of NLUs</a></td><td>Law at National Law Universities</td><td>All streams</td></tr>
+        <tr><td><b>AILET 2027</b></td><td>Held 13 December 2026<br><a href="https://nationallawuniversitydelhi.in/notification/Announcement%20of%20AILET%202027%20Result.pdf" rel="noopener" target="_blank">NLU Delhi</a></td><td>Law at NLU Delhi</td><td>All streams</td></tr>
       </tbody>
     </table></div>
+    <p><b>Other routes, check their own sites:</b> NID DAT (design), NCHM JEE (hotel management; no 2027 date found on 31 December 2026), BITSAT and private university tests, state CETs such as MHT CET, KCET and WBJEE, ICAI's CA Foundation.</p>
     <p>For CUET in depth — subject combinations, syllabus, scores needed for DU colleges — read our <a href="/blog/cuet-ug-2026-complete-guide.html">CUET UG 2027 guide</a>.</p>
 
     <h2 id="pcm">After 12th PCM (Science with Maths)</h2>
@@ -97,7 +95,7 @@ module.exports = {
         <tr><td>BA LLB / BBA LLB</td><td>5 yrs</td><td>CLAT, AILET, state & private tests</td><td>Like argument, reading, structure</td></tr>
       </tbody>
     </table></div>
-    <div class="box warn"><span class="t">BBA warning</span><p>Hundreds of “BBA colleges” sell placement promises they can’t deliver. Read <a href="/blog/fraud-bba-colleges-india-2026.html">fraud BBA colleges and red flags</a> and our <a href="/blog/bba-mba-colleges-india.html">BBA & MBA tier list</a> before paying any admission fee.</p></div>
+    <div class="box warn"><span class="t">BBA warning</span><p>Some BBA colleges sell placement promises they cannot deliver. Read <a href="/blog/fraud-bba-colleges-india-2026.html">fraud BBA colleges and red flags</a> and our <a href="/blog/bba-mba-colleges-india.html">BBA & MBA tier list</a> before paying any admission fee.</p></div>
 
     <h2 id="arts">After 12th Arts / Humanities</h2>
     <p>Arts students have more strong options than they are usually told — especially in law, design, media, public policy and civil services preparation.</p>
@@ -113,38 +111,27 @@ module.exports = {
 
     <h2 id="any-stream">Courses open to every stream</h2>
     <div class="grid2">
-      <div class="card"><h4>⚖️ Law (5-year)</h4><p>CLAT, AILET, state law tests. Strong reading and reasoning matter more than stream.</p></div>
-      <div class="card"><h4>🎨 Design</h4><p>NIFT, NID DAT, UCEED, private design schools. Portfolio + drawing + creative aptitude.</p></div>
-      <div class="card"><h4>📈 Management (IPM / BBA)</h4><p>IPMAT, JIPMAT, CUET, university tests. Maths ability helps for IPMAT.</p></div>
-      <div class="card"><h4>🏨 Hospitality</h4><p>NCHM JEE for IHMs; private hotel schools.</p></div>
-      <div class="card"><h4>🎖 Defence</h4><p>NDA Army wing (any stream); Navy/Air Force need Physics & Maths.</p></div>
-      <div class="card"><h4>🌍 Study abroad</h4><p>Bachelor’s abroad via SAT/ACT or direct admission. Compare costs in rupees with the <a href="/tools/study-abroad-finder.html">Study Abroad Finder</a>.</p></div>
+      <div class="card"><h3>Law (5-year)</h3><p>CLAT, AILET, state law tests. Strong reading and reasoning matter more than stream.</p></div>
+      <div class="card"><h3>Design</h3><p>NIFT, NID DAT, UCEED, private design schools. Portfolio + drawing + creative aptitude.</p></div>
+      <div class="card"><h3>Management (IPM / BBA)</h3><p>IPMAT, JIPMAT, CUET, university tests. Maths ability helps for IPMAT.</p></div>
+      <div class="card"><h3>Hospitality</h3><p>NCHM JEE for IHMs; private hotel schools.</p></div>
+      <div class="card"><h3>Defence</h3><p>NDA Army wing (any stream); Navy/Air Force need Physics & Maths.</p></div>
+      <div class="card"><h3>Study abroad</h3><p>Bachelor’s abroad via SAT/ACT or direct admission. Compare costs in rupees with the <a href="/tools/study-abroad-finder.html">Study Abroad Finder</a>.</p></div>
     </div>
 
-    <h2 id="cost">What courses really cost (and how to judge ROI)</h2>
-    <p>Fees vary hugely between government and private colleges. Rough total course costs (tuition only, excluding hostel) look like this:</p>
-    <div class="tbl"><table>
-      <thead><tr><th>Course</th><th>Government / central</th><th>Private</th></tr></thead>
-      <tbody>
-        <tr><td>B.Tech (4 yrs)</td><td class="n">₹1–10 lakh (IITs/NITs higher end, with fee waivers for lower incomes)</td><td class="n">₹6–25 lakh+</td></tr>
-        <tr><td>MBBS (5.5 yrs)</td><td class="n">Under ₹1 lakh to a few lakh in many states</td><td class="n">₹50 lakh–1.2 crore+</td></tr>
-        <tr><td>BA / B.Sc / B.Com (3–4 yrs)</td><td class="n">₹15,000–1.5 lakh</td><td class="n">₹2–15 lakh</td></tr>
-        <tr><td>BBA (3–4 yrs)</td><td class="n">₹50,000–3 lakh</td><td class="n">₹4–20 lakh</td></tr>
-        <tr><td>5-yr law (NLU)</td><td class="n">₹10–15 lakh+ (NLUs are not cheap)</td><td class="n">₹8–30 lakh</td></tr>
-      </tbody>
-    </table></div>
-    <p class="sources">Indicative ranges compiled from college fee pages; individual colleges differ. Always check the official fee structure and refund policy.</p>
-    <p><b>A simple ROI test:</b> divide the total cost (fees + hostel + living) by a realistic first-year salary for that college — not the “highest package”. If the ratio is above 3, look hard at cheaper options or scholarships. Check what a starting salary actually pays in hand with the <a href="/tools/salary-calculator.html">salary calculator</a>.</p>
+    <h2 id="cost">What courses cost, and how to judge it</h2>
+    <p>Fees differ a lot between colleges, even for the same degree, so use the official fee notice of each college, not an average. One official example: for B.Tech students admitted in 2026, <a href="https://fees.iitm.ac.in/assets/circular/fees_structure_2026_admission_ug_pg.pdf" rel="noopener" target="_blank">IIT Madras</a> charges tuition of ₹1,00,000 per semester. General, OBC-NCL and EWS students pay no tuition if family income is below ₹1 lakh a year, and one third of it if income is ₹1–5 lakh. Hostel, mess and other charges are extra.</p>
+    <p><b>A simple ROI test:</b> divide the total cost (fees + hostel + living) by a realistic first-year salary for that college — not the “highest package”. Our rule of thumb (not an official one): if the ratio is above 3, look hard at cheaper options or scholarships. Check what a starting salary actually pays in hand with the <a href="/tools/salary-calculator.html">salary calculator</a>.</p>
 
-    <h2 id="timeline">Month-by-month plan for Class 12 students (2026–27)</h2>
+    <h2 id="timeline">What to do from January to August 2027</h2>
     <ol class="steps">
-      <li><b>November–December 2026:</b> shortlist 2–3 paths and their exams. Register for JEE Main (session 1), CLAT/AILET (if law), NID/UCEED/NIFT (if design). Make a single sheet of all deadlines.</li>
-      <li><b>January–February 2027:</b> JEE Main session 1, design exams. Fill CUET-UG and NEET-UG forms when they open (often Feb–March). Choose CUET subjects that match your target courses.</li>
-      <li><b>February–March:</b> board exams. Keep exam practice light but steady.</li>
-      <li><b>April–June:</b> JEE Main session 2, state CETs, NCHM JEE, BITSAT, IPMAT, NEET-UG, CUET-UG.</li>
-      <li><b>June–August:</b> counselling (JoSAA, MCC, state counselling, CUET university portals). Verify every college before paying — use our <a href="/blog/how-to-check-college-is-genuine.html">college genuineness checklist</a>.</li>
+      <li><b>Now, early January:</b> shortlist 2–3 paths and their exams. Put every deadline on one sheet. Download your admit card for the January exams you registered for.</li>
+      <li><b>January to early February:</b> NIFT, UCEED, JEE Main session 1. Register for JEE Main session 2 between 5 January and 3 February.</li>
+      <li><b>February to March:</b> board exams. Watch for the NEET-UG and CUET-UG notices and choose CUET subjects that match your target courses.</li>
+      <li><b>April to June:</b> JEE Main session 2, NDA, IPMAT, state CETs, NEET-UG, CUET-UG.</li>
+      <li><b>June to August:</b> counselling (JoSAA, MCC, state counselling, university portals). Check every college before paying, with our <a href="/blog/how-to-check-college-is-genuine.html">college genuineness checklist</a>.</li>
     </ol>
-    <a class="tool-cta" href="/tools/college-predictor.html"><span class="i">🎯</span><div><b>Got your score? See which colleges you can get</b><span>CUET, JEE, CLAT, IPMAT, NIFT and more — real cutoffs, fees and placements.</span></div><em>Predict →</em></a>
+    <a class="tool-cta" href="/tools/college-predictor.html"><div><b>Got your score? See which colleges you can get</b><span>Uses published DU CUET scores; other exams are marked as estimates.</span></div><em>Predict →</em></a>
 
     <h2 id="mistakes">Seven mistakes to avoid</h2>
     <ol>
@@ -166,9 +153,15 @@ module.exports = {
     ['Should I take a drop year for JEE or NEET?', 'A drop year can work if your mock scores show you are close to your target and you have a structured plan. Always keep a backup admission (for example through CUET) and decide by a fixed date whether to drop.']
   ],
   sources: [
-    ['National Testing Agency (JEE Main, NEET-UG, CUET-UG)', 'https://nta.ac.in/'],
-    ['Consortium of NLUs (CLAT)', 'https://consortiumofnlus.ac.in/'],
-    ['UPSC — NDA & NA examination', 'https://upsc.gov.in/'],
+    ['JEE (Main) 2027 Information Bulletin (NTA)', 'https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/202610241890224107.pdf'],
+    ['NTA examination calendar, revised', 'https://nta.ac.in/Download/Notice/ExamcalendarRevised.pdf'],
+    ['NIFT entrance 2027 bulletin', 'https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/10/202610161124929715.pdf'],
+    ['UCEED 2027 (IIT Bombay)', 'https://www.uceed.iitb.ac.in/2027/'],
+    ['CLAT 2027 (Consortium of NLUs)', 'https://consortiumofnlus.ac.in/clat-2027/index.html'],
+    ['AILET 2027 result notice (NLU Delhi)', 'https://nationallawuniversitydelhi.in/notification/Announcement%20of%20AILET%202027%20Result.pdf'],
+    ['IPM admissions (IIM Indore)', 'https://iimidr.ac.in/programmes/academic-programmes/five-year-integrated-programme-in-management-ipm/ipm-admissions-details/'],
+    ['NDA & NA (I) 2027 (UPSC)', 'https://www.upsc.gov.in/active-examinations/national-defence-academy-and-naval-academy-examination-i-2027/'],
+    ['IIT Madras fee structure, 2026 admissions', 'https://fees.iitm.ac.in/assets/circular/fees_structure_2026_admission_ug_pg.pdf'],
     ['ICAI — CA Foundation', 'https://www.icai.org/'],
     ['National Medical Commission', 'https://www.nmc.org.in/']
   ],
@@ -178,6 +171,6 @@ module.exports = {
     ['/blog/btech-reality-india-2026.html', 'Engineering', 'BTech in India: the honest reality'],
     ['/blog/how-to-check-college-is-genuine.html', 'Colleges', 'Is your college genuine? 21-point checklist'],
     ['/blog/bba-mba-colleges-india.html', 'Rankings', 'Best BBA & MBA colleges: tier list'],
-    ['/tools/college-predictor.html', 'Tool', 'College Predictor 2026']
+    ['/tools/college-predictor.html', 'Tool', 'College Predictor 2027']
   ]
 };
