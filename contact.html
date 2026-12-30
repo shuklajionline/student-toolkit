@@ -1,27 +1,92 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Contact Student Toolkit</title>
-<meta name="description" content="Contact Student Toolkit to report a mistake, request a correction, suggest a tool or ask a question."/>
-<meta name="robots" content="index,follow"/>
-<link rel="canonical" href="https://studenttoolkit.online/contact.html"/>
-<link rel="icon" href="/logo-icon.png"/>
-<link rel="stylesheet" href="/pages.css"/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact Student Toolkit: report a mistake or suggest a tool</title>
+<meta name="description" content="Email Student Toolkit at hello@studenttoolkit.online to report a wrong fee, ranking or calculation, ask for a college correction or suggest a tool.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#010614">
+<link rel="canonical" href="https://studenttoolkit.online/contact.html">
+<link rel="icon" href="/logo-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://studenttoolkit.online/contact.html">
+<meta property="og:title" content="Contact Student Toolkit: report a mistake or suggest a tool">
+<meta property="og:description" content="Email Student Toolkit at hello@studenttoolkit.online to report a wrong fee, ranking or calculation, ask for a college correction or suggest a tool.">
+<meta property="og:image" content="https://studenttoolkit.online/images/site/how-to-report-a-mistake.webp">
+<meta property="og:image:alt" content="Three things to send when reporting a mistake: the page link, what is wrong and an official source if you have one">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ContactPage","name":"Contact Student Toolkit","url":"https://studenttoolkit.online/contact.html","image":"https://studenttoolkit.online/images/site/how-to-report-a-mistake.webp","dateModified":"2026-12-31","about":{"@type":"Organization","name":"Student Toolkit","url":"https://studenttoolkit.online/","logo":"https://studenttoolkit.online/logo-icon.png"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..150,400..900&family=Hanken+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/ui.css?v=1">
+<style>
+.head{padding:clamp(110px,12vw,160px) var(--gut) clamp(36px,5vw,64px);background:linear-gradient(180deg,var(--bg),var(--deep))}
+h1{font-weight:850;font-size:clamp(34px,5.4vw,68px);line-height:1.03;text-wrap:balance;overflow-wrap:break-word}
+.sheet{background:#F2F6FF;color:#04123A;color-scheme:light;padding:clamp(40px,6vw,80px) var(--gut)}
+.read{max-width:46em;margin:0 auto}.read h2{font-size:clamp(23px,2.6vw,32px);line-height:1.15;margin:36px 0 10px}.read>h2:first-child{margin-top:0}
+.read p{margin:0 0 14px}.read ul{list-style:disc;padding-left:22px}.read li{margin:8px 0}.read a{color:#0B45C4;text-decoration:underline;text-underline-offset:3px}
+.read .muted{color:#465475;font-size:15px}
+figure{margin:28px 0}figure img{width:100%;border-radius:16px}figcaption{font-size:15px;margin-top:8px;color:#465475}
+</style><style>.form{background:#fff;border:1px solid #C5D3F0;border-radius:18px;padding:clamp(18px,3vw,30px);margin:24px 0}.form label{display:block;margin:16px 0 6px}.form label:first-child{margin-top:0}.form input,.form select,.form textarea{background:#fff;color:#04123A;border-color:#5B77B5}.form textarea{min-height:140px;resize:vertical}.form [aria-invalid=true]{border:2px solid #A8261C}.err{color:#A8261C;font-size:15px;margin:6px 0 0!important}.err:empty{display:none}.form .btn{margin-top:20px;width:100%}.form .note{font-size:15px;color:#465475;margin:10px 0 0}#done{margin-top:20px;padding-top:16px;border-top:1px solid #C5D3F0}#done .btn{margin-top:8px}@media(max-width:400px){.mail{font-size:16px}}.mail{overflow-wrap:anywhere}</style>
 </head>
 <body>
-<header><a href="/">Student Toolkit</a><nav><a href="/tools/">Tools</a><a href="/colleges/">Colleges</a><a href="/blog/">Blog</a></nav></header>
-<main>
-<h1>Contact Student Toolkit</h1>
-<p>Email us at <a href="mailto:hello@studenttoolkit.online">hello@studenttoolkit.online</a>.</p>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top solid" id="top">
+<a class="logo" href="/">Student Toolkit</a>
+<nav aria-label="Main"><a href="/colleges/">Colleges</a><a href="/study-abroad/">Study abroad</a><a href="/blog/">Guides</a></nav>
+<a class="btn" href="/tools/">All tools</a>
+<details class="menu"><summary>Menu</summary><div><a href="/tools/">All tools</a><a href="/tools/college-predictor.html">College predictor</a><a href="/colleges/">College reviews</a><a href="/study-abroad/">Study abroad</a><a href="/blog/">Guides</a><a href="/#faq">Questions</a></div></details>
+</header>
+<main id="main">
+<div class="head"><div class="in"><h1>Contact Student Toolkit</h1><p class="lead">Report a mistake, request a correction, suggest a tool or ask a question.</p></div></div>
+<div class="sheet"><div class="read">
+<p>Email us at <a class="mail" href="mailto:hello@studenttoolkit.online">hello@studenttoolkit.online</a>, or write your message here.</p>
+<noscript><p>The form needs JavaScript. You can email us directly at the address above.</p></noscript>
+<form class="form" id="form" novalidate hidden>
+<label for="about">What is it about?</label>
+<select id="about"><option>Report a mistake</option><option>College correction</option><option>Suggest a tool</option><option>Question</option><option>Privacy request</option></select>
+<label for="link" id="linkLabel">Page link</label>
+<input id="link" type="text" inputmode="url" maxlength="300" autocomplete="off" aria-describedby="linkErr" placeholder="studenttoolkit.online/tools/cgpa.html">
+<p class="err" id="linkErr"></p>
+<label for="msg">Your message</label>
+<textarea id="msg" maxlength="1200" aria-describedby="msgErr"></textarea>
+<p class="err" id="msgErr"></p>
+<label for="src">Official source (optional)</label>
+<input id="src" type="text" inputmode="url" maxlength="300" autocomplete="off">
+<button class="btn" type="submit">Open in my email app</button>
+<p class="note">This form does not send anything by itself. It writes the email for you, and you press Send in your email app.</p>
+<div id="done" role="status" hidden><p>Your email app should open now. If it does not, copy the message and send it to <span class="mail">hello@studenttoolkit.online</span>.</p>
+<textarea id="copyText" readonly aria-label="Your message, ready to copy"></textarea><button class="btn" type="button" id="copy">Copy message</button></div>
+</form>
 <h2>Report a mistake</h2>
 <p>If a fee, ranking, placement figure or calculation looks wrong, send us the page link, what is wrong and an official source if you have one. Colleges can use the same address to request a correction.</p>
+<figure><img src="/images/site/how-to-report-a-mistake.webp" alt="Three things to send when reporting a mistake: the page link, what is wrong and an official source if you have one" width="1200" height="900" loading="lazy"><figcaption>What to put in a mistake report: page link, what is wrong, and an official source if you have one.</figcaption></figure>
 <h2>Suggest a tool</h2>
 <p>Tell us what you need and which course or college you are at, so we can see who it would help.</p>
 <h2>Privacy requests</h2>
 <p>See our <a href="/privacy.html">privacy policy</a> for what we collect and how to contact us about it.</p>
+</div></div>
 </main>
-<footer><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/editorial-policy.html">Editorial Policy</a> · <a href="/privacy.html">Privacy</a></footer>
+<footer class="foot"><div class="in"><div class="cols">
+<div><a class="logo" href="/" style="color:var(--ink)">Student Toolkit</a><p style="margin:12px 0 18px;max-width:22em">Free tools and honest college reviews for students in India.</p></div>
+<div><h3>Tools</h3><ul><li><a href="/tools/attendance.html">Attendance</a></li><li><a href="/tools/cgpa.html">CGPA</a></li><li><a href="/tools/college-predictor.html">College predictor</a></li><li><a href="/tools/salary-calculator.html">Salary</a></li><li><a href="/stock-scanner/">Stock scanner</a></li><li><a href="/tools/">All tools</a></li></ul></div>
+<div><h3>Colleges</h3><ul><li><a href="/colleges/">BBA and MBA reviews</a></li><li><a href="/colleges/directory/">College directory</a></li><li><a href="/study-abroad/">Study abroad guides</a></li></ul></div>
+<div><h3>Guides</h3><ul><li><a href="/blog/career-path-finder-india.html">Career paths by stream</a></li><li><a href="/blog/cgpa-vs-percentage-india.html">CGPA vs percentage</a></li><li><a href="/blog/mba-scam-colleges-india-2026.html">MBA scam colleges</a></li><li><a href="/blog/fraud-bba-colleges-india-2026.html">Fraud BBA colleges</a></li><li><a href="/blog/earn-with-ai-before-its-too-late.html">Earn with AI</a></li></ul></div>
+<div><h3>About</h3><ul><li><a href="/about.html">About us</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/editorial-policy.html">Editorial policy</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="https://instagram.com/studenttoolkit" rel="noopener">Instagram</a></li><li><a href="https://twitter.com/StudentToolkitIN" rel="noopener">X</a></li></ul></div>
+</div><div class="end"><span>© 2026 Student Toolkit</span></div></div></footer>
+<script>{const m=document.querySelector('.menu');document.addEventListener('click',e=>{if(!m.contains(e.target))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape')m.open=false})}</script><script>{const $=i=>document.getElementById(i),f=$('form'),need=()=>/mistake|correction/i.test($('about').value);f.hidden=false;
+const label=()=>{$('linkLabel').textContent=need()?'Page link':'Page link (optional)';if(!need())set('link','')};
+const set=(i,m)=>{$(i+'Err').textContent=m;$(i).setAttribute('aria-invalid',m?'true':'false')};
+$('about').addEventListener('change',label);label();
+['link','msg'].forEach(i=>$(i).addEventListener('input',()=>{set(i,'');$('done').hidden=true}));
+f.addEventListener('submit',e=>{e.preventDefault();const link=$('link').value.trim(),msg=$('msg').value.trim(),src=$('src').value.trim();
+set('link',need()&&!link?'Add the link of the page that has the mistake.':'');set('msg',msg?'':'Write your message first.');
+const bad=f.querySelector('[aria-invalid=true]');if(bad){$('done').hidden=true;bad.focus();return}
+const subject=$('about').value,body=msg+(link?'\n\nPage: '+link:'')+(src?'\nSource: '+src:'');
+$('copyText').value='Subject: '+subject+'\n\n'+body;$('copy').textContent='Copy message';$('done').hidden=false;
+location.href='mailto:hello@studenttoolkit.online?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('copyText').value);$('copy').textContent='Copied'}catch{$('copyText').select();$('copy').textContent='Selected, now copy it'}})}</script>
 </body>
 </html>
