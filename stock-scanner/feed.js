@@ -26,7 +26,7 @@ export function readYahoo(d, symbol) {
 
 export class Feed {
   constructor(m) {
-    this.m = m; this.raw = {}; this.base = null; this.latest = 0; this.batches = 1; this.ready = false; this.minute = {};
+    this.m = m; this.raw = {}; this.base = null; this.latest = 0; this.batches = 1; this.ready = false; this.minute = {}; this.full = new Set();
     this.parts = new Intl.DateTimeFormat('en-US', { timeZone: m.tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', weekday: 'short' });
     this.slots = (m.close - m.open) / 5;
   }
@@ -42,7 +42,7 @@ export class Feed {
   clock(min) { return `${((Math.floor(min / 60) + 11) % 12) + 1}:${String(min % 60).padStart(2, '0')} ${min < 720 ? 'am' : 'pm'}`; }
 
   async batch(i, range) {
-    const r = await fetch(`${API}?market=${this.m.id}&batch=${i}&range=${range}`, { cache: 'no-store', signal: AbortSignal.timeout(20000) });
+    const r = await fetch(`${API}?market=${this.m.id}&batch=${i}&range=${range}`, { cache: 'no-store', signal: AbortSignal.timeout(14000) });
     if (!r.ok) throw new Error(`price feed error ${r.status}`);
     const d = await r.json();
     this.batches = d.batches;
@@ -64,9 +64,13 @@ export class Feed {
   async load() {
     if (!API) throw new Error('the live price service is not connected yet');
     this.base = await fetch(this.m.base, { signal: AbortSignal.timeout(20000) }).then((r) => { if (!r.ok) throw new Error('stock list missing'); return r.json(); });
-    const range = this.ready ? '1d' : '5d';
-    let lost = await this.batch(0, range);
-    const rest = await Promise.allSettled(Array.from({ length: this.batches - 1 }, (_, i) => this.batch(i + 1, range)));
+    // Each group needs five days once, then only today. A group that fails is asked for once more straight away.
+    const get = async (i) => {
+      const ask = () => this.batch(i, this.full.has(i) ? '1d' : '5d'), n = await ask().catch(ask);
+      this.full.add(i); return n;
+    };
+    let lost = await get(0);
+    const rest = await Promise.allSettled(Array.from({ length: this.batches - 1 }, (_, i) => get(i + 1)));
     for (const r of rest) lost += r.status === 'fulfilled' ? r.value : 40;
     this.index();
     this.ready = true;

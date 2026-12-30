@@ -88,13 +88,13 @@ export async function handle(request) {
   const key = stock === null ? `${market}-${range}-${batch}` : `${market}:${stock}`;
   let hit = memory.get(key);
   if (!hit || Date.now() - hit.at > (stock === null ? TTL : STOCK_TTL)) {
-    hit = { at: Date.now(), body: stock === null ? build(m, batch, range) : load(stock, m.suffix, '1d', '1m') };
-    memory.set(key, hit);
+    hit = null;
   }
   try {
-    return new Response(await hit.body, { headers: { ...headers, 'Cache-Control': `public, max-age=${stock === null ? 30 : 5}` } });
+    // Only finished answers are shared. An unfinished one dies with the visitor who asked for it, and would leave everyone else waiting.
+    if (!hit) { hit = { body: await (stock === null ? build(m, batch, range) : load(stock, m.suffix, '1d', '1m')), at: Date.now() }; memory.set(key, hit); }
+    return new Response(hit.body, { headers: { ...headers, 'Cache-Control': `public, max-age=${stock === null ? 30 : 5}` } });
   } catch (e) {
-    if (memory.get(key) === hit) memory.delete(key);
     return new Response(JSON.stringify({ error: e.message }), { status: 502, headers });
   }
 }
