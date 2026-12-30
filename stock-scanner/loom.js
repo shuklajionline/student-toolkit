@@ -1,4 +1,4 @@
-import { Feed, MARKETS, GIFT_API } from './feed.js';
+import { Feed, MARKETS, GIFT_API, INDEX_API } from './feed.js';
 import { readChart, WEIGHTS } from './analysis.js';
 import { TESTED } from './setups.js';
 import { loadEvents, nextResults, warnings, soon } from './events.js';
@@ -246,13 +246,26 @@ async function readGift() {
   clearTimeout(giftTimer); giftTimer = setTimeout(readGift, wait);
 }
 document.addEventListener('visibilitychange', readGift); addEventListener('hashchange', () => setTimeout(readGift)); setTimeout(readGift);
+// Nifty, S&P 500 and the others move every few seconds, starting with the pre-open session.
+const INDEX_MS = STREAM ? 5000 : 10000;
+async function readIndex() {
+  const f = F(), mine = id;
+  if (!document.hidden && f.ready && (f.isOpen() || f.isEarly())) {
+    try {
+      const r = await fetch(`${INDEX_API}?market=${mine}`, { signal: AbortSignal.timeout(10000) });
+      if (r.ok) { for (const [n, x] of Object.entries(await r.json())) if (!(f.indices?.[n]?.time > x.t)) f.indices = { ...f.indices, [n]: { ...f.indices?.[n], price: x.price, prev: x.prev, time: x.t } }; if (mine === id) { showFlow(); status(); } }
+    } catch { /* keep the last values */ }
+  }
+  setTimeout(readIndex, INDEX_MS);
+}
+setTimeout(readIndex, 3000);
 function giftText() {
   const l = F().local(gift.t / 1000), old = Date.now() - gift.t > 43200e3, sec = String(new Date(gift.t).getUTCSeconds()).padStart(2, '0');
   return `<span>GIFT Nifty, ${old ? dayName(l.day) + ' ' : ''}${gift.slow ? F().clock(l.min) : F().clock(l.min).replace(' ', `:${sec} `)}</span><b>${gift.price.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</b> <small class="${ud(gift.pct)}">${pct(gift.pct)}${gift.slow ? ', delayed' : ''}</small>`;
 }
 function showFlow() {
-  const f = F(), b = f.base, out = [];
-  for (const [n, x] of Object.entries(f.indices || {})) { const c = (x.price / x.prev - 1) * 100; out.push(`<div><span>${esc(n)}</span><b>${x.price.toLocaleString(f.m.locale, { maximumFractionDigits: 2 })}</b> <small class="${ud(c)}">${pct(c)}</small></div>`); }
+  const f = F(), b = f.base, out = [], early = id === 'in' && f.isEarly();
+  for (const [n, x] of Object.entries(f.indices || {})) { const c = (x.price / x.prev - 1) * 100; out.push(`<div><span>${esc(n)}${early && f.local(x.time).day === f.local(Date.now() / 1000).day ? ', pre-open' : ''}</span><b>${x.price.toLocaleString(f.m.locale, { maximumFractionDigits: 2 })}</b> <small class="${ud(c)}">${pct(c)}</small></div>`); }
   if (id === 'in' && gift) out.splice(1, 0, `<div id="gift">${giftText()}</div>`);
   const cr = (n) => `<b class="${ud(n)}">${n >= 0 ? '+' : '−'}₹${Math.abs(Math.round(n)).toLocaleString('en-IN')} cr</b>`;
   if (b.cash) out.push(`<div><span>FII net cash, ${dayName(b.cash.day)}</span>${cr(b.cash.fii)}</div>`, `<div><span>DII net cash, ${dayName(b.cash.day)}</span>${cr(b.cash.dii)}</div>`);
@@ -273,7 +286,7 @@ function status() {
   const f = F(); if (!f.ready) return;
   const l = f.local(f.latest), live = f.isLive();
   $('status').className = live ? 'on' : '';
-  $('status').innerHTML = `<b>${live ? 'Live' : f.isOpen() ? 'Not live' : 'Market closed'}</b>, prices at ${f.clock(l.min)} ${f.m.zone}, ${dayName(f.day)}${es && live && rate ? `, ${rate} price changes a second` : ''}${esc(note)}`;
+  $('status').innerHTML = `<b>${live ? 'Live' : f.isOpen() ? 'Not live' : f.isEarly() ? `Opens at ${f.clock(f.m.open)}` : 'Market closed'}</b>, prices at ${f.clock(l.min)} ${f.m.zone}, ${dayName(f.day)}${es && live && rate ? `, ${rate} price changes a second` : ''}${esc(note)}`;
 }
 
 function render() {

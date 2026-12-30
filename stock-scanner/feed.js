@@ -4,7 +4,7 @@ import { scan, RULES } from './setups.js';
 // The deployed workers/market-proxy.
 const MARKET_API = 'https://student-toolkit-market.rs2584328.workers.dev/';
 export const NEWS_API = ['localhost', '127.0.0.1'].includes(location.hostname) ? '/api/news' : MARKET_API + 'news';
-export const GIFT_API = NEWS_API.replace(/news$/, 'gift');
+export const GIFT_API = NEWS_API.replace(/news$/, 'gift'), INDEX_API = NEWS_API.replace(/news$/, 'index');
 const API = ['localhost', '127.0.0.1'].includes(location.hostname) ? '/api/market' : MARKET_API;
 
 export const MARKETS = {
@@ -19,7 +19,9 @@ export function readYahoo(d, symbol) {
   if (!q || !(m.regularMarketPrice > 0) || !(m.previousClose > 0)) return null;
   const bars = [];
   (x.timestamp || []).forEach((t, i) => { if (q.open[i] > 0 && q.high[i] > 0 && q.low[i] > 0 && q.close[i] > 0) bars.push({ t, o: r2(q.open[i]), h: r2(q.high[i]), l: r2(q.low[i]), c: r2(q.close[i]), v: q.volume[i] || 0 }); });
-  return { name: m.longName || m.shortName || symbol, price: m.regularMarketPrice, prev: m.previousClose, time: m.regularMarketTime, bars };
+  // In India's pre-open session Yahoo already dates the price today, but there are no candles and prev is a day old. Stay on the last session until trading starts.
+  const day = (t) => Math.floor((t + (m.gmtoffset || 0)) / 86400), end = bars[bars.length - 1], early = end && day(end.t) < day(m.regularMarketTime);
+  return { name: m.longName || m.shortName || symbol, price: early ? end.c : m.regularMarketPrice, prev: m.previousClose, time: early ? end.t : m.regularMarketTime, bars };
 }
 
 export class Feed {
@@ -33,6 +35,8 @@ export class Feed {
     return { day: `${p.year}-${p.month}-${p.day}`, min: +p.hour * 60 + +p.minute, wd: p.weekday };
   }
   isOpen() { const n = this.local(Date.now() / 1000); return !/^S/.test(n.wd) && n.min >= this.m.open && n.min <= this.m.close + 5; }
+  // From 15 minutes before the bell, when India's pre-open session starts.
+  isEarly() { const n = this.local(Date.now() / 1000); return !/^S/.test(n.wd) && n.min >= this.m.open - 15 && n.min < this.m.open; }
   isLive() { return this.isOpen() && Date.now() / 1000 - this.latest < 1200; }
   money(n, digits = 2) { return this.m.sign + n.toLocaleString(this.m.locale, { minimumFractionDigits: digits, maximumFractionDigits: digits }); }
   clock(min) { return `${((Math.floor(min / 60) + 11) % 12) + 1}:${String(min % 60).padStart(2, '0')} ${min < 720 ? 'am' : 'pm'}`; }
@@ -42,7 +46,7 @@ export class Feed {
     if (!r.ok) throw new Error(`price feed error ${r.status}`);
     const d = await r.json();
     this.batches = d.batches;
-    if (d.index) this.indices = Object.fromEntries(Object.entries(d.index).map(([k, v]) => [k, readYahoo(v, k)]).filter(([, v]) => v));
+    if (d.index) this.indices = Object.fromEntries(Object.entries(d.index).map(([k, v]) => { const x = readYahoo(v, k), old = this.indices?.[k]; return [k, x && old?.time > x.time ? old : x]; }).filter(([, v]) => v));
     let lost = d.failed.length;
     for (const [s, y] of Object.entries(d.stocks)) {
       const x = readYahoo(y, s); if (!x) { lost++; continue; }

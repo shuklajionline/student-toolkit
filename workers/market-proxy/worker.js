@@ -42,6 +42,27 @@ async function build({ list: all, suffix, index }, batch, range) {
   return join([`{"batches":${Math.ceil(all.length / SIZE)},"failed":${JSON.stringify(failed.filter((s) => list.includes(s)))},"stocks":{`, ...stocks, '}', ...(batch === 0 ? [',"index":{', ...extra, '}'] : []), '}']);
 }
 
+// GET /index?market=in  ->  { "Nifty 50": { price, prev, t }, ... }, shared for 4 seconds. Also moves in India's pre-open session from 9:00 am.
+const latest = new Map();
+// Before the opening bell Yahoo already gives today's price but still the older previous close, so take the last finished day instead.
+export function lastClose(x) {
+  const m = x.meta, day = (t) => Math.floor((t + m.gmtoffset) / 86400), i = x.timestamp.findLastIndex((t) => day(t) < day(m.regularMarketTime)), close = x.indicators.quote[0].close[i];
+  return close > 0 ? close : m.regularMarketTime >= m.currentTradingPeriod.regular.start ? m.previousClose : 0;
+}
+async function indices(market) {
+  const old = latest.get(market); if (old && Date.now() - old.at < 4000) return old.body;
+  const got = await Promise.all(Object.entries(MARKETS[market].index).map(async ([name, s]) => {
+    try {
+      const r = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(s)}?interval=1d&range=5d`, { headers: { 'User-Agent': 'Mozilla/5.0', 'Cache-Control': 'no-cache' }, signal: AbortSignal.timeout(8000) });
+      const x = (await r.json()).chart.result[0], m = x.meta, prev = lastClose(x);
+      return m.regularMarketPrice > 0 && prev > 0 ? [name, { price: m.regularMarketPrice, prev, t: m.regularMarketTime }] : null;
+    } catch { return null; }
+  }));
+  const ok = got.filter(Boolean); if (!ok.length) throw new Error('index prices unavailable');
+  const body = JSON.stringify(Object.fromEntries(ok)); latest.set(market, { at: Date.now(), body });
+  return body;
+}
+
 export async function handle(request) {
   const origin = request.headers.get('Origin');
   const headers = { 'Content-Type': 'application/json', Vary: 'Origin' };
@@ -54,6 +75,10 @@ export async function handle(request) {
     catch (e) { return new Response(JSON.stringify({ error: e.message }), { status: 502, headers }); }
   }
   const market = q.get('market') || 'in', m = Object.hasOwn(MARKETS, market) ? MARKETS[market] : null;
+  if (url.pathname.endsWith('/index') && m) {
+    try { return new Response(await indices(market), { headers: { ...headers, 'Cache-Control': 'no-store' } }); }
+    catch (e) { return new Response(JSON.stringify({ error: e.message }), { status: 502, headers }); }
+  }
   const batch = Number(q.get('batch') ?? 0), range = q.get('range') || '1d';
   if (!m || !Number.isInteger(batch) || batch < 0 || batch * SIZE >= m.list.length || !['1d', '5d'].includes(range)) {
     return new Response('{"error":"bad request"}', { status: 400, headers });

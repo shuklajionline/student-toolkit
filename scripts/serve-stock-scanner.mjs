@@ -29,7 +29,7 @@ http.createServer(async (req, res) => {
       if (!SYMBOLS.includes(s)) [code, body] = [400, { error: 'unknown stock' }]; else try { body = await fno(s); } catch (e) { [code, body] = [502, { error: e.message }]; }
       res.writeHead(code, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); return res.end(JSON.stringify(body));
     }
-    if (url.pathname === '/api/market' || url.pathname === '/api/news' || url.pathname === '/api/gift') {
+    if (url.pathname === '/api/market' || url.pathname === '/api/news' || url.pathname === '/api/gift' || url.pathname === '/api/index') {
       const r = await handle(new Request(url, { method: req.method }));
       res.writeHead(r.status, Object.fromEntries(r.headers));
       return res.end(Buffer.from(await r.arrayBuffer()));
