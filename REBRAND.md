@@ -42,6 +42,7 @@ Phase 2 (one per shift, in this order)
 Phase 3
 - [ ] guides
 - [ ] college reviews (phone layout and tables fixed 30 December; new look and sources still open)
+  - [x] MBA part 1: IIM Bangalore, Calcutta, Lucknow, Kozhikode, Indore, ISB (31 December, PR #17)
 - [ ] hubs
 Phase 4
 - [ ] generated directory pages
@@ -106,3 +107,10 @@ SHARED WORK (30 December 2026, ordered by the Boss): Antigravity researches fact
 - These pages are trust pages: one topic each (who we are, how to reach us, how we check), no keyword target.
 - contact.html had no form before; it now has one that only opens the visitor's email app. 404, offline and privacy have no FAQ; privacy has no picture, so that its text stays word for word.
 - For the Boss: privacy.html says Check My College text goes to Groq; no such call was found in the code on 31 December.
+
+## MBA reviews SEO research, part 1 (31 December; web search only, no Search Console or Analytics access)
+- Searches on fee, placements and CAT cutoff per institute: result pages seen were mostly official PDFs and third-party sites (Shiksha, Careers360, Collegedunia, Career Launcher), which differ on fees and cutoffs.
+- One topic per page: "<institute> fees, placements and CAT cutoff" (ISB: PGP fees, placements, eligibility). Rankings guide keeps "best MBA colleges".
+- Built by `scripts/build-mba-reviews.js` from `scripts/data/mba-reviews.js`; after a figure changes run it with `--images`. Part 2 can add entries there.
+- Official college sites, nirfindia.org and Wikimedia Commons are blocked in Claude cloud sessions: no campus photos, own charts only.
+- Recheck: fees for 2027-29, IIM Kozhikode 2026 placement report, NIRF 2026 management list (not found), IIM Calcutta fee (third-party only).

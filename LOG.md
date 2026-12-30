@@ -104,3 +104,6 @@ Team: Claude (site pages, night piece 3)
 - Contact had no form; added one that only opens the email app (no message sent). Privacy text unchanged. Editorial AI line corrected.
 - PR #12 landed just before the merge; the full checks were run on the merged main afterwards, all passed.
 - For the Boss: privacy.html still says Check My College uses Groq; no such call found in code.
+
+2026-12-31 (IST) Team: Claude. Piece 7, MBA reviews part 1 (IIM B, C, L, K, Indore, ISB): new design with reading.css, sourced figures, one chart each. GATE passed, PR #17 merged. Official sites blocked: facts from facts/ plus web search, third-party figures labelled. Live site not opened. Open: blog rankings and other pages may still quote old IIM figures.
+
