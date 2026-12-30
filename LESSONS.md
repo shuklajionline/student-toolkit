@@ -18,6 +18,7 @@
 - 2026-12-30: A score-only quiz offered MBBS to Arts students. Gate results by hard eligibility first, then rank.
 
 ## Facts
+- 2026-12-31: A college review can name the wrong degree and campus (DDU: BMS in Dwarka, not BBA). Check what the college teaches before its fees.
 - 2026-12-30: Money converted to rupees goes stale by itself: a page reviewed 8 weeks earlier had the dollar 6% low. Check exchange rates with the fees.
 - 2026-12-30: Check the grade and fail rules of a calculator, not only its formula: Anna R2021 leaves U grades out of CGPA, the old page counted them as 0.
 - 2026-12-30: Fact files for exam and salary pages found live errors that layout work had passed over (NLU Delhi under CLAT, EPF counted twice). Before restyling a page, read its facts file and check the calculator's formula in the code.
@@ -25,5 +26,6 @@
 - 2026-12-30: A form control with id="reset" hides form.reset(); click every button in the browser check.
 
 ## Manager
+- 2026-12-31: Do not chain "fetch and look" with "merge" in one command: a PR landed in between and was merged over before the gate saw it.
 - 2026-12-30: With several shifts, a Pages deploy shows "cancelled" when a newer merge overtakes it; check that the newer commit deployed, do not revert.
 - 2026-12-30: studenttoolkit.online is blocked in cloud sessions; check `origin/main` with a local server at 360px over every sitemap URL, and always say the live site was not opened.

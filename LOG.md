@@ -107,3 +107,7 @@ Team: Claude (site pages, night piece 3)
 
 2026-12-31 (IST) Team: Claude. Piece 7, MBA reviews part 1 (IIM B, C, L, K, Indore, ISB): new design with reading.css, sourced figures, one chart each. GATE passed, PR #17 merged. Official sites blocked: facts from facts/ plus web search, third-party figures labelled. Live site not opened. Open: blog rankings and other pages may still quote old IIM figures.
 
+## 31 December 2026, about 03:00 IST
+Team: Claude (night piece 8). Job: BBA reviews, 8 pages, new reading look, charts, facts corrected (SSCBS courses and hostel; DDU teaches BMS, not BBA).
+Result: merged as PR #16. seo-audit, check-links, 360 and 1280 px browser check passed, again on main after the merge (PR #15 had landed just before mine).
+Not checked: live site; official sites did not open here, so facts come from search extracts; some figures are third-party and marked so.

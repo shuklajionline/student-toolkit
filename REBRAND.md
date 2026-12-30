@@ -114,3 +114,9 @@ SHARED WORK (30 December 2026, ordered by the Boss): Antigravity researches fact
 - Built by `scripts/build-mba-reviews.js` from `scripts/data/mba-reviews.js`; after a figure changes run it with `--images`. Part 2 can add entries there.
 - Official college sites, nirfindia.org and Wikimedia Commons are blocked in Claude cloud sessions: no campus photos, own charts only.
 - Recheck: fees for 2027-29, IIM Kozhikode 2026 placement report, NIRF 2026 management list (not found), IIM Calcutta fee (third-party only).
+
+## BBA reviews (31 December, PR #16; web search only, no Search Console or Analytics access)
+- [x] 8 pages in `colleges/bba/` (loyola-chennai.html is a redirect stub). Built by `scripts/build-bba-reviews.js` from `scripts/bba-review-data.js`; change facts there, not in the HTML.
+- Searches on fees, cutoffs and placements of these colleges returned mostly aggregator pages that disagree with each other. Main topic per page: that college's fees, admission or cutoff, and placements, with the source and "not found" said openly.
+- Recheck: SSCBS and DDU official fee notices; SSCBS BMS and DDU BMS rows in the DU PDF (now Careers360); KIIT and Loyola fees; newer SSCBS placement report; NIRF 2026 (not confirmed); DU and XET 2027 cycles.
+- Other pages may still repeat the old BBA figures (guides in `blog/`, pieces 6 and 10 should check against the data file).
