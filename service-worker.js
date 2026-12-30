@@ -15,6 +15,8 @@ const PRECACHE = [
   '/offline.html',
   '/ui.css?v=1',
   '/home/home.css?v=1',
+  '/home/student-running-to-college.webp',
+  '/home/student-running-to-college-mobile.webp',
   '/logo-light.png',
   '/logo-dark.png',
   '/logo-icon.png',
