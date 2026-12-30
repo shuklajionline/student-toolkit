@@ -2,7 +2,7 @@
 
 Take the first line that says `open`.
 
-- attendance calculator (`tools/attendance.html`; also `tools/attendance-dashboard.html` if it is the same tool's second page): open
+- attendance calculator (`tools/attendance.html`; also `tools/attendance-dashboard.html` if it is the same tool's second page): claimed 30 Dec 22:17 IST claude/company-2026-12-30-attendance
 - CGPA calculator (`tools/cgpa.html`): open
 - college predictor (`tools/college-predictor.html`, with the NLU Delhi and DU score mistakes): open
 - resume tools (`tools/ai-resume-checker.html`, `tools/ai-resume-generator.html`): open
