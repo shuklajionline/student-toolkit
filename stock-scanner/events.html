@@ -1,22 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Market events calendar: Time loom</title>
-<meta name="description" content="Company results, RBI and US Fed decisions, expiry days, ex-dates and market holidays for Indian and US stocks.">
+<title>Stock market events: results, ex-dates, expiry and RBI dates</title>
+<meta name="description" content="Upcoming company results, ex-dates, expiry days, market holidays and RBI and US Fed decisions, with each term explained for new investors.">
+<meta name="theme-color" content="#010614">
+<meta property="og:title" content="Stock market events: results, ex-dates, expiry and RBI dates">
+<meta property="og:description" content="Upcoming company results, ex-dates, expiry days, market holidays and RBI and US Fed decisions, with each term explained for new investors.">
+<meta property="og:image" content="https://studenttoolkit.online/images/stock-scanner/stock-market-event-dates-explained.webp">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="loom.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..150,400..900&family=Hanken+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/ui.css?v=1">
+<link rel="stylesheet" href="loom.css?v=2">
 </head>
 <body>
-<header>
-  <b class="brand">Time loom</b>
+<a class="skip" href="#app">Skip to the list</a>
+<header class="top solid" id="top">
+<a class="logo" href="/">Student Toolkit</a>
+<nav aria-label="Main"><a href="/colleges/">Colleges</a><a href="/study-abroad/">Study abroad</a><a href="/blog/">Guides</a></nav>
+<a class="btn" href="/tools/">All tools</a>
+<details class="menu"><summary>Menu</summary><div><a href="/tools/">All tools</a><a href="/tools/college-predictor.html">College predictor</a><a href="/colleges/">College reviews</a><a href="/study-abroad/">Study abroad</a><a href="/blog/">Guides</a><a href="#words">Words explained</a></div></details>
+</header>
+<div class="bar" id="app">
+  <h1 class="brand">Time loom <small>market dates</small></h1>
   <nav class="pages" aria-label="Pages"><a href="./">Loom</a><a href="news.html">News</a><a href="events.html" aria-current="page">Events</a></nav>
   <span id="status" role="status">Loading dates</span>
-</header>
+  <a class="learn" href="#words">What these mean</a>
+</div>
 <main class="news">
   <div class="pick">
     <div id="where" role="group" aria-label="Market"><button type="button" data-v="all">All</button><button type="button" data-v="in">India</button><button type="button" data-v="us">US</button></div>
@@ -27,6 +41,23 @@
   <p class="empty" id="none" hidden></p>
   <p class="fine">All times are Indian time. Indian results, ex-dates and holidays come from NSE. US results dates come from Nasdaq, and some are estimates until the company confirms. RBI, US Fed and US data dates come from their official yearly schedules. Dates are refreshed once a day and can change, so check with the company or exchange before you rely on one. Not investment advice.</p>
 </main>
+<section class="read" id="words" aria-labelledby="wh"><div class="in">
+<h2 id="wh">What each kind of date means</h2>
+<figure><img src="/images/stock-scanner/stock-market-event-dates-explained.webp" width="1200" height="1020" alt="Four calendar cards explaining results day, ex-date, expiry day and interest rate decision" loading="lazy"><figcaption>The four dates that most often surprise a new investor.</figcaption></figure>
+<h3>Results day</h3><p>A company reports its earnings for the quarter. The price can move sharply either way.</p>
+<h3>Ex-date</h3><p>The first day a share trades without the dividend or bonus. If you buy on or after it, you do not get that one (<a href="https://nsearchives.nseindia.com/web/sites/default/files/inline-files/Corporate_Action_Dividends_Bonus_splits_etc.pdf" rel="noopener">NSE on corporate actions</a>).</p>
+<h3>Expiry day</h3><p>The last day of a futures or options contract (<a href="https://nsearchives.nseindia.com/web/sites/default/files/inline-files/NSEFOregulations_8.pdf" rel="noopener">NSE F&amp;O regulations</a>). Trading around it can be rough.</p>
+<h3>Rate decision</h3><p>The <a href="https://www.rbi.org.in/" rel="noopener">RBI</a> or the <a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" rel="noopener">US Federal Reserve</a> announces its interest rate. The whole market can move.</p>
+<p class="when">Last checked: 30 December 2026.</p>
+</div></section>
+<footer class="foot"><div class="in"><div class="cols">
+<div><a class="logo" href="/" style="color:var(--ink)">Student Toolkit</a><p style="margin:12px 0 18px;max-width:22em">Free tools and honest college reviews for students in India.</p></div>
+<div><h3>Tools</h3><ul><li><a href="/tools/attendance.html">Attendance</a></li><li><a href="/tools/cgpa.html">CGPA</a></li><li><a href="/tools/college-predictor.html">College predictor</a></li><li><a href="/tools/salary-calculator.html">Salary</a></li><li><a href="/stock-scanner/">Stock scanner</a></li><li><a href="/tools/">All tools</a></li></ul></div>
+<div><h3>Colleges</h3><ul><li><a href="/colleges/">BBA and MBA reviews</a></li><li><a href="/colleges/directory/">College directory</a></li><li><a href="/study-abroad/">Study abroad guides</a></li></ul></div>
+<div><h3>Guides</h3><ul><li><a href="/blog/career-path-finder-india.html">Career paths by stream</a></li><li><a href="/blog/cgpa-vs-percentage-india.html">CGPA vs percentage</a></li><li><a href="/blog/mba-scam-colleges-india-2026.html">MBA scam colleges</a></li><li><a href="/blog/fraud-bba-colleges-india-2026.html">Fraud BBA colleges</a></li><li><a href="/blog/earn-with-ai-before-its-too-late.html">Earn with AI</a></li></ul></div>
+<div><h3>About</h3><ul><li><a href="/about.html">About us</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/editorial-policy.html">Editorial policy</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="https://instagram.com/studenttoolkit" rel="noopener">Instagram</a></li><li><a href="https://twitter.com/StudentToolkitIN" rel="noopener">X</a></li></ul></div>
+</div><div class="end"><span>© 2026 Student Toolkit</span></div></div></footer>
 <script type="module" src="calendar.js"></script>
+<script>{const m=document.querySelector('.menu');document.addEventListener('click',e=>{if(!m.contains(e.target)||e.target.closest('.menu a'))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape')m.open=false})}</script>
 </body>
 </html>

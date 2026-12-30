@@ -1,25 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Time loom: live stock scanner</title>
-<meta name="description" content="Live stock scanner for Indian and US markets: every stock woven through the day, with order blocks, liquidity, FII and DII activity and volume.">
+<title>Live stock scanner for NSE and US shares, for learners</title>
+<meta name="description" content="Watch NSE and US stocks move through the day, with possible setups and their tested record. Market words explained in plain English. For learning, not advice.">
+<meta name="theme-color" content="#010614">
+<meta property="og:title" content="Live stock scanner for NSE and US shares, for learners">
+<meta property="og:description" content="Watch NSE and US stocks move through the day, with possible setups and their tested record. Market words explained in plain English. For learning, not advice.">
+<meta property="og:image" content="https://studenttoolkit.online/images/stock-scanner/trade-setup-entry-stop-targets.webp">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="loom.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..150,400..900&family=Hanken+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/ui.css?v=1">
+<link rel="stylesheet" href="loom.css?v=2">
 </head>
 <body>
-<header>
-  <b class="brand">Time loom</b>
+<a class="skip" href="#app">Skip to the scanner</a>
+<header class="top solid" id="top">
+<a class="logo" href="/">Student Toolkit</a>
+<nav aria-label="Main"><a href="/colleges/">Colleges</a><a href="/study-abroad/">Study abroad</a><a href="/blog/">Guides</a></nav>
+<a class="btn" href="/tools/">All tools</a>
+<details class="menu"><summary>Menu</summary><div><a href="/tools/">All tools</a><a href="/tools/college-predictor.html">College predictor</a><a href="/colleges/">College reviews</a><a href="/study-abroad/">Study abroad</a><a href="/blog/">Guides</a><a href="#words">Words explained</a></div></details>
+</header>
+<div class="bar" id="app">
+  <h1 class="brand">Time loom <small>live stock scanner</small></h1>
   <nav class="pages" aria-label="Pages"><a href="./" aria-current="page">Loom</a><a href="news.html">News</a><a href="events.html">Events</a></nav>
   <nav id="markets" aria-label="Market"><button type="button" data-m="in">Indian market</button><button type="button" data-m="n50">Nifty 50</button><button type="button" data-m="sensex">Sensex</button><button type="button" data-m="bank">Bank Nifty</button><button type="button" data-m="us">US market</button></nav>
   <form id="find"><input id="q" list="names" placeholder="Search a stock" aria-label="Search a stock" autocomplete="off"><datalist id="names"></datalist></form>
   <a id="jump" href="#setups">Setups</a>
   <span id="status" role="status">Loading live prices</span>
-</header>
+  <a class="learn" href="#words">New here? Words explained</a>
+</div>
 <section id="flow" aria-label="Market activity"></section>
 <main id="stage">
   <canvas id="loom" aria-hidden="true"></canvas>
@@ -60,6 +74,29 @@
   <div><h2>What is live</h2><p id="fresh"></p></div>
   <p class="fine">Prices come from Yahoo Finance, or from Upstox (Indian stocks) and Finnhub (US stocks) when they are connected, and can be delayed. The score is a fixed formula that has not been tested for profit. Setups come from fixed rules, are the same for everyone, and can lose money. This page is for learning and is not investment advice.</p>
 </section>
+<section class="read" id="words" aria-labelledby="wh"><div class="in">
+<h2 id="wh">New to the stock market? The words on this screen</h2>
+<p>Use this scanner to learn how a trading day moves. It does not tell you what to buy or sell.</p>
+<p class="risk"><b>Before you try real money.</b> In futures and options, 87.7% of individual traders in India made a net loss in 2025-26, and 90.9% in 2024-25 (<a href="https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787236407005.pdf" rel="noopener">SEBI press release 50/2026</a>). That figure is for futures and options, not for buying shares to hold.</p>
+<figure><img src="/images/stock-scanner/trade-setup-entry-stop-targets.webp" width="1200" height="850" alt="Candle chart with an order block zone and lines for entry, stop, target 1 and target 2" loading="lazy"><figcaption>A setup on made-up prices: entry ₹100, stop ₹99, targets ₹101.50 and ₹103.</figcaption></figure>
+<h3>A setup: entry, stop, targets</h3>
+<p>A setup is a place where all the fixed rules of this scanner pass. The <b>entry</b> is the close of that candle. The <b>stop</b> is the price where the idea has failed. The gap between them is the <b>risk</b>. In the picture the risk is ₹1, so target 1 (1.5 times the risk) is ₹101.50 and target 2 (3 times) is ₹103. The same rules can, and often do, end at the stop.</p>
+<h3>Candle</h3><p>One candle shows a few minutes of trade: the first price, highest, lowest and last. Green closed higher than it opened, red closed lower.</p>
+<h3>VWAP</h3><p>Volume weighted average price: the average price of the day, where prices with more shares traded count for more.</p>
+<h3>Order block</h3><p>A trader's idea, not an exchange term. Here it is the last candle against a move, just before a strong move away. Its price range is watched until a candle closes through it.</p>
+<h3>Liquidity sweep</h3><p>Also a trader's idea. Price goes just past an earlier high or low and then closes back on the other side.</p>
+<h3>Score</h3><p>Points out of 100 from a fixed formula, listed above under "What the score uses". A high score is not a promise, and the score has not been tested for profit.</p>
+<h3>Open interest (OI)</h3><p>The futures or options contracts that are still open (<a href="https://nsearchives.nseindia.com/web/sites/default/files/inline-files/NSEFOregulations_8.pdf" rel="noopener">NSE F&amp;O regulations</a>).</p>
+<h3>FII, DII and delivery</h3><p>FII are foreign institutions and DII are Indian ones, such as mutual funds and insurers. The bar at the top shows their buying minus selling. Delivery is the share of traded shares that buyers took into their accounts instead of selling the same day. NSE publishes these <a href="https://www.nseindia.com/reports/fii-dii" rel="noopener">once a day</a>.</p>
+<p class="when">Last checked: 30 December 2026.</p>
+</div></section>
+<footer class="foot"><div class="in"><div class="cols">
+<div><a class="logo" href="/" style="color:var(--ink)">Student Toolkit</a><p style="margin:12px 0 18px;max-width:22em">Free tools and honest college reviews for students in India.</p></div>
+<div><h3>Tools</h3><ul><li><a href="/tools/attendance.html">Attendance</a></li><li><a href="/tools/cgpa.html">CGPA</a></li><li><a href="/tools/college-predictor.html">College predictor</a></li><li><a href="/tools/salary-calculator.html">Salary</a></li><li><a href="/stock-scanner/">Stock scanner</a></li><li><a href="/tools/">All tools</a></li></ul></div>
+<div><h3>Colleges</h3><ul><li><a href="/colleges/">BBA and MBA reviews</a></li><li><a href="/colleges/directory/">College directory</a></li><li><a href="/study-abroad/">Study abroad guides</a></li></ul></div>
+<div><h3>Guides</h3><ul><li><a href="/blog/career-path-finder-india.html">Career paths by stream</a></li><li><a href="/blog/cgpa-vs-percentage-india.html">CGPA vs percentage</a></li><li><a href="/blog/mba-scam-colleges-india-2026.html">MBA scam colleges</a></li><li><a href="/blog/fraud-bba-colleges-india-2026.html">Fraud BBA colleges</a></li><li><a href="/blog/earn-with-ai-before-its-too-late.html">Earn with AI</a></li></ul></div>
+<div><h3>About</h3><ul><li><a href="/about.html">About us</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/editorial-policy.html">Editorial policy</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="https://instagram.com/studenttoolkit" rel="noopener">Instagram</a></li><li><a href="https://twitter.com/StudentToolkitIN" rel="noopener">X</a></li></ul></div>
+</div><div class="end"><span>© 2026 Student Toolkit</span></div></div></footer>
 <dialog id="pop" aria-labelledby="pn"><div class="in">
   <div class="ph"><div><h2 id="pn"></h2><p id="ps"></p></div><div class="px"><b id="pp"></b><span id="pc"></span></div><button type="button" id="close" aria-label="Close">×</button></div>
   <div class="pt"><span id="pl"></span><span class="tf"><button type="button" data-tf="1">1 min</button><button type="button" data-tf="5">5 min</button></span></div>
@@ -68,5 +105,6 @@
   <div class="pg"><div><h3>What the chart shows</h3><ul id="read"></ul></div><div><h3 id="why"></h3><div id="parts"></div></div></div>
 </div></dialog>
 <script type="module" src="loom.js"></script>
+<script>{const m=document.querySelector('.menu');document.addEventListener('click',e=>{if(!m.contains(e.target)||e.target.closest('.menu a'))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape')m.open=false})}</script>
 </body>
 </html>

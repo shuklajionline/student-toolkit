@@ -181,14 +181,14 @@ function drawBase() {
   }
   // With few stocks there is room to name each one.
   if (main() && Math.min((zy - top) / Math.max(1, ups.length), (bot - zy) / Math.max(1, dns.length)) >= 13) {
-    g.font = `600 ${G.big ? 13 : 11}px "Barlow Condensed",sans-serif`; g.textBaseline = 'middle'; g.fillStyle = '#fff'; g.shadowColor = '#000'; g.shadowBlur = 4;
+    g.font = `600 ${G.big ? 13 : 11}px "Hanken Grotesk",sans-serif`; g.textBaseline = 'middle'; g.fillStyle = '#fff'; g.shadowColor = '#000'; g.shadowBlur = 4;
     for (const r of [...ups, ...dns]) { g.globalAlpha = sec && r.sector !== sec ? 0.2 : 1; g.fillText(r.s, xe + 4, G.slot[r.s] + 0.5, colW - 6); }
     g.shadowBlur = 0;
   }
   g.globalAlpha = 1; g.strokeStyle = '#ffffffa0'; g.strokeRect(xe + 0.5, top + 0.5, colW, bot - top);
   // Scale
   g.fillStyle = UP; g.fillRect(6, top, 4, zy - top); g.fillStyle = DOWN; g.fillRect(6, zy, 4, bot - zy);
-  g.font = '12px "JetBrains Mono",monospace'; g.textBaseline = 'middle'; g.fillStyle = '#9aa3ae';
+  g.font = '12px "Hanken Grotesk",sans-serif'; g.textBaseline = 'middle'; g.fillStyle = '#AFC1E0';
   let last = [zy];
   for (const v of [5, 4, 3, 2, 1, 0.5, 0.25]) for (const d of [1, -1]) {
     if (v > mx) continue;
@@ -209,11 +209,11 @@ function drawBase() {
     if (line.length) {
       const end = V().slot === null ? X0.price : line[line.length - 1].c;
       const path = () => { g.beginPath(); g.moveTo(x0, zy); for (const b of line) g.lineTo(x(b.t), v(b.c)); g.lineTo(xt, v(end)); g.stroke(); };
-      g.textAlign = 'left'; g.lineJoin = 'round'; g.strokeStyle = '#06070b'; g.lineWidth = 7; path(); g.strokeStyle = '#fff'; g.lineWidth = 3; path(); g.lineWidth = 1;
+      g.textAlign = 'left'; g.lineJoin = 'round'; g.strokeStyle = '#010614'; g.lineWidth = 7; path(); g.strokeStyle = '#fff'; g.lineWidth = 3; path(); g.lineWidth = 1;
     }
   }
   // Every stock's move and volume along one line
-  const mid = 42, sx0 = 16, sx1 = G.big ? xe - 20 : xe - 40, cx = (sx0 + sx1) / 2;
+  const mid = 42, sx0 = 16, sx1 = G.big ? xe - 20 : G.wide ? xe - 40 : W - 165, cx = (sx0 + sx1) / 2;
   g.strokeStyle = '#ffffff45'; g.beginPath(); g.moveTo(sx0, mid); g.lineTo(sx1, mid); g.moveTo(cx, mid - 14); g.lineTo(cx, mid + 14); g.stroke();
   for (const r of rows) {
     const X = cx + Math.max(-1, Math.min(1, r.chg / mx)) * (sx1 - cx), h = Math.min(26, 5 + 7 * (r.relVol || 1));
@@ -458,9 +458,9 @@ function chart(r) {
   const deal = deals.find((z) => z.s === r.s), dl = deal ? [[deal.entry, 'Entry', '#fff'], [deal.stop, 'Stop', DOWN], [deal.t1, 'T1', UP], [deal.t2, 'T2', UP]] : [];
   const ext = [...dl.map((q) => q[0]), ...lv.map((q) => q[0]), ...(ob ? [ob.lo, ob.hi] : []), r.price]; lo = Math.min(lo, ...ext) - span * 0.05; hi = Math.max(hi, ...ext) + span * 0.05;
   const y = (p) => bot - ((p - lo) / (hi - lo)) * (bot - top);
-  g.font = '12px "JetBrains Mono",monospace'; g.textBaseline = 'middle';
+  g.font = '12px "Hanken Grotesk",sans-serif'; g.textBaseline = 'middle';
   const raw = (hi - lo) / 5, mag = 10 ** Math.floor(Math.log10(raw)), gr = [1, 2, 5, 10].map((q) => q * mag).find((q) => q >= raw), fmt = (p) => p.toLocaleString(f.m.locale, { maximumFractionDigits: 2 });
-  for (let p = Math.ceil(lo / gr) * gr; p < hi; p += gr) { g.strokeStyle = '#1b1f29'; g.beginPath(); g.moveTo(0, y(p)); g.lineTo(W - axis, y(p)); g.stroke(); g.fillStyle = '#9aa3ae'; if (Math.abs(y(p) - y(r.price)) > 16) g.fillText(fmt(p), W - axis + 5, y(p)); }
+  for (let p = Math.ceil(lo / gr) * gr; p < hi; p += gr) { g.strokeStyle = '#13306B'; g.beginPath(); g.moveTo(0, y(p)); g.lineTo(W - axis, y(p)); g.stroke(); g.fillStyle = '#AFC1E0'; if (Math.abs(y(p) - y(r.price)) > 16) g.fillText(fmt(p), W - axis + 5, y(p)); }
   g.textAlign = 'center'; const ev = sec === 60 ? 30 : 60;
   const m0 = f.m.open + Math.round((t0 - f.t0) / 60);
   for (let m = Math.ceil((m0 + 1) / ev) * ev; m < m0 + (n * sec) / 60; m += ev) { const X = x(t0 + (m - m0) * 60); if (X > 24 && X < right - 20 && (W > 520 || sec === 60 || m % 120 === 0)) g.fillText(f.clock(m).replace(':00', ''), X, H - 8); }
@@ -473,7 +473,7 @@ function chart(r) {
   if (r.sweep && r.sweep.t >= t0) { const d = r.dir, b = bars.filter((q) => q.t >= r.sweep.t && q.t < r.sweep.t + 300).sort((p, q) => (d > 0 ? p.l - q.l : q.h - p.h))[0]; if (b) { const Y = y(d > 0 ? b.l : b.h) + d * 5, X = x(b.t); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(X, Y); g.lineTo(X - 6, Y + d * 10); g.lineTo(X + 6, Y + d * 10); g.fill(); } }
   const N = 26, p = profile(bars, N);
   for (let i = 0; i < N; i++) { const Y = y(p.lo + (i + 1) * p.bin), h = Math.max(1, y(p.lo + i * p.bin) - Y - 1), a = (p.buy[i] / p.max) * prof, b = (p.sell[i] / p.max) * prof; g.fillStyle = '#2c9c5a'; g.fillRect(right + 8, Y, a, h); g.fillStyle = '#b23446'; g.fillRect(right + 8 + a, Y, b, h); }
-  g.fillStyle = r.dir > 0 ? UP : DOWN; g.fillRect(W - axis, y(r.price) - 10, axis, 20); g.fillStyle = '#06070b'; g.fillText(fmt(r.price), W - axis + 5, y(r.price) + 1);
+  g.fillStyle = r.dir > 0 ? UP : DOWN; g.fillRect(W - axis, y(r.price) - 10, axis, 20); g.fillStyle = '#010614'; g.fillText(fmt(r.price), W - axis + 5, y(r.price) + 1);
 }
 
 async function pollChart() {
