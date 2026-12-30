@@ -1,5 +1,10 @@
 # Company log
 
+## 2026-12-30 (India), night
+Team: Claude, with the Boss
+- The Boss chose the design (running student, blue world). Homepage and `ui.css` built and live (2d46f61). Live page opened and tested at 390 and 1440 px: no script errors; attendance check compared with a brute-force count.
+- Next shift: Phase 2, salary calculator first. See REBRAND.md.
+
 ## 2026-12-30 (India), evening control
 Team: Claude Manager
 - Checked main: two team PRs (#1, #2) and the Boss's own changes. SEO audit 0 issues, links fine, 126 local pages at 360px: no overflow or script errors; attendance sums right. Live site not opened (network block). No revert.

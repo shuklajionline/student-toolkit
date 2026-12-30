@@ -1,16 +1,14 @@
 # Rebranding (ordered 30 December 2026)
 
-## Design decisions (planned, not built yet)
-- One new stylesheet for moved pages only, linked with a version query (`?v=1`), because the service worker serves CSS cache-first. Add it to PRECACHE and raise CACHE_VERSION. `style.css` and `pages.css` stay as they are for pages not moved.
-- System font stack (no Google Fonts request), light and dark by `prefers-color-scheme`, no scroll-fade animations on content.
-- Keep the name, domain, URLs, analytics tags and every internal link now on the homepage.
-
-## Homepage: fix while rebuilding (seen in the code, 30 December)
-- FAQ and schema claim "SSCBS payback under 2 months" and fees/placement with no source link; FAQ exists twice (JSON-LD and microdata).
-- Predictor card and FAQ say "real 2026 cutoffs"; CUET percentile cutoffs are unsourced (the tool says DU uses scores).
-- Salary preview figures (₹10 LPA, ₹20 LPA) and "29 States PT" must be checked against the calculator or removed.
-- "AI That Works" and "Built by Students" have no evidence on the page.
-- On a first visit the service worker's `controllerchange` handler can reload the page (from reading the code, not tested).
+## Design: CHOSEN by the Boss and LIVE since 30 December 2026 (evening)
+The homepage is the pattern for every page. It replaces all earlier design plans (system fonts, light and dark, preview branches). Do not invent another look and do not redesign the homepage.
+- Load `/ui.css?v=1` (tokens, header `.top`, `.menu`, `.btn`, `.band`, `.in`, `.lead`, form fields, footer `.foot`). Copy the head font links, header and footer from `index.html`, so that every page has the same ones. Page-only styles go in a small file or style block of that page. Rebuilt pages do not load `style.css` or `pages.css`; pages not moved keep them.
+- Look: deep navy to electric blue, white text, ice-blue highlights, one pale section where long reading needs it. Headings: Anybody, wide and heavy. Text: Hanken Grotesk. One dark theme only, no light version.
+- Long text (guides, reviews) sits on the pale ground of the homepage's guides section (`#F2F6FF`, text `#04123A`), so that it is easy to read.
+- The tool itself is on the first screen, already filled with an example and working. No row of equal cards, no emoji as icons, no small capital labels above headings, no fade-in on scroll, no invented counters.
+- The 3D scene (`home/scene.js`, three.js) belongs to the homepage only: do not load it on other pages. Pictures of that world may be used where they fit; the student is Microsoft Rocketbox, MIT, notice in `home/student-license.txt`, keep it.
+- After a change to `ui.css`: raise `?v=` on every page that loads it, the PRECACHE line and CACHE_VERSION in `service-worker.js`.
+- The Boss does not want campus photos as the theme of a design. A licensed photo inside a college review is fine.
 
 ## Homepage SEO research (30 December; web search only, no Search Console or Analytics access)
 - Searches "free online tools for college students India attendance CGPA calculator website" and "student toolkit India free student tools website" returned mostly small tool sites; several offer university-wise CGPA formulas. studenttoolkit.online did not appear in the results shown.
@@ -18,14 +16,14 @@
 
 ## Checklist
 Phase 1
-- [ ] Shared design system
-- [ ] Homepage
-Phase 2 (one per shift)
+- [x] Shared design system (`ui.css`)
+- [x] Homepage (live, checked at 390 and 1440 px, commit 2d46f61)
+Phase 2 (one per shift, in this order)
+- [ ] salary FIRST: it gives wrong results now, see PRIORITIES.md; correct the formulas and give it the new look together
 - [ ] attendance
 - [ ] CGPA
-- [ ] college predictor
+- [ ] college predictor (with the NLU Delhi and DU score mistakes)
 - [ ] resume tools
-- [ ] salary
 - [ ] letter writer
 - [ ] study abroad finder
 - [ ] career path finder
