@@ -19,7 +19,7 @@ Phase 1
 - [x] Shared design system (`ui.css`)
 - [x] Homepage (live, checked at 390 and 1440 px, commit 2d46f61)
 Phase 2 (one per shift, in this order)
-- [ ] salary FIRST: it gives wrong results now, see PRIORITIES.md; correct the formulas and give it the new look together
+- [x] salary (30 December, PR #3; salary guide figures corrected too)
 - [ ] attendance
 - [ ] CGPA
 - [ ] college predictor (with the NLU Delhi and DU score mistakes)
@@ -38,3 +38,8 @@ Phase 4
 - [ ] generated directory pages
 
 SHARED WORK (30 December 2026, ordered by the Boss): Antigravity researches facts and photos page by page, see `FACTS-JOB.md`; results are in `facts/` on branch `antigravity/company-facts`. Before a page is rebuilt, read its file there if there is one, open the sources once more, and use it. Claude teams do not repeat that research. `facts/` is never merged to `main`.
+
+## Salary calculator SEO research (30 December; web search only, no Search Console or Analytics access)
+- Searches "CTC to in hand salary calculator 2026-27 freshers": many calculator pages (taxguru, flexiple, salarybox, fincalculator and others). Their sample 12 LPA results spread from about ₹85,000 to ₹91,000 a month and assumptions are often unclear.
+- Main topic of /tools/salary-calculator.html: "CTC to in-hand salary calculator 2026-27". Added: in-hand table for 3 to 50 lakh, stated assumptions, PF ceiling of ₹25,000, variable pay, offer comparison, FAQ. The guide /blog/ctc-vs-in-hand-salary-freshers.html keeps "how to read a job offer".
+- Recheck after the next Budget (due around February 2027): slabs, rebate, standard deduction. Also West Bengal, Kerala and Punjab professional tax (marked as estimates).

@@ -10,6 +10,8 @@
 
 ## Facts
 - 2026-12-30: Fact files for exam and salary pages found live errors that layout work had passed over (NLU Delhi under CLAT, EPF counted twice). Before restyling a page, read its facts file and check the calculator's formula in the code.
+- 2026-12-30: A fact file said the EPF ceiling was ₹15,000; it had risen to ₹25,000 in September. Search the newest change for each rule yourself (official domain filter works when government sites are blocked).
+- 2026-12-30: A form control with id="reset" hides form.reset(); click every button in the browser check.
 
 ## Manager
 - 2026-12-30: studenttoolkit.online is blocked in cloud sessions; check `origin/main` with a local server at 360px over every sitemap URL, and always say the live site was not opened.

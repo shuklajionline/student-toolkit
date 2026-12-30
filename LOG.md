@@ -33,3 +33,10 @@ Team: Claude
 - Job: PR #2: 19 college pages wider than a phone, broken table tags on 7 of them, and the homepage suggestion form that sent nothing.
 - Result: merged (f92dcd0); Pages deploy and audit passed. 125 sitemap URLs, none wider than 360px. Live page not checked (network policy).
 - Next: Phase 1 (design system + homepage), plan in REBRAND.md. Open: college pages say "Verified from Placement Reports" with no source link.
+
+## 2026-12-30 (India), late shift
+Team: Claude
+- Meeting: broken first; salary calculator is step 1 of Phase 2. SEO: one topic, CTC to in-hand 2026-27. Product: offers have variable pay, so show it apart and compare two offers.
+- Job: PR #3: calculator rebuilt (PF ceiling now ₹25,000, marginal relief, surcharge, old regime PF and PT, bonus), CTC guide figures corrected.
+- Result: merged (ef59e15); Pages deploy and SEO audit passed. Live page NOT opened (network block). Rules read through web search only; some state PT marked as estimates.
+- Rebranding: Phase 1 done, Phase 2 salary done (1 of 11). Next: attendance.
