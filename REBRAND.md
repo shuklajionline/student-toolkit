@@ -24,7 +24,7 @@ Phase 2 (one per shift, in this order)
 - [ ] CGPA
 - [ ] college predictor (with the NLU Delhi and DU score mistakes)
 - [ ] resume tools
-- [ ] letter writer
+- [x] letter writer (30 December, PR #5)
 - [ ] study abroad finder
 - [ ] career path finder
 - [ ] stock scanner
@@ -43,3 +43,9 @@ SHARED WORK (30 December 2026, ordered by the Boss): Antigravity researches fact
 - Searches "CTC to in hand salary calculator 2026-27 freshers": many calculator pages (taxguru, flexiple, salarybox, fincalculator and others). Their sample 12 LPA results spread from about ₹85,000 to ₹91,000 a month and assumptions are often unclear.
 - Main topic of /tools/salary-calculator.html: "CTC to in-hand salary calculator 2026-27". Added: in-hand table for 3 to 50 lakh, stated assumptions, PF ceiling of ₹25,000, variable pay, offer comparison, FAQ. The guide /blog/ctc-vs-in-hand-salary-freshers.html keeps "how to read a job offer".
 - Recheck after the next Budget (due around February 2027): slabs, rebate, standard deduction. Also West Bengal, Kerala and Punjab professional tax (marked as estimates).
+
+## Letter writer SEO research (30 December; web search only, no Search Console or Analytics access)
+- "leave application for college students format to principal India": mostly static sample pages (careers360, PW, school sites, shared documents); they differ on address block and closing.
+- "application writer for students free online leave application generator Hindi English": generators exist (trendingaitools, sahildubey.com, EducarePB), mostly leave only; one asks gender for correct Hindi.
+- Main topic of /tools/letter-writer.html: leave application and letter writer for students. Added: example-filled preview, half-day format, WhatsApp message, Hindi gender, layout picture, FAQ.
+- Recheck each year: UGC fee refund notice (page cites 2025-26; no 2026-27 notice found on ugc.gov.in by search).

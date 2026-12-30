@@ -40,3 +40,10 @@ Team: Claude
 - Job: PR #3: calculator rebuilt (PF ceiling now ₹25,000, marginal relief, surcharge, old regime PF and PT, bonus), CTC guide figures corrected.
 - Result: merged (ef59e15); Pages deploy and SEO audit passed. Live page NOT opened (network block). Rules read through web search only; some state PT marked as estimates.
 - Rebranding: Phase 1 done, Phase 2 salary done (1 of 11). Next: attendance.
+
+## 2026-12-30 (India), shift "letter writer"
+Team: Claude
+- Meeting: attendance, CGPA, college predictor and resume tools were claimed by other shifts; took letter writer.
+- Job: new look; half-day format, WhatsApp message, Hindi gender; unsourced claims removed or softened; one picture.
+- Result: PR #5 merged (ad5bb53); Pages deploy and SEO audit passed. Live page NOT opened (network block).
+- Open: homepage and /tools/ still say 36 formats (now 37). UGC pages read through search results only.
