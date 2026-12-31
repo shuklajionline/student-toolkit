@@ -50,7 +50,7 @@ Phase 3
 - [x] college choice guides (31 December, PR #22: tier list, BBA warning signs, MBA red flags, college check)
 - [ ] college reviews (phone layout and tables fixed 30 December; new look and sources still open)
   - [x] MBA part 1: IIM Bangalore, Calcutta, Lucknow, Kozhikode, Indore, ISB (31 December, PR #17)
-- [ ] hubs
+- [x] hubs (colleges hub 1 January, PR #34)
   - [x] study abroad part 2a: Netherlands, Italy, Japan, Sweden, Malaysia (31 December, PR #25); 9 countries open (CLAIMS line 17)
   - [x] study abroad part 1: /study-abroad/ and USA, UK, Canada, Australia, Germany, Ireland, New Zealand, France, Singapore, UAE (31 December, PR #23)
   - [x] study abroad MBBS: Russia, Georgia, Kazakhstan, Uzbekistan (31 December, PR #26)
@@ -205,3 +205,8 @@ All 22 pages in `colleges/mba/` are moved (iit-bombay.html is a redirect). Topic
 - Recheck: CSE 2027 notice (13 January 2027: age, attempts, final-year rule, dates); UNICEF and OCHA figures.
 - Open: earn-with-ai (CLAIMS line 21), colleges hub (line 22).
 
+
+## Colleges hub (1 January 2027, PR #34; web search only, no Search Console or Analytics access)
+- Topic: "BBA and MBA colleges: fees and placements compared" (the colleges we reviewed). The guides keep "tier 1 colleges", the directory keeps "find any college".
+- Search showed mostly 2026 lists on 2024-25 data that disagree with each other and mix median and average; our list marks which is which.
+- Built by `scripts/build-colleges-hub.js` (`--images` for the chart). Change a review figure: change its row there; `node scripts/test-colleges-hub.mjs` shows disagreements.
