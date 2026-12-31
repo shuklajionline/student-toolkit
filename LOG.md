@@ -155,3 +155,10 @@ Team: Claude Manager
 ## 31 December 2026 (India time, 08:00 shift), study abroad part 1
 Team: Claude. Job: piece 9, /study-abroad/ and ten country guides in the reading style, through the generator; finder rebuilt from the same data.
 Result: merged, PR #23. Corrected France visa money (€877.50/month), Australia 485 fee, Singapore pass fee, UAE post-study work. Live site not opened.
+
+## 2026-12-31 (India), 08:00: Manager's check of the night (piece 10)
+Team: Claude. Finished in the night: pieces 1, 2, 3, 4, 7, 8, 11 (PR #12 to #19). Nothing claimed for the night was left half done.
+Still open at night's end: pieces 12, 13, 14. Morning pieces were not part of this check.
+Repaired (PR #20, merged and deployed): FMS comparison table disagreed with our IIM reviews (two unverified rows removed); MDI fee was a year old.
+Checked: audit, links, tests (setups and upstox need data or internet), 44 pages at 360/1280px, 3 position-size sums by hand. Live site not opened (blocked).
+For the Boss: homepage says 36 letter formats (writer has 37); privacy.html mentions Groq, no such call in code; allow studenttoolkit.online in network settings.
