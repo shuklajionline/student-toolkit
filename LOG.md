@@ -184,3 +184,10 @@ Team: Claude
 - Meeting: two claims went to other shifts first (pieces 15 and MBBS), took line 16. SEO: same topic per country; Product: visa money first.
 - Job: PR #25: Netherlands, Italy, Japan, Sweden, Malaysia in the reading style; fixed Italy visa money, Sweden work limit and a scholarship wrongly shown open to Indians.
 - Result: merged (5e053e1). Audit, links, 360/1280px passed. Official pages read through search only. 9 countries left (CLAIMS line 17).
+
+## 31 December 2026 (India), about 10:30, MBBS abroad
+Team: Claude
+- Meeting: first open line was 12; its MBBS half taken because facts existed and a wrong page risks a family's money. SEO: fees, NMC rules, FMGE result per country.
+- Job: PR #26: four MBBS pages in the reading style, two charts each; Uzbekistan page listed three universities named in the NMC advisory of 1 April 2026 as good options, now warns about them.
+- Result: merged (1f6ea55); audit, links, 360/1280px passed again on main; Pages deploy succeeded. Live site not opened (network block).
+- Not checked: nmc.org.in and news sites do not open here (search only); FMGE country figures from a secondary copy of NBEMS; fees are estimates.

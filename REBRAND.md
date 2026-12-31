@@ -53,6 +53,7 @@ Phase 3
 - [ ] hubs
   - [x] study abroad part 2a: Netherlands, Italy, Japan, Sweden, Malaysia (31 December, PR #25); 9 countries open (CLAIMS line 17)
   - [x] study abroad part 1: /study-abroad/ and USA, UK, Canada, Australia, Germany, Ireland, New Zealand, France, Singapore, UAE (31 December, PR #23)
+  - [x] study abroad MBBS: Russia, Georgia, Kazakhstan, Uzbekistan (31 December, PR #26)
 Phase 4
 - [x] generated directory pages (31 December, PR #19: 1,128 directory pages and /colleges/, style in colleges/directory/directory.css)
 Site pages
@@ -176,3 +177,8 @@ SHARED WORK (30 December 2026, ordered by the Boss): Antigravity researches fact
 - One search on these five countries "from India 2027 cost in rupees visa proof of funds": mostly consultancy articles with figures that differ; no official-link rupee table showed. Topic per page unchanged: "study in <country>: cost in rupees and visa".
 - Recheck: Sweden maintenance for 2027 (not found) ; Netherlands amount on 1 July and the 2027 fee; Italy visa fee for India; Malaysia Graduate Pass for Indians (official pages disagree); Japan visa fee after 31 March 2027.
 - Open: South Korea official work hours and money proof were not confirmed by search; conscalcutta.esteri.it did not open here.
+
+## MBBS abroad guides (31 December, PR #26; web search only, no Search Console or Analytics access)
+- Searches "NMC advisory MBBS abroad 2026" and "FMGE pass rate by country": mostly consultancy and coaching pages that disagree on counts and fees. Topic per page: "MBBS in <country>: fees, NMC rules, FMGE result".
+- Text is `mbbsGuide()` in `scripts/study-abroad-reading.js`; FMGE figures are `FMGE` in `study-abroad/data.js`; then run `build-study-abroad-images.js` and the generator with `--only=`.
+- Recheck: FMGE December 2025 country figures against the NBEMS report (secondary copy used); June 2026 country figures; NMC enlistment list (needed from 2028-29); any new NMC advisory; tuition and living are estimates.

@@ -25,6 +25,7 @@
 - 2026-12-30: A score-only quiz offered MBBS to Arts students. Gate results by hard eligibility first, then rank.
 
 ## Facts
+- 2026-12-31: A list of "well-known" colleges can name ones a regulator has warned about (NMC, April 2026, Uzbekistan). Search for advisories for every institution a page names.
 - 2026-12-31: A facts file can carry an old or unopened figure (NMIMS fee ₹24 lakh; the official handout says ₹13.5 lakh a year). Search the official domain for each fee before using it.
 - 2026-12-31: Visa money rules change mid-year: France raised it from €615 to €877.50 on 1 August 2026 and our page still had the old figure. Recheck each country's amount, not only its exchange rate.
 - 2026-12-31 (Antigravity): Check entrance exam retake rules at the institute level: NMAT allows 3 attempts, but NMIMS Mumbai MBA strictly evaluates only the candidate's first attempt.
