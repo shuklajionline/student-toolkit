@@ -187,7 +187,7 @@
     // Proof of funds
     // UK asks more for London; the "Big city" choice is treated as London
     const living = cc.city.value === 'expensive' && c.funds.amountHigh ? c.funds.amountHigh : c.funds.amount;
-    const pof = living ? living * rate + (['uk', 'canada', 'australia', 'ireland', 'new-zealand'].includes(c.slug) ? tuiY : 0) : null;
+    const pof = living ? living * rate + (['uk', 'canada', 'australia', 'ireland', 'new-zealand', 'netherlands'].includes(c.slug) ? tuiY : 0) : null;
 
     $('#calcOut').innerHTML = `
       <div class="out">
@@ -383,7 +383,7 @@
     usa: ['I-20 form', 'SEVIS I-901 fee receipt', 'DS-160 confirmation page', 'Visa interview appointment letter'],
     canada: ['Provincial Attestation Letter (PAL)', 'Proof of funds (C$23,448 + first-year tuition)', 'Medical exam (if required)', 'Biometrics receipt'],
     australia: ['Confirmation of Enrolment (CoE)', 'OSHC policy', 'Genuine Student statement', 'Financial capacity evidence (A$29,710 + tuition + travel)'],
-    france: ['Campus France NOC / Études en France approval', 'Accommodation proof', 'Proof of €615/month (check current figure)'],
+    france: ['Campus France NOC / Études en France approval', 'Accommodation proof', 'Proof of €877.50/month (from 1 August 2026)'],
     italy: ['Universitaly pre-enrolment summary', 'Declaration of Value / CIMEA statement', 'Accommodation proof'],
     ireland: ['Fee payment receipt', '€10,000 funds evidence', 'Private medical insurance'],
     'mbbs-in-russia': ['NEET-UG scorecard', 'University invitation letter', 'HIV test report', 'NMC eligibility check of the university'],
