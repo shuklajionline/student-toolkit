@@ -8,7 +8,7 @@ module.exports = {
   kicker: 'Placements & Internships',
   section: 'Career',
   keywords: 'ats friendly resume for freshers, resume format for freshers india, fresher resume with no experience, resume for campus placement, resume for internship, how to make a resume as a student, ats resume tips india 2027',
-  published: '2026-11-07', modified: '2026-11-07',
+  published: '2026-11-07', modified: '2026-12-31', image: '/images/guides/ats-resume-one-page-order.webp',
   cta: ['/tools/letter-writer.html', 'Write a cover email →'],
   tldr: [
     'Use <b>one page, one column</b>, standard headings and a text-based PDF. Fancy templates with columns, icons and skill bars often break ATS parsing.',
@@ -47,6 +47,7 @@ module.exports = {
     <p><b>Skill bars are the worst offender.</b> “Python ●●●●○” tells a recruiter nothing and an ATS reads nothing. Replace them with evidence: “Python — built 3 projects incl. a stock-price dashboard (Pandas, Plotly)”.</p>
 
     <h2 id="sections">The right sections, in the right order</h2>
+    <figure><img src="/images/guides/ats-resume-one-page-order.webp" width="1200" height="1216" loading="lazy" alt="Order of a one-page fresher resume: contact, summary, education, skills, projects, internships, achievements, positions of responsibility"><figcaption>The section order, on one page and in one column.</figcaption></figure>
     <p>For a fresher, recruiters care about <b>proof of ability</b> more than job titles. Put your strongest evidence high on the page.</p>
     <ol class="steps">
       <li><b>Header / contact.</b> Full name, phone with +91, a professional email (firstname.lastname@…), city, LinkedIn URL, and GitHub/portfolio/Behance if relevant. No full address, no photo.</li>

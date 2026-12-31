@@ -8,7 +8,7 @@ module.exports = {
   kicker: 'Job Offers & Money',
   section: 'Career',
   keywords: 'ctc vs in hand salary, ctc meaning, in hand salary calculation, salary breakup for freshers, ctc to in hand salary 12 lpa, what is variable pay, gratuity in ctc, pf deduction from salary, new tax regime salary 2027, how to read offer letter india',
-  published: '2026-11-07', modified: '2026-12-30',
+  published: '2026-11-07', modified: '2026-12-31', checked: '2026-12-30', image: '/images/tools/salary-ctc-10-lakh-breakup.webp',
   cta: ['/tools/salary-calculator.html', 'CTC → In-hand →'],
   tldr: [
     '<b>CTC (Cost to Company)</b> is everything the employer spends on you in a year — including money you never see monthly, like employer PF, gratuity, insurance and variable pay.',
@@ -51,6 +51,8 @@ module.exports = {
     <p>A state tax on employment, at most ₹2,500 a year. Karnataka, Maharashtra, West Bengal, Tamil Nadu, Telangana, Andhra Pradesh, Gujarat and others levy it; Delhi, Haryana and Uttar Pradesh do not. Typically about ₹200 a month.</p>
     <h3>Insurance</h3>
     <p>Group health insurance premiums are often included in CTC. Useful, but it doesn’t reach your bank account.</p>
+
+    <figure><img src="/images/tools/salary-ctc-10-lakh-breakup.webp" width="1200" height="1120" loading="lazy" alt="Chart of a ₹10 lakh CTC: employer PF ₹36,000, gratuity ₹24,050, your PF ₹36,000, professional tax ₹2,500, no income tax, ₹9,01,450 reaching the bank"><figcaption>A ₹10 lakh CTC, all fixed, basic 50%, PF on the ₹25,000 ceiling: employer PF ₹36,000, gratuity ₹24,050, your PF ₹36,000 and professional tax ₹2,500 come out, leaving ₹9,01,450 a year, about ₹75,121 a month.</figcaption></figure>
 
     <h2 id="variable">Variable pay, bonuses and the fine print</h2>
     <div class="grid2">

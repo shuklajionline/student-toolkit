@@ -76,7 +76,7 @@ ${p.noTrackers ? '' : `<script async src="https://www.googletagmanager.com/gtag/
 <meta name="description" content="${esc(p.desc)}"/>
 <meta name="keywords" content="${esc(p.keywords)}"/>
 <meta name="author" content="Student Toolkit Editorial Team"/>
-<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large"/>
+<meta name="robots" content="${p.robots || 'index,follow,max-snippet:-1,max-image-preview:large'}"/>
 <link rel="canonical" href="${url}"/>
 <meta property="og:site_name" content="Student Toolkit"/>
 <meta property="og:locale" content="en_IN"/>
