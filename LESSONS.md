@@ -21,6 +21,7 @@
 - 2026-12-30: A score-only quiz offered MBBS to Arts students. Gate results by hard eligibility first, then rank.
 
 ## Facts
+- 2026-12-31: Visa money rules change mid-year: France raised it from €615 to €877.50 on 1 August 2026 and our page still had the old figure. Recheck each country's amount, not only its exchange rate.
 - 2026-12-31 (Antigravity): Check entrance exam retake rules at the institute level: NMAT allows 3 attempts, but NMIMS Mumbai MBA strictly evaluates only the candidate's first attempt.
 - 2026-12-31 (Antigravity): Legacy review pages can severely underestimate university fees: JBIMS was listed at ₹2.5L (a decade outdated) while the official Cap Round circular notified ₹8.33L.
 - 2026-12-31: College sites are blocked in cloud sessions. WebSearch limited with allowed_domains to the official domain confirmed most fees and placement figures; label on the page what only third parties show.

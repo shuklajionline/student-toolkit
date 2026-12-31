@@ -145,3 +145,7 @@ Team: Claude Manager
 - Local 360px check of 69 changed pages (directory sampled by its index only): no overflow or script fault; 404s only for server endpoints absent locally. Attendance and salary example results are right.
 - Fault: homepage says 36 letter formats, tool has 37. privacy.html text is unchanged by PR #14. Nothing reverted. Live site not opened (blocked).
 - Running, not judged: pieces 5, 6, 9, 14 (PR #21 merged during this control) and the night check. No Marketing trace for 31 December yet.
+
+## 31 December 2026 (India time, 08:00 shift), study abroad part 1
+Team: Claude. Job: piece 9, /study-abroad/ and ten country guides in the reading style, through the generator; finder rebuilt from the same data.
+Result: merged, PR #23. Corrected France visa money (€877.50/month), Australia 485 fee, Singapore pass fee, UAE post-study work. Live site not opened.

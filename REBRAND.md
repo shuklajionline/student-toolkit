@@ -49,6 +49,7 @@ Phase 3
 - [ ] college reviews (phone layout and tables fixed 30 December; new look and sources still open)
   - [x] MBA part 1: IIM Bangalore, Calcutta, Lucknow, Kozhikode, Indore, ISB (31 December, PR #17)
 - [ ] hubs
+  - [x] study abroad part 1: /study-abroad/ and USA, UK, Canada, Australia, Germany, Ireland, New Zealand, France, Singapore, UAE (31 December, PR #23)
 Phase 4
 - [x] generated directory pages (31 December, PR #19: 1,128 directory pages and /colleges/, style in colleges/directory/directory.css)
 Site pages
@@ -140,3 +141,8 @@ SHARED WORK (30 December 2026, ordered by the Boss): Antigravity researches fact
 - Look only: titles, descriptions, facts, robots marks and sitemap are unchanged; no new SEO research was done.
 - Pictures: images/directory/, drawn by `node scripts/build-directory-images.js`.
 - Open: fee ranges by institution type on the 326 noindex profiles and many figures on /colleges/ have no linked source; /colleges/ still says "Search 326+" although the directory lists far more.
+
+## Study abroad guides, part 1 (31 December, PR #23; web search only, no Search Console or Analytics access)
+- Search "study abroad from India 2027 cost in rupees visa proof of funds country wise": mostly consultancy and news pages with wide ranges and old amounts (France still €615). Topic per page: "study in <country>: cost in rupees and visa"; the index compares, the finder tool picks.
+- Countries in `NEW` in `scripts/study-abroad-reading.js` use the reading style. Piece 12: add its countries to `NEW`, STAY and WORK, set `checked` in data.js, add them to GUIDES in `scripts/build-study-abroad-images.js`, change data.js `VERSION`, run with `--only=`. MBBS pages need their own text (the template is for degrees).
+- Recheck: US appeal on duration of status; Germany blocked amount for late 2027; Ireland and Germany visa fees (not re-confirmed); tuition and living ranges are still estimates of 6 November 2026.
