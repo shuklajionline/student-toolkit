@@ -23,6 +23,10 @@ const charts = {
     [['1. Name and contact', 'phone, email, links'], ['2. Summary', 'optional, 2 lines'], ['3. Education', 'degree, years, marks'], ['4. Skills', 'grouped'], ['5. Projects', '2 to 4, with links'], ['6. Internships and work', 'anything real'], ['7. Achievements', 'ranks, certificates'], ['8. Positions of responsibility', 'with numbers']], 'No photo, no skill bars, no second column.'),
   'first-internship-30-day-plan': page('First internship: 30 days', 'For a student with no experience',
     [['Week 1: one small project', 'publish a link'], ['Week 2: resume and profiles', 'one page'], ['Week 3: apply', '25 + 10 emails'], ['Week 4: follow up, practise', '3 stories']], 'Our plan and rule of thumb, not an official figure.'),
+  'education-loan-emi-moratorium': page('₹40 lakh loan: two EMIs', '10.5% a year, repaid over 10 years after a 2-year course',
+    [['Interest paid while studying', '₹54,000 a month'], ['Interest not paid, added to loan', '₹65,300 a month'], ['Total interest, paid as you go', '₹33.2 lakh'], ['Total interest, left unpaid', '₹38.4 lakh']], 'Our calculation, loan disbursed in two halves. Your lender’s figures will differ.'),
+  'btech-check-before-you-pay': page('BTech: check before you pay', 'Five questions for any engineering college',
+    [['1. Approved by AICTE?', 'check the list'], ['2. University on the UGC fake list?', 'check the list'], ['3. Median pay, not highest?', 'ask in writing'], ['4. Placed out of the whole batch?', 'ask both numbers'], ['5. Total fee for 4 years?', 'with hostel']], 'A checklist, not a ranking.'),
 };
 
 (async () => {
