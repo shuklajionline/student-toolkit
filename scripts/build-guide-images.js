@@ -29,6 +29,10 @@ const charts = {
     [['1. Approved by AICTE?', 'check the list'], ['2. University on the UGC fake list?', 'check the list'], ['3. Median pay, not highest?', 'ask in writing'], ['4. Placed out of the whole batch?', 'ask both numbers'], ['5. Total fee for 4 years?', 'with hostel']], 'A checklist, not a ranking.'),
   'war-and-schooling-un-figures': page('War and school: UN figures, 2026', 'Each place is counted differently, so do not add them up',
     [['Gaza: school buildings damaged', 'nearly 98%'], ['Yemen: children out of school', '3.2 million'], ['Syria: children out of school', '2.45 million +'], ['Lebanon: schools damaged or destroyed', '352 +']], 'UNICEF figures; sources and dates are in the guide.'),
+  'upsc-cse-three-stages': page('UPSC Civil Services: three stages', 'Marks as in the 2025 and 2026 notices',
+    [['1. Prelims: General Studies I', '200'], ['Prelims: CSAT, pass with 33%', '200'], ['2. Mains: counted written papers', '1750'], ['3. Interview', '275'], ['Final rank is out of', '2025']], 'Prelims marks are not added to the rank.'),
+  'btech-branch-choice-checks': page('Choosing a BTech branch', 'Five checks for each branch and college',
+    [['1. Do you want these subjects?', 'read the syllabus'], ['2. What is taught?', 'course list'], ['3. Can you change later?', 'often no'], ['4. Who got placed?', 'that branch'], ['5. What does it cost?', '4 years']], 'A checklist, not a ranking.'),
 };
 
 (async () => {
