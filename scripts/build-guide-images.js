@@ -27,6 +27,8 @@ const charts = {
     [['Interest paid while studying', '₹54,000 a month'], ['Interest not paid, added to loan', '₹65,300 a month'], ['Total interest, paid as you go', '₹33.2 lakh'], ['Total interest, left unpaid', '₹38.4 lakh']], 'Our calculation, loan disbursed in two halves. Your lender’s figures will differ.'),
   'btech-check-before-you-pay': page('BTech: check before you pay', 'Five questions for any engineering college',
     [['1. Approved by AICTE?', 'check the list'], ['2. University on the UGC fake list?', 'check the list'], ['3. Median pay, not highest?', 'ask in writing'], ['4. Placed out of the whole batch?', 'ask both numbers'], ['5. Total fee for 4 years?', 'with hostel']], 'A checklist, not a ranking.'),
+  'war-and-schooling-un-figures': page('War and school: UN figures, 2026', 'Each place is counted differently, so do not add them up',
+    [['Gaza: school buildings damaged', 'nearly 98%'], ['Yemen: children out of school', '3.2 million'], ['Syria: children out of school', '2.45 million +'], ['Lebanon: schools damaged or destroyed', '352 +']], 'UNICEF figures; sources and dates are in the guide.'),
   'upsc-cse-three-stages': page('UPSC Civil Services: three stages', 'Marks as in the 2025 and 2026 notices',
     [['1. Prelims: General Studies I', '200'], ['Prelims: CSAT, pass with 33%', '200'], ['2. Mains: counted written papers', '1750'], ['3. Interview', '275'], ['Final rank is out of', '2025']], 'Prelims marks are not added to the rank.'),
   'btech-branch-choice-checks': page('Choosing a BTech branch', 'Five checks for each branch and college',
