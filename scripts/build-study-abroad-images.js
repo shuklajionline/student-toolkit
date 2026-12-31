@@ -26,7 +26,7 @@ const money = D.MONEY.map(m => [m.label, m.amount * D.FX[BY(m.slug).cur]]).sort(
 const cost = (c, i) => (c.tuition.pg[i] + c.living[i] * 12 + (c.insurance.amount || 0)) * D.FX[c.cur];
 const top = ['usa', 'uk', 'canada', 'australia', 'germany', 'ireland', 'new-zealand', 'france', 'netherlands', 'italy']
   .map(s => [BY(s).short, cost(BY(s), 0), cost(BY(s), 1)]).sort((a, b) => a[1] - b[1]);
-const GUIDES = ['usa', 'uk', 'canada', 'australia', 'germany', 'ireland', 'new-zealand', 'france', 'singapore', 'uae'];
+const GUIDES = ['usa', 'uk', 'canada', 'australia', 'germany', 'ireland', 'new-zealand', 'france', 'singapore', 'uae', 'netherlands', 'italy', 'japan', 'sweden', 'malaysia'];
 const guideChart = c => {
   const fx = D.FX[c.cur], r = a => [a[0] * fx, a[1] * fx];
   const show = D.MONEY.filter(m => m.slug === c.slug).map(m => ['Visa money to show: ' + (c.slug === 'uk' ? m.label.replace('UK, ', '') : 'living'), m.amount * fx, m.amount * fx]);

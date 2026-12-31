@@ -203,7 +203,7 @@ ${header}
 <section class="band read" id="money"><div class="in">
 <h2>Money to show for a student visa, in rupees</h2>
 <p>This is the bank balance or loan you must prove before the visa, for one student without family. It is not the full cost of the course. Checked on ${CHECKED}; the France, Canada and Germany figures again on 31 December 2026.</p>
-<figure><img src="${IMG1}" width="${w1}" height="${h1}" alt="Bar chart of the living money to show for a student visa in rupees for the UK, Canada, Australia, New Zealand, Germany, Ireland and France"><figcaption>Living money for one year (UK: 9 months), at exchange rates of 29 December 2026. The same figures are in the table below.</figcaption></figure>
+<figure><img src="${IMG1}" width="${w1}" height="${h1}" alt="Bar chart of the living money to show for a student visa in rupees for the UK, Canada, Australia, New Zealand, Germany, Ireland, France, the Netherlands, Italy and Sweden"><figcaption>Living money for one year (UK: 9 months), at exchange rates of 29 December 2026. The same figures are in the table below.</figcaption></figure>
 ${moneyTable}
 <p class="small">The United States has no fixed figure: show one year of cost as written on your I-20. Ask your university and the official page about other countries. Rupee rates, rounded, 29 December 2026: 1 USD ₹${D.FX.USD}, 1 GBP ₹${D.FX.GBP}, 1 EUR ₹${D.FX.EUR} (<a href="https://www.rbi.org.in/scripts/referenceratearchive.aspx" rel="noopener">RBI reference rates</a>), 1 CAD ₹${D.FX.CAD}, 1 AUD ₹${D.FX.AUD}, 1 NZD ₹${D.FX.NZD}. Banks charge more than the reference rate.</p>
 </div></section>
@@ -225,7 +225,7 @@ ${moneyTable}
 <figure><img src="${IMG2}" width="${w2}" height="${h2}" loading="lazy" alt="Chart of the yearly cost range of a master’s in rupees for popular study abroad countries"><figcaption>Tuition, living and health insurance for one student, one year. Estimates; the full table follows.</figcaption></figure>
 <p>Ranges for tuition and living were reviewed on ${REVIEWED}; rupee values use the rates of 29 December 2026. Flights and visa fees are extra. The country guides may still show the older exchange rates.</p>
 ${table}
-<p class="small">Money and rules for the USA, UK, Canada, Australia, Germany, Ireland, New Zealand, France, Singapore and the UAE were checked again on 31 December 2026 (see each country guide); other countries on ${REVIEWED}.</p>
+<p class="small">Money and rules for the USA, UK, Canada, Australia, Germany, Ireland, New Zealand, France, Singapore, the UAE, the Netherlands, Italy, Japan, Sweden and Malaysia were checked again on 31 December 2026 (see each country guide); other countries on ${REVIEWED}.</p>
 
 <h2>How to choose a country</h2>
 <h3>Start with total cost, not tuition</h3><p>Living costs, insurance, visa fees and flights can be more than the tuition. A German public university may charge little, but you still block ${loc(BY('germany').funds.amount, 'EUR')} a year for living.</p>
@@ -248,7 +248,7 @@ ${D.INDIA_NOTES.map(([h, t]) => `<p><strong>${esc(h)}.</strong> ${esc(t)}</p>`).
 ${faqs.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
 
 <h2>Sources and dates</h2>
-<p>Each <a href="/study-abroad/">country guide</a> lists its official sources. Checked on ${CHECKED}: the visa money table, exchange rates, UK and Australian visa rules named above, TCS and education loan tax rules. We could not open government sites directly that day; we read them through web search, so confirm on the linked page before you pay. Visa rules for ten countries were checked again on 31 December 2026. Tuition, living costs, scholarships and other country details were reviewed on ${REVIEWED}. This is not immigration or financial advice. <a href="/contact.html">Tell us</a> if a figure is old, and see our <a href="/editorial-policy.html">editorial policy</a>.</p>
+<p>Each <a href="/study-abroad/">country guide</a> lists its official sources. Checked on ${CHECKED}: the visa money table, exchange rates, UK and Australian visa rules named above, TCS and education loan tax rules. We could not open government sites directly that day; we read them through web search, so confirm on the linked page before you pay. Visa rules for fifteen countries were checked again on 31 December 2026. Tuition, living costs, scholarships and other country details were reviewed on ${REVIEWED}. This is not immigration or financial advice. <a href="/contact.html">Tell us</a> if a figure is old, and see our <a href="/editorial-policy.html">editorial policy</a>.</p>
 <h2>Read next</h2>
 <ul><li><a href="/study-abroad/">Study abroad guides by country</a></li><li><a href="/blog/education-loan-for-study-abroad.html">Education loan for study abroad</a></li><li><a href="/tools/letter-writer.html">Write your application letter</a></li><li><a href="/tools/cgpa.html">CGPA calculator</a></li></ul>
 </div></section>

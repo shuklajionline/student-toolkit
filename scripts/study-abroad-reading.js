@@ -4,17 +4,17 @@
 const fs = require('fs');
 const path = require('path');
 
-const NEW = ['usa', 'uk', 'canada', 'australia', 'germany', 'ireland', 'new-zealand', 'france', 'singapore', 'uae'];
+const NEW = ['usa', 'uk', 'canada', 'australia', 'germany', 'ireland', 'new-zealand', 'france', 'singapore', 'uae', 'netherlands', 'italy', 'japan', 'sweden', 'malaysia'];
 // Short answers for "how long can I stay" and "can I work", where one number would mislead.
 const STAY = {
   usa: '1 year, or 3 years for STEM degrees', uk: '18 months', canada: 'up to 3 years', australia: '2 to 3 years',
   germany: '18 months', ireland: '1 to 2 years', 'new-zealand': 'up to 3 years after an eligible master’s',
-  france: '1 year (up to 2 may be possible for Indian master’s graduates)', singapore: 'No post-study work visa', uae: 'No general post-study visa'
+  france: '1 year (up to 2 may be possible for Indian master’s graduates)', singapore: 'No post-study work visa', uae: 'No general post-study visa', netherlands: '1 year orientation permit', italy: '9 to 12 months', japan: 'up to 1 year of job hunting', sweden: 'up to 1 year', malaysia: 'Do not count on one'
 };
 const WORK = {
   usa: '20 hours a week on campus', uk: '20 hours a week', canada: '24 hours a week off campus', australia: '48 hours a fortnight',
   germany: '140 full days a year', ireland: '20 hours a week, 40 in holidays', 'new-zealand': '25 hours a week',
-  france: '964 hours a year', singapore: '16 hours a week at approved institutions', uae: 'Only with university approval and a permit'
+  france: '964 hours a year', singapore: '16 hours a week at approved institutions', uae: 'Only with university approval and a permit', netherlands: '16 hours a week or full-time June to August', italy: '20 hours a week, 1,040 a year', japan: '28 hours a week', sweden: '15 hours a week', malaysia: 'Only in breaks over 7 days, with approval'
 };
 
 module.exports = ctx => {
@@ -139,7 +139,7 @@ ${FOOTER}
       [`Do I need IELTS to study in ${name}?`, esc(c.english.text)],
       [`What are the intakes in ${name}?`, esc(c.intakes.join('. ')) + '.']
     ];
-    const proof = c.slug === 'germany' ? 'The blocked account, a scholarship or a formal sponsor letter from Germany is what counts.' : 'An education loan sanction letter is often accepted as part of this money; check the rule for your visa. See our <a href="/blog/education-loan-for-study-abroad.html">education loan guide</a>.';
+    const proof = ['netherlands', 'italy', 'japan', 'sweden', 'malaysia'].includes(c.slug) ? 'Check on the official page which kind of money proof is accepted before you rely on a loan letter. See our <a href="/blog/education-loan-for-study-abroad.html">education loan guide</a>.' : c.slug === 'germany' ? 'The blocked account, a scholarship or a formal sponsor letter from Germany is what counts.' : 'An education loan sanction letter is often accepted as part of this money; check the rule for your visa. See our <a href="/blog/education-loan-for-study-abroad.html">education loan guide</a>.';
     const offer = { germany: 'Get an admission and your APS certificate', france: 'Get an admission and complete the Campus France India process' }[c.slug] || 'Get an offer from a recognised university';
     const paper = { uk: 'your CAS', usa: 'your I-20, then pay the SEVIS fee', australia: 'your CoE', canada: 'your letter of acceptance and PAL (if needed)' }[c.slug] || 'your admission letter';
     const body = `<section class="tldr" aria-label="Short answer"><h2>The short answer</h2><ul>
@@ -217,17 +217,17 @@ ${faqHtml(faqs)}
     const cards = list => rgrid(list.map(c => [`/study-abroad/${c.page}`, `${c.mbbs ? range(c, 'ug') : range(c, 'pg')} a year`, esc(c.mbbs ? 'MBBS in ' + c.name : 'Study in ' + c.short)]));
     const low = top.slice(0, 3);
     const faqs = [
-      ['Which of these countries is cheapest for a master’s?', `By our estimates, ${low.map(c => `${c.short} (from about ${lakh(yr(c, 'pg', 'min'))} a year)`).join(', ')} have the lowest starting cost among the ten countries in the table.`],
+      ['Which of these countries is cheapest for a master’s?', `By our estimates, ${low.map(c => `${c.short} (from about ${lakh(yr(c, 'pg', 'min'))} a year)`).join(', ')} have the lowest starting cost among the ${NEW.length} countries in the table.`],
       ['Is the visa money the same as the total cost?', 'No. It is only the money you must show before the visa, mostly living money for one year. Tuition and flights are usually extra.'],
-      ['Which countries have no general post-study work visa?', 'Singapore and the UAE. There you need an employer to sponsor a work visa.']
+      ['Which countries have no general post-study work visa?', 'Singapore and the UAE. There you need an employer to sponsor a work visa. In Malaysia, do not count on one either.']
     ];
     const body = `<a class="tool-cta" href="/tools/study-abroad-finder.html"><div><b>Not sure where to go?</b><span>The Study Abroad Finder matches countries to your budget, subject and plans.</span></div><em>Find my country →</em></a>
 
-<h2 id="compare">Ten countries side by side</h2>
+<h2 id="compare">${NEW.length} countries side by side</h2>
 <p>Sorted from the lowest starting cost. Cost is our estimate for one year of a master’s with living and insurance. Visa rules were checked on ${human(DATE)}; rupees use the rates of ${RATES}.</p>
 ${table(['Country', 'Master’s, one year', 'Visa money to show', 'Work after study'], top.map(c => [`<b>${link(c)}</b>`, range(c, 'pg'), money(c), STAY[c.slug]]))}
-${figure(image, 'Bar chart of one year of a master’s degree in rupees in ten countries, from the lowest to the highest starting cost', `One year of a master’s: tuition, living and insurance. Planning estimates at exchange rates of ${RATES}.`)}
-<div class="box warn"><p class="t">Before you rely on a number</p><p>Visa money and work rules change during the year. Each country guide links its official sources; open them before you pay. Germany asks for living money in a blocked account; the other countries with a fixed amount also want unpaid tuition on top.</p></div>
+${figure(image, 'Bar chart of one year of a master’s degree in rupees in ${NEW.length} countries, from the lowest to the highest starting cost', `One year of a master’s: tuition, living and insurance. Planning estimates at exchange rates of ${RATES}.`)}
+<div class="box warn"><p class="t">Before you rely on a number</p><p>Visa money and work rules change during the year. Each country guide links its official sources; open them before you pay. Germany asks for living money in a blocked account. For many other countries tuition is on top of the amount shown; read the country guide.</p></div>
 
 <h2 id="choose">How to choose in four steps</h2>
 <ol class="steps"><li><b>Set the full budget, not only tuition.</b> Add living money, insurance, visa fee and flight.</li><li><b>Check the visa money.</b> You need it, or a loan sanction that is accepted, before you apply.</li><li><b>Check work after study.</b> It decides how long you have to find a job and repay a loan.</li><li><b>Then shortlist courses</b> on university websites and note their deadlines.</li></ol>
@@ -247,7 +247,7 @@ ${faqHtml(faqs)}`;
       h1: 'Study Abroad <em>Country Guides</em>',
       dek: 'For Indian students: what a year costs in rupees, how much money the visa asks for, and whether you can work after the degree.',
       by: ['By <b>Student Toolkit Editorial Team</b>', `Last checked: <b>${human(DATE)}</b>`, '<a href="/editorial-policy.html">How we research</a>'],
-      toc: [['compare', 'Ten countries side by side'], ['choose', 'How to choose'], ['more', 'More countries'], ['mbbs', 'MBBS abroad'], ['faq', 'Questions']],
+      toc: [['compare', `${NEW.length} countries side by side`], ['choose', 'How to choose'], ['more', 'More countries'], ['mbbs', 'MBBS abroad'], ['faq', 'Questions']],
       body,
       related: ['Next steps', [['/tools/study-abroad-finder.html', 'Tool', 'Study Abroad Finder'], ['/blog/education-loan-for-study-abroad.html', 'Guide', 'Education loan for study abroad'], ['/tools/letter-writer.html', 'Tool', 'SOP and letter writer']]]
     });
