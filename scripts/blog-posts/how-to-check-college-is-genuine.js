@@ -8,14 +8,16 @@ module.exports = {
   kicker: 'Admissions Safety',
   section: 'Colleges',
   keywords: 'how to check college is genuine, fake university list ugc, is my college aicte approved, how to verify naac grade, nirf placement data, fake placement claims college, college admission fraud india, ugc refund policy, pgdm vs mba aicte, college checklist before admission',
-  published: '2026-11-07', modified: '2026-11-07',
+  head: '\n<style>.sheet .check label{overflow-wrap:anywhere}</style>',
+  published: '2026-11-07', modified: '2026-12-31', checked: '2026-12-31',
+  image: '/images/guides/college-check-in-6-steps.webp',
   cta: ['/colleges/', 'College Directory →'],
   tldr: [
     'A degree is only as good as its <b>recognition</b>. Check the university on <b>UGC</b> (and its fake-universities list), the course on the right regulator — <b>AICTE</b> (engineering, MBA/PGDM), <b>NMC</b> (medicine), <b>BCI</b> (law), <b>PCI</b> (pharmacy), <b>INC</b> (nursing), <b>NCTE</b> (B.Ed), <b>COA</b> (architecture).',
     'Verify quality claims at the source: <b>NAAC</b> grade on the NAAC site, <b>NBA</b> for programmes, <b>NIRF</b> rank — and read the college’s NIRF data file for median salary and number placed.',
     'Red flags: “100% placement”, “highest package” with no median, admission without the required exam, pressure to pay a “seat booking” fee today, cash-only payments, and degrees from “study centres” or off-campus centres.',
     'UGC rules require a <b>refund</b> (minus a small processing fee) if you withdraw before the admission cut-off date it notifies — get every payment receipted.',
-    'Use the <a href="#checklist">21-point checklist</a> below for every college on your list, and read our honest <a href="/colleges/">college pages</a>.'
+    'Use the <a href="#checklist">21-point checklist</a> below for every college on your list, and read our <a href="/colleges/">college pages</a>.'
   ],
   body: `
     <h2 id="why">Why this matters more than rankings</h2>
@@ -27,11 +29,13 @@ module.exports = {
     <ol class="steps">
       <li><b>Find the university behind your degree.</b> Ask: “Which university’s name will be on my degree certificate?” If the answer is vague, stop.</li>
       <li><b>Check it on the UGC website</b> (ugc.gov.in) under the lists of central, state, state-private and deemed universities.</li>
-      <li><b>Check the UGC list of fake universities.</b> UGC publishes and updates a list of self-styled institutions that are <i>not</i> empowered to award degrees. Their degrees are not valid. Delhi has historically had the most entries, but they exist in several states.</li>
+      <li><b>Check the UGC list of fake universities.</b> UGC publishes a <a href="https://www.ugc.gov.in/universitydetails/Fakeuniversity" rel="noopener" target="_blank">list of self-styled institutions</a> that are <i>not</i> empowered to award degrees. Their degrees are not valid. The list dated February 2026 has 32 names, 12 of them in Delhi; we found no newer one on 31 December 2026. <a href="/tools/check-my-college.html">Check a name here</a>.</li>
       <li><b>For affiliated colleges:</b> check the university’s own list of affiliated colleges and the courses each is permitted to run — affiliation is course-specific.</li>
       <li><b>For deemed universities:</b> confirm the campus you’re joining is an approved campus. Off-campus centres need separate approval.</li>
     </ol>
     <div class="box warn"><span class="t">Distance and online degrees</span><p>Open and distance learning (ODL) and online degrees are valid only from institutions and programmes recognised by UGC’s Distance Education Bureau (deb.ugc.ac.in) for that academic year. Many “study centres” and franchise operators sell degrees from universities that are not approved for that mode or that course. Technical courses like B.Tech cannot be done through distance mode.</p></div>
+
+    <figure><img src="/images/guides/college-check-in-6-steps.webp" width="1200" height="1393" alt="Six steps to check a college: university, course approval, NAAC and NIRF, placement numbers, fees and refund, talk to students" loading="lazy" decoding="async"><figcaption>The whole check in six steps. Each is explained below.</figcaption></figure>
 
     <h2 id="regulators">Step 2 — Is the course approved by its regulator?</h2>
     <p>Professional courses need approval from a specific statutory body, in addition to the university.</p>
@@ -118,13 +122,13 @@ module.exports = {
       <label><input type="checkbox"> The total cost makes sense against the median salary (ROI).</label>
       <label><input type="checkbox"> I compared at least 3 colleges before deciding.</label>
       <div class="score"><b>0%</b><div class="meter"><i></i></div></div>
-      <p class="verdict" style="margin:8px 0 0;font-weight:600;color:var(--ink)"></p>
+      <p class="verdict" style="margin:8px 0 0;font-weight:600;color:var(--text-d)"></p>
     </div>
-    <a class="tool-cta" href="/tools/college-predictor.html"><span class="i">🎯</span><div><b>Shortlist colleges you can really get</b><span>Enter your CUET, CAT, JEE, CLAT, IPMAT, XAT or NIFT score and compare cutoffs, fees and placements.</span></div><em>Predict →</em></a>
+    <a class="tool-cta" href="/tools/college-predictor.html"><div><b>Shortlist colleges you can really get</b><span>Enter your CUET, CAT, JEE, CLAT, IPMAT, XAT or NIFT score and compare cutoffs, fees and placements.</span></div><em>Predict →</em></a>
 
     <h2 id="refund">Fees, refunds and getting your documents back</h2>
     <ul>
-      <li><b>Refunds:</b> UGC issues a fee refund policy for each academic year. It requires a full refund — minus a small processing fee (capped at ₹1,000 in recent notices) — if you cancel admission before the cut-off date UGC notifies, and a graded refund after that. AICTE and state counselling bodies have their own rules for their admissions.</li>
+      <li><b>Refunds:</b> UGC issues a fee refund notice for the academic year. The latest we found is for <a href="https://www.ugc.gov.in/pdfnews/1857727_Fee-Refund-Policy-2025-26.pdf" rel="noopener" target="_blank">2025-26</a>; we found none for 2026-27. Open it for the cut-off dates and the processing fee that can be kept (₹1,000 at most in the notices we have seen), and read your institution’s own refund rule too. AICTE and state counselling bodies have their own rules for their admissions.</li>
       <li><b>Original certificates:</b> institutions should not retain your original documents. Submit attested copies and show originals for verification.</li>
       <li><b>Get everything in writing:</b> fee receipts, refund policy, scholarship or fee-waiver promises, hostel terms.</li>
     </ul>
@@ -139,18 +143,20 @@ module.exports = {
     </ol>
 
     <h2 id="directory">Use our college pages — and help us grow them</h2>
-    <p>Our <a href="/colleges/">college directory</a> has honest, sourced pages for leading MBA and BBA colleges — like <a href="/colleges/mba/iim-ahmedabad.html">IIM Ahmedabad</a>, <a href="/colleges/mba/fms-delhi.html">FMS Delhi</a>, <a href="/colleges/mba/xlri-jamshedpur.html">XLRI</a> and <a href="/colleges/bba/sscbs-delhi.html">SSCBS</a> — with fees, placements, positives, negatives and our verdict. We’re expanding it to many more colleges. If you know something we’ve got wrong, <a href="/contact.html">tell us with a source</a>.</p>
+    <p>Our <a href="/colleges/">college directory</a> has reviews with sources for leading MBA and BBA colleges — like <a href="/colleges/mba/iim-ahmedabad.html">IIM Ahmedabad</a>, <a href="/colleges/mba/fms-delhi.html">FMS Delhi</a>, <a href="/colleges/mba/xlri-jamshedpur.html">XLRI</a> and <a href="/colleges/bba/sscbs-delhi.html">SSCBS</a> — with fees, placements, positives, negatives and our verdict. We’re expanding it to many more colleges. If you know something we’ve got wrong, <a href="/contact.html">tell us with a source</a>.</p>
 `,
   faqs: [
     ['How do I check if a university is fake in India?', 'Check the university on the UGC website’s lists of central, state, state-private and deemed universities, and check UGC’s published list of fake universities. A fake university cannot award valid degrees.'],
     ['How can I check if a college is AICTE approved?', 'Search the institution on AICTE’s approved-institutes list for the current academic year and confirm that your specific course and intake are listed. Approval is renewed every year.'],
     ['How do I verify a college’s NAAC grade?', 'Search the institution on the NAAC website and check the grade and the accreditation validity dates. Make sure the grade belongs to the same institution and campus, not a sister institution.'],
     ['Is a PGDM equal to an MBA?', 'A PGDM is a diploma from an AICTE-approved autonomous institute, while an MBA is a university degree. Employers value good PGDMs highly. For government jobs and further studies, check whether the PGDM has AIU equivalence to an MBA.'],
-    ['Will I get my fees back if I cancel admission?', 'UGC’s refund policy requires a full refund, minus a small processing fee, if you withdraw before the cut-off date UGC notifies for that academic year, and partial refunds after that. Keep receipts and request the refund in writing.'],
+    ['Will I get my fees back if I cancel admission?', 'UGC’s refund notice for the year sets the dates up to which a cancelled admission gets the fee back, less a small processing fee. After those dates you may get less. Read the current notice and your institution’s rule, keep receipts and ask in writing.'],
     ['Are online degrees valid in India?', 'Online and distance degrees are valid only when both the institution and the programme are recognised by UGC’s Distance Education Bureau for that year. Technical programmes like B.Tech cannot be taken through distance mode.']
   ],
   sources: [
     ['University Grants Commission (UGC)', 'https://www.ugc.gov.in/'],
+    ['UGC: fake universities (February 2026 list)', 'https://www.ugc.gov.in/universitydetails/Fakeuniversity'],
+    ['UGC fee refund policy 2025-26', 'https://www.ugc.gov.in/pdfnews/1857727_Fee-Refund-Policy-2025-26.pdf'],
     ['UGC Distance Education Bureau', 'https://deb.ugc.ac.in/'],
     ['AICTE', 'https://www.aicte-india.org/'],
     ['NAAC', 'http://www.naac.gov.in/'],
@@ -163,7 +169,7 @@ module.exports = {
     ['/colleges/', 'Directory', 'College Directory: honest college pages'],
     ['/blog/fraud-bba-colleges-india-2026.html', 'Red flags', 'Fraud BBA colleges in India'],
     ['/blog/mba-scam-colleges-india-2026.html', 'Red flags', 'MBA scam colleges in India'],
-    ['/blog/bba-mba-colleges-india.html', 'Rankings', 'Best BBA & MBA colleges: tier list'],
+    ['/blog/bba-mba-colleges-india.html', 'Compare', 'BBA and MBA colleges: fees and pay'],
     ['/blog/what-to-do-after-12th.html', 'After 12th', 'What to do after 12th: every stream'],
     ['/tools/college-predictor.html', 'Tool', 'College Predictor']
   ]
