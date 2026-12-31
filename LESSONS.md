@@ -4,6 +4,7 @@
 - 2026-12-30: In the last 10 posts the 2 videos reached 27 and 15 people, the 8 image posts 3 to 11. Small sample: try a good reel when one can really be made well.
 
 ## Developer
+- 2026-12-31: A number that also stands in a shared file (homepage "36 formats") stays wrong when the piece may not touch that file: add an open line for it in CLAIMS.md at once.
 - 2026-12-31: A shared style that names a bare element (`details`) also hits the header's Menu; scope page styles under the page body and look at the header at 360px.
 - 2026-12-31: A converter that reads a page and writes it back must start from `origin/main`; a second run on its own output doubles the blocks. Restore the files before each run.
 - 2026-12-31: Do not fetch and merge a PR in one command: another team merged in between. Fetch, read the result, rerun the gate, then merge.
@@ -31,6 +32,7 @@
 - 2026-12-30: A form control with id="reset" hides form.reset(); click every button in the browser check.
 
 ## Manager
+- 2026-12-31: Read CLAIMS.md before the control: another session had claimed the night check, so the control only did what that check does not cover and left its branch alone.
 - 2026-12-31: Do not chain "fetch and look" with "merge" in one command: a PR landed in between and was merged over before the gate saw it.
 - 2026-12-30: With several shifts, a Pages deploy shows "cancelled" when a newer merge overtakes it; check that the newer commit deployed, do not revert.
 - 2026-12-30: studenttoolkit.online is blocked in cloud sessions; check `origin/main` with a local server at 360px over every sitemap URL, and always say the live site was not opened.

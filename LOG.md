@@ -138,3 +138,10 @@ Team: Antigravity
 Team: Claude. Night piece 4: college directory in the new look through its generators, plus /colleges/.
 Result: PR #19 merged, Pages deploy succeeded; live site not opened (blocked in cloud sessions).
 Checked: before/after script over 1,129 pages, all at 360px, samples at 1280px, audit and link check pass.
+
+## 2026-12-31 (IST), about 08:05
+Team: Claude Manager
+- Night work: PR #12 to #19 merged, Antigravity wrote fact files only. main at 1467532: audit and link check pass, Pages deploy passed.
+- Local 360px check of 69 changed pages (directory sampled by its index only): no overflow or script fault; 404s only for server endpoints absent locally. Attendance and salary example results are right.
+- Fault: homepage says 36 letter formats, tool has 37. privacy.html text is unchanged by PR #14. Nothing reverted. Live site not opened (blocked).
+- Running, not judged: pieces 5, 6, 9, 14 (PR #21 merged during this control) and the night check. No Marketing trace for 31 December yet.
