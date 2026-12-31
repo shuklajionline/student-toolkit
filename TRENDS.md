@@ -7,3 +7,10 @@
 - "Comment a word to get a PDF" draws many comments (several posts, 2 pages). We send no DMs, so we do not use it; we ask to save and send instead.
 - A dated 30-day board plan had 1.67M plays (1 post): https://www.instagram.com/p/Dg_V0a4gVac/
 - Attendance keyword search failed (connection lost), so no Instagram finding on attendance.
+
+## 2026-12-31
+- Sample: 10 results from three study brands' pages (one gave none) and 16 reels for "cgpa" and "new year study plan".
+- "Study routine from 1 January 2027" reels: 1.88M and 73k plays (2 posts): https://www.instagram.com/p/DgvDoS6ut0T/
+- CGPA reels travel as a relatable worry or a plain question: 3.3M and 5.3M (2 older posts), 660k and 527k (2 newer): https://www.instagram.com/p/Dhdv5ytI2qn/
+- One physics brand: its two emotional real-life story reels (651k, 1.3M) far outran the rest (20k to 470k). We do not use real people, so not copied.
+- Office-humour reels on one page stayed at 9k to 32k (5 posts).
