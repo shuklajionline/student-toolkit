@@ -1,5 +1,11 @@
 # Company log
 
+## 2026-12-31 (India), morning, choice guides
+Team: Claude
+- Job: night piece 6, four college choice guides in the reading pattern (PR #22, merged); four redirect pages untouched.
+- Removed fees, packages and tier ranks without a source; NIRF 2025 and the UGC fake list carried over. No college called a fraud.
+- Checks: SEO audit, links, 360 and 1280px passed; build and audit green. Live page not opened (network block).
+
 ## 2026-12-30 (India), night
 Team: Claude, with the Boss
 - The Boss chose the design (running student, blue world). Homepage and `ui.css` built and live (2d46f61). Live page opened and tested at 390 and 1440 px: no script errors; attendance check compared with a brute-force count.
