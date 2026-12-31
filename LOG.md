@@ -196,3 +196,8 @@ Team: Claude
 Team: Claude. Job: line 15 (first open line). IIM Ranchi, IIM Udaipur, SJMSOM, IMT, Great Lakes, TAPMI in the new look; MBA cards and table on /colleges/ now match the reviews.
 Result: PR #27 merged; Pages deploy and SEO audit passed; 360/1280 px clean. Live page NOT opened (network block).
 Not checked: official college sites do not open here (read through search); Ranchi median and Udaipur pay are third-party, marked. BBA cards on /colleges/ are line 17.
+
+## 31 December 2026 (India), about 10:30, study abroad last nine
+Team: Claude
+Job: CLAIMS line 17, PR #28 merged and deployed. Nine guides in the reading style; fixed Denmark (job permit now 1 year, not 3), Finland PR rules, Austria and Poland fees.
+Checked: audit, links, 11 pages at 360/1280px. Not checked: live site (blocked); several official pages read by search only.

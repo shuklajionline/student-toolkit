@@ -185,3 +185,8 @@ SHARED WORK (30 December 2026, ordered by the Boss): Antigravity researches fact
 
 ## MBA reviews part 4 (31 December, PR #27): done
 All 22 pages in `colleges/mba/` are moved (iit-bombay.html is a redirect). Topic of each of the six new ones: "<college> fees, placements and admission"; students ask fee, pay and cutoff/deadline, and the old pages had none of it sourced. No Search Console or Analytics access. `/colleges/` MBA figures come from the reviews; BBA cards are still old (CLAIMS line 17).
+
+## Study abroad guides, part 2b (31 December, PR #28; web search only, no Search Console or Analytics access)
+- All 24 country guides now use the reading style. No new keyword research; topic per page unchanged: "study in <country>: cost in rupees and visa".
+- Fixed: Denmark job-seeking permit is 1 year from 1 October 2026; Finland permanent residence 6 years from 8 January 2026; Austria, Poland, Norway money and fees.
+- Recheck: Norway permit fee; Swiss money amount, work hours, 6-month search; Korea fee, money and new work rules (announced 7 October 2026); Spain visa fee; Austria 2027 amounts.
