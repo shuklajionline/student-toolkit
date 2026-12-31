@@ -5,7 +5,7 @@
  * Each post module exports { slug, title, h1, dek, desc, kicker, section, keywords,
  *   published, modified, checked, tldr[], body, faqs[[q,a]], sources[[name,url]], related[[href,cat,title]],
  *   image (site path of the main picture, used for og:image and structured data),
- *   noTrackers, head (extra head tags), script (page-only script) }.
+ *   noTrackers, noPixel (keep the Google tag, add no Meta pixel), head (extra head tags), script (page-only script) }.
  * The table of contents is built from <h2 id="..."> tags in the body.
  */
 'use strict';
@@ -96,7 +96,7 @@ ${p.noTrackers ? '' : `<script async src="https://www.googletagmanager.com/gtag/
 <meta name="theme-color" content="#010614"/>
 <link rel="icon" href="/logo-icon.png"/>
 ${ld(graph)}
-${p.noTrackers ? '' : `<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1248976636881567');fbq('track','PageView');</script>`}
+${p.noTrackers || p.noPixel ? '' : `<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1248976636881567');fbq('track','PageView');</script>`}
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..150,400..900&family=Hanken+Grotesk:wght@400;600;700&display=swap"/>
 <link rel="stylesheet" href="/ui.css?v=1"/>

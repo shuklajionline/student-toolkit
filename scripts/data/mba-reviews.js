@@ -59,6 +59,40 @@ const S = {
 };
 const l = (url, text) => `<a href="${url}" target="_blank" rel="noopener">${text}</a>`;
 
+const PCOMPARE = [
+  ['spjimr-mumbai', 'SPJIMR', '24.86', '34.00', '34.96'],
+  ['sibm-pune', 'SIBM Pune', '26.20*', '27.00', '28.18'],
+  ['nmims-mumbai', 'NMIMS Mumbai', '27.00', 'not published', '24.60*'],
+  ['jbims-mumbai', 'JBIMS', '8.69†', '26.15*', '26.67*']
+];
+const PNOTE = '* Fee per year or per instalment doubled or added up by us, or pay reported by a third-party site: see each review. † JBIMS is the reported first-year fee doubled. SPJIMR pay is for 2025–27 (Class of 2027); the others are for 2024–26.';
+
+const P = {
+  fee: 'https://www.spjimr.org/course/post-graduate-diploma-in-management-pgdm/fees-scholarships/',
+  elig: 'https://www.spjimr.org/wp-content/uploads/2026/09/eligibility-domestic-pgdm-27-29.pdf',
+  adm: 'https://www.spjimr.org/course/post-graduate-diploma-in-management-pgdm/admissions/',
+  rel: 'https://www.spjimr.org/newsroom/press-release/spjimr-pgdm-and-pgdm-bm-class-of-2027-achieve-100-final-placements/'
+};
+const J = {
+  adm: 'https://www.jbims.edu/uploads/announcement/Revised_Admission_of_MMS_Three_Year_Degree_Programme_Admisson_Brochure_2026-271.pdf',
+  home: 'https://jbims.edu/',
+  fee: 'https://cracku.in/jbims-mba-fees-2027/',
+  rep: 'https://placement.report/jbims-mumbai/pgp/2026/',
+  cut: 'https://www.careers360.com/mba/articles/jbims-cet-cutoff',
+  cet: 'https://cetcell.mahacet.org/'
+};
+const Y = {
+  fee: 'https://sibm.edu/mobile/assets/mobile/pdf/mbafee2026-28.pdf',
+  rep: 'https://sibm.edu/mobile/assets/pdf/CRPReport2025.pdf',
+  snap: 'https://www.snaptest.org/blogs/welcome-to-a-brighter-future-sibm-pune',
+  cut: 'https://bschool.careers360.com/articles/sibm-pune-snap-2025-cutoff-percentile-category-wise-admission-2026-28'
+};
+const N = {
+  hand: 'https://nmat.nmims.edu/docs/Handout-Admission-NMAT-2026-Final.pdf',
+  hand2: 'https://nmat.nmims.edu/docs/Handout_Admission_NMAT_2026_compressed.pdf',
+  rep: 'https://campusutra.com/nmims-mumbai-mba-placements-2026-highest-package-average-ctc-report/'
+};
+
 const COLLEGES = [
 {
   slug: 'iim-bangalore', name: 'IIM Bangalore', full: 'Indian Institute of Management Bangalore', published, official: [B.pgp],
@@ -248,6 +282,130 @@ const COLLEGES = [
     ['Can a fresher apply to ISB?', 'Not to the one-year PGP. PGP YL is for people with up to 24 months of work, including freshers.']
   ],
   sources: [[S.fee, 'ISB PGP fees and scholarships'], [S.pgp, 'ISB PGP programme page'], [S.yl, 'ISB PGP YL'], [S.rel, 'ISB announcement, PGP class of 2026'], [S.co25, 'ISB placement report, class of 2025']]
+},
+{
+  slug: 'spjimr-mumbai', name: 'SPJIMR', full: 'S. P. Jain Institute of Management and Research', published: '2026-03-13', official: [P.adm], compare: PCOMPARE, compareNote: PNOTE,
+  title: 'SPJIMR Fees, Placements and CAT Cutoff (PGDM 2027–29)',
+  desc: 'SPJIMR Mumbai PGDM fee ₹24.86 lakh with hostel (2027–29), Class of 2027 median pay ₹34 lakh and the CAT or GMAT minimum of 85 percentile, with sources.',
+  h1: 'SPJIMR Mumbai review: fees, placements and CAT cutoff',
+  lead: 'What the two-year PGDM in Andheri, Mumbai costs, what the latest batch was offered and who can be shortlisted for 2027.',
+  facts: [['Fee, 2027–29', '₹24.86 lakh'], ['Median pay, Class of 2027', '₹34 lakh'], nirfFact(20), ['Set up', '1981']],
+  verdict: 'SPJIMR reported a median of ₹34 lakh for its Class of 2027 against a fee of ₹24.86 lakh that already includes basic hostel. The shortlist looks at your whole profile, so strong school and college marks and useful work matter along with CAT or GMAT.',
+  feeIntro: `The institute's ${l(P.fee, 'fee page')} gives this for Indian participants of the 2027–29 batch. It calls the figure indicative, so it can be revised.`,
+  feeBar: 'Fee for two years', feeNum: 24.86,
+  fees: [['Programme fee, two years (tuition and basic hostel stay)', '₹24,86,000'], ['Food', 'extra'], ['Optional international exchange or Global Fast Track', 'extra']],
+  feeNote: 'Keep money for food in Mumbai over and above this fee.',
+  placeIntro: `Final placements of the PGDM and PGDM (Business Management) Class of 2027, from the ${l(P.rel, 'institute announcement of 16 December 2026')}.`,
+  placements: [['Students placed', '357 (100%)'], ['Median pay a year', '₹34 lakh'], ['Average pay a year', '₹34.96 lakh'], ['Highest offer', '₹1.5 crore'], ['Median pay, Class of 2026', '₹32.85 lakh']],
+  median: 34, average: 34.96, chartSub: 'PGDM fee 2027–29; pay offered to the Class of 2027',
+  caption: 'The fee is for the batch joining in 2027 and the pay was offered to the batch finishing in 2027.',
+  cutLabel: 'CAT cutoff', cutHead: 'SPJIMR CAT cutoff and selection (2027–29)',
+  admission: [
+    `The ${l(P.elig, 'eligibility sheet for 2027–29')} gives these minimums for Indian applicants. CAT or GMAT can be used. They only make you eligible; they do not promise a call.`,
+    { head: ['CAT 2026 or GMAT', 'Minimum percentile'], rows: [['Overall', '85'], ['Each section', '75']] },
+    `You also need a degree with at least 50% marks or the equivalent CGPA. Final-year students can apply, and work experience of up to five years is accepted but not required. Shortlisting looks at your academic record, work experience and other achievements (${l(P.adm, 'admissions page')}). Applications for 2027–29 closed on 27 November 2026.`
+  ],
+  pros: ['The published fee includes basic hostel stay.', 'You can be shortlisted on your profile, with test scores from 85 percentile.', 'Every one of 357 participants was placed, as reported by the institute.'],
+  cons: ['The fee is indicative and food is extra.', 'The highest offer is one person’s offer; plan with the median or less.', 'The application window for 2027 is over; the next one is for 2028.'],
+  faq: [
+    ['What is the SPJIMR PGDM fee?', '₹24,86,000 for Indian participants of the 2027–29 batch, including tuition and basic hostel stay. Food is extra.'],
+    ['What is the average package at SPJIMR?', 'For the Class of 2027 the institute reported an average of ₹34.96 lakh and a median of ₹34 lakh a year.'],
+    ['Can I get into SPJIMR with 85 percentile?', '85 overall with 75 in each section is the stated minimum for CAT or GMAT. A call then depends on your profile.']
+  ],
+  sources: [[P.fee, 'SPJIMR PGDM fees and scholarships'], [P.elig, 'SPJIMR eligibility, PGDM 2027–29'], [P.adm, 'SPJIMR PGDM admissions'], [P.rel, 'SPJIMR final placements, Class of 2027']]
+},
+{
+  slug: 'jbims-mumbai', name: 'JBIMS Mumbai', full: 'Jamnalal Bajaj Institute of Management Studies', published: '2026-03-14', official: [J.home], compare: PCOMPARE, compareNote: PNOTE, noNirf: true,
+  title: 'JBIMS Mumbai Fees, Placements and CET Cutoff (MMS)',
+  desc: 'JBIMS MMS fee about ₹4.34 lakh a year for the Open category (2026–27), reported median pay ₹26.15 lakh for 2024–26 and the MAH MBA CET route, with sources.',
+  h1: 'JBIMS Mumbai review: fees, placements and CET cutoff',
+  lead: 'The University of Mumbai’s management institute at Churchgate: what its two-year MMS costs, what students earned and how seats are given.',
+  facts: [['Fee a year, 2026–27 (reported)', '₹4.34 lakh'], ['Median pay, 2024–26 (reported)', '₹26.15 lakh'], ['Set up', '1965']],
+  verdict: 'JBIMS costs far less than most well-known MBA colleges, but not the ₹2.5 lakh that old pages quote. The reported median for 2024–26 was ₹26.15 lakh. The cutoff is among the highest in the MAH MBA CET.',
+  feeIntro: `For the Open category, sites quoting the 2026–27 admission notice give ₹4,34,289 for that academic year (${l(J.fee, 'Cracku')}). We could not open a two-year official figure, so the two-year amount below is our estimate. Confirm it on the ${l(J.home, 'institute site')}.`,
+  feeBar: 'Two-year fee (our estimate)', feeNum: 8.69,
+  fees: [['Fee for 2026–27, Open category (reported)', '₹4,34,289'], ['Two years, if the second year costs the same (our estimate)', 'about ₹8.69 lakh'], ['Reserved categories', 'lower, under state rules'], ['Rent and food in Mumbai', 'extra']],
+  feeNote: 'JBIMS is not a fully residential college. Ask about hostel places before you accept a seat, and budget for rent.',
+  placeIntro: `Final placements of the MMS batch of 2024–26, as reported by ${l(J.rep, 'placement.report')} from the institute’s report. We could not open the report itself.`,
+  placements: [['Median pay a year', '₹26.15 lakh'], ['Average pay a year', '₹26.67 lakh'], ['Average of the top 10%', '₹38.25 lakh'], ['Highest offer', '₹80 lakh'], ['Average pay, 2023–25', '₹26.48 lakh']],
+  median: 26.15, average: 26.67, chartSub: 'Reported fee of 2026–27 doubled; pay of the 2024–26 batch',
+  caption: 'The fee is our two-year estimate from a reported first-year figure; the pay is a reported figure for 2024–26.',
+  cutLabel: 'CET cutoff', cutHead: 'JBIMS cutoff and how seats are given',
+  admission: [
+    `Seats in the MMS are filled through the centralised rounds of the ${l(J.cet, 'Maharashtra State CET Cell')}. Most seats go to Maharashtra candidates on MAH MBA CET merit, and a small all-India share also considers scores such as CAT and CMAT. Read the current information brochure for the exact seat split before you apply.`,
+    `Third-party sites put the general-category MAH MBA CET cutoff at about 99.9 percentile or higher (${l(J.cut, 'Careers360')}). This is not an official figure and changes every year and round.`,
+    `The institute also runs a three-year part-time MMS and other courses with their own admission notices (${l(J.adm, 'example, 2026–27')}). Do not mix their dates or fees with the full-time MMS.`
+  ],
+  pros: ['Much lower fee than most well-known private MBA colleges.', 'At Churchgate, close to many finance offices.', 'Reported median pay of ₹26.15 lakh for 2024–26.'],
+  cons: ['The CET cutoff is extremely high.', 'Most seats are for Maharashtra candidates.', 'Living in south Mumbai is costly and hostel places are limited.'],
+  faq: [
+    ['What is the JBIMS MMS fee?', 'About ₹4,34,289 for 2026–27 for the Open category, as reported from the admission notice. Two years at the same rate would be about ₹8.69 lakh. Older figures of ₹2.5 lakh are out of date.'],
+    ['What is the average package at JBIMS?', 'Reported figures for 2024–26 are an average of ₹26.67 lakh and a median of ₹26.15 lakh a year.'],
+    ['Can students from outside Maharashtra join JBIMS?', 'Yes, through the smaller all-India share of seats. Check the current CET Cell brochure for the number of seats and accepted exams.']
+  ],
+  sources: [[J.home, 'JBIMS official site'], [J.cet, 'Maharashtra State CET Cell'], [J.adm, 'JBIMS MMS three-year (part-time) brochure, 2026–27'], [J.fee, 'Cracku: JBIMS fees (third party)'], [J.rep, 'placement.report: JBIMS 2024–26 (third party)'], [J.cut, 'Careers360: JBIMS CET cutoff (third party)']]
+},
+{
+  slug: 'sibm-pune', name: 'SIBM Pune', full: 'Symbiosis Institute of Business Management Pune', published: '2026-05-16', official: [Y.fee], compare: PCOMPARE, compareNote: PNOTE,
+  title: 'SIBM Pune Fees, Placements and SNAP Cutoff (MBA)',
+  desc: 'SIBM Pune MBA academic fee about ₹26.2 lakh plus hostel and mess (2026–28), median pay ₹27 lakh for 2024–26 and the SNAP route, with sources.',
+  h1: 'SIBM Pune review: fees, placements and SNAP cutoff',
+  lead: 'The MBA at Symbiosis’ Lavale campus: its real cost with hostel, the latest official placement report and the SNAP route.',
+  facts: [['Academic fee, 2026–28', '₹26.2 lakh'], ['Median pay, 2024–26', '₹27 lakh'], nirfFact(11), ['Set up', '1978']],
+  verdict: 'SIBM Pune’s official report gives a median of ₹27 lakh for 2024–26. The academic fee is about ₹26.2 lakh before hostel and mess, so compare the full cost, not the tuition alone.',
+  feeIntro: `The ${l(Y.fee, 'fee sheet for 2026–28')} shows ₹6,55,000 of academic fee in each of four instalments. The sheet also labels the row “per annum”, so confirm the total with the institute before you plan a loan.`,
+  feeBar: 'Academic fee for two years', feeNum: 26.2,
+  fees: [['Academic fee, four instalments of ₹6,55,000', '₹26,20,000'], ['Hostel, first year', '₹1,57,300'], ['Mess, each instalment in the first year', '₹59,800'], ['Deposits, refundable (institute and hostel)', '₹40,000'], ['Hostel and mess in later years', 'may rise up to 15% a year']],
+  feeNote: 'With hostel and mess for two years the outlay is likely to be above ₹31 lakh. This is our estimate from the rows above.',
+  placeIntro: `Final placements of the MBA batch of 2024–26, from the ${l(Y.rep, 'institute’s recruitment report (CRP 2025)')}, read through search.`,
+  placements: [['Median pay a year', '₹27 lakh'], ['Average pay a year', '₹28.18 lakh'], ['Highest offer', '₹74.84 lakh'], ['Pre-placement offers', '132'], ['Recruiting firms', 'more than 110']],
+  median: 27, average: 28.18, chartSub: 'Academic fee 2026–28; pay of the 2024–26 batch',
+  caption: 'The fee shown leaves out hostel and mess. The pay is from 2024–26.',
+  cutLabel: 'SNAP cutoff', cutHead: 'SIBM Pune SNAP cutoff and selection',
+  admission: [
+    `Admission is through ${l(Y.snap, 'SNAP')}, followed by a group exercise and a personal interview for those shortlisted.`,
+    `We found no official percentile for this cycle. Third-party sites put the general-category shortlist around 98 to 99 percentile (${l(Y.cut, 'Careers360')}). Old pages that say 96 percentile are likely too low.`,
+    'SNAP 2026 was held in December 2026. Watch the institute and SNAP sites for the shortlist and interview dates.'
+  ],
+  pros: ['Official median pay of ₹27 lakh for 2024–26.', 'Residential campus at Lavale.', '132 pre-placement offers in 2024–26.'],
+  cons: ['Hostel and mess add several lakh to the fee.', 'The shortlist percentile is very high.', 'Median pay is close to the academic fee for two years, so a loan takes real planning.'],
+  faq: [
+    ['What is the SIBM Pune MBA fee?', 'About ₹26.2 lakh of academic fee for 2026–28 in four instalments, plus hostel, mess and refundable deposits.'],
+    ['What is the average package at SIBM Pune?', 'For 2024–26 the average was ₹28.18 lakh and the median ₹27 lakh a year.'],
+    ['What SNAP percentile is needed for SIBM Pune?', 'There is no official figure that we found. Third-party estimates for the general category are about 98 to 99.']
+  ],
+  sources: [[Y.fee, 'SIBM Pune MBA fees, batch 2026–28'], [Y.rep, 'SIBM Pune CRP report 2025'], [Y.snap, 'SNAP: SIBM Pune'], [Y.cut, 'Careers360: SIBM Pune SNAP cutoff (third party)']]
+},
+{
+  slug: 'nmims-mumbai', name: 'NMIMS Mumbai', full: 'SVKM’s NMIMS School of Business Management, Mumbai', published: '2026-03-14', official: [N.hand], compare: PCOMPARE, compareNote: PNOTE,
+  title: 'NMIMS Mumbai MBA Fees, Placements and NMAT Rule',
+  desc: 'NMIMS Mumbai MBA fee ₹13.5 lakh a year (2026–28), reported average pay ₹24.6 lakh for 2024–26 and the rule that only your first NMAT attempt counts.',
+  h1: 'NMIMS Mumbai review: fees, placements and NMAT rule',
+  lead: 'The flagship MBA at Vile Parle: fee, reported pay and the one NMAT rule to know before you book a test date.',
+  facts: [['Fee a year, 2026–28', '₹13.5 lakh'], ['Average pay, 2024–26 (reported)', '₹24.6 lakh'], nirfFact(24), ['Set up', '1981']],
+  verdict: 'Only your first NMAT attempt counts for NMIMS, so do not sit it for practice. The fee is ₹13.5 lakh a year, about ₹27 lakh for two years, and the reported average pay for 2024–26 was ₹24.6 lakh.',
+  feeIntro: `The ${l(N.hand, 'admission handout (NMAT 2026)')} gives the 2026–28 fee per year, for information only. It can change.`,
+  feeBar: 'Fee for two years', feeNum: 27,
+  fees: [['MBA, Mumbai, per year', '₹13,50,000'], ['Two years at the same rate (our sum)', '₹27,00,000'], ['MBA (HR), Mumbai, per year', '₹12,75,000'], ['Rent and food in Mumbai', 'extra']],
+  feeNote: 'Older pages quote ₹24 lakh in total. Plan with the handout figure and check your own batch.',
+  placeIntro: `Final placements of the MBA batch of 2024–26, as reported by ${l(N.rep, 'Campusutra')}. We did not find the institute’s own report, or an official median.`,
+  placements: [['Average pay a year, MBA', '₹24.6 lakh'], ['Highest offer, MBA', '₹41.28 lakh'], ['Average pay a year, MBA (HR)', '₹19.08 lakh'], ['Recruiting firms', '190']],
+  average: 24.6, chartSub: 'Fee 2026–28 (two years); reported pay of 2024–26',
+  caption: 'The fee is from the admission handout; the average pay is a third-party report for 2024–26.',
+  cutLabel: 'NMAT rule', cutHead: 'NMIMS NMAT rule and selection',
+  admission: [
+    `<strong>Only the score of your first NMAT attempt is considered</strong> (${l(N.hand2, 'admission handout, NMAT 2026')}). NMAT allows more than one attempt, but a later, better score does not replace the first one here.`,
+    'Shortlisting looks at your section scores and total score. Shortlisted candidates then take a further round: a competency test, a personal interview or both.',
+    'The handout does not give a fixed cutoff score. Figures on coaching sites differ widely, so we do not quote one.'
+  ],
+  pros: ['In Mumbai, with 190 recruiting firms reported for 2024–26.', 'Ranked 24th in NIRF 2025 management.', 'NMAT is a separate route from CAT.'],
+  cons: ['Only the first NMAT attempt counts.', 'The fee is about ₹27 lakh before rent and food.', 'No official median pay was found.'],
+  faq: [
+    ['What is the NMIMS Mumbai MBA fee?', '₹13,50,000 a year for the 2026–28 batch according to the admission handout, about ₹27 lakh for two years.'],
+    ['Can I retake NMAT for NMIMS Mumbai?', 'You may retake NMAT, but NMIMS considers only the score of your first attempt.'],
+    ['What is the average package at NMIMS Mumbai?', 'A third-party report gives ₹24.6 lakh for the MBA batch of 2024–26 and ₹19.08 lakh for MBA (HR).']
+  ],
+  sources: [[N.hand, 'NMIMS admission handout, NMAT 2026 (fees)'], [N.hand2, 'NMIMS admission handout, NMAT 2026 (attempt rule)'], [N.rep, 'Campusutra: NMIMS Mumbai placements (third party)']]
 }
 ];
 module.exports = { CHECKED: '31 December 2026', ISO: '2026-12-31', COLLEGES, COMPARE };
