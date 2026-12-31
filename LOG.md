@@ -174,3 +174,7 @@ Topic: CGPA target for 2027, 19.5s REEL. Hook "Same 7.2 CGPA, ek ka 8 possible, 
 Sources: own arithmetic (8 equal-credit semesters, 10-point scale, shown on screen), the site's CGPA tool (Target mode), Instagram sample in TRENDS.md.
 Instagram results used: 26. Status: scheduled 31 Dec 6:00 PM IST, read back and checked.
 Earlier posts: 30 Dec carousel sent, no metrics yet. Older: the one video reached 27, images 3 to 11.
+
+## 31 December 2026 (India), morning
+Team: Claude
+Job: piece 5, six student guides in the reading style, one picture each. Result: PR #24 merged; audit, links, tests, 360/1280 px passed; Pages deploy succeeded. Live site not opened (blocked here).

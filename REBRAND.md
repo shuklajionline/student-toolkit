@@ -46,6 +46,7 @@ Phase 2 (one per shift, in this order)
 - [x] tools hub (31 December, PR #12)
 Phase 3
 - [ ] guides (31 Dec: blog index, what to do after 12th, CUET 2027, career entry rules done, PR #13 and #18)
+- [x] student guides (31 December, PR #24: attendance, CGPA vs percentage, improve CGPA, CTC vs in-hand, ATS resume, first internship; the two bunk/75% URLs are redirect stubs)
 - [x] college choice guides (31 December, PR #22: tier list, BBA warning signs, MBA red flags, college check)
 - [ ] college reviews (phone layout and tables fixed 30 December; new look and sources still open)
   - [x] MBA part 1: IIM Bangalore, Calcutta, Lucknow, Kozhikode, Indore, ISB (31 December, PR #17)
@@ -164,3 +165,8 @@ SHARED WORK (30 December 2026, ordered by the Boss): Antigravity researches fact
 - Searches on fee, placements and cutoff showed mostly aggregator pages that disagree (JBIMS fee ₹2.5 to ₹8.7 lakh, NMIMS ₹23.9 to ₹27 lakh). One topic per page: that college's fees, placements and entrance rule.
 - Official: SPJIMR fee, eligibility and Class of 2027 release; SIBM fee sheet and CRP 2025; NMIMS NMAT 2026 handout (₹13.5 lakh a year, first attempt only).
 - Recheck: JBIMS two-year fee and report on jbims.edu; SIBM fee label "per annum"; NMIMS 2027-29 fee and official placement report.
+
+## Student guides (31 December, PR #24; web search only, no Search Console or Analytics access)
+- No new keyword research; each page keeps its topic (attendance = rules and recovery, CGPA vs percentage, CTC = reading an offer, ATS = fresher resume, internship = 30-day plan). Improve-CGPA stays noindex.
+- Built by `scripts/build-blog.js` from `scripts/blog-posts/`; change facts there. Pictures: `node scripts/build-guide-images.js`.
+- Recheck: PM Internship Scheme ₹9,000 (seen in one PIB release, older ones say ₹5,000 for earlier rounds); an Internshala 2025 report (only 2024 verified); salary figures after the February 2027 Budget.
