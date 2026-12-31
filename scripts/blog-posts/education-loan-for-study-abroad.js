@@ -8,26 +8,28 @@ module.exports = {
   kicker: 'Study Abroad Money',
   section: 'Study Abroad',
   keywords: 'education loan for study abroad, study abroad loan without collateral, education loan interest rate 2027, best education loan for masters abroad, sbi education loan abroad, hdfc credila, prodigy finance india, mpower loan, section 80e education loan, tcs on education remittance',
-  published: '2026-11-07', modified: '2026-11-07',
+  published: '2026-11-07', modified: '2026-12-31', checked: '2026-12-31',
+  image: '/images/guides/education-loan-emi-moratorium.webp',
   cta: ['/tools/study-abroad-finder.html#tab=calc', 'Loan EMI calculator →'],
   tldr: [
-    'Three kinds of lenders: <b>public/private banks</b> (lowest rates, usually need collateral above ₹7.5 lakh), <b>NBFCs</b> like HDFC Credila, Avanse, Auxilo and InCred (larger unsecured loans, higher rates), and <b>global lenders</b> like Prodigy Finance and MPOWER (no Indian co-applicant, loans in USD).',
-    'Typical 2026 rates: roughly <b>8.5–11%</b> for secured bank loans, <b>10.5–14%</b> for NBFC unsecured loans; global lenders charge variable USD rates. Your university, course, co-applicant income and collateral move the rate the most.',
+    'Three kinds of lenders: <b>public/private banks</b> (lowest rates, usually need collateral for amounts above ₹7.5 lakh), <b>NBFCs</b> like HDFC Credila, Avanse, Auxilo and InCred (larger unsecured loans, higher rates), and <b>global lenders</b> like Prodigy Finance and MPOWER (no Indian co-applicant, loans in USD).',
+    'Rates to plan with (our estimate): roughly <b>8.5–11%</b> for bank loans, <b>10.5–14%</b> for NBFC unsecured loans; global lenders charge variable USD rates. Your university, course, co-applicant income and collateral move the rate the most.',
     'Interest builds up during the <b>moratorium</b> (course + 6–12 months). On a ₹40 lakh loan at 10.5%, about ₹8.4 lakh can accrue before your first EMI — paying it while you study saves lakhs.',
     'Example: ₹40 lakh at 10.5% for 10 years ≈ <b>₹54,000 EMI</b>; ≈ ₹65,000 if unpaid moratorium interest is added to the loan.',
-    'Money rules: loan-funded education remittances have <b>no TCS</b>; interest is deductible under <b>section 80E</b> for 8 years — but only in the <b>old tax regime</b>.',
+    'Money rules: loan-funded education remittances have <b>no TCS</b>, self-funded ones <b>2%</b> above ₹10 lakh a year; interest is deductible for up to 8 years (old <b>section 80E</b>, now section 129) — but only in the <b>old tax regime</b>.',
     'Calculate your full cost and EMI in rupees with the <a href="/tools/study-abroad-finder.html#tab=calc">Study Abroad Finder cost &amp; loan calculator</a>.'
   ],
   body: `
     <h2 id="how-much">How much will you need to borrow?</h2>
     <p>Start with the <b>total cost of the course</b> — tuition for all years, living costs, health insurance, visa fees, flights and a setup buffer — and subtract savings, family support and scholarships. The gap is your loan. Typical totals for a master’s:</p>
     <div class="tbl"><table>
-      <thead><tr><th>Destination</th><th>Typical master’s total (incl. living)</th><th>Guide</th></tr></thead>
+      <thead><tr><th>Destination</th><th>Master’s total with living (our estimate)</th><th>Guide</th></tr></thead>
       <tbody>
-        <tr><td>Germany, Italy, France, Poland, Austria (public universities)</td><td class="n">₹15–45 lakh</td><td><a href="/study-abroad/study-in-germany.html">Germany</a> · <a href="/study-abroad/study-in-italy.html">Italy</a> · <a href="/study-abroad/study-in-france.html">France</a></td></tr>
-        <tr><td>UK, Ireland (1-year master’s)</td><td class="n">₹30–55 lakh</td><td><a href="/study-abroad/study-in-uk.html">UK</a> · <a href="/study-abroad/study-in-ireland.html">Ireland</a></td></tr>
-        <tr><td>Canada, Australia (1.5–2 years)</td><td class="n">₹45–95 lakh</td><td><a href="/study-abroad/study-in-canada.html">Canada</a> · <a href="/study-abroad/study-in-australia.html">Australia</a></td></tr>
-        <tr><td>USA (2-year MS)</td><td class="n">₹60 lakh–1.3 crore</td><td><a href="/study-abroad/study-in-usa.html">USA</a></td></tr>
+        <tr><td>Germany, Italy, Poland, Austria (2 years)</td><td class="n">₹18–47 lakh</td><td><a href="/study-abroad/study-in-germany.html">Germany</a> · <a href="/study-abroad/study-in-italy.html">Italy</a> · <a href="/study-abroad/study-in-poland.html">Poland</a> · <a href="/study-abroad/study-in-austria.html">Austria</a></td></tr>
+        <tr><td>France (2 years; private schools at the top)</td><td class="n">₹27 lakh–1.1 crore</td><td><a href="/study-abroad/study-in-france.html">France</a></td></tr>
+        <tr><td>UK, Ireland (1-year master’s)</td><td class="n">₹25–73 lakh</td><td><a href="/study-abroad/study-in-uk.html">UK</a> · <a href="/study-abroad/study-in-ireland.html">Ireland</a></td></tr>
+        <tr><td>Canada, Australia (2 years)</td><td class="n">₹51 lakh–1.1 crore</td><td><a href="/study-abroad/study-in-canada.html">Canada</a> · <a href="/study-abroad/study-in-australia.html">Australia</a></td></tr>
+        <tr><td>USA (2-year MS)</td><td class="n">₹64 lakh–1.7 crore</td><td><a href="/study-abroad/study-in-usa.html">USA</a></td></tr>
       </tbody>
     </table></div>
     <p class="sources">Ranges from our country guides at approximate exchange rates; your university and city change the number a lot.</p>
@@ -38,21 +40,21 @@ module.exports = {
       <div class="card"><h4>Secured (with collateral)</h4><ul><li>Backed by property, fixed deposits or LIC policies.</li><li>Lower interest, larger amounts, longer tenure.</li><li>Property valuation and legal checks add 2–4 weeks.</li><li>Best for large US/Canada/Australia budgets if your family owns suitable property.</li></ul></div>
       <div class="card"><h4>Unsecured (no collateral)</h4><ul><li>Based on your admit, course, university reputation and the co-applicant’s income.</li><li>Higher interest; amount depends heavily on the university list the lender uses.</li><li>Faster — sometimes a sanction in 1–2 weeks.</li><li>Common for top universities and STEM courses.</li></ul></div>
     </div>
-    <p>Under the Indian Banks’ Association model scheme followed by many banks, loans up to <b>₹4 lakh</b> need no margin or security, <b>₹4–7.5 lakh</b> typically need a third-party guarantee, and loans <b>above ₹7.5 lakh</b> need tangible collateral. Many public-sector banks still follow this, which is why students with big budgets and no property go to NBFCs or global lenders.</p>
+    <p>Under the Indian Banks’ Association model education loan scheme, loans up to <b>₹7.5 lakh</b> can be given without collateral under a government credit guarantee (<a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=1578990" rel="noopener" target="_blank">PIB release</a>). Above that, banks usually ask for collateral, but some go higher for listed institutions: SBI’s Global Ed-vantage lends above ₹7.5 lakh up to ₹3 crore, with no collateral up to ₹50 lakh for select premier institutions (<a href="https://sbi.bank.in/web/personal-banking/loans/education-loans/global-ed-vantage-scheme" rel="noopener" target="_blank">SBI</a>). Ask if your university is on the bank’s list.</p>
 
     <h2 id="lenders">Banks vs NBFCs vs global lenders</h2>
     <div class="tbl"><table>
       <thead><tr><th></th><th>Public & private banks</th><th>NBFCs</th><th>Global lenders</th></tr></thead>
       <tbody>
         <tr><td>Examples</td><td>SBI, Bank of Baroda, Canara, Union Bank, PNB; ICICI, Axis, IDFC FIRST</td><td>HDFC Credila, Avanse, Auxilo, InCred</td><td>Prodigy Finance, MPOWER Financing</td></tr>
-        <tr><td>Typical rate (2026)</td><td class="n">≈ 8.5–11% secured; higher unsecured</td><td class="n">≈ 10.5–14%</td><td class="n">Variable USD rates, often 11–15%+ effective</td></tr>
-        <tr><td>Collateral</td><td>Usually above ₹7.5 lakh</td><td>Often not needed for listed universities</td><td>Not needed; no Indian co-applicant</td></tr>
+        <tr><td>Rate to plan with (estimate)</td><td class="n">≈ 8.5–11%</td><td class="n">≈ 10.5–14%</td><td class="n">Variable USD rates, often 11–15%+ effective</td></tr>
+        <tr><td>Collateral</td><td>Usually above ₹7.5 lakh; some listed institutions higher</td><td>Often not needed for listed universities</td><td>Not needed; no Indian co-applicant</td></tr>
         <tr><td>Processing fee</td><td>Low (some waive)</td><td>~0.5–2% of loan</td><td>Fees often added to the loan</td></tr>
         <tr><td>Speed</td><td>Slower (2–6 weeks)</td><td>Fast (1–3 weeks)</td><td>Online, fast for eligible schools</td></tr>
         <tr><td>Best for</td><td>Families with property; lowest total cost</td><td>No collateral, large budgets, tight timelines</td><td>No co-applicant income/collateral; top programmes on their school lists</td></tr>
       </tbody>
     </table></div>
-    <p class="sources">Rates are indicative ranges from lender websites and change with repo-rate moves and your profile. Ask each lender for a written quote with the rate type (fixed or floating) and all fees.</p>
+    <p class="sources">These ranges are planning estimates and change with benchmark rates and your profile. For one official example, <a href="https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/education-loan-scheme" rel="noopener" target="_blank">SBI’s rate list</a> (15 December 2026) showed 9.65% with security (above ₹7.5 lakh up to ₹3 crore) and 10.15% without security (up to ₹50 lakh); SBI’s product page shows lower starting rates for some cases. Ask each lender for a written quote with the rate type (fixed or floating) and all fees.</p>
     <div class="box tip"><span class="t">Apply to three, not one</span><p>Get quotes from one public bank, one NBFC and (if eligible) one global lender in the same week. Use the best offer to negotiate — lenders do match rates and waive processing fees for strong profiles.</p></div>
 
     <h2 id="rates">What decides your interest rate</h2>
@@ -66,6 +68,7 @@ module.exports = {
     </ol>
 
     <h2 id="moratorium">The moratorium trap (and how to avoid it)</h2>
+    <figure><img src="/images/guides/education-loan-emi-moratorium.webp" width="1200" height="784" loading="lazy" alt="Monthly EMI on a 40 lakh rupee loan at 10.5 percent for 10 years: about 54,000 rupees if interest is paid during study, about 65,300 rupees if it is not"><figcaption>The same loan, two different EMIs. Our own calculation.</figcaption></figure>
     <p>Most education loans give a <b>moratorium</b> — no EMI during the course plus 6–12 months. But interest still accrues (usually simple interest) on whatever has been disbursed. If unpaid, it’s added to the principal when EMIs start.</p>
     <div class="tbl"><table>
       <thead><tr><th>Scenario: ₹40 lakh at 10.5%, 2-year course + 6 months, disbursed in two halves</th><th>Result</th></tr></thead>
@@ -90,18 +93,18 @@ module.exports = {
     </table></div>
     <p><b>Rule of thumb:</b> keep the EMI under about <b>25–30% of your expected take-home pay</b>. If you plan to return to India after graduating, check whether an Indian salary can carry the EMI — a ₹54,000 EMI needs roughly ₹2 lakh a month in hand to be comfortable. See what salaries convert to in hand with our <a href="/tools/salary-calculator.html">salary calculator</a> and <a href="/blog/ctc-vs-in-hand-salary-freshers.html">CTC guide</a>.</p>
 
-    <h2 id="tax">Tax: section 80E and TCS</h2>
-    <h3>Interest deduction (section 80E)</h3>
+    <h2 id="tax">Tax: interest deduction and TCS</h2>
+    <h3>Interest deduction (section 80E, now section 129)</h3>
     <ul>
       <li>The <b>full interest</b> (no upper limit) on an education loan from a bank or approved institution can be deducted from taxable income for up to <b>8 years</b> from the year you start repaying.</li>
       <li>It’s available only to the person who took the loan (student or parent as borrower) for the education of self, spouse, children or a student you are the legal guardian of.</li>
       <li>It is <b>not available in the new tax regime</b>. If you repay from an Indian salary with large interest, compare both regimes each year.</li>
-      <li>The new Income-tax Act, 2025 renumbered sections from 1 April 2026 — the benefit continues, but your ITR form may show a different section number.</li>
+      <li>From tax year 2026-27 the Income-tax Act, 2025 applies, and this deduction is <b>section 129</b> (<a href="https://www.incometaxindia.gov.in/w/section-129-90" rel="noopener" target="_blank">text</a>). Earlier years still follow section 80E.</li>
     </ul>
     <h3>TCS on money sent abroad</h3>
     <ul>
       <li>Education payments abroad <b>funded by a loan</b> from a specified financial institution: <b>no TCS</b> (from 1 April 2025).</li>
-      <li><b>Self-funded</b> education remittances: no TCS up to ₹10 lakh a financial year; <b>5% TCS</b> on the amount above ₹10 lakh.</li>
+      <li><b>Self-funded</b> education remittances: no TCS up to ₹10 lakh a financial year; <b>2% TCS</b> on the amount above ₹10 lakh from 1 April 2026 (it was 5%) (<a href="https://www.incometaxindia.gov.in/documents/20117/15766092/FAQs-Budget-2026.pdf/ff3d0e10-88a0-b11f-3c27-b58375974227?download=true" rel="noopener" target="_blank">Budget 2026 FAQ</a>).</li>
       <li>TCS isn’t a final cost — it’s credited against the payer’s income tax and can be claimed back in the ITR.</li>
     </ul>
 
@@ -144,13 +147,18 @@ module.exports = {
 `,
   faqs: [
     ['Can I get an education loan for abroad without collateral?', 'Yes. NBFCs such as HDFC Credila, Avanse, Auxilo and InCred, and some private banks, give unsecured loans for admits to universities on their approved lists, based on the course and the co-applicant’s income. Global lenders like Prodigy Finance and MPOWER lend without collateral or an Indian co-applicant for eligible programmes. Rates are higher than secured bank loans.'],
-    ['What is the interest rate on study abroad loans in 2026?', 'Indicative ranges are about 8.5–11% for secured loans from banks and about 10.5–14% for unsecured NBFC loans. Global lenders charge variable rates in US dollars. Your university, course, collateral and co-applicant profile decide the final rate.'],
-    ['Is TCS charged on education loan remittances?', 'No. From 1 April 2025, remittances for education financed by a loan from a specified financial institution attract no TCS. Self-funded education remittances above ₹10 lakh in a financial year attract 5% TCS on the excess, which can be claimed back in the income tax return.'],
-    ['Can I claim section 80E in the new tax regime?', 'No. The education-loan interest deduction is available only under the old tax regime. It covers the full interest for up to eight years from the start of repayment.'],
+    ['What is the interest rate on a study abroad loan?', 'As a planning estimate, about 8.5–11% for bank loans and about 10.5–14% for unsecured NBFC loans. SBI’s list of 15 December 2026 showed 9.65% with security and 10.15% without. Global lenders charge variable rates in US dollars. Your university, course, collateral and co-applicant profile decide the final rate.'],
+    ['Is TCS charged on education loan remittances?', 'No. From 1 April 2025, remittances for education financed by a loan from a specified financial institution attract no TCS. From 1 April 2026, self-funded education remittances above ₹10 lakh in a financial year attract 2% TCS on the excess, which can be claimed back in the income tax return.'],
+    ['Can I claim the education loan interest deduction (80E / section 129) in the new tax regime?', 'No. The deduction is available only under the old tax regime. It covers the full interest for up to eight years from the start of repayment.'],
     ['Does a loan sanction letter work as proof of funds for a visa?', 'In many countries, yes — the UK, Canada, Australia and the US generally accept education loan sanction letters from recognised lenders as part of the financial evidence. Germany needs the money in a blocked account, which the loan can fund. Check each country’s official visa page.'],
     ['Should I pay interest during the moratorium?', 'If you can, yes. Unpaid interest is added to the principal when repayment starts, increasing both the EMI and total interest. On a ₹40 lakh loan at 10.5%, paying the moratorium interest can lower the EMI by about ₹11,000 a month.']
   ],
   sources: [
+    ['SBI education loan interest rates', 'https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/education-loan-scheme'],
+    ['SBI Global Ed-vantage scheme', 'https://sbi.bank.in/web/personal-banking/loans/education-loans/global-ed-vantage-scheme'],
+    ['PIB: model education loan scheme', 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=1578990'],
+    ['Budget 2026 FAQ: TCS rates', 'https://www.incometaxindia.gov.in/documents/20117/15766092/FAQs-Budget-2026.pdf/ff3d0e10-88a0-b11f-3c27-b58375974227?download=true'],
+    ['Income-tax Act, 2025, section 129', 'https://www.incometaxindia.gov.in/w/section-129-90'],
     ['Income Tax Department', 'https://www.incometax.gov.in/'],
     ['Reserve Bank of India — Liberalised Remittance Scheme', 'https://www.rbi.org.in/'],
     ['Indian Banks’ Association', 'https://www.iba.org.in/'],
