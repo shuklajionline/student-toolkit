@@ -619,8 +619,8 @@
   },
   /* ─── MBBS abroad destinations (medicine focus) ─── */
   {
-    slug:'mbbs-in-russia', code:'ru', name:'Russia', short:'Russia (MBBS)', region:'Europe', cur:'USD', mbbs:true,
-    tagline:'Low-cost 6-year MBBS with long history of Indian students — check NMC compliance',
+    slug:'mbbs-in-russia', code:'ru', name:'Russia', short:'Russia (MBBS)', region:'Europe', cur:'USD', mbbs:true, checked:'2026-12-31',
+    tagline:'A 6-year medicine degree with a long record of Indian students. Check the university against the NMC rules first',
     strong:['med'],
     tuition:{ ug:[3500,7500], pg:[3500,7500], note:'Yearly tuition in USD at state medical universities (6-year program). Hostel extra (US$400–1,000/year).' },
     living:[200,350], livingNote:'Moscow and St Petersburg cost more than Kazan, Tver, Orenburg.',
@@ -636,14 +636,14 @@
     scholarships:[['Russian Government quota','UG','Limited seats via Russian House'],['Scholarships are rare','UG','Plan for full cost']],
     special:['Sanctions can complicate fee payments and money transfers — check how your bank will send money.','Confirm the program is English-medium, 54+ months, with a 12-month internship at the same university (NMC FMGL rules).'],
     pros:['Low tuition','Long-established Indian student community','Large teaching hospitals'],
-    cons:['Russian needed with patients','Banking/sanctions complications','Very cold winters','Low FMGE/NExT pass rates on average'],
-    safety:'Check MEA advisories', climate:'Very cold winters',
+    cons:['Russian needed with patients','Banking/sanctions complications','Very cold winters','About 3 in 10 passed FMGE in December 2025'],
+    safety:'Check the Indian Embassy and MEA advisories', climate:'Very cold winters',
     flightInr:[30000,60000],
-    links:[['National Medical Commission (NMC)','https://www.nmc.org.in/'],['NBEMS — FMGE','https://natboard.edu.in/'],['Study in Russia','https://studyinrussia.ru/en/']]
+    checkedNote:'NMC rules, FMGE results and advisories, read through web search', links:[['NMC: FAQ on the FMGL Regulations, 2021 (PDF)','https://www.nmc.org.in/wp-content/uploads/2026/07/5.2-Frequently-Asked-Questions-on-FMGL-Regulations-dated-22nd-February-2022.pdf'],['NMC: portal for recognition of foreign medical institutions','https://upir.nmc.org.in/fmqr/'],['Medical Dialogues: NMC opens that portal (December 2026)','https://medicaldialogues.in/health-news/nmc/nmc-launches-online-portal-for-recognition-of-foreign-medical-qualifications-invites-applications-from-foreign-authorities-185417'],['Medical Dialogues: NExT not in force yet, FMGE continues (draft rule)','https://medicaldialogues.in/health-news/nmc/nmc-draft-keeps-fmge-for-provisional-nmr-registration-of-foreign-medical-graduates-until-next-exam-rollout-177477'],['GetOnCourse: FMGE December 2025 pass figures by country, from NBEMS','https://getoncourse.ai/fmge/passing-marks-and-pass-percentage/'],['Medical Dialogues: FMGE June 2026 overall result','https://medicaldialogues.in/news/education/88-percent-fmge-june-2026-candidates-were-repeaters-freshers-had-35-percent-pass-rate-govt-176210'],['NBEMS, the body that holds FMGE','https://natboard.edu.in/'],['Study in Russia','https://studyinrussia.ru/en/']]
   },
   {
-    slug:'mbbs-in-georgia', code:'ge', name:'Georgia', short:'Georgia (MBBS)', region:'Europe', cur:'USD', mbbs:true,
-    tagline:'English-medium MD programs in a safe, Europe-facing country',
+    slug:'mbbs-in-georgia', code:'ge', name:'Georgia', short:'Georgia (MBBS)', region:'Europe', cur:'USD', mbbs:true, checked:'2026-12-31',
+    tagline:'6-year English-medium MD programmes. Check what licence the degree gives you in Georgia',
     strong:['med'],
     tuition:{ ug:[4500,8000], pg:[4500,8000], note:'Yearly tuition in USD for 6-year MD (MBBS-equivalent) programs.' },
     living:[300,450], livingNote:'Tbilisi costs the most; Batumi and Kutaisi are cheaper.',
@@ -653,20 +653,20 @@
     work:{ hours:0, text:'Limited part-time work; do not rely on it.' },
     psw:{ months:0, text:'Most Indian graduates return to India for NExT/FMGE.' },
     pr:{ level:1, text:'Not a common route.' },
-    english:{ ielts:[0,0], waiver:true, text:'NEET-UG qualification required; IELTS not usually needed. Georgian language taught for patient interaction.' },
+    english:{ ielts:[0,0], waiver:true, text:'NEET-UG qualification is required. Ask the university what English test or interview it needs.' },
     lang:'Georgian for patient interaction', intakes:['September','February/March'],
     unis:[['Tbilisi State Medical University','Tbilisi'],['Ivane Javakhishvili Tbilisi State University','Tbilisi'],['Batumi Shota Rustaveli State University','Batumi'],['David Tvildiani Medical University','Tbilisi']],
     scholarships:[['Rare','UG','Plan for full cost']],
     special:['Confirm NMC FMGL compliance: 54+ months English-medium course, 12-month internship at the same institution, eligible for a licence in Georgia.'],
     pros:['English-medium programs','Safe and welcoming','European-style education'],
     cons:['Higher tuition than Central Asia','Clinical exposure varies by university'],
-    safety:'Generally safe', climate:'Mild in Tbilisi',
+    safety:'Check the Indian Embassy and MEA advisories', climate:'Mild in Tbilisi',
     flightInr:[25000,50000],
-    links:[['National Medical Commission (NMC)','https://www.nmc.org.in/'],['NBEMS — FMGE','https://natboard.edu.in/']]
+    checkedNote:'NMC rules, FMGE results and advisories, read through web search', links:[['Careers360: NMC on the Georgia licence question (October 2026)','https://news.careers360.com/fmge-nmc-says-independent-practice-licence-in-georgia-not-junior-doctor-role-allows-candidates-take'],['NMC: FAQ on the FMGL Regulations, 2021 (PDF)','https://www.nmc.org.in/wp-content/uploads/2026/07/5.2-Frequently-Asked-Questions-on-FMGL-Regulations-dated-22nd-February-2022.pdf'],['NMC: portal for recognition of foreign medical institutions','https://upir.nmc.org.in/fmqr/'],['Medical Dialogues: NMC opens that portal (December 2026)','https://medicaldialogues.in/health-news/nmc/nmc-launches-online-portal-for-recognition-of-foreign-medical-qualifications-invites-applications-from-foreign-authorities-185417'],['Medical Dialogues: NExT not in force yet, FMGE continues (draft rule)','https://medicaldialogues.in/health-news/nmc/nmc-draft-keeps-fmge-for-provisional-nmr-registration-of-foreign-medical-graduates-until-next-exam-rollout-177477'],['GetOnCourse: FMGE December 2025 pass figures by country, from NBEMS','https://getoncourse.ai/fmge/passing-marks-and-pass-percentage/'],['Medical Dialogues: FMGE June 2026 overall result','https://medicaldialogues.in/news/education/88-percent-fmge-june-2026-candidates-were-repeaters-freshers-had-35-percent-pass-rate-govt-176210'],['NBEMS, the body that holds FMGE','https://natboard.edu.in/']]
   },
   {
-    slug:'mbbs-in-kazakhstan', code:'kz', name:'Kazakhstan', short:'Kazakhstan (MBBS)', region:'Asia', cur:'USD', mbbs:true,
-    tagline:'Affordable MBBS — but verify program length and internship meet NMC rules',
+    slug:'mbbs-in-kazakhstan', code:'kz', name:'Kazakhstan', short:'Kazakhstan (MBBS)', region:'Asia', cur:'USD', mbbs:true, checked:'2026-12-31',
+    tagline:'A lower-cost medicine degree. Check that your course has 54 months plus the internship',
     strong:['med'],
     tuition:{ ug:[3500,6000], pg:[3500,6000], note:'Yearly tuition in USD. Some programs restructured to meet NMC rules — verify.' },
     living:[200,350], livingNote:'Almaty and Astana cost the most.',
@@ -683,13 +683,13 @@
     special:['Older 5-year programs did not meet NMC’s 54-month + 12-month internship rule — check carefully before paying.'],
     pros:['Low tuition and living costs','Close to India'],
     cons:['Compliance issues in some programs','Language barrier in clinics'],
-    safety:'Generally safe', climate:'Very cold winters',
+    safety:'Check the Indian Embassy and MEA advisories', climate:'Very cold winters',
     flightInr:[25000,50000],
-    links:[['National Medical Commission (NMC)','https://www.nmc.org.in/'],['NBEMS — FMGE','https://natboard.edu.in/']]
+    checkedNote:'NMC rules, FMGE results and advisories, read through web search', links:[['NMC: FAQ on the FMGL Regulations, 2021 (PDF)','https://www.nmc.org.in/wp-content/uploads/2026/07/5.2-Frequently-Asked-Questions-on-FMGL-Regulations-dated-22nd-February-2022.pdf'],['NMC: portal for recognition of foreign medical institutions','https://upir.nmc.org.in/fmqr/'],['Medical Dialogues: NMC opens that portal (December 2026)','https://medicaldialogues.in/health-news/nmc/nmc-launches-online-portal-for-recognition-of-foreign-medical-qualifications-invites-applications-from-foreign-authorities-185417'],['Medical Dialogues: NExT not in force yet, FMGE continues (draft rule)','https://medicaldialogues.in/health-news/nmc/nmc-draft-keeps-fmge-for-provisional-nmr-registration-of-foreign-medical-graduates-until-next-exam-rollout-177477'],['GetOnCourse: FMGE December 2025 pass figures by country, from NBEMS','https://getoncourse.ai/fmge/passing-marks-and-pass-percentage/'],['Medical Dialogues: FMGE June 2026 overall result','https://medicaldialogues.in/news/education/88-percent-fmge-june-2026-candidates-were-repeaters-freshers-had-35-percent-pass-rate-govt-176210'],['NBEMS, the body that holds FMGE','https://natboard.edu.in/']]
   },
   {
-    slug:'mbbs-in-uzbekistan', code:'uz', name:'Uzbekistan', short:'Uzbekistan (MBBS)', region:'Asia', cur:'USD', mbbs:true,
-    tagline:'Fast-growing low-cost MBBS destination — check NMC rules and clinical exposure',
+    slug:'mbbs-in-uzbekistan', code:'uz', name:'Uzbekistan', short:'Uzbekistan (MBBS)', region:'Asia', cur:'USD', mbbs:true, checked:'2026-12-31',
+    tagline:'Low fees, but read the NMC advisory of April 2026 before you pay anyone',
     strong:['med'],
     tuition:{ ug:[3000,5500], pg:[3000,5500], note:'Yearly tuition in USD for 6-year programs.' },
     living:[150,300], livingNote:'Tashkent and Samarkand are the main cities.',
@@ -701,16 +701,21 @@
     pr:{ level:1, text:'Not a common route.' },
     english:{ ielts:[0,0], waiver:true, text:'NEET-UG qualification required.' },
     lang:'Uzbek/Russian for patient interaction', intakes:['September'],
-    unis:[['Tashkent Medical Academy','Tashkent'],['Samarkand State Medical University','Samarkand'],['Bukhara State Medical Institute','Bukhara'],['Andijan State Medical Institute','Andijan']],
+    unis:[['Tashkent State Medical University (took over Tashkent Medical Academy in 2025)','Tashkent'],['Samarkand State Medical University','Samarkand'],['Bukhara State Medical Institute','Bukhara'],['Andijan State Medical Institute','Andijan']],
     scholarships:[['Rare','UG','Plan for full cost']],
-    special:['Many universities are new to Indian students — talk to current Indian students before paying fees.'],
+    special:['NMC advisory of 1 April 2026 names Samarkand State Medical University, Bukhara State Medical Institute, Tashkent State Medical University and TIT Institute of Medical Sciences, Bengaluru (its offshore campus). Read it before you pay.','Talk to current Indian students before paying fees.'],
     pros:['Among the lowest MBBS costs','Short flights from India'],
     cons:['Newer destination, mixed track record','Language barrier in clinics'],
-    safety:'Generally safe', climate:'Hot summers, cold winters',
+    safety:'Check the Indian Embassy and MEA advisories', climate:'Hot summers, cold winters',
     flightInr:[20000,45000],
-    links:[['National Medical Commission (NMC)','https://www.nmc.org.in/'],['NBEMS — FMGE','https://natboard.edu.in/']]
+    checkedNote:'NMC rules, FMGE results and advisories, read through web search', links:[['NMC advisory of 1 April 2026 (PDF)','https://www.nmc.org.in/MCIRest/open/getDocument?path=%2FDocuments%2FPublic%2FPortal%2FLatestNews%2FAdveisry_merged_admninforeignUniv.pdf'],['Medical Dialogues: the advisory explained','https://medicaldialogues.in/health-news/nmc/mbbs-abroad-nmc-warns-students-against-admission-to-foreign-medical-institutes-in-uzbekistan-flags-fmgl-violations-167792'],['Medical Dialogues: Indian Embassy says it is not a ban','https://medicaldialogues.in/news/education/mbbs-abroad-no-admission-ban-on-uzbekistan-medical-universities-haryana-medical-council-indian-embassy-clarify-on-nmc-advisory-176868'],['NMC: FAQ on the FMGL Regulations, 2021 (PDF)','https://www.nmc.org.in/wp-content/uploads/2026/07/5.2-Frequently-Asked-Questions-on-FMGL-Regulations-dated-22nd-February-2022.pdf'],['NMC: portal for recognition of foreign medical institutions','https://upir.nmc.org.in/fmqr/'],['Medical Dialogues: NMC opens that portal (December 2026)','https://medicaldialogues.in/health-news/nmc/nmc-launches-online-portal-for-recognition-of-foreign-medical-qualifications-invites-applications-from-foreign-authorities-185417'],['Medical Dialogues: NExT not in force yet, FMGE continues (draft rule)','https://medicaldialogues.in/health-news/nmc/nmc-draft-keeps-fmge-for-provisional-nmr-registration-of-foreign-medical-graduates-until-next-exam-rollout-177477'],['GetOnCourse: FMGE December 2025 pass figures by country, from NBEMS','https://getoncourse.ai/fmge/passing-marks-and-pass-percentage/'],['Medical Dialogues: FMGE June 2026 overall result','https://medicaldialogues.in/news/education/88-percent-fmge-june-2026-candidates-were-repeaters-freshers-had-35-percent-pass-rate-govt-176210'],['NBEMS, the body that holds FMGE','https://natboard.edu.in/']]
   }
   ];
+
+  // FMGE, the December 2025 session: [candidates who appeared, passed]. NBEMS "FMGE Performance Report 2025"
+  // as reproduced by secondary sites (natboard.edu.in could not be opened when this was checked, 31 December 2026).
+  const FMGE = { all:[42868,10264], 'mbbs-in-russia':[6878,2128], 'mbbs-in-georgia':[2899,938],
+    'mbbs-in-kazakhstan':[3655,1072], 'mbbs-in-uzbekistan':[976,394] };
 
   // India-side money rules every student should know (no API — reviewed manually).
   const INDIA_NOTES = [
@@ -745,7 +750,7 @@
   const ENGLISH_LIFE = ['usa','uk','canada','australia','ireland','new-zealand','singapore','uae','malaysia','hong-kong'];
   COUNTRIES.forEach(c => { c.englishLife = ENGLISH_LIFE.includes(c.slug); });
 
-  const DATA = { REVIEWED, CHECKED, VERSION, MONEY, FX, SYM, FIELDS, COUNTRIES, INDIA_NOTES, ENGLISH_TABLE };
+  const DATA = { REVIEWED, CHECKED, VERSION, MONEY, FMGE, FX, SYM, FIELDS, COUNTRIES, INDIA_NOTES, ENGLISH_TABLE };
   if (typeof module !== 'undefined' && module.exports) module.exports = DATA;
   else root.SA_DATA = DATA;
 })(typeof window !== 'undefined' ? window : this);
