@@ -4,6 +4,7 @@
 - 2026-12-30: In the last 10 posts the 2 videos reached 27 and 15 people, the 8 image posts 3 to 11. Small sample: try a good reel when one can really be made well.
 
 ## Developer
+- 2026-12-31: A fact rebuilt on detail pages stays wrong on hub cards and lists; after rebuilding reviews, grep the hubs for the old figures.
 - 2026-12-31: A hub page repeats every review's figures; after rebuilding reviews, rebuild the hub's cards and table from the same data in the same piece.
 - 2026-12-31: A long word in a `.check label` (flex) pushed a phone page 30px sideways; add `overflow-wrap:anywhere` and measure scrollWidth, not only element edges.
 - 2026-12-31: A number that also stands in a shared file (homepage "36 formats") stays wrong when the piece may not touch that file: add an open line for it in CLAIMS.md at once.

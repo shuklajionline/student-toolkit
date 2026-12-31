@@ -206,3 +206,8 @@ Checked: audit, links, 11 pages at 360/1280px. Not checked: live site (blocked);
 Team: Claude
 Job: CLAIMS line 13, part: education loan and BTech reality, PR #29 merged and deployed. Fixed TCS rate 5% to 2%.
 Checked: audit, links, 360/1280px. Not checked: live site (blocked). Five noindex guides left as line 19.
+
+## 31 December 2026 (India), about 11:30, BBA cards
+Team: Claude
+Job: CLAIMS line 17 (BBA), PR #30 merged. Old and unsourced BBA figures on /colleges/ replaced by the reviews’ figures. Third and last piece of this shift.
+Checked: audit, links, 360/1280px. Not checked: live site (blocked). Open: lines 18 and 19.

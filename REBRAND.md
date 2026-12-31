@@ -195,3 +195,6 @@ All 22 pages in `colleges/mba/` are moved (iit-bombay.html is a redirect). Topic
 - No new keyword research; topics: education loan for study abroad; reality of BTech in India (kept in title and FAQ).
 - Fixed: TCS above ₹10 lakh is 2% (was shown as 5%); 80E is now section 129; BTech page lost its unsourced percentages and salary table.
 - Recheck: SBI rates; TCS NQT pay for the 2027 batch; India Skills Report figure (read through Careers360).
+
+## Colleges hub, BBA cards (31 December, PR #30)
+- Cards now repeat only figures from `scripts/bba-review-data.js`; change both together. The hub still has the old template and a "Best ROI" filter.
