@@ -198,3 +198,10 @@ All 22 pages in `colleges/mba/` are moved (iit-bombay.html is a redirect). Topic
 
 ## Colleges hub, BBA cards (31 December, PR #30)
 - Cards now repeat only figures from `scripts/bba-review-data.js`; change both together. The hub still has the old template and a "Best ROI" filter.
+
+## Homepage count, noindex guides, war guide (31 December, PR #31 to #33; web search only, no Search Console or Analytics access)
+- UPSC and BTech branch guides and the war and students guide use the reading style; all stay noindex. Topics: UPSC = dates, eligibility and plan; BTech branches = which branch to choose (not the "reality of BTech" page); war = effect on schooling, with UN figures.
+- Built by `scripts/build-blog.js`; pictures by `scripts/build-guide-images.js`.
+- Recheck: CSE 2027 notice (13 January 2027: age, attempts, final-year rule, dates); UNICEF and OCHA figures.
+- Open: earn-with-ai (CLAIMS line 21), colleges hub (line 22).
+

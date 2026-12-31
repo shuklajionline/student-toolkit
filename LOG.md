@@ -211,3 +211,10 @@ Checked: audit, links, 360/1280px. Not checked: live site (blocked). Five noinde
 Team: Claude
 Job: CLAIMS line 17 (BBA), PR #30 merged. Old and unsourced BBA figures on /colleges/ replaced by the reviews’ figures. Third and last piece of this shift.
 Checked: audit, links, 360/1280px. Not checked: live site (blocked). Open: lines 18 and 19.
+
+## 31 December 2026 (India), about 10:20 shift: homepage count and last small guides
+Team: Claude. Meeting: nothing broken; took open lines 18, 19 and then the new line 20.
+Jobs: PR #31 (homepage says 37 letter formats), PR #32 (UPSC and BTech branch guides), PR #33 (war and students guide, UN figures rechecked). All merged; deploy and audit passed.
+Checked: audit, links, all 126 sitemap pages at 360/1280px (only flag images from flagcdn.com blocked here), changed pages again. Live site not opened (network block).
+Not checked: official UPSC and UN sites do not open here (read through search). Open: lines 21 and 22.
+
