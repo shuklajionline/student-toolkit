@@ -292,5 +292,5 @@ write('tools/study-abroad-finder.html', hub());
 // The index and the countries in reading.NEW use the reading style; the others keep guide() above.
 const reading = require('./study-abroad-reading')({ D, C, MAIN, MBBS, YEAR, SITE, ROOT, esc, attr, yr, range, lakh, loc, inr, rShort, fields, guideTitle, related, faqLd, breadcrumbLd, jsonld });
 write('study-abroad/index.html', reading.index());
-C.forEach(c => write('study-abroad/' + c.page, reading.NEW.includes(c.slug) ? reading.guide(c) : guide(c)));
+C.forEach(c => write('study-abroad/' + c.page, reading.NEW.includes(c.slug) || c.mbbs ? reading.guide(c) : guide(c)));
 if (!ONLY.length) sitemap();

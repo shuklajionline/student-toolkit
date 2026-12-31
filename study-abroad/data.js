@@ -13,7 +13,7 @@
   // Exchange rates, the MONEY table and India money rules were checked separately (newer than REVIEWED).
   const CHECKED = '2026-12-30';
   // Cache-busting stamp for data.js and finder.js: change it whenever this file changes.
-  const VERSION = '20261231';
+  const VERSION = '20261231b';
 
   // Approximate INR per 1 unit of currency, rounded from reference rates of 29 December 2026. Users can edit the rate inside the calculator.
   const FX = {
@@ -44,6 +44,9 @@
     { slug:'germany', label:'Germany (blocked account)', amount:11904, note:'€992 a month; check again for late 2027 intakes', tuition:false, official:true, url:'https://italien.diplo.de/it-de/service/2696574-2696574' },
     { slug:'ireland', label:'Ireland', amount:10000, note:'each year of study', tuition:true, official:true, url:'https://www.irishimmigration.ie/coming-to-study-in-ireland/frequently-asked-questions-for-students/' },
     { slug:'france', label:'France', amount:10530, note:'€877.50 a month, applications from 1 August 2026', tuition:true, official:true, url:'https://www.japon.campusfrance.org/fr/modification-du-montant-des-ressources-exigees-pour-les-demandes-de-visa-etudiant-a-compter-du-1er' }
+  ,{ slug:'netherlands', label:'Netherlands', amount:14011.68, note:'€1,167.64 a month from 1 January 2027', tuition:true, official:true, url:'https://ind.nl/en/news/fees-and-required-amounts-for-2027-known' },
+    { slug:'italy', label:'Italy', amount:10179.85, note:'one year, 2026-27 checklist for India', tuition:false, official:true, url:'https://conscalcutta.esteri.it/wp-content/uploads/2026/06/checklist-studio-2026-2027-2028-INDIA.pdf' },
+    { slug:'sweden', label:'Sweden', amount:127872, note:'SEK 10,656 a month, applications made in 2026', tuition:false, official:true, url:'https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html' }
   ];
 
   const COUNTRIES = [
@@ -245,22 +248,23 @@
     strong:['biz','data','cs','eng','design','sci','hum'],
     tuition:{ ug:[9000,20000], pg:[12000,25000], note:'Research universities and universities of applied sciences set their own non-EU fees. The government has been cutting back some English-taught bachelor’s programs.' },
     living:[1000,1500], livingNote:'Amsterdam and Utrecht are expensive; housing shortage is serious.',
-    funds:{ amount:null, text:'The IND sets a monthly “norm amount” for students (about €1,000+/month) that your university checks before applying for your permit.' },
-    visa:{ name:'MVV + residence permit (applied by your university)', fee:null, feeText:'Fee paid via the university (about €200+); check IND.', time:'Usually 2–4 weeks once the university submits.' },
+    funds:{ amount:14011.68, text:'€1,167.64 a month from 1 January 2027 (about €14,012 for 12 months), set by the IND. Tuition is not included. The amount can change again on 1 July.' },
+    visa:{ name:'MVV + residence permit (applied by your university)', fee:254, feeText:'€254 in 2026, paid through the university. The IND says fees rise by 3.6% from 1 January 2027.', time:'The university files the application; ask it for the current waiting time.' },
     insurance:{ amount:600, text:'Private student insurance about €40–60/month; Dutch basic insurance if you work.' },
-    work:{ hours:16, text:'Up to 16 hrs/week in term or full-time in June–August, with a work permit arranged by the employer.' },
-    psw:{ months:12, text:'Orientation Year (zoekjaar) — 12 months to find work, at a lower salary threshold for the highly skilled migrant permit.' },
+    work:{ hours:16, text:'Up to 16 hours a week, or full-time in June, July and August. The employer must first get a work permit (TWV) for you.' },
+    psw:{ months:12, text:'Orientation year permit: 1 year to look for work and work freely. You can apply within 3 years of finishing your studies.' },
     pr:{ level:3, text:'Permanent residence or naturalisation after 5 years; highly skilled migrant route is common.' },
     english:{ ielts:[6.0,7.0], waiver:false, text:'IELTS 6.0–6.5 (applied sciences) to 6.5–7.0 (research universities).' },
     lang:'English widely spoken; Dutch helps for jobs', intakes:['September — main (non-EU deadlines often Jan–Apr)','February — some programs'],
     unis:[['Delft University of Technology','Delft'],['University of Amsterdam','Amsterdam'],['Utrecht University','Utrecht'],['Leiden University','Leiden'],['Erasmus University Rotterdam','Rotterdam'],['Eindhoven University of Technology','Eindhoven'],['Wageningen University & Research','Wageningen'],['University of Groningen','Groningen']],
-    scholarships:[['Orange Tulip Scholarship (India)','UG/PG','Partial to full tuition at participating institutions'],['NL Scholarship (formerly Holland Scholarship)','UG/PG','€5,000 in the first year'],['University excellence scholarships','PG','Partial to full fee waivers']],
+    scholarships:[['NL Scholarship (formerly Holland Scholarship)','UG/PG','€5,000 in the first year'],['University excellence scholarships','PG','Partial to full fee waivers']],
     special:['Non-EU application deadlines are often months earlier than EU deadlines.','Start your housing search the day you are admitted.'],
     pros:['Large choice of English-taught programs','English widely spoken','Orientation Year for job search','Central location in Europe'],
     cons:['Severe student housing shortage','Work limited to 16 hrs/week in term','Policy moves to reduce English-taught programs'],
     safety:'Very safe', climate:'Mild, windy and wet',
     flightInr:[40000,70000],
-    links:[['IND — study','https://ind.nl/en/residence-permits/study'],['Study in NL','https://www.studyinnl.org/']]
+    links:[['IND: required amounts for 2027','https://ind.nl/en/news/fees-and-required-amounts-for-2027-known'],['IND: student residence permit','https://ind.nl/en/residence-permits/study/student-residence-permit-for-university-or-higher-professional-education'],['IND: orientation year','https://ind.nl/en/residence-permits/work/residence-permit-for-orientation-year'],['Study in NL: NL Scholarship','https://www.studyinnl.org/finances/nl-scholarship']],
+    checked:'2026-12-31', checkedNote:'money to show for 2027, permit fee, work rules and the orientation year'
   },
   {
     slug:'italy', code:'it', name:'Italy', short:'Italy', region:'Europe', cur:'EUR',
@@ -268,11 +272,11 @@
     strong:['design','eng','biz','sci','hum','med'],
     tuition:{ ug:[500,4000], pg:[500,4000], note:'Public universities charge fees based on family income (ISEE parificato for non-EU students). Private universities like Bocconi charge €14k–20k+.' },
     living:[700,1200], livingNote:'Milan and Rome cost the most; Padua, Bologna, Turin, Pisa are cheaper.',
-    funds:{ amount:6950, text:'About €6,950 per year (set yearly by the Ministry), plus proof of accommodation.' },
+    funds:{ amount:10179.85, text:'At least €10,179.85 a year (€848.32 a month), by the 2026-27 study visa checklist for India. Proof of a place to stay is also asked. Tuition is not included.' },
     visa:{ name:'Type D study visa (pre-enrolment on Universitaly)', fee:50, feeText:'About €50 visa fee + permesso di soggiorno costs after arrival.', time:'Universitaly pre-enrolment, then VFS; allow 4–8 weeks.' },
     insurance:{ amount:150, text:'Enrol in the national health service (about €150+/year) or private cover.' },
-    work:{ hours:20, text:'Up to 20 hrs/week (1,040 hours/year).' },
-    psw:{ months:12, text:'Permit to stay up to 12 months after graduation to look for work.' },
+    work:{ hours:20, text:'Up to 20 hours a week, and not more than 1,040 hours a year.' },
+    psw:{ months:12, text:'With a degree earned in Italy you can ask for a permit of 9 to 12 months to look for work or start a business.' },
     pr:{ level:2, text:'EU long-term residence after 5 years; Italian helps a lot with jobs.' },
     english:{ ielts:[5.5,6.5], waiver:true, text:'IELTS 6.0 typical for English-taught programs; MOI accepted by many.' },
     lang:'Italian for most jobs; many English-taught master’s', intakes:['September/October — main intake; pre-enrolment usually by spring'],
@@ -283,7 +287,8 @@
     cons:['Italian needed for most jobs','Slow bureaucracy (permesso)','Lower salaries than northern Europe'],
     safety:'Generally safe', climate:'Mediterranean; warm summers',
     flightInr:[40000,70000],
-    links:[['Universitaly','https://www.universitaly.it/'],['Study in Italy','https://www.studiare-in-italia.it/'],['Visa for Italy','https://vistoperitalia.esteri.it/']]
+    links:[['Italy consulate, India: study visa checklist 2026-27','https://conscalcutta.esteri.it/wp-content/uploads/2026/06/checklist-studio-2026-2027-2028-INDIA.pdf'],['Italian government: work on a study permit','https://integrazionemigranti.gov.it/en-gb/Ricerca-news/Dettaglio-news/id/3085/Is-it-possible-to-work-or-do-an-internship-with-a-residence-permit-for-study-reasons'],['Italian government: permit to look for work (Italian)','https://integrazionemigranti.gov.it/it-it/Altre-info/e/4/o/6/id/5/Il-permesso-di-soggiorno-per-attesa-occupazione'],['Universitaly','https://www.universitaly.it/']],
+    checked:'2026-12-31', checkedNote:'money to show for 2026-27, work hours and the permit to look for work (visa fee read from other Italian missions, confirm it)'
   },
   {
     slug:'spain', code:'es', name:'Spain', short:'Spain', region:'Europe', cur:'EUR',
@@ -314,22 +319,23 @@
     strong:['eng','cs','data','sci','design'],
     tuition:{ ug:[80000,145000], pg:[90000,295000], note:'Tuition for non-EU students; varies by subject (architecture/medicine at the top).' },
     living:[9000,13000], livingNote:'Stockholm costs the most.',
-    funds:{ amount:null, text:'Migrationsverket sets a monthly maintenance amount (around SEK 10,000+/month) — check the current figure.' },
-    visa:{ name:'Residence permit for studies', fee:1500, feeText:'About SEK 1,500 application fee.', time:'Apply early — processing can take 1–3 months.' },
+    funds:{ amount:127872, text:'At least SEK 10,656 a month for applications made in 2026 (SEK 127,872 for 12 months). The 2027 figure was not found yet. Tuition is paid before you apply and is extra.' },
+    visa:{ name:'Residence permit for studies', fee:1500, feeText:'SEK 1,500 application fee for adults.', time:'Apply as soon as you have paid the fee to your university; check the current waiting time.' },
     insurance:{ amount:0, text:'Students on permits of 1 year+ register for Swedish healthcare; universities provide basic cover.' },
-    work:{ hours:20, text:'No fixed hour limit, but studies must come first.' },
-    psw:{ months:12, text:'Residence permit up to 12 months to look for work after graduation.' },
-    pr:{ level:3, text:'Permanent residence after 4 years of work permit, with stricter rules introduced recently.' },
+    work:{ hours:15, text:'For permits granted on or after 11 June 2026: up to 15 hours a week for bachelor’s and master’s students. More may be allowed after two completed semesters, with conditions.' },
+    psw:{ months:12, text:'After completing a bachelor’s or master’s you can get a permit of up to 1 year to look for work or start a business.' },
+    pr:{ level:3, text:'You first need a work permit. Rules for permanent residence have become stricter; check the current rule with Migrationsverket.' },
     english:{ ielts:[6.5,6.5], waiver:false, text:'“English 6” level, usually IELTS 6.5 with no band below 5.5.' },
     lang:'English programs common; Swedish helps for jobs', intakes:['August — main (central application via University Admissions, deadline mid-January)','January — few programs'],
     unis:[['KTH Royal Institute of Technology','Stockholm'],['Lund University','Lund'],['Uppsala University','Uppsala'],['Chalmers University of Technology','Gothenburg'],['Karolinska Institutet','Stockholm'],['Stockholm University','Stockholm']],
-    scholarships:[['Swedish Institute Scholarships for Global Professionals (SISGP)','PG','Tuition + living for leaders with work experience — India eligible'],['University tuition waivers','PG','25–100% of tuition']],
-    special:['Applications go through one central portal (universityadmissions.se).'],
-    pros:['Strong in sustainability, engineering and tech','No fixed weekly work limit','12-month job-seeker permit'],
-    cons:['High tuition for non-EU','Swedish needed for many jobs','Dark winters'],
+    scholarships:[['University tuition waivers','PG','25–100% of tuition']],
+    special:['The Swedish Institute Scholarship for Global Professionals is not open to Indian citizens: India is not on its list of eligible countries.','Applications go through one central portal (universityadmissions.se).'],
+    pros:['Strong in sustainability, engineering and tech','12-month job-seeker permit'],
+    cons:['High tuition for non-EU','Work limited to 15 hrs/week','Swedish needed for many jobs','Dark winters'],
     safety:'Very safe', climate:'Cold, dark winters',
     flightInr:[45000,75000],
-    links:[['Study in Sweden','https://studyinsweden.se/'],['Migrationsverket','https://www.migrationsverket.se/English/'],['University Admissions','https://www.universityadmissions.se/']]
+    links:[['Migrationsverket: permit for higher studies','https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html'],['Migrationsverket: look for work after studies','https://www.migrationsverket.se/en/you-want-to-extend/study/look-for-work-after-completing-your-studies-in-sweden.html'],['Swedish Institute: scholarship countries','https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/'],['University Admissions','https://www.universityadmissions.se/']],
+    checked:'2026-12-31', checkedNote:'maintenance amount for 2026 applications, application fee, the new work-hour limit, the job-seeking permit and scholarship eligibility'
   },
   {
     slug:'finland', code:'fi', name:'Finland', short:'Finland', region:'Europe', cur:'EUR',
@@ -500,10 +506,10 @@
     tuition:{ ug:[535800,1500000], pg:[535800,1500000], note:'National universities charge a standard ¥535,800/year (+ ¥282,000 admission fee). Private universities ¥800,000–1,500,000+.' },
     living:[90000,150000], livingNote:'Tokyo is the most expensive; Fukuoka, Sendai, Osaka are cheaper.',
     funds:{ amount:null, text:'Show funds for tuition + living (often about ¥2–2.5 million for year one) to get a Certificate of Eligibility.' },
-    visa:{ name:'Student visa (with Certificate of Eligibility)', fee:null, feeText:'Visa fee for Indian nationals is low; check the Embassy of Japan in India.', time:'COE 1–3 months + visa about a week.' },
+    visa:{ name:'Student visa (with Certificate of Eligibility)', fee:null, feeText:'₹500 for Indian nationals for applications from 1 July 2026 to 31 March 2027, plus the VFS service charge.', time:'First the Certificate of Eligibility through your school, then the visa. Ask the school how long it takes.' },
     insurance:{ amount:24000, text:'National Health Insurance about ¥2,000/month for students.' },
-    work:{ hours:28, text:'Up to 28 hrs/week with a “permission to engage in activity”; 40 hrs/week in long vacations.' },
-    psw:{ months:12, text:'Change to “Designated Activities” for up to 1 year of job hunting.' },
+    work:{ hours:28, text:'Up to 28 hours a week with permission from immigration, and up to 8 hours a day in the long school holidays.' },
+    psw:{ months:12, text:'Change to “Designated Activities” to keep job hunting: 6 months, normally extended once for 6 more. You need a letter from your school.' },
     pr:{ level:2, text:'Highly Skilled Professional points can lead to PR in 1–3 years.' },
     english:{ ielts:[6.0,6.5], waiver:true, text:'English-taught programs (G30 and others) ask IELTS 6.0–6.5; Japanese programs need JLPT N2/N1.' },
     lang:'Japanese needed for most jobs and daily life', intakes:['April — main','September/October — many English programs'],
@@ -514,7 +520,8 @@
     cons:['Japanese language essential for most jobs','Work culture adjustments'],
     safety:'Extremely safe', climate:'Four seasons; humid summers',
     flightInr:[35000,65000],
-    links:[['Study in Japan (JASSO)','https://www.studyinjapan.go.jp/en/'],['Embassy of Japan in India','https://www.in.emb-japan.go.jp/']]
+    links:[['Embassy of Japan in India: visa and fees','https://www.in.emb-japan.go.jp/itpr_en/Visa.html'],['Study in Japan: part-time work','https://www.studyinjapan.go.jp/en/work-in-japan/part-time-jobs/'],['Immigration Services Agency: job hunting after graduation','https://www.moj.go.jp/isa/applications/resources/nyukan_nyukan84.html'],['Study in Japan','https://www.studyinjapan.go.jp/en/']],
+    checked:'2026-12-31', checkedNote:'visa fee for Indians, work hours and job-hunting status'
   },
   {
     slug:'south-korea', code:'kr', name:'South Korea', short:'South Korea', region:'Asia', cur:'KRW',
@@ -570,21 +577,22 @@
     tuition:{ ug:[20000,60000], pg:[25000,60000], note:'Branch campuses (Monash, Nottingham, Southampton, Heriot-Watt, Curtin) and private universities (Taylor’s, Sunway, APU). Public universities are cheaper.' },
     living:[1800,3000], livingNote:'Kuala Lumpur is the most expensive.',
     funds:{ amount:null, text:'Visa is processed by EMGS through your university; personal bond and medical screening apply.' },
-    visa:{ name:'Student Pass (EMGS)', fee:2500, feeText:'About RM 2,000–2,500 total through EMGS (processing, insurance, medical).', time:'About 2–6 weeks.' },
+    visa:{ name:'Student Pass (EMGS)', fee:2500, feeText:'RM 60 immigration fee for each year of the pass, plus EMGS processing, insurance and medical charges (our estimate for all: RM 2,000 to 2,500).', time:'Your university applies through EMGS; ask it for the current waiting time.' },
     insurance:{ amount:600, text:'Mandatory, often bundled with EMGS fees.' },
-    work:{ hours:20, text:'Only during semester breaks of 7+ days, up to 20 hrs/week in approved sectors.' },
-    psw:{ months:0, text:'No dedicated post-study work visa; you need an employer-sponsored Employment Pass.' },
+    work:{ hours:20, text:'Only in semester breaks or holidays longer than 7 days, up to 20 hours a week, in approved kinds of work, and with Immigration approval first.' },
+    psw:{ months:0, text:'Do not count on one. A 12-month Graduate Pass exists (part-time work only), but for Indians the official pages disagree: the EMGS notice gives an end date of 31 December 2024, the Immigration FAQ still lists India. Ask EMGS first. Full-time work needs an employer-sponsored Employment Pass.' },
     pr:{ level:1, text:'PR is rare for students.' },
     english:{ ielts:[5.5,6.0], waiver:true, text:'IELTS 5.5–6.0; MOI often accepted.' },
     lang:'English widely spoken', intakes:['January/February','July','September/October'],
     unis:[['Universiti Malaya','Kuala Lumpur'],['Monash University Malaysia','Selangor'],['University of Nottingham Malaysia','Semenyih'],['Taylor’s University','Subang Jaya'],['Sunway University','Selangor'],['Asia Pacific University (APU)','Kuala Lumpur']],
-    scholarships:[['Malaysia International Scholarship (MIS)','PG','Government scholarship for selected countries'],['University merit scholarships','UG/PG','10–50% tuition']],
+    scholarships:[['Malaysia International Scholarship (MIS)','PG','Government scholarship for master’s and PhD; India is on the list. The 2026/2027 round is closed'],['University merit scholarships','UG/PG','10–50% tuition']],
     special:['Some branch campuses offer transfer programs to Australia/UK to finish the degree there.'],
     pros:['Very affordable','English-speaking','UK/Australian degrees at lower cost'],
     cons:['No post-study work visa','Limited part-time work'],
     safety:'Generally safe', climate:'Hot and humid',
     flightInr:[12000,30000],
-    links:[['EMGS — Education Malaysia','https://educationmalaysia.gov.my/']]
+    links:[['EMGS: part-time work','https://hub.emgs.com.my/part-time-job-while-studying/'],['Immigration Department: Student Pass','https://www.imi.gov.my/index.php/en/main-services/pass/student-pass/'],['EMGS: Graduate Pass','https://visa.educationmalaysia.gov.my/graduate-pass'],['Malaysia International Scholarship','https://biasiswa.mohe.gov.my/INTER/index.php']],
+    checked:'2026-12-31', checkedNote:'part-time work rule, Student Pass fee and Graduate Pass status (the other charges are our estimate)'
   },
   {
     slug:'hong-kong', code:'hk', name:'Hong Kong', short:'Hong Kong', region:'Asia', cur:'HKD',
@@ -611,8 +619,8 @@
   },
   /* ─── MBBS abroad destinations (medicine focus) ─── */
   {
-    slug:'mbbs-in-russia', code:'ru', name:'Russia', short:'Russia (MBBS)', region:'Europe', cur:'USD', mbbs:true,
-    tagline:'Low-cost 6-year MBBS with long history of Indian students — check NMC compliance',
+    slug:'mbbs-in-russia', code:'ru', name:'Russia', short:'Russia (MBBS)', region:'Europe', cur:'USD', mbbs:true, checked:'2026-12-31',
+    tagline:'A 6-year medicine degree with a long record of Indian students. Check the university against the NMC rules first',
     strong:['med'],
     tuition:{ ug:[3500,7500], pg:[3500,7500], note:'Yearly tuition in USD at state medical universities (6-year program). Hostel extra (US$400–1,000/year).' },
     living:[200,350], livingNote:'Moscow and St Petersburg cost more than Kazan, Tver, Orenburg.',
@@ -628,14 +636,14 @@
     scholarships:[['Russian Government quota','UG','Limited seats via Russian House'],['Scholarships are rare','UG','Plan for full cost']],
     special:['Sanctions can complicate fee payments and money transfers — check how your bank will send money.','Confirm the program is English-medium, 54+ months, with a 12-month internship at the same university (NMC FMGL rules).'],
     pros:['Low tuition','Long-established Indian student community','Large teaching hospitals'],
-    cons:['Russian needed with patients','Banking/sanctions complications','Very cold winters','Low FMGE/NExT pass rates on average'],
-    safety:'Check MEA advisories', climate:'Very cold winters',
+    cons:['Russian needed with patients','Banking/sanctions complications','Very cold winters','About 3 in 10 passed FMGE in December 2025'],
+    safety:'Check the Indian Embassy and MEA advisories', climate:'Very cold winters',
     flightInr:[30000,60000],
-    links:[['National Medical Commission (NMC)','https://www.nmc.org.in/'],['NBEMS — FMGE','https://natboard.edu.in/'],['Study in Russia','https://studyinrussia.ru/en/']]
+    checkedNote:'NMC rules, FMGE results and advisories, read through web search', links:[['NMC: FAQ on the FMGL Regulations, 2021 (PDF)','https://www.nmc.org.in/wp-content/uploads/2026/07/5.2-Frequently-Asked-Questions-on-FMGL-Regulations-dated-22nd-February-2022.pdf'],['NMC: portal for recognition of foreign medical institutions','https://upir.nmc.org.in/fmqr/'],['Medical Dialogues: NMC opens that portal (December 2026)','https://medicaldialogues.in/health-news/nmc/nmc-launches-online-portal-for-recognition-of-foreign-medical-qualifications-invites-applications-from-foreign-authorities-185417'],['Medical Dialogues: NExT not in force yet, FMGE continues (draft rule)','https://medicaldialogues.in/health-news/nmc/nmc-draft-keeps-fmge-for-provisional-nmr-registration-of-foreign-medical-graduates-until-next-exam-rollout-177477'],['GetOnCourse: FMGE December 2025 pass figures by country, from NBEMS','https://getoncourse.ai/fmge/passing-marks-and-pass-percentage/'],['Medical Dialogues: FMGE June 2026 overall result','https://medicaldialogues.in/news/education/88-percent-fmge-june-2026-candidates-were-repeaters-freshers-had-35-percent-pass-rate-govt-176210'],['NBEMS, the body that holds FMGE','https://natboard.edu.in/'],['Study in Russia','https://studyinrussia.ru/en/']]
   },
   {
-    slug:'mbbs-in-georgia', code:'ge', name:'Georgia', short:'Georgia (MBBS)', region:'Europe', cur:'USD', mbbs:true,
-    tagline:'English-medium MD programs in a safe, Europe-facing country',
+    slug:'mbbs-in-georgia', code:'ge', name:'Georgia', short:'Georgia (MBBS)', region:'Europe', cur:'USD', mbbs:true, checked:'2026-12-31',
+    tagline:'6-year English-medium MD programmes. Check what licence the degree gives you in Georgia',
     strong:['med'],
     tuition:{ ug:[4500,8000], pg:[4500,8000], note:'Yearly tuition in USD for 6-year MD (MBBS-equivalent) programs.' },
     living:[300,450], livingNote:'Tbilisi costs the most; Batumi and Kutaisi are cheaper.',
@@ -645,20 +653,20 @@
     work:{ hours:0, text:'Limited part-time work; do not rely on it.' },
     psw:{ months:0, text:'Most Indian graduates return to India for NExT/FMGE.' },
     pr:{ level:1, text:'Not a common route.' },
-    english:{ ielts:[0,0], waiver:true, text:'NEET-UG qualification required; IELTS not usually needed. Georgian language taught for patient interaction.' },
+    english:{ ielts:[0,0], waiver:true, text:'NEET-UG qualification is required. Ask the university what English test or interview it needs.' },
     lang:'Georgian for patient interaction', intakes:['September','February/March'],
     unis:[['Tbilisi State Medical University','Tbilisi'],['Ivane Javakhishvili Tbilisi State University','Tbilisi'],['Batumi Shota Rustaveli State University','Batumi'],['David Tvildiani Medical University','Tbilisi']],
     scholarships:[['Rare','UG','Plan for full cost']],
     special:['Confirm NMC FMGL compliance: 54+ months English-medium course, 12-month internship at the same institution, eligible for a licence in Georgia.'],
     pros:['English-medium programs','Safe and welcoming','European-style education'],
     cons:['Higher tuition than Central Asia','Clinical exposure varies by university'],
-    safety:'Generally safe', climate:'Mild in Tbilisi',
+    safety:'Check the Indian Embassy and MEA advisories', climate:'Mild in Tbilisi',
     flightInr:[25000,50000],
-    links:[['National Medical Commission (NMC)','https://www.nmc.org.in/'],['NBEMS — FMGE','https://natboard.edu.in/']]
+    checkedNote:'NMC rules, FMGE results and advisories, read through web search', links:[['Careers360: NMC on the Georgia licence question (October 2026)','https://news.careers360.com/fmge-nmc-says-independent-practice-licence-in-georgia-not-junior-doctor-role-allows-candidates-take'],['NMC: FAQ on the FMGL Regulations, 2021 (PDF)','https://www.nmc.org.in/wp-content/uploads/2026/07/5.2-Frequently-Asked-Questions-on-FMGL-Regulations-dated-22nd-February-2022.pdf'],['NMC: portal for recognition of foreign medical institutions','https://upir.nmc.org.in/fmqr/'],['Medical Dialogues: NMC opens that portal (December 2026)','https://medicaldialogues.in/health-news/nmc/nmc-launches-online-portal-for-recognition-of-foreign-medical-qualifications-invites-applications-from-foreign-authorities-185417'],['Medical Dialogues: NExT not in force yet, FMGE continues (draft rule)','https://medicaldialogues.in/health-news/nmc/nmc-draft-keeps-fmge-for-provisional-nmr-registration-of-foreign-medical-graduates-until-next-exam-rollout-177477'],['GetOnCourse: FMGE December 2025 pass figures by country, from NBEMS','https://getoncourse.ai/fmge/passing-marks-and-pass-percentage/'],['Medical Dialogues: FMGE June 2026 overall result','https://medicaldialogues.in/news/education/88-percent-fmge-june-2026-candidates-were-repeaters-freshers-had-35-percent-pass-rate-govt-176210'],['NBEMS, the body that holds FMGE','https://natboard.edu.in/']]
   },
   {
-    slug:'mbbs-in-kazakhstan', code:'kz', name:'Kazakhstan', short:'Kazakhstan (MBBS)', region:'Asia', cur:'USD', mbbs:true,
-    tagline:'Affordable MBBS — but verify program length and internship meet NMC rules',
+    slug:'mbbs-in-kazakhstan', code:'kz', name:'Kazakhstan', short:'Kazakhstan (MBBS)', region:'Asia', cur:'USD', mbbs:true, checked:'2026-12-31',
+    tagline:'A lower-cost medicine degree. Check that your course has 54 months plus the internship',
     strong:['med'],
     tuition:{ ug:[3500,6000], pg:[3500,6000], note:'Yearly tuition in USD. Some programs restructured to meet NMC rules — verify.' },
     living:[200,350], livingNote:'Almaty and Astana cost the most.',
@@ -675,13 +683,13 @@
     special:['Older 5-year programs did not meet NMC’s 54-month + 12-month internship rule — check carefully before paying.'],
     pros:['Low tuition and living costs','Close to India'],
     cons:['Compliance issues in some programs','Language barrier in clinics'],
-    safety:'Generally safe', climate:'Very cold winters',
+    safety:'Check the Indian Embassy and MEA advisories', climate:'Very cold winters',
     flightInr:[25000,50000],
-    links:[['National Medical Commission (NMC)','https://www.nmc.org.in/'],['NBEMS — FMGE','https://natboard.edu.in/']]
+    checkedNote:'NMC rules, FMGE results and advisories, read through web search', links:[['NMC: FAQ on the FMGL Regulations, 2021 (PDF)','https://www.nmc.org.in/wp-content/uploads/2026/07/5.2-Frequently-Asked-Questions-on-FMGL-Regulations-dated-22nd-February-2022.pdf'],['NMC: portal for recognition of foreign medical institutions','https://upir.nmc.org.in/fmqr/'],['Medical Dialogues: NMC opens that portal (December 2026)','https://medicaldialogues.in/health-news/nmc/nmc-launches-online-portal-for-recognition-of-foreign-medical-qualifications-invites-applications-from-foreign-authorities-185417'],['Medical Dialogues: NExT not in force yet, FMGE continues (draft rule)','https://medicaldialogues.in/health-news/nmc/nmc-draft-keeps-fmge-for-provisional-nmr-registration-of-foreign-medical-graduates-until-next-exam-rollout-177477'],['GetOnCourse: FMGE December 2025 pass figures by country, from NBEMS','https://getoncourse.ai/fmge/passing-marks-and-pass-percentage/'],['Medical Dialogues: FMGE June 2026 overall result','https://medicaldialogues.in/news/education/88-percent-fmge-june-2026-candidates-were-repeaters-freshers-had-35-percent-pass-rate-govt-176210'],['NBEMS, the body that holds FMGE','https://natboard.edu.in/']]
   },
   {
-    slug:'mbbs-in-uzbekistan', code:'uz', name:'Uzbekistan', short:'Uzbekistan (MBBS)', region:'Asia', cur:'USD', mbbs:true,
-    tagline:'Fast-growing low-cost MBBS destination — check NMC rules and clinical exposure',
+    slug:'mbbs-in-uzbekistan', code:'uz', name:'Uzbekistan', short:'Uzbekistan (MBBS)', region:'Asia', cur:'USD', mbbs:true, checked:'2026-12-31',
+    tagline:'Low fees, but read the NMC advisory of April 2026 before you pay anyone',
     strong:['med'],
     tuition:{ ug:[3000,5500], pg:[3000,5500], note:'Yearly tuition in USD for 6-year programs.' },
     living:[150,300], livingNote:'Tashkent and Samarkand are the main cities.',
@@ -693,16 +701,21 @@
     pr:{ level:1, text:'Not a common route.' },
     english:{ ielts:[0,0], waiver:true, text:'NEET-UG qualification required.' },
     lang:'Uzbek/Russian for patient interaction', intakes:['September'],
-    unis:[['Tashkent Medical Academy','Tashkent'],['Samarkand State Medical University','Samarkand'],['Bukhara State Medical Institute','Bukhara'],['Andijan State Medical Institute','Andijan']],
+    unis:[['Tashkent State Medical University (took over Tashkent Medical Academy in 2025)','Tashkent'],['Samarkand State Medical University','Samarkand'],['Bukhara State Medical Institute','Bukhara'],['Andijan State Medical Institute','Andijan']],
     scholarships:[['Rare','UG','Plan for full cost']],
-    special:['Many universities are new to Indian students — talk to current Indian students before paying fees.'],
+    special:['NMC advisory of 1 April 2026 names Samarkand State Medical University, Bukhara State Medical Institute, Tashkent State Medical University and TIT Institute of Medical Sciences, Bengaluru (its offshore campus). Read it before you pay.','Talk to current Indian students before paying fees.'],
     pros:['Among the lowest MBBS costs','Short flights from India'],
     cons:['Newer destination, mixed track record','Language barrier in clinics'],
-    safety:'Generally safe', climate:'Hot summers, cold winters',
+    safety:'Check the Indian Embassy and MEA advisories', climate:'Hot summers, cold winters',
     flightInr:[20000,45000],
-    links:[['National Medical Commission (NMC)','https://www.nmc.org.in/'],['NBEMS — FMGE','https://natboard.edu.in/']]
+    checkedNote:'NMC rules, FMGE results and advisories, read through web search', links:[['NMC advisory of 1 April 2026 (PDF)','https://www.nmc.org.in/MCIRest/open/getDocument?path=%2FDocuments%2FPublic%2FPortal%2FLatestNews%2FAdveisry_merged_admninforeignUniv.pdf'],['Medical Dialogues: the advisory explained','https://medicaldialogues.in/health-news/nmc/mbbs-abroad-nmc-warns-students-against-admission-to-foreign-medical-institutes-in-uzbekistan-flags-fmgl-violations-167792'],['Medical Dialogues: Indian Embassy says it is not a ban','https://medicaldialogues.in/news/education/mbbs-abroad-no-admission-ban-on-uzbekistan-medical-universities-haryana-medical-council-indian-embassy-clarify-on-nmc-advisory-176868'],['NMC: FAQ on the FMGL Regulations, 2021 (PDF)','https://www.nmc.org.in/wp-content/uploads/2026/07/5.2-Frequently-Asked-Questions-on-FMGL-Regulations-dated-22nd-February-2022.pdf'],['NMC: portal for recognition of foreign medical institutions','https://upir.nmc.org.in/fmqr/'],['Medical Dialogues: NMC opens that portal (December 2026)','https://medicaldialogues.in/health-news/nmc/nmc-launches-online-portal-for-recognition-of-foreign-medical-qualifications-invites-applications-from-foreign-authorities-185417'],['Medical Dialogues: NExT not in force yet, FMGE continues (draft rule)','https://medicaldialogues.in/health-news/nmc/nmc-draft-keeps-fmge-for-provisional-nmr-registration-of-foreign-medical-graduates-until-next-exam-rollout-177477'],['GetOnCourse: FMGE December 2025 pass figures by country, from NBEMS','https://getoncourse.ai/fmge/passing-marks-and-pass-percentage/'],['Medical Dialogues: FMGE June 2026 overall result','https://medicaldialogues.in/news/education/88-percent-fmge-june-2026-candidates-were-repeaters-freshers-had-35-percent-pass-rate-govt-176210'],['NBEMS, the body that holds FMGE','https://natboard.edu.in/']]
   }
   ];
+
+  // FMGE, the December 2025 session: [candidates who appeared, passed]. NBEMS "FMGE Performance Report 2025"
+  // as reproduced by secondary sites (natboard.edu.in could not be opened when this was checked, 31 December 2026).
+  const FMGE = { all:[42868,10264], 'mbbs-in-russia':[6878,2128], 'mbbs-in-georgia':[2899,938],
+    'mbbs-in-kazakhstan':[3655,1072], 'mbbs-in-uzbekistan':[976,394] };
 
   // India-side money rules every student should know (no API — reviewed manually).
   const INDIA_NOTES = [
@@ -737,7 +750,7 @@
   const ENGLISH_LIFE = ['usa','uk','canada','australia','ireland','new-zealand','singapore','uae','malaysia','hong-kong'];
   COUNTRIES.forEach(c => { c.englishLife = ENGLISH_LIFE.includes(c.slug); });
 
-  const DATA = { REVIEWED, CHECKED, VERSION, MONEY, FX, SYM, FIELDS, COUNTRIES, INDIA_NOTES, ENGLISH_TABLE };
+  const DATA = { REVIEWED, CHECKED, VERSION, MONEY, FMGE, FX, SYM, FIELDS, COUNTRIES, INDIA_NOTES, ENGLISH_TABLE };
   if (typeof module !== 'undefined' && module.exports) module.exports = DATA;
   else root.SA_DATA = DATA;
 })(typeof window !== 'undefined' ? window : this);
