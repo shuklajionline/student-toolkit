@@ -1,0 +1,37 @@
+<table>
+            <thead><tr><th>State</th><th>Name on the UGC list, as on February 2026</th></tr></thead>
+            <tbody>
+              <tr><td>Delhi</td><td><strong>Mountain Institute of Management &amp; Technology</strong></td></tr>
+              <tr><td>Delhi</td><td><strong>Institute of Management and Engineering</strong></td></tr>
+              <tr><td>Delhi</td><td><strong>National Institute of Management Solution</strong></td></tr>
+              <tr><td>Delhi</td><td><strong>Commercial University Ltd.</strong></td></tr>
+              <tr><td>Delhi</td><td>Vocational University, Delhi</td></tr>
+              <tr><td>Delhi</td><td>United Nations University, Delhi</td></tr>
+              <tr><td>Delhi</td><td>World Peace of United Nations University (WPUNU)</td></tr>
+              <tr><td>Delhi</td><td>All India Institute of Public &amp; Physical Health Sciences (AIIPHS) State Government University</td></tr>
+              <tr><td>Delhi</td><td>ADR-Centric Juridical University</td></tr>
+              <tr><td>Delhi</td><td>Indian Institute of Science and Engineering, New Delhi</td></tr>
+              <tr><td>Delhi</td><td>Viswakarma Open University for Self-Employment</td></tr>
+              <tr><td>Delhi</td><td>Adhyatmik Vishwavidyalaya (Spiritual University)</td></tr>
+              <tr><td>Uttar Pradesh</td><td>Gandhi Hindi Vidyapith</td></tr>
+              <tr><td>Uttar Pradesh</td><td>Netaji Subhash Chandra Bose University (Open University)</td></tr>
+              <tr><td>Uttar Pradesh</td><td>Bhartiya Shiksha Parishad</td></tr>
+              <tr><td>Uttar Pradesh</td><td>Mahamaya Technical University</td></tr>
+              <tr><td>Andhra Pradesh</td><td>Christ New Testament Deemed University</td></tr>
+              <tr><td>Andhra Pradesh</td><td>Bible Open University of India</td></tr>
+              <tr><td>Karnataka</td><td>Global Human Peace University</td></tr>
+              <tr><td>Karnataka</td><td>Sarva Bharatiya Shiksha Peeth</td></tr>
+              <tr><td>Kerala</td><td>International Islamic University of Prophetic Medicine (IIUPM)</td></tr>
+              <tr><td>Kerala</td><td>St. John's University</td></tr>
+              <tr><td>Maharashtra</td><td>Raja Arabic University</td></tr>
+              <tr><td>Maharashtra</td><td>National Backward Krushi Vidyapeeth</td></tr>
+              <tr><td>Puducherry</td><td>Usha Latchumanan College of Education</td></tr>
+              <tr><td>Puducherry</td><td>Sree Bodhi Academy of Higher Education</td></tr>
+              <tr><td>West Bengal</td><td>Indian Institute of Alternative Medicine, Kolkata</td></tr>
+              <tr><td>West Bengal</td><td>Institute of Alternative Medicine and Research</td></tr>
+              <tr><td>Arunachal Pradesh</td><td>Indian Institute of Alternative Medicine</td></tr>
+              <tr><td>Haryana</td><td>Magic &amp; Art University</td></tr>
+              <tr><td>Jharkhand</td><td>Daksha University (Vocational and Life Skill Education)</td></tr>
+              <tr><td>Rajasthan</td><td><strong>Rajeev Gandhi Institute of Technology &amp; Management</strong></td></tr>
+            </tbody>
+          </table>
