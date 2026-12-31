@@ -158,3 +158,9 @@ SHARED WORK (30 December 2026, ordered by the Boss): Antigravity researches fact
 ## Night check (31 December, PR #20)
 - Open: FMS page is still dated 4 October except its comparison table; IIM Trichy 2025 median (Antigravity: ₹18 lakh, NIRF data) and MDI 2027-29 fee (Antigravity: ₹26.55 lakh) not confirmed by us, so not on the pages.
 - /colleges/ says "Search 326+" though the directory has far more pages.
+
+## MBA reviews, part 3 (31 December, PR #21; web search only, no Search Console or Analytics access)
+- Done: spjimr-mumbai, jbims-mumbai, sibm-pune, nmims-mumbai (data and builder of part 1). Left: CLAIMS.md line 15.
+- Searches on fee, placements and cutoff showed mostly aggregator pages that disagree (JBIMS fee ₹2.5 to ₹8.7 lakh, NMIMS ₹23.9 to ₹27 lakh). One topic per page: that college's fees, placements and entrance rule.
+- Official: SPJIMR fee, eligibility and Class of 2027 release; SIBM fee sheet and CRP 2025; NMIMS NMAT 2026 handout (₹13.5 lakh a year, first attempt only).
+- Recheck: JBIMS two-year fee and report on jbims.edu; SIBM fee label "per annum"; NMIMS 2027-29 fee and official placement report.

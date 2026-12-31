@@ -162,3 +162,8 @@ Still open at night's end: pieces 12, 13, 14. Morning pieces were not part of th
 Repaired (PR #20, merged and deployed): FMS comparison table disagreed with our IIM reviews (two unverified rows removed); MDI fee was a year old.
 Checked: audit, links, tests (setups and upstox need data or internet), 44 pages at 360/1280px, 3 position-size sums by hand. Live site not opened (blocked).
 For the Boss: homepage says 36 letter formats (writer has 37); privacy.html mentions Groq, no such call in code; allow studenttoolkit.online in network settings.
+
+## 2026-12-31 (IST), shift 08:00 "MBA reviews part 3"
+Team: Claude. Job: piece 14 (pieces 5 and 9 were claimed). Did 4 of 10: SPJIMR, JBIMS, SIBM Pune, NMIMS, plus their rows on /colleges/.
+Result: PR #21 merged; Pages deploy and audit passed; local 360/1280px clean. Live page NOT opened (network block).
+Not checked: official sites did not open; JBIMS fee and pay and NMIMS pay are third-party and marked. Rest is CLAIMS.md line 15.
