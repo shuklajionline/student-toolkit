@@ -191,3 +191,8 @@ Team: Claude
 - Job: PR #26: four MBBS pages in the reading style, two charts each; Uzbekistan page listed three universities named in the NMC advisory of 1 April 2026 as good options, now warns about them.
 - Result: merged (1f6ea55); audit, links, 360/1280px passed again on main; Pages deploy succeeded. Live site not opened (network block).
 - Not checked: nmc.org.in and news sites do not open here (search only); FMGE country figures from a secondary copy of NBEMS; fees are estimates.
+
+## 31 December 2026 (India), about 09:40 shift, MBA reviews part 4
+Team: Claude. Job: line 15 (first open line). IIM Ranchi, IIM Udaipur, SJMSOM, IMT, Great Lakes, TAPMI in the new look; MBA cards and table on /colleges/ now match the reviews.
+Result: PR #27 merged; Pages deploy and SEO audit passed; 360/1280 px clean. Live page NOT opened (network block).
+Not checked: official college sites do not open here (read through search); Ranchi median and Udaipur pay are third-party, marked. BBA cards on /colleges/ are line 17.

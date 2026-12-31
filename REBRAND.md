@@ -182,3 +182,6 @@ SHARED WORK (30 December 2026, ordered by the Boss): Antigravity researches fact
 - Searches "NMC advisory MBBS abroad 2026" and "FMGE pass rate by country": mostly consultancy and coaching pages that disagree on counts and fees. Topic per page: "MBBS in <country>: fees, NMC rules, FMGE result".
 - Text is `mbbsGuide()` in `scripts/study-abroad-reading.js`; FMGE figures are `FMGE` in `study-abroad/data.js`; then run `build-study-abroad-images.js` and the generator with `--only=`.
 - Recheck: FMGE December 2025 country figures against the NBEMS report (secondary copy used); June 2026 country figures; NMC enlistment list (needed from 2028-29); any new NMC advisory; tuition and living are estimates.
+
+## MBA reviews part 4 (31 December, PR #27): done
+All 22 pages in `colleges/mba/` are moved (iit-bombay.html is a redirect). Topic of each of the six new ones: "<college> fees, placements and admission"; students ask fee, pay and cutoff/deadline, and the old pages had none of it sourced. No Search Console or Analytics access. `/colleges/` MBA figures come from the reviews; BBA cards are still old (CLAIMS line 17).
