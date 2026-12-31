@@ -275,27 +275,6 @@ ${footer}
 }
 
 // ═══════════════════════════════════════════════════════
-//  INDEX: /study-abroad/
-// ═══════════════════════════════════════════════════════
-function index() {
-  const url = `${SITE}/study-abroad/`;
-  const title = `Study Abroad Country Guides for Indian Students ${YEAR}`;
-  const desc = `Study abroad guides for Indian students: cost in ₹, student visa, proof of funds, work rights, post-study visa, PR & scholarships for ${MAIN.length} countries + MBBS abroad.`;
-  const block = (list, h) => `<h2>${h}</h2><div class="cgrid" style="margin-bottom:26px">${list.map(c => `<a class="cc" href="/study-abroad/${c.page}" style="text-decoration:none"><div class="cc-h">${flag(c)}<div><h3>${esc(c.mbbs ? 'MBBS in ' + c.name : 'Study in ' + c.short)}</h3><small>${c.mbbs ? range(c, 'ug') : range(c, 'pg')} / year</small></div></div><p>${esc(c.tagline)}</p></a>`).join('')}</div>`;
-  const regions = ['North America', 'Europe', 'Oceania', 'Asia'];
-  return head({ title, desc, url, schema: [breadcrumbLd([['Home', SITE + '/'], ['Study Abroad', url]]), { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description: desc, url, dateModified: REVIEWED, hasPart: C.map(c => ({ '@type': 'Article', name: guideTitle(c), url: `${SITE}/study-abroad/${c.page}` })) }] }) + `
-<main><div class="wrap">
-  <div class="crumbs"><a href="/">Home</a> › Study Abroad</div>
-  <header class="hero"><div class="badge">Reviewed ${REVIEWED_H}</div><h1>Study Abroad <span>Country Guides</span></h1><p class="lead">Honest, sourced guides for Indian students — what it really costs in rupees, visa and money rules, work rights and scholarships.</p>
-  <p><a class="btn" href="/tools/study-abroad-finder.html">Not sure where to go? Use the Study Abroad Finder →</a></p></header>
-  ${regions.map(r => block(MAIN.filter(c => c.region === r), r === 'Asia' ? 'Asia &amp; Middle East' : r)).join('')}
-  ${block(MBBS, 'MBBS abroad')}
-</div></main>
-${footer}
-</body></html>`;
-}
-
-// ═══════════════════════════════════════════════════════
 //  SITEMAP
 // ═══════════════════════════════════════════════════════
 function sitemap() {
@@ -310,6 +289,8 @@ function sitemap() {
 }
 
 write('tools/study-abroad-finder.html', hub());
-write('study-abroad/index.html', index());
-C.forEach(c => write('study-abroad/' + c.page, guide(c)));
+// The index and the countries in reading.NEW use the reading style; the others keep guide() above.
+const reading = require('./study-abroad-reading')({ D, C, MAIN, MBBS, YEAR, SITE, ROOT, esc, attr, yr, range, lakh, loc, inr, rShort, fields, guideTitle, related, faqLd, breadcrumbLd, jsonld });
+write('study-abroad/index.html', reading.index());
+C.forEach(c => write('study-abroad/' + c.page, reading.NEW.includes(c.slug) ? reading.guide(c) : guide(c)));
 if (!ONLY.length) sitemap();

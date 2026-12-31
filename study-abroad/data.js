@@ -12,6 +12,8 @@
   const REVIEWED = '2026-11-06';
   // Exchange rates, the MONEY table and India money rules were checked separately (newer than REVIEWED).
   const CHECKED = '2026-12-30';
+  // Cache-busting stamp for data.js and finder.js: change it whenever this file changes.
+  const VERSION = '20261231';
 
   // Approximate INR per 1 unit of currency, rounded from reference rates of 29 December 2026. Users can edit the rate inside the calculator.
   const FX = {
@@ -36,11 +38,12 @@
   const MONEY = [
     { slug:'uk', label:'UK, London', amount:14130, note:'9 months, applications from 30 November 2026', tuition:true, official:true, url:'https://www.gov.uk/student-visa/money' },
     { slug:'uk', label:'UK, outside London', amount:10827, note:'9 months, applications from 30 November 2026', tuition:true, official:true, url:'https://www.gov.uk/student-visa/money' },
-    { slug:'canada', label:'Canada (not Quebec)', amount:23448, note:'applications from 1 September 2026; travel money extra', tuition:true, official:false, url:'https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html' },
+    { slug:'canada', label:'Canada (not Quebec)', amount:23448, note:'applications from 1 September 2026; travel money extra', tuition:true, official:true, url:'https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html' },
     { slug:'australia', label:'Australia', amount:29710, note:'12 months; travel money extra', tuition:true, official:true, url:'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500' },
     { slug:'new-zealand', label:'New Zealand', amount:20000, note:'each year of study', tuition:true, official:true, url:'https://www.immigration.govt.nz/process-to-apply/applying-for-a-visa/providing-evidence-and-documents-to-support-your-visa-application/student-fund-requirements/' },
     { slug:'germany', label:'Germany (blocked account)', amount:11904, note:'€992 a month; check again for late 2027 intakes', tuition:false, official:true, url:'https://italien.diplo.de/it-de/service/2696574-2696574' },
-    { slug:'ireland', label:'Ireland', amount:10000, note:'each year of study', tuition:true, official:true, url:'https://www.irishimmigration.ie/coming-to-study-in-ireland/frequently-asked-questions-for-students/' }
+    { slug:'ireland', label:'Ireland', amount:10000, note:'each year of study', tuition:true, official:true, url:'https://www.irishimmigration.ie/coming-to-study-in-ireland/frequently-asked-questions-for-students/' },
+    { slug:'france', label:'France', amount:10530, note:'€877.50 a month, applications from 1 August 2026', tuition:true, official:true, url:'https://www.japon.campusfrance.org/fr/modification-du-montant-des-ressources-exigees-pour-les-demandes-de-visa-etudiant-a-compter-du-1er' }
   ];
 
   const COUNTRIES = [
@@ -51,21 +54,22 @@
     tuition:{ ug:[25000,65000], pg:[20000,60000], note:'Public universities charge out-of-state rates to international students ($25k–45k). Private universities typically $45k–65k. A 2-year MS usually costs $40k–100k in total tuition; MBA $120k–170k.' },
     living:[1000,2500], livingNote:'Midwest/South college towns ~$1,000–1,400; New York, Bay Area, Boston, Seattle $1,800–2,500+.',
     funds:{ amount:null, text:'No fixed government figure. Show one year of tuition + living as stated on your I-20 (bank statements, loan sanction letters, sponsor affidavits).' },
-    visa:{ name:'F-1 student visa (I-20 from university)', fee:185, extra:350, extraName:'SEVIS', feeText:'$185 visa (MRV) fee + $350 SEVIS I-901 fee. A $250 “visa integrity fee” was legislated in 2025 — check travel.state.gov for whether it is being collected at your post.', time:'Interview wait times vary by consulate (Delhi, Mumbai, Chennai, Hyderabad, Kolkata); book as soon as you get your I-20.' },
+    visa:{ name:'F-1 student visa (I-20 from university)', fee:185, extra:350, extraName:'SEVIS', feeText:'$185 visa (MRV) fee + $350 SEVIS I-901 fee. A $250 “visa integrity fee” was passed into law in 2025; we found no official start of collection, so check with your consulate.', time:'Interview wait times vary by consulate (Delhi, Mumbai, Chennai, Hyderabad, Kolkata); book as soon as you get your I-20.' },
     insurance:{ amount:2000, text:'University health plans usually $1,500–3,500 per year (often mandatory).' },
     work:{ hours:20, text:'Up to 20 hrs/week on-campus during term; full-time in breaks. Off-campus work only via CPT/OPT.' },
     psw:{ months:36, text:'OPT: 12 months after graduation. STEM degrees get a 24-month STEM OPT extension (36 months total).' },
-    pr:{ level:2, text:'Long-term stay usually means H-1B (lottery) then a green card. Employment green-card backlogs for Indian nationals are very long. A 2025 proclamation added a $100,000 fee on certain new H-1B petitions — USCIS has said change of status from F-1 inside the US is not covered; check the latest guidance.' },
+    pr:{ level:2, text:'Long-term stay usually means H-1B (lottery) then a green card, and green-card backlogs for Indians are very long. The $100,000 H-1B payment announced in 2025 was extended to September 2027 but courts have blocked its collection; appeals are pending.' },
     english:{ ielts:[6.0,7.0], waiver:false, text:'IELTS 6.5 / TOEFL 80–100 typical. Duolingo widely accepted. GRE optional at many MS programs; GMAT/GRE for MBA.' },
     lang:'English', intakes:['Fall (Aug–Sep) — main intake, apply Oct–Feb','Spring (Jan) — fewer programs, apply Jul–Oct'],
     unis:[['Massachusetts Institute of Technology','Cambridge, MA'],['Stanford University','Stanford, CA'],['Carnegie Mellon University','Pittsburgh, PA'],['University of California, Berkeley','Berkeley, CA'],['Georgia Institute of Technology','Atlanta, GA'],['University of Illinois Urbana-Champaign','Champaign, IL'],['Purdue University','West Lafayette, IN'],['Arizona State University','Tempe, AZ'],['Northeastern University','Boston, MA'],['University of Texas at Dallas','Richardson, TX']],
     scholarships:[['Fulbright-Nehru Master’s Fellowships','PG','Full funding for selected Indian students (USIEF)'],['University assistantships (TA/RA)','PG/PhD','Tuition waiver + stipend, common in PhD and some MS'],['Merit scholarships at public universities','UG/PG','Partial tuition reductions'],['Tata Scholarship (Cornell)','UG','Need-based, for Indian students at Cornell']],
-    special:['Social-media identifiers are reviewed during visa screening — keep public profiles consistent with your application.','Choose a STEM-designated program (CIP code on the I-20) if you want the 24-month STEM OPT extension.','Out-of-state tuition rises 3–5% a year; budget for it.'],
+    special:['A 2026 rule that would have ended “duration of status” for F-1 students was struck down by a US court on 16 November 2026, so it is not in force; the government can still appeal.','Social-media identifiers are reviewed during visa screening — keep public profiles consistent with your application.','Choose a STEM-designated program (CIP code on the I-20) if you want the 24-month STEM OPT extension.','Out-of-state tuition rises 3–5% a year; budget for it.'],
     pros:['Widest choice of top universities and programs','STEM OPT gives up to 3 years of US work experience','Highest graduate salaries in tech and finance','Assistantships can cut costs sharply'],
     cons:['Most expensive destination overall','H-1B is a lottery; green-card backlog for Indians','Visa appointment waits and stricter screening','Health insurance and living costs are high'],
     safety:'Varies a lot by city and campus', climate:'Ranges from cold winters (Northeast/Midwest) to warm (South/West)',
     flightInr:[55000,95000],
-    links:[['US Student Visa (travel.state.gov)','https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html'],['Study in the States (DHS)','https://studyinthestates.dhs.gov/'],['USIEF / Fulbright-Nehru','https://www.usief.org.in/'],['EducationUSA','https://educationusa.state.gov/']]
+    checked:'2026-12-31', checkedNote:'F-1 duration of status and H-1B payment court position',
+    links:[['Court ruling on duration of status (Stony Brook University notice)','https://www.stonybrook.edu/visa/resources/news-and-events/immigration-policy-updates/dhs-final-rule-vacated.html'],['H-1B payment status (Fragomen law firm)','https://www.fragomen.com/insights/united-states-president-trump-extends-dollar100000-h-1b-fee-but-policy-currently-vacated-by-court-order.html'],['US Student Visa (travel.state.gov)','https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html'],['Study in the States (DHS)','https://studyinthestates.dhs.gov/'],['USIEF / Fulbright-Nehru','https://www.usief.org.in/'],['EducationUSA','https://educationusa.state.gov/']]
   },
   {
     slug:'uk', code:'gb', name:'United Kingdom', short:'UK', region:'Europe', cur:'GBP',
@@ -74,11 +78,10 @@
     tuition:{ ug:[15000,38000], pg:[16000,40000], note:'Most taught master’s last 12 months, so total cost is often lower than a 2-year degree elsewhere. MBA £35k–90k+. Medicine/clinical degrees cost more.' },
     living:[1100,1700], livingNote:'Visa rules use £1,570/month in London and £1,203/month elsewhere (up to 9 months) for applications from 30 November 2026. Real costs in London are usually higher.',
     funds:{ amount:10827, amountHigh:14130, text:'Course fees for year one (minus any deposit paid) plus living funds: £1,570/month in London or £1,203/month outside London, for up to 9 months (£14,130 or £10,827), held for 28 consecutive days. These rates apply to applications made on or after 30 November 2026.' },
-    checked:'2026-12-30', checkedNote:'visa money, visa fee and Graduate visa length',
-    visa:{ name:'Student visa (CAS from university)', fee:558, feeText:'£558 visa fee (from 8 April 2026) + Immigration Health Surcharge, charged per year of visa (widely reported as £776/year for students — confirm on GOV.UK).', time:'About 3 weeks from biometrics outside the UK; priority services available.' },
+    visa:{ name:'Student visa (CAS from university)', fee:558, feeText:'£558 visa fee (from 8 April 2026) + Immigration Health Surcharge, charged per year of visa (£776 a year for students).', time:'About 3 weeks from biometrics outside the UK; priority services available.' },
     insurance:{ amount:776, text:'Paid upfront as the Immigration Health Surcharge (IHS); gives NHS access.' },
     work:{ hours:20, text:'Up to 20 hrs/week in term for degree-level study; full-time in official vacations.' },
-    psw:{ months:18, text:'Graduate Route: 2 years if you apply on or before 31 Dec 2026; 18 months for applications from 1 Jan 2027. PhD graduates get 3 years. Graduate visa fee £937.' },
+    psw:{ months:18, text:'Graduate Route: 18 months for applications from 1 January 2027 (2 years only if you applied by 31 December 2026). PhD graduates get 3 years. Fee £937 plus the health surcharge (£1,552.50 for 18 months).' },
     pr:{ level:2, text:'Switch to a Skilled Worker visa (salary thresholds were raised in 2025) to stay long-term. Government has proposed lengthening the route to settlement to 10 years.' },
     english:{ ielts:[6.0,7.0], waiver:true, text:'IELTS for UKVI or university-accepted tests. Many universities waive IELTS if Class 12 English is 70–80%+ (CBSE/ISC) — check each university.' },
     lang:'English', intakes:['September — main intake, apply Oct–Jun (UCAS deadline late Jan for UG)','January — many PG programs','May — limited programs'],
@@ -89,7 +92,8 @@
     cons:['Graduate Route shortened to 18 months from 2027','High London living costs','Skilled Worker salary thresholds are high','No dependants on taught master’s'],
     safety:'Generally safe; usual big-city precautions', climate:'Mild, wet; short winter days',
     flightInr:[40000,75000],
-    links:[['Student visa (GOV.UK)','https://www.gov.uk/student-visa'],['Graduate visa (GOV.UK)','https://www.gov.uk/graduate-visa'],['UKCISA advice','https://www.ukcisa.org.uk/'],['Chevening','https://www.chevening.org/']]
+    checked:'2026-12-31', checkedNote:'student visa fee, health surcharge and Graduate visa length',
+    links:[['How much the health surcharge costs (GOV.UK)','https://www.gov.uk/healthcare-immigration-application/how-much-pay'],['Visa money rules (GOV.UK)','https://www.gov.uk/student-visa/money'],['Student visa (GOV.UK)','https://www.gov.uk/student-visa'],['Graduate visa (GOV.UK)','https://www.gov.uk/graduate-visa'],['UKCISA advice','https://www.ukcisa.org.uk/'],['Chevening','https://www.chevening.org/']]
   },
   {
     slug:'canada', code:'ca', name:'Canada', short:'Canada', region:'North America', cur:'CAD',
@@ -107,12 +111,13 @@
     lang:'English (French in Quebec and some programs)', intakes:['September (Fall) — main, apply Oct–Mar','January (Winter) — apply Jun–Sep','May (Summer) — limited'],
     unis:[['University of Toronto','Toronto, ON'],['University of British Columbia','Vancouver, BC'],['McGill University','Montreal, QC'],['University of Waterloo','Waterloo, ON'],['University of Alberta','Edmonton, AB'],['McMaster University','Hamilton, ON'],['Western University','London, ON'],['University of Ottawa','Ottawa, ON'],['Simon Fraser University','Burnaby, BC'],['Dalhousie University','Halifax, NS']],
     scholarships:[['Lester B. Pearson Scholarship (U of T)','UG','Full tuition, books and residence for 4 years'],['Vanier Canada Graduate Scholarships','PhD','C$50,000/year for 3 years'],['University entrance scholarships','UG','C$1,000–C$20,000'],['Ontario Graduate Scholarship','PG','C$10,000–15,000 (limited for international students)']],
-    special:['Study permits are capped nationally (about 408,000 for 2026); most applicants need a provincial attestation letter (PAL/TAL).','The Student Direct Stream (SDS) ended in November 2024 — everyone uses the regular stream.','Master’s and PhD students still qualify for open work permits for spouses; most others do not.'],
+    special:['Study permits are capped nationally (up to 403,000 study permits expected in 2027, against 408,000 for 2026); most applicants need a provincial attestation letter (PAL/TAL). Master’s and PhD students at public institutions are exempt.','The Student Direct Stream (SDS) ended in November 2024 — everyone uses the regular stream.','Master’s and PhD students still qualify for open work permits for spouses; most others do not.'],
     pros:['PGWP up to 3 years','Clearest PR pathway among popular destinations','Large Indian community and support networks','Work up to 24 hrs/week while studying'],
     cons:['Study-permit caps and PAL requirement','Housing crisis in Toronto/Vancouver','Proof of funds rose to C$23,448','PGWP field-of-study rules for college programs'],
     safety:'Generally very safe', climate:'Long, cold winters in most cities',
     flightInr:[60000,110000],
-    links:[['Study permit (IRCC)','https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit.html'],['PGWP (IRCC)','https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation.html'],['EduCanada','https://www.educanada.ca/']]
+    checked:'2026-12-31', checkedNote:'living money, study permit and biometrics fees, work hours and the 2027 cap',
+    links:[['Proof of financial support (IRCC)','https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html'],['2027 study permit allocations (IRCC)','https://www.canada.ca/en/immigration-refugees-citizenship/news/notices/2027-provincial-territorial-allocations-international-student-cap.html'],['Fee list (IRCC)','https://ircc.canada.ca/english/information/fees/fees.asp'],['Study permit (IRCC)','https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit.html'],['PGWP (IRCC)','https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation.html'],['EduCanada','https://www.educanada.ca/']]
   },
   {
     slug:'australia', code:'au', name:'Australia', short:'Australia', region:'Oceania', cur:'AUD',
@@ -121,22 +126,22 @@
     tuition:{ ug:[30000,50000], pg:[32000,55000], note:'Group of Eight (Go8) universities are at the top end. Medicine/veterinary programs cost far more.' },
     living:[1800,2800], livingNote:'Sydney and Melbourne are the most expensive; Adelaide, Perth, Brisbane and regional cities cost less.',
     funds:{ amount:29710, text:'A$29,710 for 12 months of living costs for the student, plus tuition and travel (more for family members).' },
-    checked:'2026-12-30', checkedNote:'visa fee and money to show,',
-    visa:{ name:'Student visa (subclass 500, with CoE)', fee:2500, feeText:'A$2,500 visa application charge (from 1 July 2026). Some applications made inside Australia pay an extra charge from 28 November 2026.', time:'Weeks to a few months; Genuine Student (GS) assessment applies.' },
+    visa:{ name:'Student visa (subclass 500, with CoE)', fee:2500, feeText:'A$2,500 visa application charge (from 1 July 2026). From 2 October 2026 most student visa applications must be lodged outside Australia.', time:'Weeks to a few months; Genuine Student (GS) assessment applies.' },
     insurance:{ amount:700, text:'Overseas Student Health Cover (OSHC) is mandatory, about A$600–900 per year for a single student.' },
     work:{ hours:24, text:'48 hours per fortnight during term; unlimited in scheduled course breaks.' },
-    psw:{ months:24, text:'Temporary Graduate visa (subclass 485): 2 years for bachelor’s/master’s coursework, 3 years for PhD. Age limit 35 (with exceptions). Fee is high (reported A$4,600+); check Home Affairs.' },
+    psw:{ months:24, text:'Temporary Graduate visa (subclass 485): 2 years for bachelor’s/master’s coursework, 3 years for PhD. Age limit 35 (with exceptions). Application charge from A$5,750; an extra onshore charge applies from 28 November 2026.' },
     pr:{ level:3, text:'Skilled migration (points-tested 189/190/491) and employer sponsorship; occupation lists and regional study matter.' },
     english:{ ielts:[6.0,7.0], waiver:false, text:'Student visa minimum IELTS 6.0 (or equivalent); most universities ask 6.5. PTE is very popular.' },
     lang:'English', intakes:['February — main intake, apply Aug–Nov','July — second intake, apply Feb–Apr','November — some programs'],
     unis:[['University of Melbourne','Melbourne'],['University of Sydney','Sydney'],['UNSW Sydney','Sydney'],['Australian National University','Canberra'],['Monash University','Melbourne'],['University of Queensland','Brisbane'],['University of Western Australia','Perth'],['University of Adelaide','Adelaide'],['RMIT University','Melbourne'],['University of Technology Sydney','Sydney']],
-    scholarships:[['Research Training Program (RTP)','PhD/Research','Tuition offset + stipend'],['Destination Australia','UG/PG','A$15,000/year for regional study'],['University international merit awards','UG/PG','10–50% tuition reduction is common']],
+    scholarships:[['Research Training Program (RTP)','PhD/Research','Tuition offset + stipend'],['University international merit awards','UG/PG','10–50% tuition reduction is common']],
     special:['The Genuine Student requirement replaced GTE — write a clear statement of why this course and why Australia.','Visa processing is slower for providers/courses with poor visa outcomes; choose institutions carefully.'],
     pros:['48 hrs/fortnight work during term','Post-study visa up to 3 years','High minimum wages help with living costs','Big Indian community; good weather'],
-    cons:['A$2,500 visa fee and high 485 fee','Caps and slower processing for some providers','Expensive in Sydney/Melbourne','Age limit 35 for 485'],
+    cons:['A$2,500 visa fee and a 485 graduate visa from A$5,750','Caps and slower processing for some providers','Expensive in Sydney/Melbourne','Age limit 35 for 485'],
     safety:'Generally very safe', climate:'Mostly warm; mild winters in the south',
     flightInr:[45000,85000],
-    links:[['Student visa 500 (Home Affairs)','https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500'],['Temporary Graduate visa 485','https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485'],['Study Australia','https://www.studyaustralia.gov.au/']]
+    checked:'2026-12-31', checkedNote:'visa fees, money to show and new application rules',
+    links:[['Post-Higher Education Work stream fee (Home Affairs)','https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485/post-higher-education-work'],['Student visa rule changes (Home Affairs)','https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/changes-to-student-visa-application-rules-500-590'],['Student visa 500 (Home Affairs)','https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500'],['Temporary Graduate visa 485','https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485'],['Study Australia','https://www.studyaustralia.gov.au/']]
   },
   {
     slug:'germany', code:'de', name:'Germany', short:'Germany', region:'Europe', cur:'EUR',
@@ -147,7 +152,7 @@
     funds:{ amount:11904, text:'€11,904 per year (€992/month) in a blocked account, unless you have a scholarship or formal sponsor. The amount is reviewed yearly — check the Federal Foreign Office.' },
     visa:{ name:'National (D) visa for study', fee:75, feeText:'€75 visa fee + blocked-account provider fees.', time:'Appointment waits in India can be long — book early through the German missions/VFS.' },
     insurance:{ amount:1680, text:'Public student health insurance about €140/month (rises with age 30+).' },
-    work:{ hours:20, text:'140 full days or 280 half days per year; student-assistant (HiWi) jobs at the university don’t count toward the limit.' },
+    work:{ hours:20, text:'140 full days or 280 half days per year (or up to 20 hrs/week); student-assistant (HiWi) jobs at the university don’t count toward the limit.' },
     psw:{ months:18, text:'18-month residence permit to look for a job after graduation; you can work any job during that time.' },
     pr:{ level:4, text:'Settlement permit possible after about 21–27 months on an EU Blue Card (faster with German B1), or after 2 years of skilled work for German graduates.' },
     english:{ ielts:[6.0,6.5], waiver:true, text:'English-taught master’s ask IELTS 6.0–6.5; some accept MOI letters. Most bachelor’s programs are in German (C1/TestDaF/DSH needed).' },
@@ -159,7 +164,8 @@
     cons:['German language needed for most jobs and daily life','APS + blocked account + visa appointment take time','Housing hard to find in big cities','Bureaucracy is slow'],
     safety:'Very safe', climate:'Cold, grey winters; mild summers',
     flightInr:[40000,70000],
-    links:[['Study in Germany (DAAD)','https://www.study-in-germany.de/en/'],['DAAD India','https://www.daad.in/en/'],['APS India','https://aps-india.de/'],['German Missions in India — visa','https://india.diplo.de/in-en/service/visa-einreise']]
+    checked:'2026-12-31', checkedNote:'blocked account amount and student work limit (visa fee not re-checked)',
+    links:[['Visa for studying (Make it in Germany)','https://www.make-it-in-germany.com/en/visa-recognition/visa-types/studying'],['Side jobs (DAAD)','https://www.daad.de/en/studying-in-germany/work-career/side-jobs/'],['Study in Germany (DAAD)','https://www.study-in-germany.de/en/'],['DAAD India','https://www.daad.in/en/'],['APS India','https://aps-india.de/'],['German Missions in India — visa','https://india.diplo.de/in-en/service/visa-einreise']]
   },
   {
     slug:'ireland', code:'ie', name:'Ireland', short:'Ireland', region:'Europe', cur:'EUR',
@@ -182,7 +188,8 @@
     cons:['Severe housing shortage and high rents','Small job market compared with UK/US','Rainy climate'],
     safety:'Very safe', climate:'Mild and wet',
     flightInr:[45000,80000],
-    links:[['Irish Immigration Service','https://www.irishimmigration.ie/'],['Education in Ireland','https://www.educationinireland.com/'],['Government of Ireland Scholarships','https://hea.ie/policy/internationalisation/goi-ies/']]
+    checked:'2026-12-31', checkedNote:'money to show, work hours, registration fee and graduate permission (visa fee not re-checked)',
+    links:[['Student FAQs: money and work (Irish Immigration)','https://www.irishimmigration.ie/coming-to-study-in-ireland/frequently-asked-questions-for-students/'],['Third Level Graduate Programme (Irish Immigration)','https://www.irishimmigration.ie/my-situation-has-changed-since-i-arrived-in-ireland/third-level-graduate-programme/'],['Irish Immigration Service','https://www.irishimmigration.ie/'],['Education in Ireland','https://www.educationinireland.com/'],['Government of Ireland Scholarships','https://hea.ie/policy/internationalisation/goi-ies/']]
   },
   {
     slug:'new-zealand', code:'nz', name:'New Zealand', short:'New Zealand', region:'Oceania', cur:'NZD',
@@ -191,31 +198,31 @@
     tuition:{ ug:[25000,45000], pg:[28000,50000], note:'All 8 universities are ranked internationally; PhD students pay domestic fees (about NZ$7k–9k).' },
     living:[1600,2400], livingNote:'Auckland and Wellington cost the most.',
     funds:{ amount:20000, text:'NZ$20,000 per year of study (or NZ$1,667 per month for shorter courses), plus tuition.' },
-    checked:'2026-12-30', checkedNote:'visa fee and money to show,',
     visa:{ name:'Fee Paying Student Visa', fee:850, extra:100, extraName:'visitor levy', feeText:'From NZ$850, plus the NZ$100 International Visitor Levy. Confirm your amount on Immigration New Zealand.', time:'Several weeks; apply online.' },
     insurance:{ amount:700, text:'Approved medical and travel insurance required, about NZ$500–900 per year.' },
     work:{ hours:25, text:'Up to 25 hrs/week in term for eligible students (from 3 Nov 2025); full-time in scheduled breaks.' },
-    psw:{ months:36, text:'Post-study work visa up to 3 years for eligible bachelor’s and master’s graduates; PhD students’ partners can get open work visas.' },
+    psw:{ months:36, text:'Post-study work visa: up to 3 years after an eligible master’s; a level 8 postgraduate diploma gives 1 year; no second post-study visa. Indian PhD graduates from New Zealand can get up to 4 years (from 16 November 2026).' },
     pr:{ level:3, text:'Skilled Migrant Category uses a points system linked to qualifications, salary and NZ work experience.' },
     english:{ ielts:[6.0,6.5], waiver:false, text:'IELTS 6.0–6.5 typical.' },
     lang:'English', intakes:['February — main intake','July — second intake'],
     unis:[['University of Auckland','Auckland'],['University of Otago','Dunedin'],['Victoria University of Wellington','Wellington'],['University of Canterbury','Christchurch'],['Massey University','Palmerston North'],['University of Waikato','Hamilton'],['Lincoln University','Lincoln'],['Auckland University of Technology','Auckland']],
     scholarships:[['University international excellence awards','UG/PG','NZ$5,000–10,000 off first-year tuition'],['Doctoral scholarships','PhD','Stipend + fees']],
-    special:['PhD students pay domestic tuition — one of the cheapest PhD options in the English-speaking world.'],
+    special:['The India–New Zealand Free Trade Agreement came into force on 20 October 2026 and sets down student work and post-study visa terms for Indians.','PhD students pay domestic tuition — one of the cheapest PhD options in the English-speaking world.'],
     pros:['Very safe, high quality of life','Post-study work up to 3 years','PhD at domestic fees','25 hrs/week work in term'],
     cons:['Small job market','High rents in Auckland','Far from India; expensive flights'],
     safety:'Very safe', climate:'Temperate; cooler in the south',
     flightInr:[60000,110000],
-    links:[['Immigration New Zealand','https://www.immigration.govt.nz/'],['Study with New Zealand','https://www.studywithnewzealand.govt.nz/']]
+    checked:'2026-12-31', checkedNote:'visa fee, levy, money to show, work hours and post-study visa',
+    links:[['Fee Paying Student Visa (Immigration NZ)','https://www.immigration.govt.nz/visas/fee-paying-student-visa/'],['Post-study work visa from November 2026 (Immigration NZ)','https://www.immigration.govt.nz/about-us/news-centre/post-study-work-visa-eligibility-extended-from-16-november-2026/'],['India–NZ FTA visa commitments (Immigration NZ)','https://www.immigration.govt.nz/about-us/news-centre/india-new-zealand-free-trade-agreement-brings-new-visa-commitments/'],['Immigration New Zealand','https://www.immigration.govt.nz/'],['Study with New Zealand','https://www.studywithnewzealand.govt.nz/']]
   },
   {
     slug:'france', code:'fr', name:'France', short:'France', region:'Europe', cur:'EUR',
     tagline:'Low public fees, top business schools, special post-study terms for Indians',
     strong:['biz','fin','eng','design','hosp','sci','data'],
-    tuition:{ ug:[2895,15000], pg:[3941,40000], note:'Public universities: €2,895/year (licence) and €3,941/year (master) for non-EU students, and many universities waive these down to the EU rate (€178/€254). Grandes écoles and business schools charge €10k–40k+.' },
+    tuition:{ ug:[2902,15000], pg:[3950,40000], note:'Public universities: €2,902 a year (licence) and €3,950 a year (master) for non-EU students in 2026-27. Some universities exempt some students, but the share they may exempt is now limited (30% in 2026-27). Grandes écoles and business schools charge €10k–40k+.' },
     living:[800,1400], livingNote:'Paris costs far more than Lyon, Toulouse, Lille or Grenoble. CAF housing aid can reduce rent.',
-    funds:{ amount:7380, text:'Commonly cited as €615 per month (€7,380 per year). Some 2026 guides report a higher figure for applications from August 2026 — confirm with Campus France India before applying.' },
-    visa:{ name:'VLS-TS long-stay student visa (via Campus France India)', fee:99, feeText:'Visa fee about €50–99 + Campus France processing fee (paid in INR).', time:'Campus France interview + VFS; allow 4–8 weeks.' },
+    funds:{ amount:10530, text:'€877.50 a month (€10,530 a year) for visa applications from 1 August 2026, up from €615. Tuition is paid on top.' },
+    visa:{ name:'VLS-TS long-stay student visa (via Campus France India)', fee:99, feeText:'Visa fee about €50–99 + Campus France India fee of ₹20,000 (from 1 August 2026).', time:'Campus France interview + VFS; allow 4–8 weeks.' },
     insurance:{ amount:0, text:'French Social Security is free for students; a top-up “mutuelle” costs about €10–50/month.' },
     work:{ hours:20, text:'Up to 964 hours per year (about 60% of full time).' },
     psw:{ months:24, text:'Temporary residence permit (APS) to look for work. Under the India–France migration agreement, Indian master’s graduates can get a longer stay (up to 24 months) and a 5-year short-stay Schengen visa — check Campus France India.' },
@@ -229,7 +236,8 @@
     cons:['French language needed for most jobs','Paris housing is expensive and scarce','Bureaucracy (OFII validation, CAF)'],
     safety:'Generally safe; pickpocketing in big cities', climate:'Temperate; warmer in the south',
     flightInr:[40000,70000],
-    links:[['Campus France India','https://www.inde.campusfrance.org/'],['France-Visas','https://france-visas.gouv.fr/']]
+    checked:'2026-12-31', checkedNote:'money to show, Campus France India fee, university fees and work hours',
+    links:[['New money threshold from August 2026 (Campus France)','https://www.japon.campusfrance.org/fr/modification-du-montant-des-ressources-exigees-pour-les-demandes-de-visa-etudiant-a-compter-du-1er'],['University fees for non-EU students, 2026 (Service-Public)','https://www.service-public.gouv.fr/particuliers/actualites/A18927?lang=en'],['Can a non-European student work? (Service-Public)','https://www.service-public.gouv.fr/particuliers/vosdroits/F2713?lang=en'],['Campus France India','https://www.inde.campusfrance.org/'],['France-Visas','https://france-visas.gouv.fr/']]
   },
   {
     slug:'netherlands', code:'nl', name:'Netherlands', short:'Netherlands', region:'Europe', cur:'EUR',
@@ -468,10 +476,10 @@
     tuition:{ ug:[30000,60000], pg:[30000,70000], note:'NUS/NTU/SMU: the MOE Tuition Grant lowers fees but requires a 3-year bond to work in Singapore. Master’s programs are usually not subsidised.' },
     living:[1300,2200], livingNote:'University hostels keep costs down; private rooms are expensive.',
     funds:{ amount:null, text:'No fixed figure; universities assess finances; MOE Tuition Grant holders sign a bond.' },
-    visa:{ name:'Student’s Pass (ICA, via SOLAR)', fee:120, feeText:'About S$120 total processing and issuance fees.', time:'About 2–4 weeks.' },
+    visa:{ name:'Student’s Pass (ICA, via SOLAR)', fee:105, feeText:'S$45 processing + S$60 issuance, plus S$30 if you need a multiple-journey visa.', time:'About 2–4 weeks.' },
     insurance:{ amount:300, text:'University insurance schemes are typically included.' },
     work:{ hours:16, text:'Up to 16 hrs/week in term for full-time students at approved institutions; full-time in vacations.' },
-    psw:{ months:0, text:'No post-study work visa. You need a job offer for an Employment Pass (scored under COMPASS) or S Pass. A 1-year Long-Term Visit Pass may be available to search.' },
+    psw:{ months:0, text:'No post-study work visa. You need a job offer for an Employment Pass (scored under COMPASS) or an S Pass.' },
     pr:{ level:2, text:'PR possible after working on an Employment Pass, but approval is selective.' },
     english:{ ielts:[6.5,7.0], waiver:true, text:'IELTS 6.5 typical; CBSE/ISC English may be accepted for UG.' },
     lang:'English', intakes:['August — main','January — some master’s'],
@@ -482,7 +490,8 @@
     cons:['No post-study work visa','High rents','Competitive admissions'],
     safety:'Extremely safe', climate:'Hot and humid year-round',
     flightInr:[15000,35000],
-    links:[['ICA — Student’s Pass','https://www.ica.gov.sg/reside/STP'],['Ministry of Manpower','https://www.mom.gov.sg/']]
+    checked:'2026-12-31', checkedNote:'Student’s Pass fees and term-time work limit',
+    links:[['Work pass exemption for foreign students (MOM)','https://www.mom.gov.sg/passes-and-permits/work-pass-exemption-for-foreign-students'],['Student’s Pass for higher institutes (ICA)','https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student\'s-pass-application-renewal/institutes-of-higher-learning'],['ICA — Student’s Pass','https://www.ica.gov.sg/reside/STP'],['Ministry of Manpower','https://www.mom.gov.sg/']]
   },
   {
     slug:'japan', code:'jp', name:'Japan', short:'Japan', region:'Asia', cur:'JPY',
@@ -540,7 +549,7 @@
     visa:{ name:'Student residence visa (university-sponsored)', fee:null, feeText:'Usually charged by the university (AED 3,000–6,000 including Emirates ID and medical).', time:'About 2–4 weeks.' },
     insurance:{ amount:1500, text:'Mandatory health insurance, often arranged by the university.' },
     work:{ hours:15, text:'Part-time work and internships are allowed with a permit, subject to university approval.' },
-    psw:{ months:12, text:'Graduates can switch to an employment visa; outstanding graduates may qualify for a Golden Visa.' },
+    psw:{ months:0, text:'We found no general post-study work visa. You move to an employment visa through an employer. Top graduates may qualify for a 10-year Golden Visa (UAE universities need a set university category and GPA).' },
     pr:{ level:1, text:'No standard PR route; long-term Golden Visa for qualifying graduates and professionals.' },
     english:{ ielts:[5.5,6.5], waiver:true, text:'IELTS 5.5–6.5; Indian board English often accepted.' },
     lang:'English widely used in business', intakes:['September — main','January/February — many programs'],
@@ -551,7 +560,8 @@
     cons:['No PR pathway','High rents in Dubai','Summer heat'],
     safety:'Very safe', climate:'Very hot summers',
     flightInr:[10000,25000],
-    links:[['UAE government portal — education','https://u.ae/en/information-and-services/education'],['KHDA (Dubai)','https://www.khda.gov.ae/']]
+    checked:'2026-12-31', checkedNote:'student residence visa sponsorship and Golden Visa for graduates',
+    links:[['Residence visa for studying (u.ae)','https://u.ae/en/information-and-services/visa-and-emirates-id/Types-of-visas/residence-visa-for-studying-in-the-uae'],['Golden visa (u.ae)','https://u.ae/en/information-and-services/visa-and-emirates-id/residence-visas/golden-visa'],['UAE government portal — education','https://u.ae/en/information-and-services/education'],['KHDA (Dubai)','https://www.khda.gov.ae/']]
   },
   {
     slug:'malaysia', code:'my', name:'Malaysia', short:'Malaysia', region:'Asia', cur:'MYR',
@@ -727,7 +737,7 @@
   const ENGLISH_LIFE = ['usa','uk','canada','australia','ireland','new-zealand','singapore','uae','malaysia','hong-kong'];
   COUNTRIES.forEach(c => { c.englishLife = ENGLISH_LIFE.includes(c.slug); });
 
-  const DATA = { REVIEWED, CHECKED, MONEY, FX, SYM, FIELDS, COUNTRIES, INDIA_NOTES, ENGLISH_TABLE };
+  const DATA = { REVIEWED, CHECKED, VERSION, MONEY, FX, SYM, FIELDS, COUNTRIES, INDIA_NOTES, ENGLISH_TABLE };
   if (typeof module !== 'undefined' && module.exports) module.exports = DATA;
   else root.SA_DATA = DATA;
 })(typeof window !== 'undefined' ? window : this);
