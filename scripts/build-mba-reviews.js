@@ -70,7 +70,7 @@ ${ld.map(o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..150,400..900&family=Hanken+Grotesk:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="/ui.css?v=1">
-<link rel="stylesheet" href="/reading.css?v=1">
+<link rel="stylesheet" href="/reading.css?v=2">
 <style>
 ${CSS}
 </style>
@@ -113,15 +113,15 @@ ${c.admission.map(x => typeof x === 'string' ? `<p>${x}</p>` : table(x.head, x.r
 
 <h2 id="compare">How it compares</h2>
 <p>Money is in ₹ lakh. Batches and ways of counting differ, so treat small gaps as no gap.</p>
-${table(['Institute', 'Fee', 'Median pay', 'Average pay'], COMPARE.map(([slug, ...r]) => [slug === c.slug ? `<strong>${r[0]}</strong>` : `<a href="/colleges/mba/${slug}.html">${r[0]}</a>`, ...r.slice(1)]))}
-<p>* Reported by a third-party site, or for an earlier batch than the others. † ISB is a one-year course; its fee includes 18% GST as worked out by us. IIM Ahmedabad's average is the most its students could earn with all variable pay.</p>
+${table(['Institute', 'Fee', 'Median pay', 'Average pay'], (c.compare || COMPARE).map(([slug, ...r]) => [slug === c.slug ? `<strong>${r[0]}</strong>` : `<a href="/colleges/mba/${slug}.html">${r[0]}</a>`, ...r.slice(1)]))}
+<p>${c.compareNote || "* Reported by a third-party site, or for an earlier batch than the others. † ISB is a one-year course; its fee includes 18% GST as worked out by us. IIM Ahmedabad's average is the most its students could earn with all variable pay."}</p>
 <p>Also see the <a href="/colleges/mba/xlri-jamshedpur.html">XLRI review</a>, the <a href="/colleges/mba/fms-delhi.html">FMS Delhi review</a> and our <a href="/blog/bba-mba-colleges-india.html">MBA college rankings</a>. Have a score already? Try the <a href="/tools/college-predictor.html">college predictor</a>.</p>
 
 <h2 id="faq">Questions students ask</h2>
 ${faq.map(([q, t]) => `<details><summary>${q}</summary><p>${t}</p></details>`).join('\n')}
 
 <h2 id="sources">Sources</h2>
-<ul class="sources">${[...c.sources, ['https://www.nirfindia.org/Rankings/2025/ManagementRanking.html', 'NIRF 2025 management ranking (we found no 2026 management list)']].filter(s => !(c.slug === 'isb-hyderabad' && /nirf/.test(s[0]))).map(s => `<li>${a(s)}</li>`).join('')}</ul>
+<ul class="sources">${[...c.sources, ['https://www.nirfindia.org/Rankings/2025/ManagementRanking.html', 'NIRF 2025 management ranking (we found no 2026 management list)']].filter(s => !((c.slug === 'isb-hyderabad' || c.noNirf) && /nirf/.test(s[0]))).map(s => `<li>${a(s)}</li>`).join('')}</ul>
 <p>These pages were read on 30 and 31 December 2026, some only through search results. Open the official file before you pay anything. Found a mistake? <a href="/contact.html">Tell us</a>. See <a href="/editorial-policy.html">how we check information</a>.</p>
 </article>
 </div></div>
