@@ -222,3 +222,8 @@ Not checked: official UPSC and UN sites do not open here (read through search). 
 ## 1 January 2027 (India), 03:00 shift, piece 1: colleges hub
 Team: Claude. Meeting: line 22 first (indexed page, old look); Product added sort and filters, SEO one topic (fees and placements), Developer a generator and figure test.
 Result: PR #34 merged; audit, links, hub test, 360/1280px passed. TAPMI review now says its 31 December date has passed. Live page not opened (network block).
+
+## 1 January 2027 (India), 03:00 shift, pieces 2 and 3
+Team: Claude. Line 21: Earn With AI guide in the reading style, PR #35 merged (55 sums rechecked, prompts, links and ad box unchanged, lawyer fee rule added).
+No line left open: directory fee ranges marked as estimates, IIM range fixed, PR #36 (178 generated pages, own PR). Most useful: unsourced money figures.
+Audit, links, 360/1280px passed; Pages deploy succeeded after #36. Live site not opened (network block). Rebranding is complete.

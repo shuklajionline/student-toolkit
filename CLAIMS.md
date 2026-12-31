@@ -41,5 +41,8 @@ Next, for every other shift at 03:00 or 08:00
 17. `/colleges/index.html`, BBA part: the 8 BBA cards and their claims still show old figures (e.g. SSCBS "₹8 L average, payback under 2 months"); bring them in line with the rebuilt `colleges/bba/` reviews, and drop unsourced ROI text: done, PR #30 (claimed 31 Dec 11:05 IST claude/company-2026-12-31-bba-cards)
 19. remaining guides, all noindex: btech-specializations-and-career-scope-2026, how-to-prepare-for-upsc-after-graduation, earn-with-ai-before-its-too-late, students-affected-middle-east-wars (brutal-resume-checker-guide is only a redirect stub, leave it): partly done, PR #32 (UPSC, BTech branches); the rest is line 20
 20. `blog/students-affected-middle-east-wars.html` (noindex; new look, war figures rechecked against UN sources): done, PR #33
-21. `blog/earn-with-ai-before-its-too-late.html` (noindex, 16,000 words, its own design, money estimates and a sales box of the Boss: keep the box, links and prompts; needs a whole shift of its own): claimed 1 Jan 03:10 IST claude/company-2027-01-01-earn-ai
+21. `blog/earn-with-ai-before-its-too-late.html` (noindex, 16,000 words, its own design, money estimates and a sales box of the Boss: keep the box, links and prompts; needs a whole shift of its own): done, PR #35 (claimed 1 Jan 03:10 IST claude/company-2027-01-01-earn-ai)
 22. `/colleges/index.html` (indexed): still the old template, a "Best ROI" filter, "Search 326+" although the directory lists far more, and many figures with no linked source (see REBRAND.md "College directory" and "Colleges hub"): done, PR #34 (claimed 1 Jan 03:03 IST claude/company-2027-01-01-colleges-hub)
+
+## New work, found by the team (1 January 2027)
+23. directory profiles (generator `scripts/build-directory.js`): fee ranges had no source; marked as estimates, IIM range corrected: done, PR #36 (claude/company-2027-01-01-stale-dates)

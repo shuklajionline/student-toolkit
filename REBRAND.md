@@ -210,3 +210,6 @@ All 22 pages in `colleges/mba/` are moved (iit-bombay.html is a redirect). Topic
 - Topic: "BBA and MBA colleges: fees and placements compared" (the colleges we reviewed). The guides keep "tier 1 colleges", the directory keeps "find any college".
 - Search showed mostly 2026 lists on 2024-25 data that disagree with each other and mix median and average; our list marks which is which.
 - Built by `scripts/build-colleges-hub.js` (`--images` for the chart). Change a review figure: change its row there; `node scripts/test-colleges-hub.mjs` shows disagreements.
+
+## Rebranding finished (1 January 2027)
+Every page that is not a redirect stub now loads `ui.css` (checked by script). Last two: colleges hub (PR #34) and Earn With AI guide (PR #35, noindex, no new SEO research; estimates labelled).
