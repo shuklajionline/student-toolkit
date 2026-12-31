@@ -612,7 +612,8 @@ COLLEGES.push(
   sources: [[G.fee, 'Great Lakes Chennai PGDM fees'], [G.rep, 'Great Lakes PGDM placement report'], [G.adm, 'Great Lakes PGDM admissions 2027–29'], [G.one, 'Great Lakes PGPM placement report'], [G.oneFee, 'Great Lakes PGPM fees']]
 },
 {
-  slug: 'tapmi-manipal', name: 'TAPMI Manipal', full: 'T. A. Pai Management Institute, Manipal', published: '2026-05-16', official: [A.adm], compare: NCOMPARE, compareNote: NNOTE, noNirf: true,
+  slug: 'tapmi-manipal',
+  checked: ['1 January 2027', '2027-01-01'], name: 'TAPMI Manipal', full: 'T. A. Pai Management Institute, Manipal', published: '2026-05-16', official: [A.adm], compare: NCOMPARE, compareNote: NNOTE, noNirf: true,
   title: 'TAPMI MBA Fees, Placements and Accepted Exams',
   desc: 'TAPMI MBA tuition ₹10.78 lakh a year (2027–29), average pay ₹14.30 lakh and which of CAT, XAT, GMAT and NMAT each MBA programme accepts.',
   h1: 'TAPMI Manipal review: MBA fees, placements and accepted exams',
@@ -630,7 +631,7 @@ COLLEGES.push(
   cutLabel: 'Exams', cutHead: 'TAPMI accepted exams and deadline',
   admission: [
     { head: ['Programme', 'Scores accepted'], rows: [['MBA Core', 'CAT 2026, XAT 2027 or GMAT'], ['The other six MBA programmes', 'CAT 2026, XAT 2027, GMAT or NMAT 2026']] },
-    `The ${l(A.adm, 'admissions page')} showed 31 December 2026 as the closing date for 2027–29. If that day has passed, check whether another round has opened.`,
+    `The ${l(A.adm, 'admissions page')} showed 31 December 2026 as the closing date for 2027–29. That day has passed. We searched on 1 January 2027 and found no extension or new round; check the page before you plan on one.`,
     'We found no official percentile cutoff.'
   ],
   pros: ['One tuition fee across the seven MBA programmes.', 'NMAT route for six of them.', 'Scholarships with tuition waivers are offered.'],

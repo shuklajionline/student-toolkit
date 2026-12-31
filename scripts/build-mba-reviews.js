@@ -40,7 +40,7 @@ function page(c) {
   const loan = c.feeNum, m = emi(loan);
   const faq = [...c.faq, [`What would an education loan for the ${c.name} fee cost each month?`, `${lakh(loan)} borrowed at 9% a year over 7 years is about ₹${m.toLocaleString('en-IN')} a month. The rate is our assumption; your bank's rate and the interest during the course change it.`]];
   const ld = [
-    { '@context': 'https://schema.org', '@type': 'Article', headline: c.title, description: c.desc, image: SITE + img(c), inLanguage: 'en-IN', datePublished: c.published, dateModified: ISO, mainEntityOfPage: url,
+    { '@context': 'https://schema.org', '@type': 'Article', headline: c.title, description: c.desc, image: SITE + img(c), inLanguage: 'en-IN', datePublished: c.published, dateModified: c.checked ? c.checked[1] : ISO, mainEntityOfPage: url,
       author: { '@type': 'Organization', name: 'Student Toolkit', url: SITE + '/' }, publisher: { '@type': 'Organization', name: 'Student Toolkit', logo: { '@type': 'ImageObject', url: SITE + '/logo-icon.png' } },
       about: { '@type': 'CollegeOrUniversity', name: c.full, url: c.official[0] } },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', SITE + '/'], ['Colleges', SITE + '/colleges/'], [c.name, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
@@ -82,7 +82,7 @@ ${HEADER}
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/colleges/">Colleges</a> › ${c.name}</nav>
 <h1>${c.h1}</h1>
 <p class="dek">${c.lead}</p>
-<div class="byline"><span>By <b>Student Toolkit</b></span><span>Last checked: <b>${CHECKED}</b></span><span><a href="/editorial-policy.html">How we check</a></span></div>
+<div class="byline"><span>By <b>Student Toolkit</b></span><span>Last checked: <b>${c.checked ? c.checked[0] : CHECKED}</b></span><span><a href="/editorial-policy.html">How we check</a></span></div>
 </div></div>
 <div class="sheet"><div class="layout">
 <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#fees">Fees</a><a href="#placements">Placements</a><a href="#admission">${c.cutLabel}</a><a href="#compare">Compare</a><a href="#faq">Questions</a><a href="#sources">Sources</a></nav>
