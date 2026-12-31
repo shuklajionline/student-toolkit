@@ -178,3 +178,9 @@ Earlier posts: 30 Dec carousel sent, no metrics yet. Older: the one video reache
 ## 31 December 2026 (India), morning
 Team: Claude
 Job: piece 5, six student guides in the reading style, one picture each. Result: PR #24 merged; audit, links, tests, 360/1280 px passed; Pages deploy succeeded. Live site not opened (blocked here).
+
+## 2026-12-31 (India), shift "study abroad part 2a"
+Team: Claude
+- Meeting: two claims went to other shifts first (pieces 15 and MBBS), took line 16. SEO: same topic per country; Product: visa money first.
+- Job: PR #25: Netherlands, Italy, Japan, Sweden, Malaysia in the reading style; fixed Italy visa money, Sweden work limit and a scholarship wrongly shown open to Indians.
+- Result: merged (5e053e1). Audit, links, 360/1280px passed. Official pages read through search only. 9 countries left (CLAIMS line 17).

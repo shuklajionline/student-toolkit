@@ -51,6 +51,7 @@ Phase 3
 - [ ] college reviews (phone layout and tables fixed 30 December; new look and sources still open)
   - [x] MBA part 1: IIM Bangalore, Calcutta, Lucknow, Kozhikode, Indore, ISB (31 December, PR #17)
 - [ ] hubs
+  - [x] study abroad part 2a: Netherlands, Italy, Japan, Sweden, Malaysia (31 December, PR #25); 9 countries open (CLAIMS line 17)
   - [x] study abroad part 1: /study-abroad/ and USA, UK, Canada, Australia, Germany, Ireland, New Zealand, France, Singapore, UAE (31 December, PR #23)
 Phase 4
 - [x] generated directory pages (31 December, PR #19: 1,128 directory pages and /colleges/, style in colleges/directory/directory.css)
@@ -170,3 +171,8 @@ SHARED WORK (30 December 2026, ordered by the Boss): Antigravity researches fact
 - No new keyword research; each page keeps its topic (attendance = rules and recovery, CGPA vs percentage, CTC = reading an offer, ATS = fresher resume, internship = 30-day plan). Improve-CGPA stays noindex.
 - Built by `scripts/build-blog.js` from `scripts/blog-posts/`; change facts there. Pictures: `node scripts/build-guide-images.js`.
 - Recheck: PM Internship Scheme ₹9,000 (seen in one PIB release, older ones say ₹5,000 for earlier rounds); an Internshala 2025 report (only 2024 verified); salary figures after the February 2027 Budget.
+
+## Study abroad guides, part 2a (31 December, PR #25; web search only, no Search Console or Analytics access)
+- One search on these five countries "from India 2027 cost in rupees visa proof of funds": mostly consultancy articles with figures that differ; no official-link rupee table showed. Topic per page unchanged: "study in <country>: cost in rupees and visa".
+- Recheck: Sweden maintenance for 2027 (not found) ; Netherlands amount on 1 July and the 2027 fee; Italy visa fee for India; Malaysia Graduate Pass for Indians (official pages disagree); Japan visa fee after 31 March 2027.
+- Open: South Korea official work hours and money proof were not confirmed by search; conscalcutta.esteri.it did not open here.

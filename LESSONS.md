@@ -21,6 +21,7 @@
 - 2026-12-31: Moving a hand page into `build-blog.js` adds the analytics tags; compare tags with the old page and set `noTrackers` or `robots` to keep them.
 
 ## Product
+- 2026-12-31: Scholarship lists go wrong quietly: our Sweden page said the SI scholarship was open to Indians. Check India on the funder’s own eligible-country list.
 - 2026-12-30: A score-only quiz offered MBBS to Arts students. Gate results by hard eligibility first, then rank.
 
 ## Facts
@@ -37,6 +38,7 @@
 - 2026-12-30: A form control with id="reset" hides form.reset(); click every button in the browser check.
 
 ## Manager
+- 2026-12-31: Parallel shifts claim within seconds: fetch, claim and push in one command, and check that the push really went through before starting.
 - 2026-12-31: Read CLAIMS.md before the control: another session had claimed the night check, so the control only did what that check does not cover and left its branch alone.
 - 2026-12-31: Do not chain "fetch and look" with "merge" in one command: a PR landed in between and was merged over before the gate saw it.
 - 2026-12-30: With several shifts, a Pages deploy shows "cancelled" when a newer merge overtakes it; check that the newer commit deployed, do not revert.
