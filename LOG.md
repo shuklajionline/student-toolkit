@@ -201,3 +201,8 @@ Not checked: official college sites do not open here (read through search); Ranc
 Team: Claude
 Job: CLAIMS line 17, PR #28 merged and deployed. Nine guides in the reading style; fixed Denmark (job permit now 1 year, not 3), Finland PR rules, Austria and Poland fees.
 Checked: audit, links, 11 pages at 360/1280px. Not checked: live site (blocked); several official pages read by search only.
+
+## 31 December 2026 (India), about 11:00, last guides
+Team: Claude
+Job: CLAIMS line 13, part: education loan and BTech reality, PR #29 merged and deployed. Fixed TCS rate 5% to 2%.
+Checked: audit, links, 360/1280px. Not checked: live site (blocked). Five noindex guides left as line 19.

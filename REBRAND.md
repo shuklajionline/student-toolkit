@@ -190,3 +190,8 @@ All 22 pages in `colleges/mba/` are moved (iit-bombay.html is a redirect). Topic
 - All 24 country guides now use the reading style. No new keyword research; topic per page unchanged: "study in <country>: cost in rupees and visa".
 - Fixed: Denmark job-seeking permit is 1 year from 1 October 2026; Finland permanent residence 6 years from 8 January 2026; Austria, Poland, Norway money and fees.
 - Recheck: Norway permit fee; Swiss money amount, work hours, 6-month search; Korea fee, money and new work rules (announced 7 October 2026); Spain visa fee; Austria 2027 amounts.
+
+## Last guides (31 December, PR #29; web search only, no Search Console or Analytics access)
+- No new keyword research; topics: education loan for study abroad; reality of BTech in India (kept in title and FAQ).
+- Fixed: TCS above ₹10 lakh is 2% (was shown as 5%); 80E is now section 129; BTech page lost its unsourced percentages and salary table.
+- Recheck: SBI rates; TCS NQT pay for the 2027 batch; India Skills Report figure (read through Careers360).
