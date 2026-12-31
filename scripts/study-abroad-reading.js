@@ -4,17 +4,22 @@
 const fs = require('fs');
 const path = require('path');
 
-const NEW = ['usa', 'uk', 'canada', 'australia', 'germany', 'ireland', 'new-zealand', 'france', 'singapore', 'uae', 'netherlands', 'italy', 'japan', 'sweden', 'malaysia'];
+const NEW = ['usa', 'uk', 'canada', 'australia', 'germany', 'ireland', 'new-zealand', 'france', 'singapore', 'uae', 'netherlands', 'italy', 'japan', 'sweden', 'malaysia', 'austria', 'denmark', 'finland', 'hong-kong', 'norway', 'poland', 'south-korea', 'spain', 'switzerland'];
 // Short answers for "how long can I stay" and "can I work", where one number would mislead.
 const STAY = {
   usa: '1 year, or 3 years for STEM degrees', uk: '18 months', canada: 'up to 3 years', australia: '2 to 3 years',
   germany: '18 months', ireland: '1 to 2 years', 'new-zealand': 'up to 3 years after an eligible master’s',
-  france: '1 year (up to 2 may be possible for Indian master’s graduates)', singapore: 'No post-study work visa', uae: 'No general post-study visa', netherlands: '1 year orientation permit', italy: '9 to 12 months', japan: 'up to 1 year of job hunting', sweden: 'up to 1 year', malaysia: 'Do not count on one'
+  france: '1 year (up to 2 may be possible for Indian master’s graduates)', singapore: 'No post-study work visa', uae: 'No general post-study visa', netherlands: '1 year orientation permit', italy: '9 to 12 months', japan: 'up to 1 year of job hunting', sweden: 'up to 1 year', malaysia: 'Do not count on one',
+  austria: 'up to 12 months', denmark: 'up to 1 year', finland: 'up to 2 years', 'hong-kong': '24 months', norway: 'up to 1 year',
+  poland: 'up to 9 months', 'south-korea': '6 months, extendable', spain: 'up to 12 months', switzerland: '6 months'
 };
 const WORK = {
   usa: '20 hours a week on campus', uk: '20 hours a week', canada: '24 hours a week off campus', australia: '48 hours a fortnight',
   germany: '140 full days a year', ireland: '20 hours a week, 40 in holidays', 'new-zealand': '25 hours a week',
-  france: '964 hours a year', singapore: '16 hours a week at approved institutions', uae: 'Only with university approval and a permit', netherlands: '16 hours a week or full-time June to August', italy: '20 hours a week, 1,040 a year', japan: '28 hours a week', sweden: '15 hours a week', malaysia: 'Only in breaks over 7 days, with approval'
+  france: '964 hours a year', singapore: '16 hours a week at approved institutions', uae: 'Only with university approval and a permit', netherlands: '16 hours a week or full-time June to August', italy: '20 hours a week, 1,040 a year', japan: '28 hours a week', sweden: '15 hours a week', malaysia: 'Only in breaks over 7 days, with approval',
+  austria: '20 hours a week, employer gets the permit', denmark: '90 hours a month, full-time June to August', finland: '30 hours a week',
+  'hong-kong': 'No hour limit for now, with a No Objection Letter', norway: '20 hours a week, full-time in holidays', poland: 'No work permit needed for full-time students',
+  'south-korea': 'With permission; hours depend on Korean level', spain: '30 hours a week', switzerland: '15 hours a week after 6 months'
 };
 
 module.exports = ctx => {
@@ -210,7 +215,7 @@ ${faqHtml(faqs)}
     const totUg = [yr(c, 'ug', 'min') * ugY, yr(c, 'ug', 'max') * ugY], totPg = [yr(c, 'pg', 'min') * pgY, yr(c, 'pg', 'max') * pgY];
     const show = D.MONEY.filter(m => m.slug === c.slug);
     const showLine = show.length
-      ? show.map(m => `${c.slug === 'uk' ? m.label.replace('UK, ', '') + ': ' : ''}${loc(m.amount, c.cur)} (${lakh(inr(m.amount, c.cur))})`).join('; ')
+      ? show.map(m => `${show.length > 1 ? m.label.replace(/^[^,]+, /, '') + ': ' : ''}${loc(m.amount, c.cur)} (${lakh(inr(m.amount, c.cur))})`).join('; ')
       : 'no single fixed amount';
     const image = `/images/study-abroad/study-in-${c.slug}-cost-in-rupees.webp`;
     const desc = `Study in ${name} from India: about ${rShort(yr(c, 'pg', 'min'), yr(c, 'pg', 'max'))} a year for a master’s. Visa money in rupees, fees, part-time work, work after study and scholarships.`;
@@ -228,14 +233,14 @@ ${faqHtml(faqs)}
     ];
     const faqs = [
       [`How much does it cost to study in ${name} for Indian students?`, `By our estimate a master’s costs about ${range(c, 'pg')} a year and a bachelor’s about ${range(c, 'ug')} a year, including tuition, living and insurance.`],
-      [`How much money do I need to show for a ${name} student visa?`, esc(c.funds.text)],
+      [`How much money do I need to show for ${/^[AEIO]/.test(name) ? 'an' : 'a'} ${name} student visa?`, esc(c.funds.text)],
       [`Can Indian students work part-time in ${name}?`, esc(c.work.text)],
       [`How long can I stay in ${name} after graduation?`, esc(c.psw.text)],
       [`Can I get PR in ${name} after studying?`, esc(c.pr.text)],
       [`Do I need IELTS to study in ${name}?`, esc(c.english.text)],
       [`What are the intakes in ${name}?`, esc(c.intakes.join('. ')) + '.']
     ];
-    const proof = ['netherlands', 'italy', 'japan', 'sweden', 'malaysia'].includes(c.slug) ? 'Check on the official page which kind of money proof is accepted before you rely on a loan letter. See our <a href="/blog/education-loan-for-study-abroad.html">education loan guide</a>.' : c.slug === 'germany' ? 'The blocked account, a scholarship or a formal sponsor letter from Germany is what counts.' : 'An education loan sanction letter is often accepted as part of this money; check the rule for your visa. See our <a href="/blog/education-loan-for-study-abroad.html">education loan guide</a>.';
+    const proof = ['netherlands', 'italy', 'japan', 'sweden', 'malaysia', 'austria', 'denmark', 'finland', 'hong-kong', 'norway', 'poland', 'south-korea', 'spain', 'switzerland'].includes(c.slug) ? 'Check on the official page which kind of money proof is accepted before you rely on a loan letter. See our <a href="/blog/education-loan-for-study-abroad.html">education loan guide</a>.' : c.slug === 'germany' ? 'The blocked account, a scholarship or a formal sponsor letter from Germany is what counts.' : 'An education loan sanction letter is often accepted as part of this money; check the rule for your visa. See our <a href="/blog/education-loan-for-study-abroad.html">education loan guide</a>.';
     const offer = { germany: 'Get an admission and your APS certificate', france: 'Get an admission and complete the Campus France India process' }[c.slug] || 'Get an offer from a recognised university';
     const paper = { uk: 'your CAS', usa: 'your I-20, then pay the SEVIS fee', australia: 'your CoE', canada: 'your letter of acceptance and PAL (if needed)' }[c.slug] || 'your admission letter';
     const body = `<section class="tldr" aria-label="Short answer"><h2>The short answer</h2><ul>
@@ -328,9 +333,7 @@ ${figure(image, 'Bar chart of one year of a master’s degree in rupees in ${NEW
 <h2 id="choose">How to choose in four steps</h2>
 <ol class="steps"><li><b>Set the full budget, not only tuition.</b> Add living money, insurance, visa fee and flight.</li><li><b>Check the visa money.</b> You need it, or a loan sanction that is accepted, before you apply.</li><li><b>Check work after study.</b> It decides how long you have to find a job and repay a loan.</li><li><b>Then shortlist courses</b> on university websites and note their deadlines.</li></ol>
 
-<h2 id="more">More countries</h2>
-${cards(rest)}
-<h2 id="mbbs">MBBS abroad</h2>
+${rest.length ? `<h2 id="more">More countries</h2>\n${cards(rest)}\n` : ''}<h2 id="mbbs">MBBS abroad</h2>
 <p>A medicine degree from abroad must meet the <a href="https://www.nmc.org.in/" rel="noopener" target="_blank">National Medical Commission</a> rules to practise in India, and NEET-UG is required. Read the guide before you pay any fee.</p>
 ${cards(MBBS)}
 
@@ -343,7 +346,7 @@ ${faqHtml(faqs)}`;
       h1: 'Study Abroad <em>Country Guides</em>',
       dek: 'For Indian students: what a year costs in rupees, how much money the visa asks for, and whether you can work after the degree.',
       by: ['By <b>Student Toolkit Editorial Team</b>', `Last checked: <b>${human(DATE)}</b>`, '<a href="/editorial-policy.html">How we research</a>'],
-      toc: [['compare', `${NEW.length} countries side by side`], ['choose', 'How to choose'], ['more', 'More countries'], ['mbbs', 'MBBS abroad'], ['faq', 'Questions']],
+      toc: [['compare', `${NEW.length} countries side by side`], ['choose', 'How to choose'], ...(rest.length ? [['more', 'More countries']] : []), ['mbbs', 'MBBS abroad'], ['faq', 'Questions']],
       body,
       related: ['Next steps', [['/tools/study-abroad-finder.html', 'Tool', 'Study Abroad Finder'], ['/blog/education-loan-for-study-abroad.html', 'Guide', 'Education loan for study abroad'], ['/tools/letter-writer.html', 'Tool', 'SOP and letter writer']]]
     });
