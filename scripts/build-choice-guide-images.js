@@ -5,13 +5,13 @@ const { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
 const OUT = path.join(__dirname, '..', 'images/guides');
 // college, total fee, median yearly pay (₹ lakh), note
-const MBA = [['IIM Calcutta', 27, 35, 'reported'], ['IIM Bangalore', 26, 34.75], ['IIM Ahmedabad', 27.5, 34.6], ['IIM Lucknow', 20.75, 32.9], ['XLRI', 30.6, 29, 'pay reported'], ['MDI Gurgaon', 24.99, 29, '2024 fee'], ['IIM Kozhikode', 23.5, 27.5, 'fee reported'], ['IIM Indore', 25.16, 25]];
+const MBA = [['IIM Calcutta', 27, 35, 'reported'], ['IIM Bangalore', 26, 34.75], ['IIM Ahmedabad', 27.5, 34.6], ['IIM Lucknow', 20.75, 32.9], ['XLRI', 30.6, 29, 'pay reported'], ['SPJIMR', 24.86, 34, 'fee indicative'], ['MDI Gurgaon', 25.99, 29, '2025 fee'], ['SIBM Pune', 26.2, 27, 'academic fee'], ['IIM Kozhikode', 23.5, 27.5, 'fee reported'], ['IIM Indore', 25.16, 25]];
 const bar = (label, v, max, cls) => `<div class="t"><i class="${cls}" style="width:${v / max * 100}%"></i><b>${label}</b></div>`;
 const name = m => `<h2>${m[0]}${m[3] ? ` <em>(${m[3]})</em>` : ''}</h2>`;
 const steps = list => list.map((t, i) => `<div class="s"><b>${i + 1}</b><span><strong>${t[0]}</strong>${t[1]}</span></div>`).join('');
 const pictures = [
   ['mba-fee-vs-median-pay', 'MBA: total fee and median yearly pay', 'Blue: whole course fee. Light: median pay a year, before tax. ₹ lakh.',
-    MBA.map(m => name(m) + bar(m[1], m[1], 46, '') + bar(m[2], m[2], 46, 'p')).join('')],
+    [...MBA].sort((a, b) => b[2] - a[2]).map(m => name(m) + bar(m[1], m[1], 46, '') + bar(m[2], m[2], 46, 'p')).join('')],
   ['mba-payback-fee-over-median', 'Fee ÷ median pay, in years', 'Before tax, living cost and loan interest. A lower number is better.',
     MBA.map(m => [m, m[1] / m[2]]).sort((a, b) => a[1] - b[1]).map(([m, y]) => name(m) + bar(y.toFixed(2), y, 1.25, '')).join('')],
   ['bba-college-warning-signs', 'BBA college: five warning signs', 'And the question that tests each one.',

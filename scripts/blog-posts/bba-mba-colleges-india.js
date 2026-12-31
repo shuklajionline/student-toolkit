@@ -33,13 +33,17 @@ module.exports = {
       [rv('mba/iim-mumbai', 'IIM Mumbai'), '₹25 lakh (2026–28)', '₹31.4 lakh average, 2024–26', '6'],
       [rv('mba/iim-calcutta', 'IIM Calcutta'), '₹27 lakh (reported)', '₹35 lakh median, 2024–26 (reported)', '7'],
       [rv('mba/iim-indore', 'IIM Indore'), '₹25.16 lakh (2026–28)', '₹25 lakh median, 2024–26', '8'],
-      [rv('mba/mdi-gurgaon', 'MDI Gurgaon'), '₹24.99 lakh (2024 intake; current fee not confirmed)', '₹29 lakh median, 2024–26', '9'],
+      [rv('mba/mdi-gurgaon', 'MDI Gurgaon'), '₹25.99 lakh (2025 intake; current fee not confirmed)', '₹29 lakh median, 2024–26', '9'],
       [rv('mba/xlri-jamshedpur', 'XLRI Jamshedpur'), '₹30.6 lakh', '₹29 lakh median, 2026 (reported)', '10'],
+      [rv('mba/sibm-pune', 'SIBM Pune'), '₹26.2 lakh academic fee (2026–28)', '₹27 lakh median, 2024–26', '11'],
       [rv('mba/iim-trichy', 'IIM Trichy'), '₹19.5 lakh (2026–28)', '₹19.27 lakh average, PGPM 2025', '16'],
+      [rv('mba/spjimr-mumbai', 'SPJIMR Mumbai'), '₹24.86 lakh (2027–29, indicative)', '₹34 lakh median, Class of 2027', '20'],
+      [rv('mba/nmims-mumbai', 'NMIMS Mumbai'), '₹13.5 lakh a year (2026–28)', '₹24.6 lakh average, 2024–26 (reported)', '24'],
+      [rv('mba/jbims-mumbai', 'JBIMS Mumbai'), '₹4.34 lakh a year, open category (2026–27, reported)', '₹26.15 lakh median, 2024–26 (reported)', 'see review'],
       [rv('mba/fms-delhi', 'FMS Delhi'), '₹2.43 lakh tuition (2026–28)', '₹32.27 lakh average, 2024–26', 'see review'],
       [rv('mba/isb-hyderabad', 'ISB (one year, needs work experience)'), '₹34.48 lakh + GST (2027–28)', '₹37.29 lakh average, class of 2026', 'not ranked: it awards a certificate, not an MBA degree']
     ])}
-    <figure><img src="/images/guides/mba-fee-vs-median-pay.webp" width="1200" height="1579" alt="Bar chart of total fee and median yearly pay for eight MBA colleges, from IIM Calcutta to IIM Indore" loading="lazy" decoding="async"><figcaption>Only colleges with a median figure are drawn. Years differ; see the table.</figcaption></figure>
+    <figure><img src="/images/guides/mba-fee-vs-median-pay.webp" width="1200" height="1899" alt="Bar chart of total fee and median yearly pay for ten MBA colleges, from IIM Calcutta to IIM Indore" loading="lazy" decoding="async"><figcaption>Only colleges with a median figure are drawn. Years differ; see the table.</figcaption></figure>
 
     <h2 id="nirf">NIRF 2025 management: the top 10</h2>
     <ol><li>IIM Ahmedabad</li><li>IIM Bangalore</li><li>IIM Kozhikode</li><li>IIT Delhi (DMS)</li><li>IIM Lucknow</li><li>IIM Mumbai</li><li>IIM Calcutta</li><li>IIM Indore</li><li>MDI Gurgaon</li><li>XLRI Jamshedpur</li></ol>
@@ -60,7 +64,7 @@ module.exports = {
     <h2 id="others">Other colleges students ask about</h2>
     <p>Our earlier list ranked many more colleges into tiers with fees and packages that had no source. We removed those figures and ranks. These names are not judged good or bad here.</p>
     <ul>
-      <li><b>MBA:</b> SPJIMR, IIFT, IIT Delhi DMS, NMIMS, SIBM Pune, JBIMS, IMT Ghaziabad, TAPMI, Great Lakes, XIMB, IMI and the newer IIMs. Some have a page in our <a href="/colleges/">college section</a>; check each figure there against the college.</li>
+      <li><b>MBA:</b> IIFT, IIT Delhi DMS, IMT Ghaziabad, TAPMI, Great Lakes, XIMB, IMI and the newer IIMs. Some have a page in our <a href="/colleges/">college section</a>; check each figure there against the college.</li>
       <li><b>BBA:</b> Madras Christian College, Amity, Alliance, LPU, Chandigarh University, Jain, SRM, Garden City, Galgotias and the IIM Kozhikode five-year programme.</li>
     </ul>
 
