@@ -26,9 +26,21 @@ const money = D.MONEY.map(m => [m.label, m.amount * D.FX[BY(m.slug).cur]]).sort(
 const cost = (c, i) => (c.tuition.pg[i] + c.living[i] * 12 + (c.insurance.amount || 0)) * D.FX[c.cur];
 const top = ['usa', 'uk', 'canada', 'australia', 'germany', 'ireland', 'new-zealand', 'france', 'netherlands', 'italy']
   .map(s => [BY(s).short, cost(BY(s), 0), cost(BY(s), 1)]).sort((a, b) => a[1] - b[1]);
+const GUIDES = ['usa', 'uk', 'canada', 'australia', 'germany', 'ireland', 'new-zealand', 'france', 'singapore', 'uae'];
+const guideChart = c => {
+  const fx = D.FX[c.cur], r = a => [a[0] * fx, a[1] * fx];
+  const show = D.MONEY.filter(m => m.slug === c.slug).map(m => ['Visa money to show: ' + (c.slug === 'uk' ? m.label.replace('UK, ', '') : 'living'), m.amount * fx, m.amount * fx]);
+  const ins = c.insurance.amount * fx;
+  const rows = [['Master’s tuition, one year', ...r(c.tuition.pg)], ['Living, 12 months', ...r(c.living).map(v => v * 12)], ...(ins ? [['Health insurance, one year', ins, ins]] : []), ...show];
+  const max = Math.max(...rows.map(x => x[2]));
+  const f = n => n < 1e6 ? (n / 1e5).toFixed(n < 1e5 ? 2 : 1) : (n / 1e5).toFixed(0);
+  return `${page(c.short + ': the money in rupees', show.length ? 'One student, one year. Planning estimates; visa money is the official figure.' : 'One student, one year. Planning estimates.', [], 1, true).split('<footer>')[0]}${rows.map(([n, a, b]) => `<div class="r"><div class="t"><span>${n}</span><b>₹${a === b ? f(a) : f(a) + '–' + f(b)} lakh</b></div><div class="b"><i style="left:${a === b ? 0 : a / max * 100}%;width:${Math.max(1, (a === b ? a : b - a) / max * 100)}%"></i></div></div>`).join('')}<footer>studenttoolkit.online · rates of ${date}</footer>`;
+};
 const charts = {
   'student-visa-money-in-rupees': page('Money to show for a student visa', 'Living money for one student, one year (UK: 9 months). Tuition is extra, except Germany.', money, Math.max(...money.map(r => r[1])), false),
-  'masters-cost-by-country': page('One year of a master’s abroad', 'Tuition, living and insurance. Low to high estimate, in rupees.', top, Math.max(...top.map(r => r[2])), true)
+  'masters-cost-by-country': page('One year of a master’s abroad', 'Tuition, living and insurance. Low to high estimate, in rupees.', top, Math.max(...top.map(r => r[2])), true),
+  'study-abroad-masters-cost-2027': page('One year of a master’s abroad', 'Tuition, living and insurance. Planning estimates in rupees.', GUIDES.map(g => [BY(g).short, cost(BY(g), 0), cost(BY(g), 1)]).sort((a, b) => a[1] - b[1]), Math.max(...GUIDES.map(g => cost(BY(g), 1))), true),
+  ...Object.fromEntries(GUIDES.map(g => ['study-in-' + g + '-cost-in-rupees', guideChart(BY(g))]))
 };
 
 (async () => {

@@ -9,7 +9,7 @@ module.exports = function hub(x) {
   const url = `${SITE}/tools/study-abroad-finder.html`;
   const human = d => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
   const CHECKED = human(D.CHECKED), REVIEWED = human(D.REVIEWED);
-  const V = D.CHECKED.replace(/-/g, '');
+  const V = D.VERSION;
   const BY = s => C.find(c => c.slug === s);
   const rs = n => '₹' + Math.round(n).toLocaleString('en-IN');
   const money = D.MONEY.map(m => ({ ...m, c: BY(m.slug), rupees: inr(m.amount, BY(m.slug).cur) }));
@@ -25,7 +25,7 @@ module.exports = function hub(x) {
   const desc = `Pick your budget and course and see which of ${C.length} countries fit, with yearly cost in ₹, visa money to show, work rules and scholarships. Free, no sign-up.`;
   const faqs = [
     ['Which country should I choose to study abroad?', 'There is no one best country. It depends on your yearly budget, your course, whether you want to work there after the degree, and the language you can work in. Put those into the finder and it ranks the countries for you. Treat the rank as a shortlist, then read each country guide and the university pages.'],
-    ['How much money must I show for a student visa, in rupees?', `For one student, living money for one year: UK ${lakh(m('UK, outside London').rupees)} outside London or ${lakh(m('UK, London').rupees)} in London (9 months), Canada ${lakh(m('Canada (not Quebec)').rupees)}, Australia ${lakh(m('Australia').rupees)}, New Zealand ${lakh(m('New Zealand').rupees)}, Germany ${lakh(m('Germany (blocked account)').rupees)}, Ireland ${lakh(m('Ireland').rupees)}. Except for Germany, add your unpaid first-year tuition; Canada and Australia also ask for travel money. Rupee figures use rates of 29 December 2026.`],
+    ['How much money must I show for a student visa, in rupees?', `For one student, living money for one year: UK ${lakh(m('UK, outside London').rupees)} outside London or ${lakh(m('UK, London').rupees)} in London (9 months), Canada ${lakh(m('Canada (not Quebec)').rupees)}, Australia ${lakh(m('Australia').rupees)}, New Zealand ${lakh(m('New Zealand').rupees)}, Germany ${lakh(m('Germany (blocked account)').rupees)}, Ireland ${lakh(m('Ireland').rupees)}, France ${lakh(m('France').rupees)}. Except for Germany, add your unpaid first-year tuition; Canada and Australia also ask for travel money. Rupee figures use rates of 29 December 2026.`],
     ['Which is the cheapest country to study abroad for Indian students?', `By our ranges for tuition, living and insurance, the lowest for a master’s are ${cheapest.slice(0, 4).map(c => `${c.name} (from about ${lakh(yr(c, 'pg', 'min'))} a year)`).join(', ')}. These ranges were reviewed on ${REVIEWED}; your university can cost more.`],
     ['Which countries give the longest work visa after study?', `${byPsw.slice(0, 6).map(c => `${c.name} (${pswShort(c)})`).join(', ')}. The UK Graduate visa is 18 months, not 2 years, for bachelor’s and master’s graduates who apply from 1 January ${YEAR}.`],
     ['Can I study abroad without IELTS?', `Often yes. Some universities in ${noIelts.slice(0, 8).map(c => c.short).join(', ')} and elsewhere waive it for high Class 12 English marks or an English-medium degree, and many accept Duolingo, PTE or TOEFL. Some visas still need a test, so check both the university and the visa page.`],
@@ -202,8 +202,8 @@ ${header}
 
 <section class="band read" id="money"><div class="in">
 <h2>Money to show for a student visa, in rupees</h2>
-<p>This is the bank balance or loan you must prove before the visa, for one student without family. It is not the full cost of the course. Checked on ${CHECKED}.</p>
-<figure><img src="${IMG1}" width="${w1}" height="${h1}" alt="Bar chart of the living money to show for a student visa in rupees for the UK, Canada, Australia, New Zealand, Germany and Ireland"><figcaption>Living money for one year (UK: 9 months), at exchange rates of 29 December 2026. The same figures are in the table below.</figcaption></figure>
+<p>This is the bank balance or loan you must prove before the visa, for one student without family. It is not the full cost of the course. Checked on ${CHECKED}; the France, Canada and Germany figures again on 31 December 2026.</p>
+<figure><img src="${IMG1}" width="${w1}" height="${h1}" alt="Bar chart of the living money to show for a student visa in rupees for the UK, Canada, Australia, New Zealand, Germany, Ireland and France"><figcaption>Living money for one year (UK: 9 months), at exchange rates of 29 December 2026. The same figures are in the table below.</figcaption></figure>
 ${moneyTable}
 <p class="small">The United States has no fixed figure: show one year of cost as written on your I-20. Ask your university and the official page about other countries. Rupee rates, rounded, 29 December 2026: 1 USD ₹${D.FX.USD}, 1 GBP ₹${D.FX.GBP}, 1 EUR ₹${D.FX.EUR} (<a href="https://www.rbi.org.in/scripts/referenceratearchive.aspx" rel="noopener">RBI reference rates</a>), 1 CAD ₹${D.FX.CAD}, 1 AUD ₹${D.FX.AUD}, 1 NZD ₹${D.FX.NZD}. Banks charge more than the reference rate.</p>
 </div></section>
@@ -225,7 +225,7 @@ ${moneyTable}
 <figure><img src="${IMG2}" width="${w2}" height="${h2}" loading="lazy" alt="Chart of the yearly cost range of a master’s in rupees for popular study abroad countries"><figcaption>Tuition, living and health insurance for one student, one year. Estimates; the full table follows.</figcaption></figure>
 <p>Ranges for tuition and living were reviewed on ${REVIEWED}; rupee values use the rates of 29 December 2026. Flights and visa fees are extra. The country guides may still show the older exchange rates.</p>
 ${table}
-<p class="small">Visa fees for the UK, Australia and New Zealand were checked on ${CHECKED}; the others on ${REVIEWED}.</p>
+<p class="small">Money and rules for the USA, UK, Canada, Australia, Germany, Ireland, New Zealand, France, Singapore and the UAE were checked again on 31 December 2026 (see each country guide); other countries on ${REVIEWED}.</p>
 
 <h2>How to choose a country</h2>
 <h3>Start with total cost, not tuition</h3><p>Living costs, insurance, visa fees and flights can be more than the tuition. A German public university may charge little, but you still block ${loc(BY('germany').funds.amount, 'EUR')} a year for living.</p>
@@ -248,7 +248,7 @@ ${D.INDIA_NOTES.map(([h, t]) => `<p><strong>${esc(h)}.</strong> ${esc(t)}</p>`).
 ${faqs.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
 
 <h2>Sources and dates</h2>
-<p>Each <a href="/study-abroad/">country guide</a> lists its official sources. Checked on ${CHECKED}: the visa money table, exchange rates, UK and Australian visa rules named above, TCS and education loan tax rules. We could not open government sites directly that day; we read them through web search, so confirm on the linked page before you pay. Tuition, living costs, scholarships and other country details were reviewed on ${REVIEWED}. This is not immigration or financial advice. <a href="/contact.html">Tell us</a> if a figure is old, and see our <a href="/editorial-policy.html">editorial policy</a>.</p>
+<p>Each <a href="/study-abroad/">country guide</a> lists its official sources. Checked on ${CHECKED}: the visa money table, exchange rates, UK and Australian visa rules named above, TCS and education loan tax rules. We could not open government sites directly that day; we read them through web search, so confirm on the linked page before you pay. Visa rules for ten countries were checked again on 31 December 2026. Tuition, living costs, scholarships and other country details were reviewed on ${REVIEWED}. This is not immigration or financial advice. <a href="/contact.html">Tell us</a> if a figure is old, and see our <a href="/editorial-policy.html">editorial policy</a>.</p>
 <h2>Read next</h2>
 <ul><li><a href="/study-abroad/">Study abroad guides by country</a></li><li><a href="/blog/education-loan-for-study-abroad.html">Education loan for study abroad</a></li><li><a href="/tools/letter-writer.html">Write your application letter</a></li><li><a href="/tools/cgpa.html">CGPA calculator</a></li></ul>
 </div></section>
