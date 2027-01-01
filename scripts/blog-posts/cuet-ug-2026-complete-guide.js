@@ -8,13 +8,13 @@ module.exports = Object.assign({
   "section": "Exam guide",
   "keywords": "CUET UG 2027, CUET exam pattern, CUET subject selection DU, CUET cutoff 2026 DU",
   "published": "2026-03-25",
-  "modified": "2026-12-31",
-  "checked": "2026-12-31",
+  "modified": "2027-01-02",
+  "checked": "2027-01-02",
   "image": "/images/tools/du-cuet-2026-round-1-scores.webp",
   "head": "\n<script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3901059847344907\" crossorigin=\"anonymous\"></script>",
   "script": "(function(){var $=function(i){return document.getElementById(i);};\nfunction score(){var c=Math.max(0,Math.min(50,parseInt($('correct').value,10)||0)),w=Math.max(0,Math.min(50-c,parseInt($('wrong').value,10)||0));$('scoreOut').textContent=c*5-w;}\n$('correct').addEventListener('input',score);$('wrong').addEventListener('input',score);score();\n[].forEach.call(document.querySelectorAll('a.ai'),function(a){var t=$(a.dataset.t).firstChild.textContent;a.href=a.dataset.u+encodeURIComponent(t);a.addEventListener('click',function(){if(window.gtag)gtag('event','ai_prompt_open',{id:a.dataset.t,to:a.textContent});});});\n[].forEach.call(document.querySelectorAll('pre.copy'),function(p){p.addEventListener('click',function(e){if(e.target.tagName==='BUTTON'&&window.gtag)gtag('event','copy_cuet_prompt',{id:p.id});});});\n$('copylink').addEventListener('click',function(){var b=this;navigator.clipboard&&navigator.clipboard.writeText(location.href).then(function(){b.textContent='Copied';});});})();",
   "tldr": [
-    "CUET UG 2027 dates are <b>not announced</b> (checked 31 December 2026).",
+    "CUET UG 2027 dates are <b>not announced</b> (checked 2 January 2027).",
     "2026 pattern: 50 questions in 60 minutes per paper, <b>+5 / −1</b>, up to 5 papers.",
     "For DU, choose <b>subjects you studied in Class 12</b>.",
     "Prepare from the official syllabus and timed mocks."
@@ -22,7 +22,7 @@ module.exports = Object.assign({
   "faqs": [
     [
       "What is the CUET UG 2027 exam date?",
-      "NTA had not announced it as of 31 December 2026. The 2026 exam was held from 11 to 31 May and on 6 and 7 June 2026."
+      "NTA had not announced it as of 2 January 2027. The 2026 exam was held from 11 to 31 May and on 6 and 7 June 2026."
     ],
     [
       "What is the marking scheme?",
@@ -103,7 +103,7 @@ module.exports = Object.assign({
 }, {
   body: "\n" +
     "    <h2 id=\"status\">CUET UG 2027: what is announced</h2>\n" +
-    "    <p>As of 31 December 2026, NTA has not announced the CUET UG 2027 dates, information bulletin or syllabus. The <a href=\"https://nta.ac.in/Download/Notice/ExamcalendarRevised.pdf\" rel=\"noopener\" target=\"_blank\">NTA calendar</a> we checked does not list CUET UG. Watch <a href=\"https://cuet.nta.nic.in/\" rel=\"noopener\" target=\"_blank\">cuet.nta.nic.in</a>.</p>\n" +
+    "    <p>As of 2 January 2027, NTA has not announced the CUET UG 2027 dates, information bulletin or syllabus. The <a href=\"https://nta.ac.in/Download/Notice/ExamcalendarRevised.pdf\" rel=\"noopener\" target=\"_blank\">NTA calendar</a> we checked does not list CUET UG. Watch <a href=\"https://cuet.nta.nic.in/\" rel=\"noopener\" target=\"_blank\">cuet.nta.nic.in</a>.</p>\n" +
     "    <p>For planning only: the 2026 exam was held from 11 to 31 May and on 6 and 7 June, and the result came on 23 June 2026. Expect a similar season, but do not treat it as a date.</p>\n" +
     "    <h2 id=\"data\">The last three years in numbers</h2>\n" +
     "    <div class=\"tbl\"><table><thead><tr><th>Year</th><th>Registered</th><th>Appeared</th><th>Source</th></tr></thead><tbody>\n" +
@@ -118,7 +118,7 @@ module.exports = Object.assign({
     "    <div class=\"card\"><label for=\"correct\">Correct answers</label><input id=\"correct\" type=\"number\" inputmode=\"numeric\" min=\"0\" max=\"50\" value=\"40\"><p></p><label for=\"wrong\">Wrong answers</label><input id=\"wrong\" type=\"number\" inputmode=\"numeric\" min=\"0\" max=\"50\" value=\"5\"><p></p><p aria-live=\"polite\">Score: <b id=\"scoreOut\">195</b> out of 250</p></div>\n" +
     "    <p>These are raw marks. Universities use NTA's normalised scores, so do not compare them directly with a cutoff.</p>\n" +
     "    <h2 id=\"subjects\">Choose subjects: the Delhi University rule</h2>\n" +
-    "    <div class=\"box warn\"><span class=\"t\">Do not pick any subject you like</span><p>For 2026-27, DU required you to appear in CUET in subjects you were studying or had passed in Class 12. NTA may let you register for other papers, but DU admission follows DU's rule. Source: <a href=\"https://www.du.ac.in/uploads/2026/06012026_BOI_UG_compressed.pdf\" rel=\"noopener\" target=\"_blank\">DU bulletin of information 2026-27</a> and <a href=\"https://admission.uod.ac.in/userfiles/downloads/2026/17052026_Updated_FAQsUG%202026-final.pdf\" rel=\"noopener\" target=\"_blank\">DU admission FAQ</a>.</p></div>\n" +
+    "    <div class=\"box warn\"><span class=\"t\">Do not pick any subject you like</span><p>In 2026-27, the latest published rule (the 2027-28 bulletin for degree courses was not out on 2 January 2027), DU required you to appear in CUET in subjects you were studying or had passed in Class 12. NTA may let you register for other papers, but DU admission follows DU's rule. Source: <a href=\"https://www.du.ac.in/uploads/2026/06012026_BOI_UG_compressed.pdf\" rel=\"noopener\" target=\"_blank\">DU bulletin of information 2026-27</a> and <a href=\"https://admission.uod.ac.in/userfiles/downloads/2026/17052026_Updated_FAQsUG%202026-final.pdf\" rel=\"noopener\" target=\"_blank\">DU admission FAQ</a>.</p></div>\n" +
     "    <ol class=\"steps\">\n" +
     "      <li><b>Write down your target courses and universities.</b></li>\n" +
     "      <li><b>Open each university's bulletin</b> and copy the exact papers it asks for.</li>\n" +
