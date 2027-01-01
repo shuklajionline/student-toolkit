@@ -16,7 +16,7 @@
 <meta property="og:site_name" content="Student Toolkit">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Check My College", "url": "https://studenttoolkit.online/tools/check-my-college.html", "description": "Type a college or university name: see if it is on the UGC fake university list (February 2026) or in the government AISHE list, and what to verify before fees.", "image": "https://studenttoolkit.online/images/tools/ugc-fake-universities-by-state.webp", "applicationCategory": "EducationalApplication", "dateModified": "2027-01-02", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I check if a university is fake?", "acceptedAnswer": {"@type": "Answer", "text": "Search its exact name on the UGC list of fake universities, then confirm that it appears in the UGC list of recognised universities. The list dated February 2026 has 32 names. A name that is not on the fake list is not automatically genuine."}}, {"@type": "Question", "name": "My college is not on the fake list. Is it approved?", "acceptedAnswer": {"@type": "Answer", "text": "Not necessarily. Professional courses also need approval from their own regulator, such as AICTE for engineering and management, NMC for MBBS, BCI for law and PCI for pharmacy. Check the course you are joining, for your admission year."}}, {"@type": "Question", "name": "What is the AISHE list?", "acceptedAnswer": {"@type": "Answer", "text": "The All India Survey on Higher Education is run by the Ministry of Education. Institutions report their details to it. A listing shows the institution reported to the survey; it is not a certificate of approval or of quality."}}, {"@type": "Question", "name": "Why is my college not found?", "acceptedAnswer": {"@type": "Answer", "text": "The official name may be spelled differently from the name on the hoarding, or the institution may be newer than the data used here, retrieved on 7 November 2026. Try fewer words, then ask the college for the exact name of the university that will award your degree."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I check if a university is fake?", "acceptedAnswer": {"@type": "Answer", "text": "Search its exact name on the UGC list of fake universities, then confirm that it appears in the UGC list of recognised universities. The list dated February 2026 has 32 names. A name that is not on the fake list is not automatically genuine."}}, {"@type": "Question", "name": "My college is not on the fake list. Is it approved?", "acceptedAnswer": {"@type": "Answer", "text": "Not necessarily. Professional courses also need approval from their own regulator, such as AICTE for engineering and management, NMC for MBBS, BCI for law and PCI for pharmacy. Check the course you are joining, for your admission year."}}, {"@type": "Question", "name": "What is the AISHE list?", "acceptedAnswer": {"@type": "Answer", "text": "The All India Survey on Higher Education is run by the Ministry of Education. Institutions report their details to it. A listing shows the institution reported to the survey; it is not a certificate of approval or of quality."}}, {"@type": "Question", "name": "Why is my college not found?", "acceptedAnswer": {"@type": "Answer", "text": "The official name may be spelled differently from the name on the hoarding, or the institution may be newer than the data used here, retrieved on 7 November 2026. Try fewer words, then ask the college for the exact name of the university that will award your degree."}}, {"@type": "Question", "name": "Will I get my fees back if I leave a college?", "acceptedAnswer": {"@type": "Answer", "text": "Under the UGC 2018 refund rules: all fees back (less up to 5%, at most ₹5,000) if you withdraw 15 days or more before the announced last date of admission, 90% if later but up to that date, 80% within 15 days after it, 50% from 16 to 30 days after it, and nothing after 30 days. Refundable deposits come back in full."}}]}</script>
 <link rel="icon" href="/logo-icon.png">
 <link rel="apple-touch-icon" href="/logo-icon.png">
 <link rel="manifest" href="/manifest.json?v=4">
@@ -44,6 +44,11 @@ label{display:block;margin-bottom:6px;font-size:16px}
 figure{margin:22px 0}figure img{border-radius:16px;width:100%}figcaption{font-size:15px;margin-top:8px}
 @media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}}
 
+.band.pay{padding-top:48px;padding-bottom:48px}.pay h2{font-size:clamp(26px,3vw,40px)}
+.proof{padding:14px 0;border-top:1px solid var(--line)}.proof p{margin:4px 0 8px}
+.pay input[type=date],.pay input[type=number]{width:100%}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:18px 0}
+.qs{list-style:decimal;padding-left:24px;max-width:48em;margin-top:12px}.qs li{margin-bottom:8px}.pay a{text-decoration:underline}.pay a.btn{text-decoration:none}
 </style>
 </head>
 <body>
@@ -74,10 +79,41 @@ figure{margin:22px 0}figure img{border-radius:16px;width:100%}figcaption{font-si
 <div id="out" aria-live="polite"><p class="verdict">Press “Check this name”.</p></div>
 <h3 style="margin-top:18px">Before you pay, verify</h3>
 <ul class="list" id="todo"></ul>
+<p style="margin-top:10px"><a href="#proofs">Tick your proofs and get a pay or wait answer</a></p>
 <div class="row" id="share" hidden><button type="button" class="btn alt" id="wa">Share on WhatsApp</button><button type="button" class="btn alt" id="copy">Copy</button></div>
 <p id="done" role="status" style="margin-top:8px"></p>
 </div>
 </div>
+</div></section>
+
+<section class="band pay" id="proofs"><div class="in">
+<h2>Before you pay fees: which proofs do you have?</h2>
+<p class="lead">Mark each one for <strong id="p-name">your college</strong>. The answer changes as you tap.</p>
+<div class="tool">
+<div id="p-list"></div>
+<div class="panel">
+<div id="p-out" aria-live="polite"></div>
+<div class="row"><button type="button" class="btn" id="p-ask">Ask the college on WhatsApp</button><button type="button" class="btn alt" id="p-copy">Copy the message</button><button type="button" class="btn alt" id="p-share">Share my result</button><button type="button" class="btn alt" id="p-clear">Clear my ticks</button></div>
+<p id="p-done" role="status" style="margin-top:8px"></p>
+<div id="p-saved"></div>
+<p class="dim" style="margin-top:12px">Saved on this device only. This is your own checklist, not our approval of any college.</p>
+<p style="margin-top:8px"><a href="/tools/campus-insider.html">Compare this college with others</a></p>
+</div>
+</div>
+</div></section>
+
+<section class="band pay" id="refund"><div class="in">
+<h2>Paid and want to leave? Work out your refund</h2>
+<p class="lead">For universities and colleges under UGC rules. Use the last date of admission that the institution formally announced.</p>
+<div class="fields">
+<div><label for="r-fee">Fees you paid, ₹ (without refundable deposit)</label><input id="r-fee" type="number" inputmode="numeric" min="0" step="1000" placeholder="200000"></div>
+<div><label for="r-last">Last date of admission</label><input id="r-last" type="date"></div>
+<div><label for="r-when">Day you give the written withdrawal</label><input id="r-when" type="date"></div>
+</div>
+<div class="panel"><div id="r-out" aria-live="polite"></div><ul class="list" id="r-plan" style="margin-top:10px"></ul></div>
+<p class="dim" style="margin-top:12px">Rule: <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=1549293" rel="noopener">UGC 2018 refund notification (PIB release)</a>, repeated in the <a href="https://www.ugc.gov.in/pdfnews/1857727_Fee-Refund-Policy-2025-26.pdf" rel="noopener">UGC notice of October 2025</a>. UGC may also announce a later full-refund date for a session; we found no separate notice for 2026-27 (checked 2 January 2027). For AICTE courses also read the <a href="https://www.aicte-india.org/content/notice-aicte-refund-policy" rel="noopener">AICTE refund notice</a>. Read through search extracts; open the notice before you act.</p>
+<h3 style="margin-top:24px">College says no? Do this in order</h3>
+<ol class="qs"><li>Give a written withdrawal or complaint, by email or with a stamped copy. Keep receipts. A refund is due within 15 days of your written application. The <a href="/tools/letter-writer.html">letter writer</a> can help you draft it.</li><li>File it on the institution's grievance portal. It goes to the Students' Grievance Redressal Committee, and you can appeal to the Ombudsperson (<a href="https://www.ugc.gov.in/regulations/UGC_Regulations_Student_Centric" rel="noopener">UGC grievance regulations, 2023</a>).</li><li>Complain on the <a href="https://samadhaan.ugc.ac.in/" rel="noopener">UGC e-Samadhaan portal</a>, or call 1800-111-656.</li><li>For a money dispute you can also call the <a href="https://consumerhelpline.gov.in/" rel="noopener">National Consumer Helpline</a> on 1915.</li></ol>
 </div></section>
 
 <section class="band read"><div class="in">
@@ -93,6 +129,7 @@ figure{margin:22px 0}figure img{border-radius:16px;width:100%}figcaption{font-si
 <p>Last checked: 2 January 2027. Lists change, so confirm on the UGC page before you decide.</p>
 <h2 id="faq">Questions students ask</h2>
 <h3>How do I check if a university is fake?</h3><p>Search its exact name on the UGC list of fake universities, then confirm that it appears in the UGC list of recognised universities. The list dated February 2026 has 32 names. A name that is not on the fake list is not automatically genuine.</p><h3>My college is not on the fake list. Is it approved?</h3><p>Not necessarily. Professional courses also need approval from their own regulator, such as AICTE for engineering and management, NMC for MBBS, BCI for law and PCI for pharmacy. Check the course you are joining, for your admission year.</p><h3>What is the AISHE list?</h3><p>The All India Survey on Higher Education is run by the Ministry of Education. Institutions report their details to it. A listing shows the institution reported to the survey; it is not a certificate of approval or of quality.</p><h3>Why is my college not found?</h3><p>The official name may be spelled differently from the name on the hoarding, or the institution may be newer than the data used here, retrieved on 7 November 2026. Try fewer words, then ask the college for the exact name of the university that will award your degree.</p>
+<h3>Will I get my fees back if I leave a college?</h3><p>Under the UGC 2018 refund rules: all fees back (less up to 5%, at most ₹5,000) if you withdraw 15 days or more before the announced last date of admission, 90% if later but up to that date, 80% within 15 days after it, 50% from 16 to 30 days after it, and nothing after 30 days. Refundable deposits come back in full.</p>
 <h2>Sources</h2>
 <ul><li><a href="https://www.ugc.gov.in/universitydetails/Fakeuniversity" rel="noopener">UGC: list of fake universities</a></li><li><a href="https://aishe.gov.in/" rel="noopener">All India Survey on Higher Education (AISHE)</a>, Ministry of Education. Institution names as published on <a href="https://aikosh.indiaai.gov.in/" rel="noopener">AIKosh</a> under the Open Government License – India, retrieved 7 November 2026.</li></ul>
 <h2>Read next</h2>
@@ -126,6 +163,40 @@ return{exact,similar};
 hit(query,hay){
 const h=' '+this.norm(hay)+' ';
 return this.norm(query).split(' ').every(w=>h.includes(' '+w)||(this.short.hasOwnProperty(w)&&h.includes(' '+this.short[w]+' ')));
+}
+};
+/* pay or wait, and refund: tested by scripts/test-check-college.mjs */
+const Pay={
+// [short name, how to check it, what to ask the college for, needed before paying]
+proofs:[
+['University is recognised','Find the university that will award your degree on the UGC website, and check the name is not on the fake list.','the exact name of the university that will award the degree',true],
+['Course is approved for your year','Check the regulator named below for this college, course and admission year.','the approval letter for this course and admission year',true],
+['Fees for every year, in writing','Tuition, hostel, mess and every extra charge, on the college letterhead or website.','the written fee structure for every year, including hostel and other charges',true],
+['Refund rule, in writing','How much comes back if you leave, and by which date.','the written refund and withdrawal rule with its dates',true],
+['Payment and receipt are official','Pay only into the institution\'s own account, never to an agent or a person.','the official account details and a receipt for every payment',true],
+['Original certificates stay with you','UGC says institutions cannot insist on originals at admission; self-attested copies are enough.','confirmation that you will not keep my original certificates',false],
+['Placement numbers, in writing','Students eligible, students placed and the median salary, for your course.','the number of eligible and placed students and the median salary for this course, with the year',false]
+],
+// marks: 1 seen, 2 refused, anything else not yet
+result(marks,fake){
+const ix=this.proofs.map((p,i)=>i),refused=ix.filter(i=>marks[i]===2),missing=ix.filter(i=>marks[i]!==1&&marks[i]!==2),need=missing.filter(i=>this.proofs[i][3]),seen=ix.filter(i=>marks[i]===1).length;
+const level=fake||refused.some(i=>this.proofs[i][3])?'stop':need.length||refused.length?'wait':'ok';
+return{level,seen,refused,missing,need};
+},
+day:s=>Math.round(Date.parse(s+'T00:00:00Z')/864e5),
+// UGC 2018 table; paid = fees paid, last = announced last date of admission, when = written withdrawal
+refund(paid,last,when){
+const after=this.day(when)-this.day(last);
+if(!(paid>0)||!Number.isFinite(after))return null;
+const pct=after<=-15?100:after<=0?90:after<=15?80:after<=30?50:0;
+const cut=pct===100?Math.min(paid*0.05,5000):paid*(100-pct)/100;
+return{pct,back:Math.round(paid-cut),after};
+},
+// last day of each step, as dates
+steps(last){
+const d=this.day(last);
+if(!Number.isFinite(d))return[];
+return[[-15,100],[0,90],[15,80],[30,50]].map(([n,pct])=>({by:new Date((d+n)*864e5).toISOString().slice(0,10),pct}));
 }
 };
 if(typeof document!=='undefined'){
@@ -182,13 +253,60 @@ out.innerHTML='<p class="verdict'+(similar?' low':' good')+'">'+(m.total===1?'1 
 share(q+': found '+(m.total===1?'1 match':m.total+' matches')+' in the government AISHE list. Still checking course approval.');
 }
 function share(t){text=t+'\nCheck yours: https://studenttoolkit.online/tools/check-my-college.html';$('share').hidden=false}
-$('f').addEventListener('submit',e=>{e.preventDefault();run()});
-document.querySelectorAll('[data-ex]').forEach(b=>b.addEventListener('click',()=>{$('q').value=b.dataset.ex;run()}));
-$('courses').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;course=+b.dataset.c;todo();$('courses').querySelector('[data-c="'+course+'"]').focus()});
+// proofs checklist, saved per college name on this device
+const KEY='payCheck1',inr=n=>'₹'+n.toLocaleString('en-IN'),nice=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+let saved={};try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==='object'&&!Array.isArray(v))saved=v}catch(e){}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}};
+const college=()=>$('q').value.trim().slice(0,120);
+const entry=()=>saved[Check.norm(college())];
+const marks=()=>(entry()&&Array.isArray(entry().marks)?entry().marks:[]);
+const listed=()=>Check.fake(college(),FAKES.map(x=>x.name)).exact.length>0;
+function proofs(){
+const m=marks(),c=COURSES[course];
+$('p-name').textContent=college()||'your college';
+$('p-list').innerHTML=Pay.proofs.map((p,i)=>'<div class="proof" role="group" aria-label="'+p[0]+'"><strong>'+p[0]+'</strong>'+(p[3]?'':' <span class="dim">(good to have)</span>')+'<p class="dim">'+p[1]+(i===1&&c[1]?' Regulator: '+link(c[1][0],c[1][1])+'.':'')+'</p><div class="chips">'+[[1,'I have seen it'],[0,'Not yet'],[2,'They refused']].map(([v,l])=>'<button type="button" class="btn alt" data-p="'+i+'" data-v="'+v+'" aria-pressed="'+((m[i]||0)===v)+'">'+l+'</button>').join('')+'</div></div>').join('');
+verdict();
+}
+function verdict(){
+const r=Pay.result(marks(),listed()),names=a=>a.map(i=>Pay.proofs[i][0]).join('; ');
+const head=listed()?'Do not pay. This name is on the UGC fake list.':r.level==='stop'?'Do not pay yet. The college refused a key proof.':r.level==='wait'?(r.need.length?'Wait. '+r.need.length+(r.need.length===1?' key proof is':' key proofs are')+' missing.':'Think again. The college refused something.'):'Key proofs seen. Pay only to the official account.';
+$('p-out').innerHTML='<p class="verdict '+(r.level==='ok'?'good':'low')+'">'+head+'</p><p style="margin-top:8px">'+r.seen+' of '+Pay.proofs.length+' proofs seen.</p>'+(r.refused.length?'<p style="margin-top:8px"><strong>Refused:</strong> '+names(r.refused)+'. Ask again in writing, and wait for the answer before paying.</p>':'')+(r.missing.length?'<p style="margin-top:8px"><strong>Still to get:</strong> '+names(r.missing)+'.</p>':'');
+const others=Object.values(saved).filter(e=>e&&Check.norm(e.name)!==Check.norm(college()));
+$('p-saved').innerHTML=others.length?'<p style="margin-top:14px"><strong>Your other checks</strong></p><div class="chips">'+others.map(e=>'<button type="button" class="btn alt" data-open="'+esc(e.name)+'">'+esc(e.name)+': '+Pay.result(e.marks||[],false).seen+'/'+Pay.proofs.length+'</button>').join('')+'</div>':'';
+}
+function askText(){
+const r=Pay.result(marks(),false),want=r.refused.concat(r.missing);
+return 'Hello, I am considering admission to '+(college()||'your college')+'. Before I pay any fee, please send me in writing:\n'+(want.length?want:Pay.proofs.map((p,i)=>i)).map((i,n)=>(n+1)+'. '+Pay.proofs[i][2]).join('\n')+'\nThank you.';
+}
+const said=t=>$('p-done').textContent=t;
+const copy=t=>navigator.clipboard.writeText(t).then(()=>said('Copied.')).catch(()=>said('Copy did not work in this browser.'));
+const send=t=>open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener');
+$('p-list').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const name=college();if(Check.norm(name).length<3){said('Type the college name at the top first.');$('p-out').scrollIntoView({block:'nearest'});$('q').focus();return}const m=marks().slice(),i=+b.dataset.p;m[i]=+b.dataset.v;saved[Check.norm(name)]={name,course,marks:Array.from(m,v=>v||0)};store();proofs();$('p-list').querySelector('[data-p="'+i+'"][data-v="'+b.dataset.v+'"]').focus();said('')});
+$('p-saved').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)pick(b.dataset.open)});
+$('p-ask').addEventListener('click',()=>send(askText()));
+$('p-copy').addEventListener('click',()=>copy(askText()));
+$('p-share').addEventListener('click',()=>send((college()||'My college')+': '+$('p-out').querySelector('.verdict').textContent+' '+Pay.result(marks(),false).seen+' of '+Pay.proofs.length+' proofs seen.\nCheck yours: https://studenttoolkit.online/tools/check-my-college.html#proofs'));
+$('p-clear').addEventListener('click',()=>{if(!entry()||!confirm('Clear your ticks for '+college()+'?'))return;delete saved[Check.norm(college())];store();proofs()});
+function useSaved(){const e=entry();if(e&&COURSES[e.course]){course=e.course;todo()}proofs()}
+function pick(name){$('q').value=name;useSaved();run()}
+$('q').addEventListener('input',useSaved);
+// refund
+function money(){
+const paid=+$('r-fee').value,last=$('r-last').value,when=$('r-when').value,r=Pay.refund(paid,last,when);
+$('r-out').innerHTML=r?'<p class="verdict '+(r.pct>=90?'good':'low')+'">About '+inr(r.back)+' should come back ('+(r.pct===100?'full fee less processing charge of up to 5%, at most ₹5,000':r.pct+'%')+').</p><p style="margin-top:8px">A refundable deposit or caution money comes back in full, on top of this.</p>':'<p>Fill the three boxes to see your refund.</p>';
+$('r-plan').innerHTML=Pay.steps(last).map(x=>{const v=paid>0?Pay.refund(paid,last,x.by):null;return '<li>Give it by <strong>'+nice(x.by)+'</strong>: '+(x.pct===100?'full refund less processing charge':x.pct+'%')+(v?' (about '+inr(v.back)+')':'')+'</li>'}).join('')+(last?'<li>After that: no refund of fees under this table.</li>':'');
+}
+['r-fee','r-last','r-when'].forEach(i=>$(i).addEventListener('input',money));
+const now=new Date();$('r-when').value=new Date(now-now.getTimezoneOffset()*6e4).toISOString().slice(0,10);money();
+$('f').addEventListener('submit',e=>{e.preventDefault();proofs();run()});
+document.querySelectorAll('[data-ex]').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.ex)));
+$('courses').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;course=+b.dataset.c;todo();if(entry()){entry().course=course;store()}proofs();$('courses').querySelector('[data-c="'+course+'"]').focus()});
 $('q').addEventListener('focus',()=>{load().catch(()=>{})},{once:true});
 $('wa').addEventListener('click',()=>open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener'));
 $('copy').addEventListener('click',()=>navigator.clipboard.writeText(text).then(()=>$('done').textContent='Copied.').catch(()=>$('done').textContent='Copy did not work in this browser.'));
 todo();
+const given=new URLSearchParams(location.search).get('q');
+if(given)pick(given.slice(0,120));else useSaved();
 }
 
 const menu=document.querySelector('.menu');document.addEventListener('click',e=>{if(!menu.contains(e.target)||e.target.closest('.menu a'))menu.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape')menu.open=false});
