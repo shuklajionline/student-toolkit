@@ -124,7 +124,7 @@ ${faq.map(([q, t]) => `<details><summary>${q}</summary><p>${t}</p></details>`).j
 
 <h2 id="sources">Sources</h2>
 <ul class="sources">${[...c.sources, ['https://www.nirfindia.org/Rankings/2025/ManagementRanking.html', NIRF_NOTE.includes(c.slug) ? 'NIRF 2025 management ranking (latest published; the 2026 list is not out, checked 2 January 2027)' : 'NIRF 2025 management ranking (we found no 2026 management list)']].filter(s => !((c.slug === 'isb-hyderabad' || c.noNirf) && /nirf/.test(s[0]))).map(s => `<li>${a(s)}</li>`).join('')}</ul>
-<p>These pages were read on 30 and 31 December 2026, some only through search results. Open the official file before you pay anything. Found a mistake? <a href="/contact.html">Tell us</a>. See <a href="/editorial-policy.html">how we check information</a>.</p>
+<p>These pages were read ${c.checked && NIRF_NOTE.includes(c.slug) ? 'up to ' + c.checked[0] : 'on 30 and 31 December 2026'}, some only through search results. Open the official file before you pay anything. Found a mistake? <a href="/contact.html">Tell us</a>. See <a href="/editorial-policy.html">how we check information</a>.</p>
 </article>
 </div></div>
 </main>
