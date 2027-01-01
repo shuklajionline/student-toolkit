@@ -8,7 +8,7 @@ module.exports = {
   kicker: 'Study Abroad Money',
   section: 'Study Abroad',
   keywords: 'education loan for study abroad, study abroad loan without collateral, education loan interest rate 2027, best education loan for masters abroad, sbi education loan abroad, hdfc credila, prodigy finance india, mpower loan, section 80e education loan, tcs on education remittance',
-  published: '2026-11-07', modified: '2026-12-31', checked: '2026-12-31',
+  published: '2026-11-07', modified: '2027-01-02', checked: '2027-01-02',
   image: '/images/guides/education-loan-emi-moratorium.webp',
   cta: ['/tools/study-abroad-finder.html#tab=calc', 'Loan EMI calculator →'],
   tldr: [
@@ -107,6 +107,7 @@ module.exports = {
       <li><b>Self-funded</b> education remittances: no TCS up to ₹10 lakh a financial year; <b>2% TCS</b> on the amount above ₹10 lakh from 1 April 2026 (it was 5%) (<a href="https://www.incometaxindia.gov.in/documents/20117/15766092/FAQs-Budget-2026.pdf/ff3d0e10-88a0-b11f-3c27-b58375974227?download=true" rel="noopener" target="_blank">Budget 2026 FAQ</a>).</li>
       <li>TCS isn’t a final cost — it’s credited against the payer’s income tax and can be claimed back in the ITR.</li>
     </ul>
+    <p class="sources">Tax rules here are for tax year 2026-27. The Budget expected in February 2027 may change them from 1 April 2027, so check again before a large payment.</p>
 
     <h2 id="documents">Documents checklist</h2>
     <div class="check" id="loan-docs" data-verdicts='[[0,"Start collecting — originals take time."],[60,"Good progress. Chase the missing items now."],[100,"Complete. You are ready to apply."]]'>
