@@ -259,3 +259,8 @@ Line 35 (study abroad data): FMGE October 2026 result, 2027 visa fees for Finlan
 
 ## 2027-01-02 (India), night team D
 Team: Claude. Line 30 college predictor: dates and checklist for the shortlist, Match label; merged as PR #45 after full GATE (seo-audit, links, tests, 360/1280 px). Live site not opened (blocked in cloud).
+
+## 2 January 2027 (India), 03:00 shift, night team F (lines 33, 34)
+Team: Claude. Line 33, PR #39 merged: money pages rechecked; PM Internship income limit added, 2024 stipend data labelled, Budget note.
+Line 34, PR #46 merged: salary tool shows money left after rent, food, EMI; two offers, second city; CTC needed; HR questions; saved on device.
+Gate passed (audit, links, tests, 360/1280px). Not checked: live site; official pages read by search only.
