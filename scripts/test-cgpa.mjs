@@ -37,4 +37,28 @@ assert.equal(C.percent(7.5, 'minus').toFixed(1), '67.5');
 assert.equal(C.fromPercent(67.5, 'minus'), 7.5);
 assert.equal(C.fromPercent(82, 'x10'), 8.2);
 assert.equal(C.UNIS.anna.skipFail, true);
+// semester graph: (7×20)/20 = 7; (140 + 216)/44 = 8.09; an unfilled row is left out
+assert.deepEqual(C.running([r(7,20), r('',20), r(9,24)], 10), [{ sem: 1, sgpa: 7, cgpa: 7 }, { sem: 3, sgpa: 9, cgpa: 8.09 }]);
+// subject plan, credits 4, 3, 3, steps 4…10
+const steps = [10, 9, 8, 7, 6, 5, 4, 0], subs = (...f) => [4, 3, 3].map((credits, i) => ({ credits, fixed: f[i] ?? null }));
+assert.deepEqual(C.subjectPlan(subs(), 8, steps), { ok: true, average: 8, points: [8, 8, 8] });
+// need 75 points: all 8 gives 80, the 4-credit subject can drop to 7 (76), no other
+assert.deepEqual(C.subjectPlan(subs(), 7.5, steps), { ok: true, average: 7.6, points: [7, 8, 8] });
+// expecting 6 in the first: 24 + 6p ≥ 80 needs p = 10 (84); one 3-credit can drop to 9 (81)
+assert.deepEqual(C.subjectPlan(subs(6), 8, steps), { ok: true, average: 8.1, points: [6, 9, 10] });
+// 5 in the first: 20 + 60 = 80, exactly
+assert.deepEqual(C.subjectPlan(subs(5), 8, steps), { ok: true, average: 8, points: [5, 10, 10] });
+assert.deepEqual(C.subjectPlan(subs(4), 8, steps), { ok: false, average: 7.6, points: [4, 10, 10] });
+assert.deepEqual(C.subjectPlan(subs(8, 8, 8), 9, steps).ok, false);
+assert.equal(C.subjectPlan([], 8, steps), null);
+// limits: 58% misses 60 by 2, meets CAT; reserved category uses the lower line
+const lim = id => C.LIMITS.find(x => x.id === id);
+assert.deepEqual(C.check(58, lim('tcs'), false), { min: 60, ok: false, short: 2 });
+assert.deepEqual(C.check(58, lim('cat'), false), { min: 50, ok: true, short: 0 });
+assert.deepEqual(C.check(52, lim('rbi'), true), { min: 50, ok: true, short: 0 });
+assert.equal(C.check(40, lim('powergrid'), true).ok, true);
+assert.equal(C.check(59, lim('tcs'), true).ok, false);
+// every source used by the script is also linked in the page's own table
+const page = (await import('node:fs')).readFileSync(new URL('../tools/cgpa.html', import.meta.url), 'utf8');
+for (const x of C.LIMITS) assert.ok(page.includes(`href="${x.url}"`), x.id);
 console.log('cgpa: all checks passed');

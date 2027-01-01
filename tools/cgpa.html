@@ -16,7 +16,7 @@
 <meta property="og:site_name" content="Student Toolkit">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@StudentToolkitIN">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CGPA Calculator for Indian Universities","applicationCategory":"EducationalApplication","operatingSystem":"Web","url":"https://studenttoolkit.online/tools/cgpa.html","description":"Free SGPA and CGPA calculator with VTU, Anna University, VIT, KTU and 4-point scales, percentage with sources, and the SGPA you need to reach your target.","image":"https://studenttoolkit.online/images/tools/cgpa-sgpa-worked-example.webp","dateModified":"2026-12-30","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CGPA Calculator for Indian Universities","applicationCategory":"EducationalApplication","operatingSystem":"Web","url":"https://studenttoolkit.online/tools/cgpa.html","description":"Free SGPA and CGPA calculator with VTU, Anna University, VIT, KTU and 4-point scales, percentage with sources, and the SGPA you need to reach your target.","image":"https://studenttoolkit.online/images/tools/cgpa-sgpa-worked-example.webp","dateModified":"2027-01-02","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is 71 percentage in CGPA?","acceptedAnswer":{"@type":"Answer","text":"It depends on your university’s formula. Where CGPA × 10 gives the percentage, 71% is 7.1 CGPA. Where the factor is 9.5, it is 71 ÷ 9.5 = 7.47. Where the formula is (CGPA − 0.75) × 10, it is 7.1 + 0.75 = 7.85. Use the formula printed by your own university."}},{"@type":"Question","name":"How much is 7 CGPA in marks?","acceptedAnswer":{"@type":"Answer","text":"First turn it into a percentage with your university’s formula. 7 CGPA is 70% with × 10, 66.5% with × 9.5 and 62.5% with (CGPA − 0.75) × 10. Then multiply by the total marks: 70% of 1,000 marks is 700."}},{"@type":"Question","name":"How do I calculate CGPA?","acceptedAnswer":{"@type":"Answer","text":"Multiply each subject's grade points by its credits, add them up, and divide by the total credits. With 8 points in a 4-credit subject and 7 points in a 3-credit subject: (8×4 + 7×3) ÷ 7 = 53 ÷ 7 = 7.57."}},{"@type":"Question","name":"What SGPA do I need to reach my target CGPA?","acceptedAnswer":{"@type":"Answer","text":"Multiply the target by all your credits (done plus remaining), take away your current CGPA times the credits done, and divide by the remaining credits. From 7.0 after 80 credits, reaching 7.5 with 80 credits left needs an average of 8.00."}},{"@type":"Question","name":"Does a failed subject count in CGPA?","acceptedAnswer":{"@type":"Answer","text":"It depends on the university. The UGC method counts every course taken, so an F adds 0 points and its credits still count. Anna University R2021 leaves U grades out of GPA and CGPA."}},{"@type":"Question","name":"How do I convert CGPA to percentage?","acceptedAnswer":{"@type":"Answer","text":"Use the formula in your own university's regulations. VTU (2022 scheme), Anna University (R2021), VIT and KTU (2019 scheme, as amended in 2023) all use CGPA × 10. The × 9.5 formula comes from CBSE's old Class 10 grading and is not a UGC rule for colleges."}},{"@type":"Question","name":"What is the VTU CGPA to percentage formula?","acceptedAnswer":{"@type":"Answer","text":"For the 2022 scheme the B.E. regulations say VTU has no formal conversion, and that CGPA × 10 may be used for jobs and higher study, so 8.20 becomes 82%. The 2021 and older schemes use (CGPA − 0.75) × 10. Check the scheme of your own batch before you write a number on a form."}},{"@type":"Question","name":"How do I convert Mumbai University CGPI to percentage?","acceptedAnswer":{"@type":"Answer","text":"Mumbai University is reported to have withdrawn formula-based conversion from 1 January 2026. The percentage now comes from your actual marks, and the college can issue a certificate. Ask your college exam cell instead of using a multiplier."}},{"@type":"Question","name":"What is the difference between SGPA and CGPA?","acceptedAnswer":{"@type":"Answer","text":"SGPA covers one semester. CGPA covers all semesters so far, weighted by credits. If your semesters carry different credits, a plain average of SGPAs gives a slightly wrong CGPA."}},{"@type":"Question","name":"Is 7.5 CGPA good?","acceptedAnswer":{"@type":"Answer","text":"On a 10-point scale, 7.5 is 75% at universities that use CGPA × 10. It clears the common 60% or 6.0 eligibility line for campus hiring. Some employers and courses ask for more, so read the notice."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://studenttoolkit.online/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://studenttoolkit.online/tools/"},{"@type":"ListItem","position":3,"name":"CGPA Calculator","item":"https://studenttoolkit.online/tools/cgpa.html"}]}</script>
 <!-- Google tag (gtag.js) -->
@@ -53,7 +53,7 @@ label{display:block;margin-bottom:6px;font-size:16px}small,.dim{color:var(--dim)
 .line{display:grid;gap:8px;margin-bottom:8px;align-items:center}.sub{grid-template-columns:minmax(0,1fr) 68px 92px 44px}.sem{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 44px}
 .line input,.line select{padding:8px 10px;font-size:16px}.cap{font-size:14px;color:var(--dim);margin-bottom:4px}
 .del{min-height:44px;border:0;border-radius:12px;background:#0B1A3D;color:var(--ink);font-size:22px;cursor:pointer}
-.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
+.fields>.wide{grid-column:1/-1}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
 .big{font-family:var(--display);font-stretch:122%;font-weight:850;font-size:clamp(46px,7vw,76px);letter-spacing:-.035em;line-height:1.05;color:var(--ice)}
 #pc{font-weight:700;font-size:20px}
@@ -63,9 +63,14 @@ dl div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-
 .read h3{margin:22px 0 6px}.read p{margin-bottom:12px}.read a{text-decoration:underline;color:#0B46B8}.read ul{list-style:disc;padding-left:20px}.read li{margin-bottom:6px}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;padding:10px 8px 10px 0;border-bottom:1px solid #C5D4F2;vertical-align:top}
 figure{margin:22px auto;max-width:560px}figure img{border-radius:16px;width:100%}figcaption{font-size:15px;margin-top:8px}
+#graph{margin-top:18px}#graph svg{width:100%;max-width:560px;height:auto;display:block}#graph text{font:600 13px var(--text);fill:var(--ink)}
+.box{margin-top:16px}.box h2{font-size:21px;letter-spacing:-.01em;line-height:1.25;margin-bottom:6px}.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,130px);gap:4px 10px;padding:10px 0;border-top:1px solid var(--line);align-items:center;overflow-wrap:anywhere}.plan select{font-size:16px;padding:6px 8px}.plan strong{grid-column:1/-1;color:var(--ice)}
+input[type=range]{padding:0;min-height:44px;border:0;background:none;accent-color:var(--blue-hi)}
+.lim{padding-top:48px;padding-bottom:48px}.lim h2{font-size:clamp(26px,3vw,40px)}.lim .fields{max-width:560px;margin-top:18px}.lim label.tick{display:flex;gap:10px;align-items:center;margin-top:12px}.tick input{width:22px;min-height:22px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;margin-top:18px}.cards a{text-decoration:underline}.yes{color:var(--good);font-weight:700}.no{color:var(--warn);font-weight:700}
 @media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr);grid-template-areas:"pick" "out" "work";grid-template-rows:none}.out{position:static;padding:14px 18px}.big{font-size:46px}}
 @media(max-width:600px){.sub{grid-template-columns:minmax(0,1fr) 50px 86px 38px;gap:6px}.sub input,.sub select{padding:8px 6px}.f td:nth-of-type(2)::before{content:"7.5 CGPA = "}.uni thead{display:none}.uni tr{display:block;padding:10px 0;border-bottom:1px solid #C5D4F2}.uni th,.uni td{display:block;border:0;padding:2px 0}}
-@media print{.top,.foot,.pick,.row,.read,.del,.add{display:none}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.first{padding-top:0}.tool{display:block}.out{position:static}}
+@media print{.top,.foot,.pick,.row,.read,.del,.add,.lim{display:none}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.first{padding-top:0}.tool{display:block}.out{position:static}}
 </style>
 </head>
 <body>
@@ -74,7 +79,7 @@ figure{margin:22px auto;max-width:560px}figure img{border-radius:16px;width:100%
 <a class="logo" href="/">Student Toolkit</a>
 <nav aria-label="Main"><a href="/colleges/">Colleges</a><a href="/study-abroad/">Study abroad</a><a href="/blog/">Guides</a></nav>
 <a class="btn" href="/tools/">All tools</a>
-<details class="menu"><summary>Menu</summary><div><a href="/tools/">All tools</a><a href="/tools/college-predictor.html">College predictor</a><a href="/colleges/">College reviews</a><a href="/study-abroad/">Study abroad</a><a href="/blog/">Guides</a><a href="#faq">Questions</a></div></details>
+<details class="menu"><summary>Menu</summary><div><a href="/tools/">All tools</a><a href="/tools/college-predictor.html">College predictor</a><a href="/colleges/">College reviews</a><a href="/study-abroad/">Study abroad</a><a href="/blog/">Guides</a><a href="#limits">Limits you meet</a><a href="#faq">Questions</a></div></details>
 </header>
 <main>
 <section class="band first" id="calc"><div class="in">
@@ -101,12 +106,16 @@ figure{margin:22px auto;max-width:560px}figure img{border-radius:16px;width:100%
 <div class="line sem cap" aria-hidden="true"><span>Semester</span><span>SGPA</span><span>Credits</span><span></span></div>
 <div id="sems"></div>
 <div class="row add"><button type="button" class="btn alt" id="addSem">Add semester</button></div>
+<div id="graph"></div>
 </div>
 <div id="m-goal" hidden class="fields">
 <div><label for="gNow">CGPA now</label><input id="gNow" type="number" inputmode="decimal" step="0.01" min="0" value="7"></div>
 <div><label for="gAim">Target CGPA</label><input id="gAim" type="number" inputmode="decimal" step="0.01" min="0" value="7.5"></div>
 <div><label for="gDone">Credits done</label><input id="gDone" type="number" inputmode="decimal" min="0" value="80"></div>
 <div><label for="gLeft">Credits left</label><input id="gLeft" type="number" inputmode="decimal" min="0" value="80"></div>
+<div class="wide"><button type="button" class="btn alt" id="fromSems">Fill from my semesters</button></div>
+<div class="panel box wide"><h2>Grade needed in each subject</h2><p class="dim" id="planSay"></p><div id="planRows"></div><p id="planSum" aria-live="polite"></p></div>
+<div class="panel box wide"><h2>What if?</h2><label for="wi">My SGPA next semester: <span id="wiVal"></span></label><input id="wi" type="range" min="0" max="10" step="0.1"><label for="wiCr" style="margin-top:8px">Credits next semester</label><input id="wiCr" type="number" inputmode="decimal" min="1" style="max-width:160px"><p id="wiOut" aria-live="polite" style="margin-top:10px"></p></div>
 </div>
 <div id="m-conv" hidden>
 <div class="fields"><div><label for="cv">CGPA</label><input id="cv" type="number" inputmode="decimal" step="0.01" min="0" value="8.2"></div><div><label for="cp">Or percentage to CGPA</label><input id="cp" type="number" inputmode="decimal" step="0.01" min="0" max="100" placeholder="e.g. 75"></div></div>
@@ -115,6 +124,14 @@ figure{margin:22px auto;max-width:560px}figure img{border-radius:16px;width:100%
 <p class="dim" style="margin-top:14px">Your entries are saved only in this browser. <button type="button" class="btn alt" id="clear">Start again</button></p>
 </div>
 </div>
+</div></section>
+<section class="band lim" id="limits"><div class="in">
+<h2>Which limits do you meet now?</h2>
+<p class="lead">Published minimum marks for some jobs and exams. Meeting one lets you apply; it does not select you.</p>
+<div class="fields"><div><label for="myC">Your CGPA</label><input id="myC" type="number" inputmode="decimal" step="0.01" min="0"></div><div><label for="myP">Percentage on marksheet (if given)</label><input id="myP" type="number" inputmode="decimal" step="0.01" min="0" max="100"></div></div>
+<label class="tick"><input type="checkbox" id="res"> I apply as SC, ST or PwBD</label>
+<p id="limSay" style="margin-top:12px" aria-live="polite"></p>
+<ul class="cards" id="cards" style="list-style:none;padding:0"></ul>
 </div></section>
 <section class="band read"><div class="in">
 <h2>How SGPA and CGPA are calculated</h2>
@@ -134,7 +151,9 @@ figure{margin:22px auto;max-width:560px}figure img{border-radius:16px;width:100%
 <div class="scroll"><table class="uni"><thead><tr><th scope="col">Scale</th><th scope="col">Points</th><th scope="col">Source</th></tr></thead><tbody><tr><th scope="row">Any university, UGC letters</th><td>O 10, A+ 9, A 8, B+ 7, B 6, C 5, P 4, F 0</td><td><a href="https://www.ugc.gov.in/pdfnews/3801096_GUIDELINES-.pdf" rel="noopener">UGC CBCS guidelines</a></td></tr><tr><th scope="row">VTU 2022</th><td>O 10, A+ 9, A 8, B+ 7, B 6, C 5, P 4, F 0</td><td><a href="https://vtu.ac.in/wp-content/uploads/2023/04/BE-BTech-Regulations-2022-05.04.2023.pdf" rel="noopener">VTU regulations</a></td></tr><tr><th scope="row">Anna University R2021</th><td>O 10, A+ 9, A 8, B+ 7, B 6, C 5; U is left out of GPA and CGPA</td><td><a href="https://cac.annauniv.edu/aidetails/reg/Approved%20R2021/Undergraduate%20Programme%20-%20Academic%20Regulations%202021.pdf" rel="noopener">R2021 regulations</a></td></tr><tr><th scope="row">VIT</th><td>S 10, A 9, B 8, C 7, D 6, E 5, F and N 0</td><td><a href="https://vit.ac.in/sites/default/files/academic/FFCS-Academic-Regulations-5.0.pdf" rel="noopener">FFCS 5.0</a></td></tr></tbody></table></div>
 <p style="margin-top:12px">For KTU, and for any other scale, pick “I will type grade points” or KTU and enter the points printed on your grade card. The Mumbai and 4-point lists are common patterns: match them with your grade card before you rely on them.</p>
 <h2>What CGPA do you need for placements and an MBA?</h2>
-<p>Many campus hiring notices ask for 60% or 6.0 CGPA, but the line differs by company and year, so go by the notice your placement cell shares. For an MBA through CAT, IIM Ahmedabad asks general category applicants for at least 50% in graduation (45% for SC, ST and PwD). Higher marks still help, because they add to the application rating. See our <a href="/colleges/mba/iim-ahmedabad.html">IIM Ahmedabad guide</a>.</p>
+<p>Many campus hiring notices ask for 60% or 6.0 CGPA, but the line differs by company and year, so go by the notice your placement cell shares. These are published minimums for graduation marks:</p>
+<table class="uni"><thead><tr><th scope="col">Job or exam</th><th scope="col">Minimum</th><th scope="col">Source</th></tr></thead><tbody><tr><th scope="row">CAT 2026 and the IIMs</th><td>50% (SC, ST, PwBD 45%)</td><td><a href="https://iimcat.ac.in/per/g06/pub/32842/EForms/image/CAT2026/CAT_2026_Eligibility_26-07-26.pdf" rel="noopener">CAT 2026 eligibility</a></td></tr><tr><th scope="row">TCS NQT, 2024 to 2026 batches</th><td>60% or equivalent CGPA, also in Class 10 and 12</td><td><a href="https://www.tcs.com/careers/india/tcs-all-india-nqt-hiring" rel="noopener">TCS careers</a></td></tr><tr><th scope="row">POWERGRID Engineer Trainee, GATE 2027</th><td>60% or equivalent CGPA (SC, ST, PwBD: pass marks, for posts reserved for them)</td><td><a href="https://powergrid.in/sites/default/files/job_opportunities_document/ET2027_Detailed_Advertisement_For%20Website_1.pdf" rel="noopener">Advertisement</a></td></tr><tr><th scope="row">RBI Grade B (General), 2026</th><td>Graduation 60% (SC, ST, PwBD 50%), or post-graduation 55%</td><td><a href="https://opportunities.rbi.org.in/scripts/bs_viewcontent.aspx?Id=4997" rel="noopener">RBI notice</a></td></tr><tr><th scope="row">NABARD Grade A (RDBS general), 2026</th><td>Graduation 60% (SC, ST, PwBD 55%), or post-graduation 55%</td><td><a href="https://www.nabard.org/auth/writereaddata/CareerNotices/2144954755Final%20Advertisement%20Grade%20A%20-%202026.pdf" rel="noopener">NABARD notice</a></td></tr><tr><th scope="row">Air Force Flying Branch (AFCAT)</th><td>Graduation 60%, and 50% each in Maths and Physics in 10+2</td><td><a href="https://afcat.cdac.in/AFCAT/careerAsPerQualification" rel="noopener">AFCAT site</a></td></tr></tbody></table>
+<p style="margin-top:12px">Checked 2 January 2027 through search of each official site. A newer notice can change a line, so read the one you apply to. For IIM selection, higher marks add to the application rating: see our <a href="/colleges/mba/iim-ahmedabad.html">IIM Ahmedabad guide</a>.</p>
 <h2 id="faq">Questions students ask</h2>
 <h3>What is 71 percentage in CGPA?</h3><p>It depends on your university’s formula. Where CGPA × 10 gives the percentage, 71% is 7.1 CGPA. Where the factor is 9.5, it is 71 ÷ 9.5 = 7.47. Where the formula is (CGPA − 0.75) × 10, it is 7.1 + 0.75 = 7.85. Use the formula printed by your own university.</p><h3>How much is 7 CGPA in marks?</h3><p>First turn it into a percentage with your university’s formula. 7 CGPA is 70% with × 10, 66.5% with × 9.5 and 62.5% with (CGPA − 0.75) × 10. Then multiply by the total marks: 70% of 1,000 marks is 700.</p><h3>How do I calculate CGPA?</h3><p>Multiply each subject's grade points by its credits, add them up, and divide by the total credits. With 8 points in a 4-credit subject and 7 points in a 3-credit subject: (8×4 + 7×3) ÷ 7 = 53 ÷ 7 = 7.57.</p><h3>What SGPA do I need to reach my target CGPA?</h3><p>Multiply the target by all your credits (done plus remaining), take away your current CGPA times the credits done, and divide by the remaining credits. From 7.0 after 80 credits, reaching 7.5 with 80 credits left needs an average of 8.00.</p><h3>Does a failed subject count in CGPA?</h3><p>It depends on the university. The UGC method counts every course taken, so an F adds 0 points and its credits still count. Anna University R2021 leaves U grades out of GPA and CGPA.</p><h3>How do I convert CGPA to percentage?</h3><p>Use the formula in your own university's regulations. VTU (2022 scheme), Anna University (R2021), VIT and KTU (2019 scheme, as amended in 2023) all use CGPA × 10. The × 9.5 formula comes from CBSE's old Class 10 grading and is not a UGC rule for colleges.</p><h3>What is the VTU CGPA to percentage formula?</h3><p>For the 2022 scheme the B.E. regulations say VTU has no formal conversion, and that CGPA × 10 may be used for jobs and higher study, so 8.20 becomes 82%. The 2021 and older schemes use (CGPA − 0.75) × 10. Check the scheme of your own batch before you write a number on a form.</p><h3>How do I convert Mumbai University CGPI to percentage?</h3><p>Mumbai University is reported to have withdrawn formula-based conversion from 1 January 2026. The percentage now comes from your actual marks, and the college can issue a certificate. Ask your college exam cell instead of using a multiplier.</p><h3>What is the difference between SGPA and CGPA?</h3><p>SGPA covers one semester. CGPA covers all semesters so far, weighted by credits. If your semesters carry different credits, a plain average of SGPAs gives a slightly wrong CGPA.</p><h3>Is 7.5 CGPA good?</h3><p>On a 10-point scale, 7.5 is 75% at universities that use CGPA × 10. It clears the common 60% or 6.0 eligibility line for campus hiring. Some employers and courses ask for more, so read the notice.</p>
 <section data-related-guides><h2>Related guides and tools</h2><ul><li><a href="/blog/cgpa-vs-percentage-india.html">CGPA vs percentage: the full guide</a></li><li><a href="/blog/how-to-improve-cgpa-in-one-semester.html">How to improve your CGPA in one semester</a></li><li><a href="/tools/attendance.html">Attendance calculator</a></li><li><a href="/tools/college-predictor.html">College predictor</a></li><li><a href="/blog/ats-resume-for-freshers-india.html">ATS-friendly resume for freshers</a></li><li><a href="/blog/what-to-do-after-12th.html">What to do after 12th</a></li></ul></section>
@@ -147,17 +166,17 @@ figure{margin:22px auto;max-width:560px}figure img{border-radius:16px;width:100%
 <div><h3>Guides</h3><ul><li><a href="/blog/career-path-finder-india.html">Career paths by stream</a></li><li><a href="/blog/cgpa-vs-percentage-india.html">CGPA vs percentage</a></li><li><a href="/blog/mba-scam-colleges-india-2026.html">MBA scam colleges</a></li><li><a href="/blog/fraud-bba-colleges-india-2026.html">Fraud BBA colleges</a></li><li><a href="/blog/earn-with-ai-before-its-too-late.html">Earn with AI</a></li></ul></div>
 <div><h3>About</h3><ul><li><a href="/about.html">About us</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/editorial-policy.html">Editorial policy</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="https://instagram.com/studenttoolkit" rel="noopener">Instagram</a></li><li><a href="https://twitter.com/StudentToolkitIN" rel="noopener">X</a></li></ul></div>
 </div><div class="end"><span>© 2026 Student Toolkit</span></div></div></footer>
-<script src="/tools/cgpa-calc.js?v=1"></script>
+<script src="/tools/cgpa-calc.js?v=2"></script>
 <script>
 {const $=i=>document.getElementById(i),C=CgpaCalc,KEY='stk_cgpa_v2',URL_='https://studenttoolkit.online/tools/cgpa.html';
-const fresh=()=>({uni:'ugc',mode:'sem',subs:[['Maths',4,8],['Physics',3,7],['Chemistry',4,9],['Coding',3,8],['English',2,7]],sems:[[7.8,22],[8.1,22]],goal:['7','7.5','80','80'],cv:'8.2'});
+const fresh=()=>({uni:'ugc',mode:'sem',subs:[['Maths',4,8],['Physics',3,7],['Chemistry',4,9],['Coding',3,8],['English',2,7]],sems:[[7.8,22],[8.1,22]],goal:['7','7.5','80','80'],cv:'8.2',exp:[],wi:'8',wiCr:'',myC:'',myP:'',res:false});
 let S=fresh(),text='';
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&C.UNIS[s.uni]&&Array.isArray(s.subs)&&Array.isArray(s.sems)&&Array.isArray(s.goal))S=Object.assign(S,s)}catch{}
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&C.UNIS[s.uni]&&Array.isArray(s.subs)&&Array.isArray(s.sems)&&Array.isArray(s.goal))S=Object.assign(S,s);if(!Array.isArray(S.exp))S.exp=[]}catch{}
 const G=['gNow','gAim','gDone','gLeft'];
 const el=(tag,props)=>Object.assign(document.createElement(tag),props);
 const U=()=>C.UNIS[S.uni];
 function field(value,label,type){const i=el('input',{value:value??'',type:type||'number'});i.setAttribute('aria-label',label);if(i.type==='number'){i.inputMode='decimal';i.step='any';i.min=0}return i}
-function line(cls,cells,list,row){const d=el('div',{className:'line '+cls}),x=el('button',{type:'button',className:'del',textContent:'×'});x.setAttribute('aria-label','Remove this row');x.onclick=()=>{list.splice(list.indexOf(row),1);draw()};d.append(...cells,x);return d}
+function line(cls,cells,list,row){const d=el('div',{className:'line '+cls}),x=el('button',{type:'button',className:'del',textContent:'×'});x.setAttribute('aria-label','Remove this row');x.onclick=()=>{const at=list.indexOf(row);list.splice(at,1);if(list===S.subs)S.exp.splice(at,1);draw()};d.append(...cells,x);return d}
 function draw(){
 const u=U();
 $('subs').replaceChildren(...S.subs.map((r,n)=>{
@@ -206,16 +225,90 @@ if(c>=0&&c<=10)set('CGPA for '+back+'%',c.toFixed(2),'',C.RULES[rule].label+', w
 else set('CGPA for your percentage','–','',u.max===4||u.marks?'No formula applies to this scale.':'That percentage is outside what this formula can give.','')}
 else set('Percentage for CGPA '+(ok?v:''),ok&&p?parseFloat(p)+'%':'–','',why,ok&&p?v+' CGPA is '+p:'');
 $('all').replaceChildren(...(ok&&u.max===10?Object.values(C.RULES):[]).map(r=>{const d=el('div',{});d.append(el('dt',{textContent:r.label}),el('dd',{textContent:r.to(v).toFixed(2)+'%'}));return d}))}
-try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}
+if(m==='cum')graph();
+if(m==='goal'){planner();whatIf()}
+limits();
+keep();
 }
-const load=()=>{$('uni').value=S.uni;G.forEach((i,n)=>$(i).value=S.goal[n]);$('cv').value=S.cv;$('cp').value='';draw()};
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const semRows=()=>S.sems.map(r=>({points:r[0],credits:r[1]}));
+// bars: SGPA of each semester; line: CGPA after it
+function graph(){
+const u=U(),d=C.running(semRows(),u.max),box=$('graph');
+if(d.length<2){box.innerHTML='<p class="dim">Add two semesters to see your graph.</p>';return}
+const W=Math.max(320,d.length*46),H=190,step=W/d.length,y=v=>H-24-v/u.max*(H-48),x=i=>step*i+step/2;
+const bars=d.map((r,i)=>'<rect x="'+(x(i)-14)+'" y="'+y(r.sgpa)+'" width="28" height="'+(H-24-y(r.sgpa))+'" rx="5" fill="#1F6BFF"/><text x="'+x(i)+'" y="'+(H-32)+'" text-anchor="middle">'+r.sgpa+'</text><text x="'+x(i)+'" y="'+(H-6)+'" text-anchor="middle">S'+r.sem+'</text>').join('');
+const line='<polyline fill="none" stroke="#7DE7B4" stroke-width="3" points="'+d.map((r,i)=>x(i)+','+y(r.cgpa)).join(' ')+'"/>'+d.map((r,i)=>'<circle cx="'+x(i)+'" cy="'+y(r.cgpa)+'" r="4" fill="#7DE7B4"/>').join('');
+const last=d[d.length-1],move=C.round(last.sgpa-d[d.length-2].sgpa);
+box.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+d.map(r=>'Semester '+r.sem+': SGPA '+r.sgpa+', CGPA '+r.cgpa).join('. ')+'">'+bars+line+'</svg><p class="dim">Blue: SGPA. Green line: CGPA, now '+last.cgpa.toFixed(2)+'. Last semester '+(move>0?'was '+move+' higher than':move<0?'was '+(-move)+' lower than':'was the same as')+' the one before.</p>';
+}
+const steps=()=>U().grades?U().grades.map(g=>g[1]):U().max===4?[1,2,2.3,2.7,3,3.3,3.7,4]:[4,5,6,7,8,9,10];
+const gradeName=p=>{const g=U().grades&&U().grades.find(x=>x[1]===p);return g?g[0]+' ('+p+')':p+' points'};
+function planner(){
+const u=U(),[c,t,d,l]=S.goal,n=C.needed(c,d,t,l,u.max);
+const subs=S.subs.map((r,i)=>({name:r[0]||'Subject '+(i+1),credits:r[1],i})).filter(x=>+x.credits>0);
+$('planSay').textContent=subs.length?'Uses the subjects in the One semester tab: change them there to your next semester. If you already expect a grade, choose it and the others adjust.':'Add next semester\'s subjects in the One semester tab.';
+const open=steps().filter((p,i,a)=>a.indexOf(p)===i);
+const rows=$('planRows'),had=document.activeElement&&document.activeElement.dataset.s;
+rows.replaceChildren(...subs.map(x=>{
+const d=el('div',{className:'plan'}),sel=el('select');sel.dataset.s=x.i;sel.setAttribute('aria-label','Grade you expect in '+x.name);
+sel.add(new Option('Not sure',''));open.forEach(p=>sel.add(new Option('I expect '+gradeName(p),p)));
+sel.value=S.exp[x.i]??'';if(sel.selectedIndex<0){sel.value='';S.exp[x.i]=''}
+sel.onchange=()=>{S.exp[x.i]=sel.value;show()};
+d.append(el('span',{textContent:x.name+' · '+x.credits+' cr'}),sel,el('strong'));return d}));
+if(had!==undefined){const b=rows.querySelector('[data-s="'+had+'"]');if(b)b.focus()}
+const res=n&&subs.length?C.subjectPlan(subs.map(x=>({credits:x.credits,fixed:S.exp[x.i]})),Math.max(0,n.raw),steps()):null;
+if(!res){$('planSum').textContent=n?'':'Fill the four boxes above first.';return}
+[...rows.children].forEach((d,k)=>{const fixed=(S.exp[subs[k].i]??'')!=='';d.querySelector('strong').textContent=(fixed?'You expect ':'Get at least ')+gradeName(res.points[k])});
+$('planSum').className=res.ok?'yes':'no';
+$('planSum').textContent=res.ok?'These grades give SGPA '+res.average.toFixed(2)+'. Keep at least '+Math.max(0,n.gpa).toFixed(2)+' every semester to reach '+t+'.':'Even so, this gives SGPA '+res.average.toFixed(2)+', short of the '+n.gpa.toFixed(2)+' needed. '+(n.possible?'Raise an expected grade.':'Lower the target, or ask about improvement exams.');
+}
+function whatIf(){
+const u=U(),[c,,d,l]=S.goal.map(v=>v===''?NaN:+v),x=Math.min(u.max,+S.wi);
+const sum=S.subs.reduce((a,r)=>a+(+r[1]>0?+r[1]:0),0),k=+S.wiCr>0?+S.wiCr:sum||20;
+$('wi').max=u.max;$('wi').value=x;$('wiVal').textContent=x.toFixed(1);$('wiCr').placeholder=sum||20;
+if(!(c>=0&&c<=u.max&&d>=0)){$('wiOut').textContent='Fill CGPA now and credits done.';return}
+const next=C.round((c*d+x*k)/(d+k)),p=pct(next)[0];
+let say='Your CGPA would become '+next.toFixed(2)+(p&&u.pct?' ('+p+')':'')+'.';
+if(l>k)say+=' Keep '+x.toFixed(1)+' for all '+l+' credits left and you finish at '+C.round((c*d+x*l)/(d+l)).toFixed(2)+'.';
+$('wiOut').textContent=say;
+}
+// the CGPA used for the limits: typed, or else worked out from the semesters
+function limits(){
+const u=U(),own=C.average(semRows(),u.max).value,c=S.myC!==''?+S.myC:own===null?NaN:own;
+$('myC').placeholder=own===null?'':own;$('myC').max=u.max;
+let p=S.myP===''?NaN:+S.myP,how='your marksheet percentage';
+if(!(p>=0&&p<=100)){
+p=NaN;
+if(u.max===10&&!u.marks&&c>=0&&c<=10){p=C.round(C.percent(c,u.pct||'x10'));how='CGPA '+c+' by '+C.RULES[u.pct||'x10'].label+(u.pct?'':', which holds only if your university uses it')}
+}
+$('res').checked=!!S.res;
+if(isNaN(p)){$('limSay').textContent=u.max!==10||u.marks?'Enter your percentage to compare. This scale has no formula.':'Enter your CGPA or percentage to compare.';$('cards').replaceChildren();return}
+const all=C.LIMITS.map(x=>[x,C.check(p,x,S.res)]),met=all.filter(([,r])=>r.ok).length;
+$('limSay').textContent='At '+p+'% ('+how+') you meet the marks line for '+met+' of '+all.length+'.'+(S.myC===''&&S.myP===''?' Taken from your semesters: type your own CGPA if that is different.':'');
+$('cards').replaceChildren(...all.map(([x,r])=>{
+const li=el('li',{className:'panel'}),src=el('a',{href:x.url,rel:'noopener',textContent:'Official source'});
+li.append(el('h3',{textContent:x.name}),el('p',{className:r.ok?'yes':'no',textContent:r.ok?(r.min?'You meet '+r.min+'%.':'Pass marks are enough for your category.'):'Short by '+r.short+' points. Needs '+r.min+'%.'}),el('p',{className:'dim',textContent:x.note}),src);
+if(!r.ok&&u.max===10&&!u.marks){
+const aim=Math.ceil(C.fromPercent(r.min,u.pct||'x10')*100-1e-6)/100,b=el('button',{type:'button',className:'btn alt',textContent:'Plan how to reach '+aim+' CGPA'});
+b.style.marginTop='10px';b.style.display='flex';
+b.onclick=()=>{S.mode='goal';$('gAim').value=aim;if(c>=0&&c<=10)$('gNow').value=c;show();$('calc').scrollIntoView()};
+li.append(b)}
+return li}));
+}
+const load=()=>{$('uni').value=S.uni;G.forEach((i,n)=>$(i).value=S.goal[n]);$('cv').value=S.cv;$('cp').value='';$('myC').value=S.myC;$('myP').value=S.myP;$('wiCr').value=S.wiCr;draw()};
 Object.entries(C.UNIS).forEach(([k,u])=>$('uni').add(new Option(u.name,k)));
-$('uni').onchange=()=>{const was=U().max;S.uni=$('uni').value;const k=U().max/was;if(k!==1)S.subs.forEach(r=>{if(r[2]!=='')r[2]=r[2]*k});S.subs.forEach(r=>r[3]='');draw()};
+$('uni').onchange=()=>{const was=U().max;S.uni=$('uni').value;const k=U().max/was;if(k!==1)S.subs.forEach(r=>{if(r[2]!=='')r[2]=r[2]*k});S.subs.forEach(r=>r[3]='');S.exp=[];if(k!==1){S.myC='';$('myC').value=''}draw()};
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{S.mode=b.dataset.mode;show()});
 [...G,'cv','cp'].forEach(i=>$(i).addEventListener('input',()=>{if(i==='cv')$('cp').value='';show()}));
 $('addSub').onclick=()=>{S.subs.push(['',3,8]);draw()};
 $('addSem').onclick=()=>{S.sems.push(['',20]);draw()};
 $('toCum').onclick=()=>{const a=semester();if(a.value===null)return;S.sems.push([a.value,a.credits]);S.mode='cum';draw();$('done').textContent='Semester added. Remove the example rows if they are not yours.'};
+$('wi').oninput=()=>{S.wi=$('wi').value;whatIf();keep()};
+$('wiCr').oninput=()=>{S.wiCr=$('wiCr').value;whatIf();keep()};
+['myC','myP'].forEach(i=>$(i).oninput=()=>{S[i]=$(i).value;limits();keep()});
+$('res').onchange=()=>{S.res=$('res').checked;limits();keep()};
+$('fromSems').onclick=()=>{const a=C.average(semRows(),U().max);if(a.value===null){$('done').textContent='Enter your semesters in the All semesters tab first.';return}$('gNow').value=a.value;$('gDone').value=a.credits;show()};
 $('clear').onclick=()=>{S=fresh();load()};
 const none=()=>$('done').textContent='There is no result to share yet.';
 $('wa').onclick=()=>{if(!text)return none();open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener')};
