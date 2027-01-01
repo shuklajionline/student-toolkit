@@ -116,9 +116,9 @@ ${header}
 <noscript><p class="note">The finder needs JavaScript. The tables below work without it.</p></noscript>
 <div class="tabs" role="tablist" aria-label="Study abroad tools">
   <button type="button" class="tab" role="tab" data-tab="match" aria-selected="true">Find my country</button>
+  <button type="button" class="tab" role="tab" data-tab="plan" aria-selected="false">My plan</button>
   <button type="button" class="tab" role="tab" data-tab="calc" aria-selected="false">Cost and loan</button>
   <button type="button" class="tab" role="tab" data-tab="compare" aria-selected="false">Compare</button>
-  <button type="button" class="tab" role="tab" data-tab="plan" aria-selected="false">Timeline</button>
   <button type="button" class="tab" role="tab" data-tab="schol" aria-selected="false">Scholarships</button>
   <button type="button" class="tab" role="tab" data-tab="docs" aria-selected="false">Documents</button>
 </div>
@@ -176,9 +176,11 @@ ${header}
 </div>
 
 <div class="panel box" id="p-plan" role="tabpanel">
-  <h2>Application timeline</h2>
+  <h2>My application plan</h2>
+  <p class="meta-line">Pick a country and a start month. Tick what you have done; the cost, loan EMI and missing documents come with it.</p>
   <div class="row">
     <div class="field"><label for="tCountry">Country</label><select id="tCountry" data-countries="all"></select></div>
+    <div class="field"><label for="pLevel">Level</label><select id="pLevel"><option value="pg">Master’s</option><option value="ug">Bachelor’s / MBBS</option></select></div>
     <div class="field"><label for="tStart">Course starts</label><select id="tStart"></select></div>
   </div>
   <div id="tOut"></div>
@@ -257,6 +259,7 @@ ${faqs.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
 <div class="cbar" id="cbar" role="region" aria-label="Compare tray"><span>Compare:</span><span id="cbarList"></span><button type="button" class="btn sm" id="cbarGo">Compare now</button></div>
 ${footer}
 <script src="/study-abroad/data.js?v=${V}" defer></script>
+<script src="/study-abroad/plan.js?v=${V}" defer></script>
 <script src="/study-abroad/finder.js?v=${V}" defer></script>
 </body></html>
 `;
