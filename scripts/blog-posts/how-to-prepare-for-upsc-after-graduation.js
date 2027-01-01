@@ -1,7 +1,5 @@
 const NOTICE = 'https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf';
 const CAL = 'https://upsc.gov.in/uploads/2026/06/Calendar-Year-2027-Engl-200526.pdf';
-const PLAN = 'https://www.upsc.gov.in/sites/default/files/Notif-CSP-2025-Engl-220125.pdf';
-const NEG = 'https://www.upsc.gov.in/sites/default/files/Notif-CSP-23-engl-010223.pdf';
 
 module.exports = {
   slug: 'how-to-prepare-for-upsc-after-graduation',
@@ -14,7 +12,7 @@ module.exports = {
   desc: 'UPSC Civil Services after graduation: 2027 dates from the UPSC calendar, age and attempt limits, Prelims, Mains and interview marks, and a study plan.',
   section: 'Careers',
   keywords: 'how to prepare for upsc after graduation, upsc 2027 prelims date, upsc age limit and attempts',
-  published: '2026-03-01', modified: '2026-12-31', checked: '2026-12-31',
+  published: '2026-03-01', modified: '2027-01-02', checked: '2027-01-02',
   image: '/images/guides/upsc-cse-three-stages.webp',
   tldr: [
     'UPSC’s calendar lists the 2027 notice on 13 January, the last date to apply as 2 February and Prelims on 23 May 2027.',
@@ -44,9 +42,9 @@ module.exports = {
     <h2 id="stages">The three stages</h2>
     <figure><img src="/images/guides/upsc-cse-three-stages.webp" width="1200" height="892" loading="lazy" alt="UPSC Civil Services stages: Prelims with two papers of 200 marks used for screening, Mains written exam of 1750 counted marks, interview of 275 marks"><figcaption>Only Mains and the interview count in the final rank.</figcaption></figure>
     <ol class="steps">
-      <li><b>Prelims: two objective papers of 200 marks each.</b><br>General Studies Paper I decides the cut-off. Paper II (CSAT) only needs 33%. A wrong answer costs one third of that question’s marks (<a href="${NEG}" rel="noopener" target="_blank">notice wording</a>).</li>
+      <li><b>Prelims: two objective papers of 200 marks each.</b><br>General Studies Paper I decides the cut-off. Paper II (CSAT) only needs 33%. A wrong answer costs one third of that question’s marks (<a href="${NOTICE}" rel="noopener" target="_blank">notice wording</a>).</li>
       <li><b>Mains: nine written papers.</b><br>Essay, four General Studies papers and two optional subject papers give 1750 counted marks. The Indian language and English papers only have to be passed.</li>
-      <li><b>Interview: 275 marks.</b><br>The final rank adds it to the Mains marks, 2025 in total (<a href="${PLAN}" rel="noopener" target="_blank">plan of examination, 2025 notice</a>).</li>
+      <li><b>Interview: 275 marks.</b><br>The final rank adds it to the Mains marks, 2,025 marks in total (<a href="${NOTICE}" rel="noopener" target="_blank">plan of examination, CSE 2026 notice</a>).</li>
     </ol>
 
     <h2 id="plan">A plan you can follow</h2>
@@ -69,6 +67,6 @@ module.exports = {
     ['How many attempts are allowed?', 'Six in the general category and nine for OBC candidates. SC and ST candidates have no fixed number within the age limit.'],
     ['Is coaching needed?', 'UPSC does not ask for it. The syllabus and old papers are free on its website.']
   ],
-  sources: [['UPSC: programme of examinations 2027', CAL], ['UPSC: Civil Services (Preliminary) Examination 2026 notice', NOTICE], ['UPSC: CSE 2025 notice (plan of examination)', PLAN], ['UPSC: 2023 notice (negative marking wording)', NEG]],
+  sources: [['UPSC: programme of examinations 2027', CAL], ['UPSC: Civil Services (Preliminary) Examination 2026 notice', NOTICE]],
   related: [['/blog/career-path-finder-india.html', 'Careers', 'Career paths by stream'], ['/tools/career-path-finder.html', 'Tool', 'Career path finder'], ['/tools/cgpa.html', 'Tool', 'CGPA calculator'], ['/blog/ctc-vs-in-hand-salary-freshers.html', 'Jobs', 'CTC and in-hand salary']]
 };
