@@ -8,12 +8,12 @@ module.exports = {
   kicker: 'Job Offers & Money',
   section: 'Career',
   keywords: 'ctc vs in hand salary, ctc meaning, in hand salary calculation, salary breakup for freshers, ctc to in hand salary 12 lpa, what is variable pay, gratuity in ctc, pf deduction from salary, new tax regime salary 2027, how to read offer letter india',
-  published: '2026-11-07', modified: '2026-12-31', checked: '2026-12-30', image: '/images/tools/salary-ctc-10-lakh-breakup.webp',
+  published: '2026-11-07', modified: '2027-01-02', checked: '2027-01-02', image: '/images/tools/salary-ctc-10-lakh-breakup.webp',
   cta: ['/tools/salary-calculator.html', 'CTC → In-hand →'],
   tldr: [
     '<b>CTC (Cost to Company)</b> is everything the employer spends on you in a year — including money you never see monthly, like employer PF, gratuity, insurance and variable pay.',
     'In-hand = <b>Gross salary − employee PF − professional tax − income tax</b>. Variable pay, joining bonus and retention bonus are paid separately and are often conditional.',
-    'Under the new tax regime (Budget 2025 slabs), salary up to about <b>₹12.75 lakh</b> in a year can be tax-free thanks to the ₹75,000 standard deduction and the rebate.',
+    'Under the new tax regime (tax year 2026-27 slabs), salary up to about <b>₹12.75 lakh</b> in a year can be tax-free thanks to the ₹75,000 standard deduction and the rebate.',
     'Worked examples: ₹6 LPA → about <b>₹42,600/month</b>; ₹12 LPA (10% variable) → about <b>₹76,800/month</b> + variable; ₹18 LPA → about <b>₹1.07 lakh/month</b> + variable.',
     'Before signing, ask for the <b>fixed vs variable split</b>, bonus clawback terms, bond/notice period, and whether PF is on full basic or capped.',
     'Get your exact number in 10 seconds with the <a href="/tools/salary-calculator.html">salary calculator</a>.'
@@ -64,7 +64,7 @@ module.exports = {
     <div class="box warn"><span class="t">CTC inflation trick</span><p>Some offers quote “₹10 LPA” that includes a ₹1 lakh joining bonus, ₹1.5 lakh variable and ₹50,000 of insurance and gratuity. The real fixed pay is ₹7 lakh. Always ask: <b>“What is my fixed annual gross, and what is my monthly in-hand?”</b></p></div>
 
     <h2 id="tax">Income tax for freshers (new regime)</h2>
-    <p>The <b>new tax regime</b> is the default. Budget 2025 set these slabs, which apply to salary income unless a later Budget changes them:</p>
+    <p>The <b>new tax regime</b> is the default. These are the slabs for tax year 2026-27 (set in Budget 2025 and left unchanged by Budget 2026). The Budget expected in February 2027 may change them from 1 April 2027:</p>
     <div class="tbl"><table>
       <thead><tr><th>Taxable income (per year)</th><th>Rate</th></tr></thead>
       <tbody>
@@ -167,7 +167,7 @@ module.exports = {
     ['What is the difference between CTC and in-hand salary?', 'CTC is the total amount a company spends on you in a year, including employer PF, gratuity, insurance and variable pay. In-hand salary is what reaches your bank account each month after employee PF, professional tax and income tax are deducted from gross salary.'],
     ['How much is 12 LPA in hand per month?', 'It depends on the structure. With 10% variable pay, PF on full basic and the new tax regime, a ₹12 LPA offer and 50% basic gives roughly ₹77,000 a month in hand plus the variable pay once a year (tax year 2026-27, Karnataka). If everything is fixed and PF is capped at ₹3,000 a month, it is around ₹91,000.'],
     ['Is gratuity part of in-hand salary?', 'No. Gratuity is paid as a lump sum when you leave after completing the qualifying service, traditionally five years. If you leave earlier, you usually do not receive the gratuity shown in your CTC.'],
-    ['Is salary up to 12 lakh tax-free?', 'Under the new tax regime with Budget 2025 slabs, taxable income up to ₹12 lakh gets a full rebate. Adding the ₹75,000 standard deduction, gross salary up to about ₹12.75 lakh pays no income tax. Check the latest Budget for changes.'],
+    ['Is salary up to 12 lakh tax-free?', 'Under the new tax regime in tax year 2026-27, taxable income up to ₹12 lakh gets a full rebate. Adding the ₹75,000 standard deduction, gross salary up to about ₹12.75 lakh pays no income tax. Check the latest Budget for changes.'],
     ['Should a fresher choose the old or new tax regime?', 'Most freshers pay less tax in the new regime. The old regime can be better if you have large deductions such as high rent with HRA, 80C investments, health insurance and education-loan interest. Compare both before you submit your declaration to HR.'],
     ['What happens to my joining bonus if I resign early?', 'Most offer letters require you to repay the joining bonus, fully or pro-rata, if you leave within a set period, usually 12 months. Read the clawback clause before you accept.']
   ],
