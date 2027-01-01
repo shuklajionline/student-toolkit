@@ -14,3 +14,10 @@
 - CGPA reels travel as a relatable worry or a plain question: 3.3M and 5.3M (2 older posts), 660k and 527k (2 newer): https://www.instagram.com/p/Dhdv5ytI2qn/
 - One physics brand: its two emotional real-life story reels (651k, 1.3M) far outran the rest (20k to 470k). We do not use real people, so not copied.
 - Office-humour reels on one page stayed at 9k to 32k (5 posts).
+
+## 2027-01-01
+- Sample: 31 results: keyword reels "jee main 2027 january" and "internship for freshers" (20), reels of three study brands (11; one gave none).
+- JEE exam city slip complaint reels moved within a day: 418k and 76k plays (2 posts): https://www.instagram.com/p/DhnJI2VOWW_/
+- Dated plans work: a "47 days from 1 January" board plan had 169k plays and 4.5k likes (1 post): https://www.instagram.com/p/Dhe6seLsxYR/
+- One study brand's new-year "2027 mindset" reel had 674k plays on its first day (1 post): https://www.instagram.com/p/DhnQsr0oiFN/
+- Same brand page: office-style humour elsewhere stayed at 12k to 32k (6 posts on one career page).
