@@ -256,3 +256,8 @@ Every page that is not a redirect stub now loads `ui.css` (checked by script). L
 - [x] attendance: weekly timetable, skip today or tomorrow per subject, leave and holiday what-if, semester forecast, recovery dates. Saved data: `attSubjects` (new fields w, d, n) and new key `attPlanV1`.
 - [x] CGPA: semester graph, grade needed per subject, what-if slider, marks limits with official links (`LIMITS` in `tools/cgpa-calc.js` and the table in the page). Saved data: `stk_cgpa_v2` (new fields only).
 - Recheck: CGPA limits were read by search of official domains (pages could not be opened). RBI Grade B 2027 and NABARD 2027 notices are not out; TCS page lists the 2024-2026 batches; POWERGRID GATE 2027 final advertisement (SC/ST marks) expected March or April 2027. CBSE line on the attendance page after 7 January 2027.
+
+## Tools hub: "My week" (2 January 2027, PR #54; no new keyword research)
+- `/tools/` keeps its topic and title; "My week" is a feature for returning students, not a search topic. One FAQ added: where is it saved.
+- Logic in `tools/my-week.js` (test `scripts/test-my-week.mjs`). It reads the other tools' saved keys; a tool that changes a key or its shape must run that test and update it.
+- Dates and steps come from `tools/cp/plan.js` and `study-abroad/plan.js`; change their `?v=` in `tools/index.html` when they change.
