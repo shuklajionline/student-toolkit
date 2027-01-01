@@ -202,7 +202,7 @@
   }
 
   function explain(o, s) {
-    const lead = { safe: 'Likely', target: 'A realistic target', reach: 'A stretch', unlikely: 'Unlikely' }[o.tier];
+    const lead = { safe: 'Likely', target: 'A fair match', reach: 'A stretch', unlikely: 'Unlikely' }[o.tier];
     const unit = s.type === 'rank' ? 'rank' : s.type === 'percentile' ? 'percentile' : 'score';
     const cmp = s.type === 'rank'
       ? (s.value <= o.expectedCutoff ? 'is better than' : 'is behind') + ' the expected closing rank of about ' + o.expectedCutoff

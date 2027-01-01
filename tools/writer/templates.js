@@ -16,6 +16,7 @@
     ['docs', '📜', 'Certificates & documents'],
     ['fees', '💳', 'Fees, hostel & admin'],
     ['academic', '🎓', 'Professors & academics'],
+    ['follow', '📨', 'Reply & reminder'],
     ['career', '💼', 'Internships & jobs'],
     ['abroad', '🌍', 'Admissions & study abroad'],
     ['hindi', '🇮🇳', 'हिंदी पत्र (Hindi)']
@@ -505,6 +506,102 @@
           `With gratitude,`
         ],
         noClose: true
+      };
+    }
+  });
+
+  /* ═══════════ REPLY & REMINDER ═══════════ */
+  add({
+    id: 'reminder-application', cat: 'follow', icon: '⏰', kind: 'letter', title: 'Reminder letter for a pending application',
+    desc: 'No answer yet to your application: TC, bonafide, refund, marksheet or any request.',
+    to: 'The Principal', toPresets: COLLEGE_TO,
+    fields: [
+      { k: 'about', label: 'What did you apply for?', ph: 'a bonafide certificate', req: 1 },
+      { k: 'sent', label: 'Date you submitted it', type: 'date', req: 1 },
+      { k: 'ref', label: 'Receipt or diary number (optional)', ph: '4471' },
+      { k: 'why', label: 'Why it is urgent (optional)', ph: 'My scholarship form closes this month.' }
+    ],
+    sample: { about: 'a bonafide certificate', sent: '2026-12-15', ref: '', why: 'I need it for my scholarship form.' },
+    tips: ['Attach a photo or copy of your first application.', 'Ask the office for a receiving stamp on your copy of this letter.'],
+    render(v, x) {
+      const on = v.sent ? x.date(v.sent) : '[date]';
+      return {
+        subject: `Reminder: my application of ${on} for ${v.about || '[what you asked for]'}`,
+        paras: [
+          `${x.t('With due respect, I', 'I', 'I')} ${x.intro()}. On ${on} I submitted an application for ${v.about || '[what you asked for]'}${v.ref ? ` (receipt no. ${v.ref})` : ''}. I have not received a reply so far.`,
+          x.sentence(v.why),
+          `${x.t('I kindly request you to look into it and let me know its status.', 'I would be grateful if you could let me know its status.', 'Please let me know its status and the date by which I can expect it.')} A copy of my earlier application is attached.`
+        ]
+      };
+    }
+  });
+  add({
+    id: 'reminder-email', cat: 'follow', icon: '🔔', kind: 'email', title: 'Gentle reminder email',
+    desc: 'A short second email to a professor, office or company that has not replied.',
+    fields: [
+      { k: 'about', label: 'What was your first email about?', ph: 'a letter of recommendation', req: 1 },
+      { k: 'sent', label: 'Date you sent it', type: 'date', req: 1 },
+      { k: 'deadline', label: 'Date you need an answer by (optional)', type: 'date' }
+    ],
+    sample: { about: 'a letter of recommendation', sent: '2026-12-22', deadline: '2027-02-01' },
+    tips: ['Wait about a week before a reminder, unless a deadline is close.', 'Reply in the same email thread so the first email is visible.'],
+    render(v, x) {
+      return {
+        subject: `Gentle reminder: ${v.about || '[subject]'}`,
+        paras: [
+          `I am writing to follow up on my email of ${v.sent ? x.date(v.sent) : '[date]'} about ${v.about || '[subject]'}. I understand you may be busy, so I wanted to bring it to your notice again.`,
+          v.deadline ? `I need an answer by ${x.date(v.deadline)}.` : '',
+          `${x.t('I shall be grateful for your reply.', 'It would be very helpful to hear from you when you have time.', 'Please let me know if you need anything more from me.')}`
+        ]
+      };
+    }
+  });
+  add({
+    id: 'reply-notice', cat: 'follow', icon: '↪️', kind: 'letter', title: 'Reply to a warning or show-cause notice',
+    desc: 'Answer a college notice about attendance, fees, conduct or a missed test.',
+    to: 'The Head of Department', toPresets: COLLEGE_TO,
+    fields: [
+      { k: 'date', label: 'Date of the notice', type: 'date', req: 1 },
+      { k: 'about', label: 'What is the notice about?', ph: 'low attendance', req: 1 },
+      { k: 'explain', label: 'Your explanation (facts only)', type: 'textarea', ph: 'I had typhoid from 3 to 20 October and could not attend.', req: 1 },
+      { k: 'docs', label: 'Proof you will attach (optional)', ph: 'medical certificate' },
+      { k: 'plan', label: 'What you will do now (optional)', ph: 'I will attend all classes from Monday.' }
+    ],
+    sample: { date: '2026-12-26', about: 'low attendance', explain: 'I had typhoid in November and was advised rest for two weeks.', docs: 'medical certificate', plan: 'I will attend all classes regularly from now.' },
+    tips: ['Reply before the last date written in the notice.', 'Write only what is true and what you can prove. Keep a copy.'],
+    render(v, x) {
+      const on = v.date ? x.date(v.date) : '[date]';
+      return {
+        subject: `Reply to your notice dated ${on} regarding ${v.about || '[topic]'}`,
+        paras: [
+          `${x.t('With due respect, I', 'I', 'I')} ${x.intro()}. I have received your notice dated ${on} regarding ${v.about || '[topic]'} and wish to explain my side.`,
+          x.sentence(v.explain || '[your explanation]'),
+          v.docs ? `I have attached my ${v.docs} as proof.` : '',
+          x.sentence(v.plan),
+          `${x.t('I kindly request you to consider my explanation.', 'I would be grateful if you could consider my explanation.', 'Please consider my explanation.')}`
+        ]
+      };
+    }
+  });
+  add({
+    id: 'reply-documents', cat: 'follow', icon: '📎', kind: 'email', title: 'Reply with the documents they asked for',
+    desc: 'Send documents asked for by an admissions office, bank, HR or scholarship desk.',
+    fields: [
+      { k: 'asked', label: 'Date of their email', type: 'date', req: 1 },
+      { k: 'about', label: 'What is it for?', ph: 'my scholarship application', req: 1 },
+      { k: 'docs', label: 'Documents you are sending', type: 'textarea', ph: 'Class 12 marksheet, income certificate, ID proof', req: 1 },
+      { k: 'ref', label: 'Application number (optional)', ph: 'APP-2031' }
+    ],
+    sample: { asked: '2026-12-29', about: 'my scholarship application', docs: 'Class 12 marksheet, income certificate and ID proof', ref: '' },
+    tips: ['Name every file clearly, for example yourname-marksheet.pdf.', 'Open each attachment once before you send.'],
+    render(v, x) {
+      return {
+        subject: `Documents for ${v.about || '[purpose]'}${v.ref ? ` (application no. ${v.ref})` : ''}`,
+        paras: [
+          `Thank you for your email of ${v.asked ? x.date(v.asked) : '[date]'}. As requested, I am sending the documents for ${v.about || '[purpose]'}.`,
+          `Attached: ${(v.docs || '[documents]').trim().replace(/[.]$/, '').replace(/\s*\n\s*/g, ', ')}.`,
+          `${x.t('Kindly confirm that you have received them.', 'Please let me know if anything else is needed.', 'Please confirm receipt.')}`
+        ]
       };
     }
   });
@@ -1020,7 +1117,7 @@
   const genderHi = (s, g) => (g === 'm' || g === 'f') ? HI_FORMS.reduce((out, f) => out.split(f[0]).join(f[g === 'm' ? 1 : 2]), s) : s;
 
   /* Example dates move with the day they are shown, so an example is never in the past. */
-  const SHIFT = { from: 1, till: 3, join: 30, last: 30, deadline: 30, date: -8, cancel: -20 };
+  const SHIFT = { from: 1, till: 3, join: 30, last: 30, deadline: 30, date: -8, cancel: -20, sent: -10, asked: -3 };
   function exampleSample(tpl, base) {
     const out = Object.assign({}, tpl.sample);
     const d0 = parse(base || todayISO());
@@ -1034,7 +1131,24 @@
 
   const PROFILE_SAMPLE = { name: 'Ananya Sharma', roll: '22CS1047', course: 'B.Tech Computer Science, 3rd Year', college: 'Ramaiah Institute of Technology', city: 'Bengaluru', phone: '+91 98xxxxxx10', email: 'ananya.sharma@example.com', link: '' };
 
-  const API = { CATS, TEMPLATES: T, compose, exampleSample, PROFILE_SAMPLE, fmt };
+  /* Checks before sending. today and dates are yyyy-mm-dd. */
+  function dateProblems(v, opts, today) {
+    const out = [];
+    if (v.from && v.till && v.till < v.from) out.push('The end date is before the start date');
+    else if (v.till && v.till < today) out.push('These leave dates are already over: say you are applying after the leave');
+    if (opts.date && opts.date < today) out.push('The letter date is in the past');
+    if (v.sent && v.sent > today) out.push('The date you sent it cannot be in the future');
+    if (v.asked && v.asked > today) out.push('The date of their email cannot be in the future');
+    if (v.deadline && v.deadline < today) out.push('The date you need it by has passed');
+    return out;
+  }
+  /* The sentences of a letter that promise a file, so the writer can check it is really there. */
+  function attachmentLines(text) {
+    return String(text).split(/(?<=[.!?।])\s+|\n+/).filter(s => /\b(attach(ed|ing|ment)?|enclos(ed|ing|ure))\b|संलग्न/i.test(s) && !/no attachment|not attached/i.test(s)).map(s => s.trim());
+  }
+  const daysAgo = (at, now) => Math.max(0, Math.floor((now - at) / 864e5));
+
+  const API = { CATS, TEMPLATES: T, compose, exampleSample, PROFILE_SAMPLE, fmt, dateProblems, attachmentLines, daysAgo };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   else root.LW = API;
 })(typeof window !== 'undefined' ? window : this);

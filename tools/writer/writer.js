@@ -159,6 +159,9 @@
   paper.addEventListener('input', () => { edited = true; $('#edited').classList.add('on'); quality(); });
   $('#regen').addEventListener('click', () => { edited = false; generate(); toast('Letter regenerated from your details'); });
 
+  let attachedFor = '';
+  const isoDay = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  $('#attachOk').addEventListener('change', e => { attachedFor = e.target.checked ? e.target.dataset.key : ''; quality(); });
   function currentText() { return paper.innerText.replace(/ /g, ' ').replace(/\n{3,}/g, '\n\n').trim(); }
   function quality() {
     const text = currentText();
@@ -169,14 +172,22 @@
     const noProfile = !profile.name && !example;
     $$('#fields [data-k]').forEach(el => { const f = cur.fields.find(x => x.k === el.dataset.k); el.classList.toggle('miss', !!(!example && f && f.req && !el.value)); });
     const vv = vals[cur.id] || {};
-    const backwards = vv.from && vv.till && vv.till < vv.from;
+    const problems = example ? [] : L.dateProblems(vv, { date: $('#ldate').value }, isoDay(new Date()));
+    const files = example ? [] : L.attachmentLines(text);
+    const key = cur.id + '|' + files.join('|');
+    const unchecked = files.length > 0 && attachedFor !== key;
+    $('#attach').hidden = !files.length;
+    $('#attachText').textContent = files.length ? 'Your letter says: “' + files.join(' ') + '”' : '';
+    $('#attachOk').checked = files.length > 0 && !unchecked;
+    $('#attachOk').dataset.key = key;
     const bits = [`<span><b>${words}</b> words</span>`, `<span><b>${Math.max(1, Math.round(words / 200))}</b> min read</span>`];
-    if (backwards) bits.push('<span class="warn">The end date is before the start date</span>');
+    problems.forEach(p => bits.push(`<span class="warn">${esc(p)}</span>`));
+    if (unchecked) bits.push('<span class="warn">Add the attachment, then tick it below</span>');
     if (noProfile) bits.push(`<span class="warn">Add your name under “About you”</span>`);
     if (missing.length && !example) bits.push(`<span class="warn">Missing: ${esc(missing.slice(0, 3).join(', '))}${missing.length > 3 ? '…' : ''}</span>`);
     if (ph) bits.push(`<span class="warn">${ph} placeholder${ph > 1 ? 's' : ''} like [this] left</span>`);
     if (example) bits.push('<span class="warn">Example, not yet your letter</span>');
-    else if (!noProfile && !missing.length && !ph && !backwards) bits.push('<span class="ok">Ready to send</span>');
+    else if (!noProfile && !missing.length && !ph && !problems.length && !unchecked) bits.push('<span class="ok">Ready to send</span>');
     if (cur && cur.kind === 'email' && words > 220) bits.push('<span class="warn">Long for an email — try “Short”</span>');
     $('#quality').innerHTML = bits.join('');
   }
@@ -213,19 +224,29 @@
   // ── History (last 10, this device only) ──
   function saveHistory() {
     const h = store.get('hist', []);
-    const item = { id: cur.id, title: cur.title, subject: last.subject, text: forClipboard(), at: Date.now() };
+    const item = { id: cur.id, title: cur.title, subject: last.subject, text: forClipboard(), at: Date.now(), format: last.format };
     const next = [item].concat(h.filter(x => !(x.id === item.id && x.text === item.text))).slice(0, 10);
     store.set('hist', next); renderHist();
   }
   function renderHist() {
     const h = store.get('hist', []);
     $('#histCount').textContent = h.length ? `(${h.length})` : '';
-    $('#histList').innerHTML = h.length ? h.map((x, i) => `<li><span title="${esc(x.subject)}">${esc(x.title)} — ${new Date(x.at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</span><span><button class="btn g sm" data-h="${i}">Open</button></span></li>`).join('') + '<li><span></span><button class="btn g sm" id="histClear">Clear history</button></li>'
-      : '<li><span>Letters you copy, download or print appear here (saved only on this device).</span></li>';
+    $('#histList').innerHTML = h.length ? h.map((x, i) => { const ago = L.daysAgo(x.at, Date.now());
+      return `<li><span title="${esc(x.subject)}">${esc(x.title)}<small>${new Date(x.at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}, ${ago === 0 ? 'today' : ago === 1 ? 'yesterday' : ago + ' days ago'}</small></span><span class="hbtns"><button type="button" data-h="${i}">Open</button>${/^reminder-/.test(x.id) ? '' : `<button type="button" data-remind="${i}">Write reminder</button>`}</span></li>`; }).join('') + '<li><button type="button" id="histClear">Clear history</button></li>'
+      : '<li><span>Letters you copy, download or print appear here (saved only on this device). Come back to write a reminder if nobody replies.</span></li>';
+  }
+  function remind(x) {
+    const id = x.format === 'email' || (!x.format && BY[x.id] && BY[x.id].kind === 'email') ? 'reminder-email' : 'reminder-application';
+    const m = /^(?:Subject|विषय): (.*)$/m.exec(x.text);
+    const about = (x.subject || (m && m[1]) || x.title).replace(/^(Application|Request) (for|to) /i, '').replace(/^Reminder: /, '');
+    vals[id] = { about, sent: isoDay(new Date(x.at)) }; store.set('vals', vals);
+    select(id, true); $('#workspace').scrollIntoView({ behavior: 'smooth' });
+    toast('Reminder started from your earlier letter');
   }
   $('#histList').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.id === 'histClear') { store.set('hist', []); renderHist(); return; }
+    if (b.dataset.remind !== undefined) { const r = store.get('hist', [])[+b.dataset.remind]; if (r) remind(r); return; }
     const x = store.get('hist', [])[+b.dataset.h]; if (!x) return;
     if (BY[x.id]) select(x.id);
     paper.textContent = x.text.replace(/^Subject: .*\n\n/, ''); edited = true; $('#edited').classList.add('on'); quality();
