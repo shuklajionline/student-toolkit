@@ -52,6 +52,13 @@ figure{margin:22px 0}figure img{border-radius:16px;width:100%}figcaption{font-si
 @media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}.jump{display:inline-flex;margin-top:14px}}
 @media(max-width:600px){.fields>div{grid-column:1/-1}.chips{display:grid;grid-template-columns:1fr 1fr}.chips button{font-size:14px;padding:4px 8px}.pt thead{display:none}.pt tr{display:block;padding:10px 0;border-bottom:1px solid #C5D4F2}.more .pt tr{border-color:var(--line)}.pt th,.pt td{display:block;border:0;padding:2px 0}}
 @media print{.top,.fields,.foot,.row,.jump,.read,.lead,#exams{display:none}.tool{grid-template-columns:1fr}body,.first,.panel,.more{background:#fff;color:#000}.panel h2,.match dd,.match summary span,.dim,.match .state,.match a{color:#000}}
+.vsform{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.vsform>div{min-width:0}.vsform select,.vsform input{width:100%}
+.vs{table-layout:fixed}.vs thead th:first-child{width:22%}.vs th,.vs td{overflow-wrap:anywhere}.vs tbody th{width:22%}.vs td a,.try a,#verdict a{text-decoration:underline;color:var(--ice)}
+.try{display:grid;grid-template-columns:1fr 1fr;gap:18px}.try .panel{min-width:0}
+.try label{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:8px 0;font-weight:400}.try input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;margin:2px 0 0;padding:0}.try label span{min-width:0;overflow-wrap:anywhere}
+.try progress{width:100%;height:10px;accent-color:var(--blue)}.feel{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.feel button{min-height:44px;padding:0 14px;font-size:15px}.feel button[aria-pressed=true]{background:var(--blue)}
+@media(max-width:700px){.try{grid-template-columns:1fr}.vs thead th:first-child{display:none}.vs tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}.vs tbody th{grid-column:1/-1;width:auto;border:0;padding-bottom:0;color:var(--dim)}.vs th,.vs td{border:0}}
+@media print{#versus,#week{display:none}}
 </style>
 </head>
 <body>
@@ -81,10 +88,32 @@ figure{margin:22px 0}figure img{border-radius:16px;width:100%}figcaption{font-si
 <h2 id="best">Your matches</h2>
 <div id="list"><noscript>The matching needs JavaScript. All careers and their entry rules are in the list below.</noscript></div>
 <div id="shut"></div>
+<p style="margin-top:14px"><a href="#versus" style="text-decoration:underline;color:var(--ice)">Compare two careers and try them for a week</a></p>
 <div class="row"><button type="button" class="btn alt" id="wa">Share on WhatsApp</button><button type="button" class="btn alt" id="copy">Copy</button><button type="button" class="btn alt" id="print">Print or save PDF</button><button type="button" class="btn alt" id="clear">Start over</button></div>
 <p id="done" role="status" style="margin-top:8px"></p>
 </div>
 </div>
+</div></section>
+
+<section class="band more" id="versus"><div class="in">
+<h2>Compare two careers side by side</h2>
+<p class="dim">Your top two matches are picked for you. Change either one. Type the full course fee a college quoted you, if you have it.</p>
+<div class="vsform">
+<div><label for="vsa">First career</label><select id="vsa"></select></div>
+<div><label for="vsb">Second career</label><select id="vsb"></select></div>
+<div><label for="feea">Course fee, first (₹)</label><input id="feea" type="number" inputmode="numeric" min="0" max="100000000" placeholder="in ₹"></div>
+<div><label for="feeb">Course fee, second (₹)</label><input id="feeb" type="number" inputmode="numeric" min="0" max="100000000" placeholder="in ₹"></div>
+</div>
+<div class="panel"><p id="verdict" aria-live="polite">Pick two careers to compare.</p></div>
+<table class="vs"><thead><tr><th scope="col">What</th><th scope="col" id="vsha">First</th><th scope="col" id="vshb">Second</th></tr></thead><tbody id="vsbody"></tbody></table>
+</div></section>
+
+<section class="band more" id="week"><div class="in">
+<h2>Try both for one week</h2>
+<p class="dim">Five small, free tasks for each career. They are our suggestions, not an official test. Tick what you did, then say how it felt. It stays saved on this device.</p>
+<div class="try" id="try"></div>
+<div class="row"><button type="button" class="btn alt" id="wawk">Share my result on WhatsApp</button><button type="button" class="btn alt" id="wkclear">Clear my ticks</button></div>
+<p id="wkdone" role="status" style="margin-top:8px"></p>
 </div></section>
 
 <section class="band more" id="plan"><div class="in">
@@ -139,6 +168,21 @@ figure{margin:22px 0}figure img{border-radius:16px;width:100%}figcaption{font-si
 <tr><th scope="row">Event planner</th><td>No licence or fixed degree. Experience and word of mouth count.<br>No single official rule; our advice</td><td>Learn on the job; short courses exist</td></tr>
 </tbody></table>
 <p>Last checked: 30 December 2026; rows that say 2 January 2027 were checked again then. Rules change from year to year and colleges can ask for more than the minimum, so read the current notice before you apply. Lines marked “our advice” are not official rules.</p>
+<h2>What it costs to apply</h2>
+<table class="pt"><thead><tr><th scope="col">Exam</th><th scope="col">Official fee</th><th scope="col">Source</th></tr></thead><tbody>
+<tr><th scope="row">JEE Main 2027, B.E./B.Tech paper, per session (India)</th><td>₹1,000 general male, ₹800 general female, ₹900 / ₹800 Gen-EWS and OBC, ₹500 SC, ST, PwD</td><td><a href="https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/202610241890224107.pdf" rel="noopener">NTA bulletin 2027</a></td></tr>
+<tr><th scope="row">NEET UG (2026; 2027 not out)</th><td>₹1,700 general, ₹1,600 Gen-EWS and OBC, ₹1,000 SC, ST, PwD</td><td><a href="https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2026/02/202602081576322299.pdf" rel="noopener">NTA bulletin 2026</a></td></tr>
+<tr><th scope="row">CLAT UG 2027</th><td>₹4,000; ₹3,500 SC, ST, BPL, PwD</td><td><a href="https://consortiumofnlus.ac.in/clat-2027/ug-instructions.html" rel="noopener">Consortium of NLUs</a></td></tr>
+<tr><th scope="row">NIFTEE 2027, one programme</th><td>₹2,000; ₹500 SC, ST, PwD</td><td><a href="https://www.nift.ac.in/sites/default/files/2026-10/Information%20Bulletin%20-NIFTEE%202027%20-16.10.2026.pdf" rel="noopener">NIFT bulletin</a></td></tr>
+<tr><th scope="row">NATA, per test (2026; 2027 not out)</th><td>₹1,750 general and OBC; ₹1,250 SC, ST, EWS, PwD</td><td><a href="https://www.nata.in/fees.html" rel="noopener">NATA fee page</a></td></tr>
+<tr><th scope="row">NCHM JEE (2026; 2027 not out)</th><td>₹1,000 general and OBC; ₹700 Gen-EWS; ₹450 SC, ST, PwD</td><td><a href="https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2025/12/20260102470139941.pdf" rel="noopener">NCHM JEE 2026 bulletin</a></td></tr>
+<tr><th scope="row">NDA (I) 2027</th><td>₹100; none for SC, ST and female candidates</td><td><a href="https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf" rel="noopener">UPSC notice</a></td></tr>
+<tr><th scope="row">Civil Services prelims (2026; 2027 notice due 13 January)</th><td>₹100; none for women, SC, ST, PwBD</td><td><a href="https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf" rel="noopener">UPSC notice 2026</a></td></tr>
+<tr><th scope="row">IBPS PO (CRP XVI, 2026)</th><td>₹850; ₹175 SC, ST, PwBD</td><td><a href="https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf" rel="noopener">IBPS notification</a></td></tr>
+<tr><th scope="row">CA Foundation exam, May 2027 (course registration is extra)</th><td>₹1,500 at Indian centres</td><td><a href="https://www.icai.org/post/exam-may27announ" rel="noopener">ICAI notice</a></td></tr>
+<tr><th scope="row">CS: CSEET (fees from 15 April 2026)</th><td>₹7,500 registration and ₹1,500 per exam session; concessions apply</td><td><a href="https://www.icsi.edu/media/webmodules/STUDENT_SERVICE/Fee_Structure.pdf" rel="noopener">ICSI fee schedule</a></td></tr>
+</tbody></table>
+<p>Checked on 2 January 2027. Bank charges or GST can be added. These are application fees only, not course fees or coaching.</p>
 <h2>How the finder chooses</h2>
 <p>It lists careers that share at least one of your interests. Each shared interest counts most, then each subject you are fine with, then what matters to you in a job. Which interests and values belong to a career is our judgement, not a tested aptitude score. Careers that need Class 12 subjects you do not have are shown separately, never as a match.</p>
 <h2>Questions students ask</h2>
@@ -215,6 +259,83 @@ C('creator','YouTuber or content creator','none',['creative','writing','gaming',
 C('sports','Sports coach or fitness trainer','none',['sports','helping','outdoor'],['Physical Education','Biology'],['passion','time'],'Years of play; certificate or degree courses for coaching','Depends on the course','Rules differ by sport and institute. Check that a coaching or fitness certificate is recognised before paying.',['Train and compete regularly.','Take a recognised coaching or fitness course.','Assist a coach first.'],'Fitness, discipline, motivating others','National and state sports academy websites'),
 C('events','Event planner','none',['organizing','social','creative','fashion'],['Business Studies','English'],['money','passion'],'Learn on the job; short courses exist','No exam','No licence or fixed degree. Experience and word of mouth count.',['Help run college fests.','Work under an experienced planner.','Handle a small family function on your own.'],'Planning, budgeting, staying calm','College event teams, apprenticeship')
 ];
+/* one-week trial: five free tasks per career, our own suggestions */
+const TASKS={
+software:['Write a program that prints the multiplication table of any number.','Add a loop and a condition: a number guessing game.','Fix a bug on purpose: break your game, read the error, repair it.','Put the code on GitHub with three lines saying what it does.','Ask one software developer what a normal day looks like.'],
+webdev:['Make one HTML page about yourself.','Style it with CSS so it reads well on a phone.','Add a button that does something with JavaScript.','Copy the layout of a local shop’s poster as a web page.','Show it to two people and change what confused them.'],
+data:['Write down a week of your own spending or screen time in a sheet.','Use sum, average and filter on it.','Make one chart and write what it tells you.','Find one open dataset on data.gov.in and ask it a question.','Explain your answer to a friend in five sentences.'],
+architect:['Draw your room from above, with measurements.','Redraw it with a better layout and say why.','Sketch three buildings on your street.','Make a small model from cardboard.','Try one past NATA drawing question with a timer.'],
+doctor:['Read one NCERT Biology chapter and explain it without the book.','Solve 45 NEET Biology questions from a past paper with a timer.','Do 20 Chemistry and Physics questions from the same paper.','Sit for one long study block of three hours and note how it felt.','Ask a doctor or intern about night duty and the years of study.'],
+nurse:['Watch a certified first aid demonstration and practise the steps.','Read how to measure pulse and breathing; check a family member’s.','Read one nursing admission notice of your state.','Help an elderly or sick relative for an afternoon.','Ask a nurse about shifts, pay and the hardest part of the work.'],
+pharma:['Read the leaflet of a common medicine and list dose and warnings.','Find out what generic and brand names mean with three examples.','Study one NCERT chapter on biomolecules or drugs.','Ask a pharmacist what they check before giving a medicine.','Read one D.Pharm or B.Pharm admission notice.'],
+ca:['Record a week of money in and out as debit and credit.','Read the first chapter of Foundation accounting from ICAI study material.','Solve ten journal entries.','Read a company’s profit and loss page and find its biggest cost.','Ask a CA or an article trainee how many hours they study.'],
+cs:['Find out what a board meeting is and who must attend.','Read one page of the Companies Act on directors and sum it up.','Draft a one-page notice and minutes for a college club meeting.','Try CSEET sample questions from ICSI.','Ask a Company Secretary what they did last week.'],
+cma:['Work out the cost of one cup of tea: every input, then labour and gas.','Set a selling price and find the break-even number of cups.','Read the first Foundation costing chapter from ICMAI.','Compare the price of two similar products and guess why.','Ask a cost accountant where they work and why.'],
+bank:['Take a 20-minute reasoning and quant test with a timer.','Read the business page for a week and note five terms.','Visit a bank branch and watch what officers do.','Write a polite reply to an unhappy customer.','Read the age and degree rules in the latest PO notice.'],
+marketing:['Pick a local shop and write who its customers are.','Write three versions of one advertisement.','Make one poster in a free design tool.','Post on a club or shop page and note reach after two days.','Take one free lesson on search or ads.'],
+design:['Redraw an everyday object so it is easier to use.','Make a poster for a college event.','Photograph ten things with good colour and say why.','Rebuild one app screen in Figma.','Show your work to three people and write down their comments.'],
+writer:['Write 300 words on something that happened near you.','Interview one person and quote them correctly.','Cut your piece to 150 words without losing the point.','Check every fact with a second source.','Send it to your college magazine or publish it.'],
+lawyer:['Read one newspaper editorial and write the argument in five lines.','Argue the opposite side for five minutes aloud.','Do one CLAT past-paper comprehension section with a timer.','Read a short court judgment summary and explain who won and why.','Ask a law student or advocate about their first two years.'],
+teacher:['Teach a junior one topic for 20 minutes.','Ask them three questions to see what they understood.','Explain the same idea a second, different way.','Write a one-page lesson plan.','Ask a teacher what they do outside class hours.'],
+electrician:['Learn the safety rules before touching anything: power off, never work alone.','Draw a circuit with a battery, switch and two bulbs.','Build it with a battery kit only, never on mains supply.','Read a meter and your home’s electricity bill.','Ask an electrician or ITI student about the work and licence.'],
+chef:['Cook one dish from scratch and time yourself.','Cook it again and make it better.','Plan a meal for six within a fixed budget.','Clean the kitchen to a checklist after cooking.','Ask a hotel kitchen worker about hours and standing time.'],
+beauty:['Learn salon hygiene: how tools are cleaned and why.','Practise one hairstyle or basic look on a willing person.','Photograph before and after in the same light.','List the products used and what each does.','Ask two salon workers about pay, hours and courses.'],
+officer:['Run or brisk walk for 20 minutes three times and note your time.','Solve one NDA or CDS past maths section.','Read the news daily and speak for two minutes on one story.','Organise a small group task and note how you led it.','Read the physical and medical rules in the current notice.'],
+civil:['Read one newspaper with the editorial for five days.','Read one NCERT polity chapter and make one page of notes.','Write a 200-word answer on a public problem near you.','Solve 25 prelims past questions with negative marking.','Visit a government office and watch how one request is handled.'],
+business:['List five problems people near you pay to solve.','Ask ten people if they would pay for one of them, and how much.','Work out cost, price and profit for one unit.','Make one small sale or take one advance order.','Write down every rupee in and out.'],
+creator:['Choose one subject and list ten video ideas.','Record a one-minute video on your phone.','Edit it in a free app and add captions.','Post it and note where viewers stop watching.','Make a second one that fixes that spot.'],
+sports:['Write your own training log for five days.','Plan a 30-minute session for a beginner.','Run that session for a friend and watch their form.','Learn basic injury and warm-up rules.','Ask a coach which certificate they hold and what they earn from it.'],
+events:['Plan a small gathering with a date, budget and checklist.','Get prices from two vendors.','Make a minute-by-minute schedule.','Run it and note what went wrong.','Ask an event worker about weekends and late nights.']
+};
+Object.assign(SOURCES,{
+jeeib:['NTA JEE Main 2027 bulletin','https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/202610241890224107.pdf'],
+clatfee:['CLAT 2027 UG instructions','https://consortiumofnlus.ac.in/clat-2027/ug-instructions.html'],
+natafee:['NATA fee page','https://www.nata.in/fees.html'],
+nchmfee:['NCHM JEE 2026 bulletin (NTA)','https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2025/12/20260102470139941.pdf'],
+icaiex:['ICAI May 2027 exam notice','https://www.icai.org/post/exam-may27announ'],
+icsifee:['ICSI fee schedule','https://www.icsi.edu/media/webmodules/STUDENT_SERVICE/Fee_Structure.pdf'],
+cal:['UPSC calendar 2027','https://www.upsc.gov.in/uploads/2026/06/Calendar-Year-2027-Engl-200526_0.pdf']
+});
+/* announced dates only: [date, what happens, source] in date order */
+const JEE2=[['2027-02-03','Last day to register for JEE Main session 2','jeeib'],['2027-04-02','JEE Main session 2 starts','jee']];
+const DATES={
+software:JEE2,architect:JEE2,
+design:[['2027-01-10','NIFTEE (applications closed)','nift']],
+officer:[['2027-04-11','NDA (I) exam (applications closed)','nda'],['2027-09-19','NDA (II) exam','cal']],
+civil:[['2027-01-13','Civil Services 2027 notice','cal'],['2027-02-02','Last day to apply for Civil Services','cal'],['2027-05-23','Civil Services prelims','cal']]
+};
+const NODATE={doctor:'NEET UG 2027: not announced (checked 2 January 2027).',lawyer:'CLAT 2027 was held on 6 December 2026. The CLAT 2028 date is not announced.',chef:'NCHM JEE 2027: not announced (checked 2 January 2027).',teacher:'NCET 2027: not announced (checked 2 January 2027).'};
+/* one official application fee: [rupees for a general candidate, note, source] */
+const FEES={
+software:[1000,'JEE Main 2027 per session, general male; lower for others','jeeib'],
+architect:[1750,'NATA 2026 per test, general and OBC','natafee'],
+doctor:[1700,'NEET UG 2026, general','nmc'],
+lawyer:[4000,'CLAT UG 2027, general and OBC','clatfee'],
+design:[2000,'NIFTEE 2027, one programme, general','nift'],
+chef:[1000,'NCHM JEE 2026, general and OBC','nchmfee'],
+officer:[100,'NDA (I) 2027; none for SC, ST and female candidates','nda'],
+civil:[100,'Prelims 2026; none for women, SC, ST, PwBD','cse'],
+bank:[850,'IBPS PO 2026; ₹175 for SC, ST, PwBD','ibps'],
+ca:[1500,'Foundation exam, May 2027; course registration is extra','icaiex'],
+cs:[9000,'CSEET: ₹7,500 registration and ₹1,500 exam','icsifee']
+};
+const daysTo=(d,today)=>Math.round((Date.parse(d)-Date.parse(today))/864e5);
+/* the next announced date for a career, or null */
+function nextDate(id,today){const e=(DATES[id]||[]).find(x=>x[0]>=today);return e?{date:e[0],what:e[1],src:e[2],days:daysTo(e[0],today)}:null}
+/* course fee the student typed plus one general application fee; null without a course fee */
+function total(id,course){const c=Number(course);return course===''||course==null||!(c>=0)?null:Math.round(c)+(FEES[id]?FEES[id][0]:0)}
+/* one honest sentence about two careers; ta/tb = tasks ticked, fa/fb = how it felt */
+function verdict(a,b,stream,ta,tb,fa,fb){
+if(a.id===b.id)return'Choose two different careers.';
+const x=access(a,stream)[0],y=access(b,stream)[0];
+if((x==='closed')!==(y==='closed')){const shut=x==='closed'?a:b,open=x==='closed'?b:a;return shut.name+' needs other subjects than yours. '+open.name+' does not, so look at it first.'}
+if(x==='closed')return'Both need other subjects than yours. Check your matches above for routes that are open.';
+const rank={like:2,unsure:1,no:0};
+if(fa&&fb&&fa!==fb)return'After trying both, you felt better about '+(rank[fa]>rank[fb]?a.name:b.name)+'. Next: read its official notice and talk to one person who does the work.';
+if(fa&&fb)return'You felt the same about both. Compare the next date and the total cost below, and keep the other as your second plan.';
+if(ta||tb)return'Finish the tasks for '+(ta<=tb?a.name:b.name)+' and say how both felt. Then compare again.';
+return'Do the five tasks for each this week before you decide.';
+}
 const STREAMS={class10:'Class 10',pcm:'11-12 Science: PCM',pcb:'11-12 Science: PCB',pcmb:'11-12 Science: PCMB',commerce:'11-12 Commerce',arts:'11-12 Arts',engineering:'College: Engineering',sciencecol:'College: Science',commercecol:'College: Commerce or BBA',artscol:'College: Arts',diploma:'Diploma / Polytechnic',gap:'Gap year or left studies'};
 const LIKES={tech:'Computers and gadgets',helping:'Caring for people',money:'Money and business',creative:'Designing and creating',building:'Building and fixing',writing:'Writing and stories',teaching:'Explaining things',science:'Experiments and research',outdoor:'Being outdoors',cooking:'Cooking and food',sports:'Sports and fitness',travel:'Travel',fashion:'Fashion and beauty',gaming:'Gaming',social:'Meeting and talking to people',organizing:'Planning and organising',defence:'Serving in uniform'};
 const SUBJECTS=['Maths','Physics','Chemistry','Biology','Computer/IT','English','Economics','Accounts','Business Studies','History','Political Science','Geography','Psychology','Art/Design','Physical Education','Home Science'];
@@ -258,6 +379,49 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 let p=Object.assign({},EXAMPLE),text='';
 const saved=get();if(saved&&STREAMS[saved.stream]&&Array.isArray(saved.likes)&&Array.isArray(saved.subjects)){p=Object.assign(p,saved);$('example').textContent='Your saved answers. They stay on this device.'}
 const STATE={open:'Open for you',step:'One step first',closed:'Needs other subjects'};
+const FEEL={like:'I liked it',unsure:'Not sure',no:'Not for me'};
+const byId=id=>CAREERS.find(c=>c.id===id);
+let w={a:'',b:'',fee:{},done:{},feel:{}},topTwo=['software','data'];
+try{const v=JSON.parse(localStorage.getItem('careerPlanV1'));if(v&&typeof v==='object'){for(const k of['fee','done','feel'])if(v[k]&&typeof v[k]==='object')w[k]=v[k];if(byId(v.a))w.a=v.a;if(byId(v.b))w.b=v.b}}catch(e){}
+const keep=()=>{try{localStorage.setItem('careerPlanV1',JSON.stringify(w))}catch(e){}};
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const day=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+const src=k=>'<a href="'+SOURCES[k][1]+'" rel="noopener">'+SOURCES[k][0]+'</a>';
+const rs=n=>'₹'+n.toLocaleString('en-IN');
+const ticks=id=>(Array.isArray(w.done[id])?w.done[id]:[]).filter(i=>i>=0&&i<TASKS[id].length);
+const pair=()=>[byId(w.a)||byId(topTwo[0]),byId(w.b)||byId(topTwo[1])];
+function versus(){
+const [a,b]=pair();$('vsa').value=a.id;$('vsb').value=b.id;$('vsha').textContent=a.name;$('vshb').textContent=b.name;
+const now=today(),row=(label,f)=>'<tr><th scope="row">'+label+'</th><td>'+f(a)+'</td><td>'+f(b)+'</td></tr>';
+$('vsbody').innerHTML=row('From your stream',c=>{const m=access(c,p.stream);return esc(STATE[m[0]]+': '+m[1])})+
+row('Your interests it uses',c=>esc(c.likes.filter(x=>p.likes.includes(x)).map(x=>LIKES[x]).join(', ')||'None you picked'))+
+row('Who can enter',c=>esc(c.entry)+'<br>'+links(c))+
+row('Path',c=>'1. Now: '+esc(c.steps[0])+'<br>2. '+esc(c.steps[1])+'<br>3. '+esc(c.steps[2])+'<br>Time: '+esc(c.time))+
+row('Entrance',c=>esc(c.exam))+
+row('Next date',c=>{const n=nextDate(c.id,now);return n?esc(n.what)+': '+day(n.date)+' ('+(n.days===0?'today':n.days===1?'tomorrow':'in '+n.days+' days')+')<br>'+src(n.src):esc(NODATE[c.id]||'No announced date on this page. Check the official notice.')})+
+row('Application fee',c=>FEES[c.id]?rs(FEES[c.id][0])+' · '+esc(FEES[c.id][1])+'<br>'+src(FEES[c.id][2]):'No single fee we could source')+
+row('Your total',c=>{const t=total(c.id,w.fee[c.id]);return t===null?'Type the course fee above':rs(t)+(FEES[c.id]?' (course fee + one application)':' (your course fee)')})+
+row('Skills to build',c=>esc(c.skills))+
+row('Your week',c=>ticks(c.id).length+' of '+TASKS[c.id].length+' tasks'+(FEEL[w.feel[c.id]]?' · '+FEEL[w.feel[c.id]]:''));
+const more=[a,b].some(c=>c.id==='software'||c.id==='lawyer')?' <a href="/tools/college-predictor.html">See colleges in the college predictor</a>.':'';
+$('verdict').innerHTML=esc(verdict(a,b,p.stream,ticks(a.id).length,ticks(b.id).length,w.feel[a.id],w.feel[b.id]))+more;
+}
+function week(){
+const [a,b]=pair();
+$('try').innerHTML=(a.id===b.id?[a]:[a,b]).map(c=>{const t=ticks(c.id);return'<div class="panel"><h3>'+esc(c.name)+'</h3><p class="dim">'+t.length+' of '+TASKS[c.id].length+' done</p><progress max="'+TASKS[c.id].length+'" value="'+t.length+'" aria-label="Tasks done for '+esc(c.name)+'"></progress>'+
+TASKS[c.id].map((x,i)=>'<label><input type="checkbox" data-c="'+c.id+'" data-i="'+i+'"'+(t.includes(i)?' checked':'')+'><span>'+esc(x)+'</span></label>').join('')+
+'<p style="margin-top:10px"><b>How did it feel?</b></p><div class="feel">'+Object.keys(FEEL).map(k=>'<button type="button" class="btn alt" data-c="'+c.id+'" data-feel="'+k+'" aria-pressed="'+(w.feel[c.id]===k)+'">'+FEEL[k]+'</button>').join('')+'</div></div>'}).join('');
+}
+function planShow(){versus();week()}
+const opts=CAREERS.slice().sort((x,y)=>x.name.localeCompare(y.name)).map(c=>'<option value="'+c.id+'">'+esc(c.name)+'</option>').join('');
+$('vsa').innerHTML=opts;$('vsb').innerHTML=opts;
+const fees=()=>{const [a,b]=pair();$('feea').value=w.fee[a.id]??'';$('feeb').value=w.fee[b.id]??''};
+for(const [sel,key,i] of[['vsa','a',0],['vsb','b',1]])$(sel).onchange=e=>{const other=pair()[1-i].id;w[key]=e.target.value;w[key==='a'?'b':'a']=other;keep();fees();planShow()};
+for(const [inp,i] of[['feea',0],['feeb',1]])$(inp).oninput=e=>{const id=pair()[i].id;e.target.value===''?delete w.fee[id]:w.fee[id]=Math.min(1e8,Math.max(0,+e.target.value));keep();versus()};
+$('try').onchange=e=>{const{c,i}=e.target.dataset;if(!c)return;const t=ticks(c).filter(x=>x!==+i);if(e.target.checked)t.push(+i);w.done[c]=t;const[a,b]=pair();w.a=a.id;w.b=b.id;keep();const box=e.target.closest('.panel');box.querySelector('progress').value=t.length;box.querySelector('.dim').textContent=t.length+' of '+TASKS[c].length+' done';versus()};
+$('try').onclick=e=>{const b=e.target.closest('[data-feel]');if(!b)return;const{c,feel}=b.dataset;w.feel[c]=w.feel[c]===feel?'':feel;const[x,y]=pair();w.a=x.id;w.b=y.id;keep();b.parentNode.querySelectorAll('button').forEach(q=>q.setAttribute('aria-pressed',w.feel[c]===q.dataset.feel));versus()};
+$('wawk').onclick=()=>{const[a,b]=pair();const line=c=>c.name+': '+ticks(c.id).length+' of '+TASKS[c.id].length+' tasks'+(FEEL[w.feel[c.id]]?', '+FEEL[w.feel[c.id]].toLowerCase():'');open('https://wa.me/?text='+encodeURIComponent('I tried careers for a week.\n'+line(a)+'\n'+(a.id===b.id?'':line(b)+'\n')+'Try yours: https://studenttoolkit.online/tools/career-path-finder.html'),'_blank','noopener')};
+$('wkclear').onclick=()=>{const[a,b]=pair();for(const c of[a,b]){delete w.done[c.id];delete w.feel[c.id]}keep();planShow();$('wkdone').textContent='Cleared the ticks for these two careers.'};
 const links=c=>c.src?c.src.map(k=>'<a href="'+SOURCES[k][1]+'" rel="noopener">'+SOURCES[k][0]+'</a>').join(', '):'No single official rule; this is our advice';
 function why(m){const a=[];a.push('Shares: '+m.likes.map(x=>LIKES[x].toLowerCase()).join(', '));if(m.subs.length)a.push('uses '+m.subs.join(', '));if(m.value)a.push('suits “'+VALUES[p.value].toLowerCase()+'”');return a.join('; ')}
 const card=(m,i)=>'<details class="match"'+(i?'':' open')+'><summary><b>'+esc(m.c.name)+'</b><span><span class="state '+m.state+'" style="display:inline">'+STATE[m.state]+'</span> · '+esc(why(m))+'</span></summary>'+
@@ -277,6 +441,8 @@ if(p.stream==='class10')next.push('Before choosing a stream, check which subject
 if(top){next.push('This week: '+top.c.steps[0]);next.push('This month: read the current official notice for '+top.c.name.toLowerCase()+' and write down the last date, the fee and the eligibility.');next.push('Talk to one person who does this work, and compare it with your second choice'+(list[1]?', '+list[1].c.name.toLowerCase():'')+'.')}
 else next.push('Pick your interests to get a plan.');
 $('next').innerHTML=next.map(s=>'<li>'+esc(s)+'</li>').join('');
+topTwo=[list[0]?list[0].c.id:'software',list[1]?list[1].c.id:list[0]&&list[0].c.id!=='data'?'data':'software'];
+fees();planShow();
 text=list.length?'My career shortlist: '+list.slice(0,5).map(m=>m.c.name).join(', ')+'. Make yours: https://studenttoolkit.online/tools/career-path-finder.html':'';
 }
 function change(){$('done').textContent='';$('example').textContent='Your answers stay on this device.';put(p);show()}
