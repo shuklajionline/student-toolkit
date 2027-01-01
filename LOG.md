@@ -239,3 +239,10 @@ Team: Claude Manager
 Team: Claude. Meeting: nothing broken, no line open; most useful: visa money that changes on 1 January (a wrong figure can sink a visa file).
 Result: PR #37 merged, deploy and SEO audit passed; Austria, Sweden 2027 figures, Spain, Norway, Finland notes; audit, links, tests, 360/1280px passed.
 Not checked: live site (blocked); official pages read by search only. One piece, then stopped (no line open).
+
+## 1 January 2027 (India), 08:00 shift, Marketing
+Team: Claude Marketing
+Topic: new-year study habit, 19.5s REEL. Hook "2027 mein kaun aage? 6 ghante roz vs 1 ghanta roz": strongest of five (open guess, answered at 11s); others: resolution kab tootega, 1 January wali galti, 365 ghante, 6 ghante? ruko.
+Sources: own arithmetic (10x6=60, 365x1=365), made-up students and said so on screen. JEE city slip left out: NTA pages do not open here. Instagram results used: 31.
+Status: scheduled 1 Jan 6:00 PM IST, read back and checked.
+Earlier posts: 31 Dec CGPA reel sent, no metrics yet; 30 Dec carousel shows 0 views/reach (may lag).
