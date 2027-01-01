@@ -13,7 +13,7 @@ module.exports = {
   desc: 'Compare leading MBA and BBA colleges by fee, placement pay and NIRF 2025 rank, with the year of each figure and the source. No invented numbers.',
   section: 'Colleges',
   keywords: 'best mba colleges india, best bba colleges india, mba fees and placements, bba fees and placements, nirf 2025 management ranking',
-  published: '2026-03-12', modified: '2027-01-02', checked: '2026-12-31',
+  published: '2026-03-12', modified: '2027-01-02', checked: '2027-01-02',
   image: '/images/guides/mba-fee-vs-median-pay.webp',
   noPixel: true,
   tldr: [
@@ -26,24 +26,24 @@ module.exports = {
     <h2 id="mba">MBA colleges: fee, pay and rank</h2>
     <p>Pay is yearly cost to company, before tax. “Median” is the middle student. “Average” is usually pulled up by a few very high offers, so do not compare an average with a median.</p>
     ${table(['College', 'Fee (whole course)', 'Pay a year', 'NIRF 2025'], [
-      [rv('mba/iim-ahmedabad', 'IIM Ahmedabad'), '₹27.5 lakh (2025–27)', '₹34.6 lakh median, 2025 (fixed part ₹25.3 lakh)', '1'],
+      [rv('mba/iim-ahmedabad', 'IIM Ahmedabad'), '₹27.5 lakh (2025–27)', '₹37 lakh median, 2026 (reported; last fixed median ₹25.3 lakh, 2025)', '1'],
       [rv('mba/iim-bangalore', 'IIM Bangalore'), '₹26 lakh (2026–28)', '₹34.75 lakh median, 2024–26', '2'],
       [rv('mba/iim-kozhikode', 'IIM Kozhikode'), '₹23.5 lakh (2026–28, reported)', '₹27.5 lakh median, 2025 report', '3'],
       [rv('mba/iim-lucknow', 'IIM Lucknow'), '₹20.75 lakh (2026–28)', '₹32.9 lakh median, 2024–26', '5'],
       [rv('mba/iim-mumbai', 'IIM Mumbai'), '₹25 lakh (2026–28)', '₹31.4 lakh average, 2024–26', '6'],
       [rv('mba/iim-calcutta', 'IIM Calcutta'), '₹27 lakh (reported)', '₹35 lakh median, 2024–26 (reported)', '7'],
       [rv('mba/iim-indore', 'IIM Indore'), '₹25.16 lakh (2026–28)', '₹25 lakh median, 2024–26', '8'],
-      [rv('mba/mdi-gurgaon', 'MDI Gurgaon'), '₹25.99 lakh (2025 intake; current fee not confirmed)', '₹29 lakh median, 2024–26', '9'],
+      [rv('mba/mdi-gurgaon', 'MDI Gurgaon'), '₹26.55 lakh (2026–28)', '₹29 lakh median, 2024–26', '9'],
       [rv('mba/xlri-jamshedpur', 'XLRI Jamshedpur'), '₹30.6 lakh', '₹29 lakh median, 2026 (reported)', '10'],
       [rv('mba/sibm-pune', 'SIBM Pune'), '₹26.2 lakh academic fee (2026–28)', '₹27 lakh median, 2024–26', '11'],
-      [rv('mba/iim-trichy', 'IIM Trichy'), '₹19.5 lakh (2026–28)', '₹19.27 lakh average, PGPM 2025', '16'],
+      [rv('mba/iim-trichy', 'IIM Trichy'), '₹19.5 lakh (2026–28)', '₹17.93 lakh average, PGPM 2026', '16'],
       [rv('mba/spjimr-mumbai', 'SPJIMR Mumbai'), '₹24.86 lakh (2027–29, indicative)', '₹34 lakh median, Class of 2027', '20'],
       [rv('mba/nmims-mumbai', 'NMIMS Mumbai'), '₹13.5 lakh a year (2026–28)', '₹24.6 lakh average, 2024–26 (reported)', '24'],
       [rv('mba/jbims-mumbai', 'JBIMS Mumbai'), '₹4.34 lakh a year, open category (2026–27, reported)', '₹26.15 lakh median, 2024–26 (reported)', 'see review'],
       [rv('mba/fms-delhi', 'FMS Delhi'), 'about ₹2.60 lakh (2027–29)', '₹32.27 lakh average, 2024–26', 'see review'],
       [rv('mba/isb-hyderabad', 'ISB (one year, needs work experience)'), '₹34.48 lakh + GST (2027–28)', '₹37.29 lakh average, class of 2026', 'not ranked: it awards a certificate, not an MBA degree']
     ])}
-    <figure><img src="/images/guides/mba-fee-vs-median-pay.webp" width="1200" height="1899" alt="Bar chart of total fee and median yearly pay for ten MBA colleges, from IIM Calcutta to IIM Indore" loading="lazy" decoding="async"><figcaption>Only colleges with a median figure are drawn. Years differ; see the table.</figcaption></figure>
+    <figure><img src="/images/guides/mba-fee-vs-median-pay.webp?v=2" width="1200" height="1899" alt="Bar chart of total fee and median yearly pay for ten MBA colleges, from IIM Ahmedabad to IIM Indore" loading="lazy" decoding="async"><figcaption>Only colleges with a median figure are drawn. Years differ; see the table.</figcaption></figure>
 
     <h2 id="nirf">NIRF 2025 management: the top 10</h2>
     <ol><li>IIM Ahmedabad</li><li>IIM Bangalore</li><li>IIM Kozhikode</li><li>IIT Delhi (DMS)</li><li>IIM Lucknow</li><li>IIM Mumbai</li><li>IIM Calcutta</li><li>IIM Indore</li><li>MDI Gurgaon</li><li>XLRI Jamshedpur</li></ol>
@@ -71,14 +71,14 @@ module.exports = {
     <h2 id="choose">How to choose between them</h2>
     <ol class="steps">
       <li><b>Name the job you want.</b> Then ask each college how many of last year’s students got that kind of job.</li>
-      <li><b>Divide total fee by median yearly pay.</b> For IIM Ahmedabad, ₹27.5 lakh ÷ ₹34.6 lakh is about 0.8 years. This is only a first comparison: tax, living cost and loan interest make real repayment much longer.</li>
+      <li><b>Divide total fee by median yearly pay.</b> For IIM Ahmedabad, ₹27.5 lakh ÷ ₹37 lakh is about 0.7 years. This is only a first comparison: tax, living cost and loan interest make real repayment much longer.</li>
       <li><b>Check approval and fees in writing.</b> Use our <a href="/blog/how-to-check-college-is-genuine.html">21-point college check</a>.</li>
       <li><b>Check what you can get.</b> Try the <a href="/tools/college-predictor.html">college predictor</a> and keep safe options too.</li>
     </ol>
     <div class="box info"><span class="t">Warning signs, by course</span><p>Read <a href="/blog/fraud-bba-colleges-india-2026.html">BBA warning signs</a> or <a href="/blog/mba-scam-colleges-india-2026.html">MBA red flags and the UGC fake list</a> before you pay.</p></div>
 `,
   faqs: [
-    ['Which is India’s #1 MBA college in 2026?', 'IIM Ahmedabad is ranked first in NIRF 2025 (Management), the latest published list on 2 January 2027. Its audited 2025 placement report shows an average of ₹35.5 lakh and a median of ₹34.6 lakh including variable pay, with a median fixed pay of ₹25.3 lakh.'],
+    ['Which is India’s #1 MBA college in 2026?', 'IIM Ahmedabad is ranked first in NIRF 2025 (Management), the latest published list on 2 January 2027. The median for its 2026 batch is reported as ₹37 lakh including variable pay; in the audited 2025 report the median was ₹34.6 lakh and the median fixed pay ₹25.3 lakh.'],
     ['What CAT percentile do I need for top MBA colleges?', 'Minimums and real calls are different. IIM Ahmedabad’s official minimum is 95 overall and 85 in each section for general applicants, but calls to IIM A, B, C and FMS usually need about 99 (an estimate). XLRI uses XAT, not CAT. Check each college’s current admission policy.'],
     ['Which BBA college is best?', 'There is no one answer. With maths and a high CUET score, SSCBS Delhi is very strong: a low fee and a published median of ₹10.20 lakh (2023-24, college-wide). Without maths, compare private colleges on fee and published median.'],
     ['How do I identify a fake or bad MBA college?', 'Check the university on UGC’s lists including the fake list, check AICTE approval for a PGDM, check the NAAC grade and its validity, and ask for the median salary and the number of students placed.']

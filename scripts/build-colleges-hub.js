@@ -7,26 +7,26 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://studenttoolkit.online';
 const URL_ = SITE + '/colleges/';
-const CHECKED = '31 December 2026';
-const PAGE_DATE = ['1 January 2027', '2027-01-01'];
+const CHECKED = '2 January 2027';
+const PAGE_DATE = ['2 January 2027', '2027-01-02'];
 const CHART = '/images/colleges/mba-fee-vs-median-pay.webp';
 const TITLE = 'BBA &amp; MBA Colleges in India: Fees and Placements (2027)';
 const DESC = 'Compare fee, median and average pay, NIRF 2025 rank and entrance exam for 22 MBA and 8 BBA/BMS colleges in India. Search, filter and sort. No sponsored places.';
 
 // slug, name, city, government, tier (our grouping), NIRF 2025 management rank, fee, median, average, entrance, note
 const MBA = [
-  ['iim-ahmedabad', 'IIM Ahmedabad', 'Ahmedabad', 1, 1, 1, '27.50*', '34.6', '35.5', 'CAT · GMAT', 'Audited 2025 median ₹34.6 lakh, of which ₹25.3 lakh is fixed.'],
+  ['iim-ahmedabad', 'IIM Ahmedabad', 'Ahmedabad', 1, 1, 1, '27.50*', '37.0*', '36.98*', 'CAT · GMAT', '2026 median as reported; fee is for 2025–27. Audited 2025 fixed median ₹25.3 lakh.'],
   ['iim-bangalore', 'IIM Bangalore', 'Bengaluru', 1, 1, 2, '26.00', '34.75', '35.35', 'CAT', 'Fee for 2026–28; pay of 2024–26.'],
-  ['iim-kozhikode', 'IIM Kozhikode', 'Kozhikode', 1, 1, 3, '23.50*', '27.50*', '28.18*', 'CAT', 'Some figures are third-party reports, marked in the review.'],
+  ['iim-kozhikode', 'IIM Kozhikode', 'Kozhikode', 1, 1, 3, '23.50*', '27.50*', '28.18*', 'CAT', 'Pay from the 2025 report, the latest published; no 2026 report on 2 January 2027.'],
   ['iim-lucknow', 'IIM Lucknow', 'Lucknow', 1, 1, 5, '20.75', '32.9', '33.2', 'CAT', 'Fee for 2026–28; pay of 2024–26.'],
   ['iim-mumbai', 'IIM Mumbai', 'Mumbai', 1, 1, 6, '25.00', null, '31.4', 'CAT', 'Formerly NITIE. Fee for 2026–28; average of 2024–26.'],
   ['iim-calcutta', 'IIM Calcutta', 'Kolkata', 1, 1, 7, '27.00*', '35.0*', '36.0*', 'CAT', 'Some figures are third-party reports, marked in the review.'],
   ['iim-indore', 'IIM Indore', 'Indore', 1, 1, 8, '25.16', '25.00', '27.27', 'CAT', 'Also runs the five-year IPM after Class 12.'],
-  ['mdi-gurgaon', 'MDI Gurgaon', 'Gurugram', 0, 1, 9, '25.99', '29.0', null, 'CAT · GMAT', 'Median of 2024–26; fee is for the 2025 intake.'],
+  ['mdi-gurgaon', 'MDI Gurgaon', 'Gurugram', 0, 1, 9, '26.55', '29.0', null, 'CAT · GMAT', 'Median of 2024–26; fee for 2026–28.'],
   ['xlri-jamshedpur', 'XLRI Jamshedpur', 'Jamshedpur', 0, 1, 10, '30.60', '29.0', '31.4', 'XAT', 'Offers a two-year HRM programme and business management.'],
   ['sibm-pune', 'SIBM Pune', 'Pune', 0, 1, 11, '26.20', '27.00', '28.18', 'SNAP', 'Academic fee only; hostel and mess are extra.'],
   ['iit-bombay-sjmsom', 'IIT Bombay SJMSOM', 'Mumbai', 1, 1, 14, '15.56', '26.00', '28.16', 'CAT', 'Official fee for 2026–28 and pay of 2024–26.'],
-  ['iim-trichy', 'IIM Trichy', 'Tiruchirappalli', 1, 2, 16, '19.50', null, '19.27', 'CAT', 'Fee for 2026–28; audited average of 2025.'],
+  ['iim-trichy', 'IIM Trichy', 'Tiruchirappalli', 1, 2, 16, '19.50', null, '17.93', 'CAT', 'Fee for 2026–28; average of the 2026 season.'],
   ['iim-ranchi', 'IIM Ranchi', 'Ranchi', 1, 2, 18, '19.20', '18.00*', '19.26', 'CAT', 'MBA fee for 2026–28; pay of 2024–26.'],
   ['spjimr-mumbai', 'SPJIMR Mumbai', 'Mumbai', 0, 1, 20, '24.86', '34.00', '34.96', 'CAT · GMAT and others', 'Pay is for the 2025–27 batch.'],
   ['iim-udaipur', 'IIM Udaipur', 'Udaipur', 1, 2, 21, '23.03', '18.02*', '18.77*', 'CAT', 'Fee 2027–29 with hostel; pay is from a draft report.'],
@@ -194,7 +194,7 @@ ${MBA.map(mbaRow).join('\n')}
 <p class="meta">* Reported by a third-party site, or for an earlier batch. † Worked out by us: ISB fee with GST, JBIMS and TAPMI one year doubled. Fees do not all cover the same things. NIRF ranks: <a href="${NIRF_URL}" target="_blank" rel="noopener">NIRF 2025 management ranking</a>; – means we show no rank. NIRF 2025 is the latest published ranking: the 2026 list is not out (checked 2 January 2027).</p>
 
 <h3>Fee compared with pay</h3>
-<figure><img src="${CHART}" width="1200" height="${h}" loading="lazy" alt="${chartAlt}"><figcaption>Total fee divided by one year’s median pay. A shorter bar means the fee is small next to the pay. Only colleges with a median are shown; this is not a promise of what you will earn.</figcaption></figure>
+<figure><img src="${CHART}?v=2" width="1200" height="${h}" loading="lazy" alt="${chartAlt}"><figcaption>Total fee divided by one year’s median pay. A shorter bar means the fee is small next to the pay. Only colleges with a median are shown; this is not a promise of what you will earn.</figcaption></figure>
 </section>
 
 <section id="bba-colleges">

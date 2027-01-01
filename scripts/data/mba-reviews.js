@@ -5,7 +5,7 @@ const nirfFact = r => ['NIRF 2025, management', '#' + r];
 const published = '2026-03-13';
 
 const COMPARE = [
-  ['iim-ahmedabad', 'IIM Ahmedabad', '27.50*', '34.6*', '35.5*'],
+  ['iim-ahmedabad', 'IIM Ahmedabad', '27.50*', '37.0*', '36.98*'],
   ['iim-bangalore', 'IIM Bangalore', '26.00', '34.75', '35.35'],
   ['iim-calcutta', 'IIM Calcutta', '27.00*', '35.0*', '36.0*'],
   ['iim-lucknow', 'IIM Lucknow', '20.75', '32.9', '33.2'],
@@ -35,6 +35,7 @@ const L = {
   pgp: 'https://www.iiml.ac.in/master-business-administration'
 };
 const K = {
+  pol: 'https://iimk.ac.in/uploads/programsmenu/PGP%20Admissions%20Policy%2027-29%20(1)_20261208042925.pdf',
   rep: 'https://iimk.ac.in/uploads/userfiles/Final-Placements-Report-2025.pdf',
   fee: 'https://www.iimk.ac.in/academic-programmes/pgp/pgp-fee-payment',
   feeRep: 'https://iimhq.com/guides/iim-kozhikode-fees/',
@@ -129,14 +130,14 @@ const COLLEGES = [
   sources: [[B.adm, 'IIMB PGP admission process 2027–29'], [B.fee, 'IIMB fees and financial aid'], [B.rep, 'IIMB placement report 2026'], [B.rel, 'IIMB final placements announcement, 2024–26'], [B.pgp, 'IIMB PGP page']]
 },
 {
-  slug: 'iim-calcutta', name: 'IIM Calcutta', full: 'Indian Institute of Management Calcutta', published, official: ['https://www.iimcal.ac.in/programs/MBA'],
+  slug: 'iim-calcutta', checked: ['2 January 2027', '2027-01-02'], name: 'IIM Calcutta', full: 'Indian Institute of Management Calcutta', published, official: ['https://www.iimcal.ac.in/programs/MBA'],
   title: 'IIM Calcutta Fees, Placements and CAT Cutoff (2027 Admission)',
   desc: 'IIM Calcutta MBA fee near ₹27 lakh, reported 2024–26 median pay ₹35 lakh and the official CAT 2026 minimum percentiles for every category.',
   h1: 'IIM Calcutta review: fees, placements and CAT cutoff',
   lead: 'The two-year MBA at Joka, Kolkata: its cost, reported pay and the official shortlist rules for 2027.',
   facts: [['Fee (reported)', '₹27 lakh'], ['Median pay, 2024–26 (reported)', '₹35 lakh'], nirfFact(7), ['Set up', '1961']],
   verdict: 'IIM Calcutta was the first IIM and is a strong choice for consulting and finance. NIRF 2025 places it seventh. Its official CAT floor is 85 overall, but calls need far more.',
-  feeIntro: `We found no public fee circular for 2026–28 or 2027–29. The latest schedule reported, for 2024–26, is below (${l(C.fee, 'IIMHQ')}). Confirm it on your offer letter.`,
+  feeIntro: `We found no public fee circular for 2026–28 or 2027–29 (checked 2 January 2027). The latest schedule reported, for 2024–26, is below (${l(C.fee, 'IIMHQ')}). Confirm it on your offer letter.`,
   feeBar: 'Fee for two years', feeNum: 27,
   fees: [['Programme fee, two years, six terms (2024–26)', '₹27,00,000'], ['Caution deposit, refundable', '₹20,000']],
   feeNote: 'You may see ₹33.5 lakh quoted. That is the fee of the one-year executive MBA (MBAEx), not of this course.',
@@ -158,7 +159,7 @@ const COLLEGES = [
     ['What is the CAT cutoff for IIM Calcutta?', 'For the 2027–29 batch the official minimum for General candidates is 85 overall, 80 in VARC and DILR and 75 in QA. Actual calls need much more.'],
     ['What is the median package at IIM Calcutta?', 'Reports of the 2024–26 batch give a median of ₹35 lakh and an average of ₹36 lakh a year.']
   ],
-  sources: [[C.adm, 'IIM Calcutta MBA admission procedure, domestic candidates'], [C.dir, 'IIM Calcutta director’s message (accreditation)'], [C.place, 'Career Launcher: IIM Calcutta placements 2024–26'], [C.fee, 'IIMHQ: IIM Calcutta fees']]
+  sources: [['https://news.careers360.com/iim-calcutta-placements-2026-100-pc-highest-salary-package-rs-145-lpa-averag-consulting-finance-sector-report', 'Careers360: IIM Calcutta placements 2026'], [C.adm, 'IIM Calcutta MBA admission procedure, domestic candidates'], [C.dir, 'IIM Calcutta director’s message (accreditation)'], [C.place, 'Career Launcher: IIM Calcutta placements 2024–26'], [C.fee, 'IIMHQ: IIM Calcutta fees']]
 },
 {
   slug: 'iim-lucknow', name: 'IIM Lucknow', full: 'Indian Institute of Management Lucknow', published, official: [L.pgp],
@@ -168,7 +169,7 @@ const COLLEGES = [
   lead: 'A lower fee than the three oldest IIMs and pay close to theirs. The figures, with their sources.',
   facts: [['Fee, 2026–28', '₹20.75 lakh'], ['Median pay, 2024–26', '₹32.9 lakh'], nirfFact(5), ['Set up', '1984']],
   verdict: 'On fee against median pay, IIM Lucknow does best among the seven schools in our table below: ₹20.75 lakh against a median of ₹32.9 lakh. Mess charges come extra.',
-  feeIntro: `From the official ${l(L.fee, 'fee structure for 2026–28')}.`,
+  feeIntro: `From the official ${l(L.fee, 'fee structure for 2026–28')}. We found no 2027–29 fee (checked 2 January 2027).`,
   feeBar: 'Fee for two years', feeNum: 20.75,
   fees: [['Tuition', '₹12,60,000'], ['Infrastructure fee', '₹6,90,000'], ['Admission fee', '₹1,00,000'], ['Total in the schedule, with ₹20,000 refundable deposits and ₹5,000 alumni fee', '₹20,75,000'], ['First year / second year', '₹10.95 lakh / ₹9.80 lakh'], ['Mess', 'extra, as used']],
   placeIntro: `Final placements of the PGP and agri-business (ABM) batch of 2024–26, from the ${l(L.rep, 'official report')}.`,
@@ -191,7 +192,7 @@ const COLLEGES = [
   sources: [[L.fee, 'IIM Lucknow fee structure 2026–28'], [L.rep, 'IIM Lucknow final placement report 2024–26'], [L.adm, 'IIM Lucknow admission policy 2027–29'], [L.news, 'Shiksha: IIM Lucknow 2027–29 policy'], [L.pgp, 'IIM Lucknow MBA page']]
 },
 {
-  slug: 'iim-kozhikode', name: 'IIM Kozhikode', full: 'Indian Institute of Management Kozhikode', published: '2026-11-10', official: [K.fee],
+  slug: 'iim-kozhikode', checked: ['2 January 2027', '2027-01-02'], name: 'IIM Kozhikode', full: 'Indian Institute of Management Kozhikode', published: '2026-11-10', official: [K.fee],
   title: 'IIM Kozhikode Fees, Placements and CAT Cutoff (2027 Admission)',
   desc: 'IIM Kozhikode PGP fee of ₹23.5 lakh plus deposits, median pay ₹27.5 lakh in the 2025 report and the CAT 2026 minimum percentile, with sources.',
   h1: 'IIM Kozhikode review: fees, placements and CAT cutoff',
@@ -202,13 +203,13 @@ const COLLEGES = [
   feeBar: 'Fee for two years', feeNum: 23.5,
   fees: [['Programme fee, two years (₹11.75 lakh a year)', '₹23,50,000'], ['Caution deposit, refundable', '₹25,000'], ['Welfare fund', '₹2,000'], ['Mess and activities deposit, each of 6 terms', '₹40,000']],
   feeNote: 'With the deposits and the fund this comes to about ₹26.17 lakh to arrange.',
-  placeIntro: `The ${l(K.rep, 'Final Placements Report 2025')} covers the PGP, finance and LSM courses. We found no newer report for these courses.`,
+  placeIntro: `The ${l(K.rep, 'Final Placements Report 2025')} covers the PGP, finance and LSM courses. That is the latest published report for these courses: we found none for 2026 (checked 2 January 2027).`,
   placements: [['Students', '561'], ['Recruiting firms', '169'], ['Median pay a year', '₹27.50 lakh'], ['Average pay a year', '₹28.18 lakh'], ['Highest offer (finance)', '₹81 lakh'], ['Average in consulting', '₹33.13 lakh'], ['Average in operations', '₹28.33 lakh']],
   median: 27.5, average: 28.18, chartSub: 'Fee 2026–28; pay from the 2025 report',
   caption: 'The pay is from the 2025 report, one batch older than most other IIM figures here.',
   cutLabel: 'CAT cutoff', cutHead: 'IIM Kozhikode CAT cutoff and selection',
   admission: [
-    `For the 2027–29 batch the General minimum is reported as below (${l(K.cut2, 'Shiksha')}).`,
+    `For the 2027–29 batch, the institute's ${l(K.pol, 'admissions policy')} sets these General minimums.`,
     { head: ['General category, CAT 2026', 'Minimum percentile'], rows: [['Overall', '85'], ['Each section', '75']] },
     `Reports also say the selection has changed for 2027: the written test is gone and work experience counts for more (${l(K.cut, 'Careers360')}). They differ on the exact weights, so read the institute's own policy before you plan around them.`
   ],
@@ -217,9 +218,9 @@ const COLLEGES = [
   faq: [
     ['What is the IIM Kozhikode fee?', 'The reported programme fee for 2026–28 is ₹23,50,000, with deposits and a welfare fund on top.'],
     ['What is the average package at IIM Kozhikode?', 'The 2025 placement report gives an average of ₹28.18 lakh and a median of ₹27.50 lakh a year.'],
-    ['What is the CAT cutoff for IIM Kozhikode?', 'The reported General minimum for 2027–29 is 85 overall and 75 in each section. Calls usually need much more.']
+    ['What is the CAT cutoff for IIM Kozhikode?', 'The official General minimum for 2027–29 is 85 overall and 75 in each section. Calls usually need much more.']
   ],
-  sources: [[K.rep, 'IIM Kozhikode Final Placements Report 2025'], [K.fee, 'IIM Kozhikode fee payment page'], [K.feeRep, 'IIMHQ: IIM Kozhikode fees'], [K.cut2, 'Shiksha: IIM Kozhikode 2027–29 criteria'], [K.cut, 'Careers360: changes in IIM Kozhikode selection']]
+  sources: [[K.pol, 'IIM Kozhikode PGP admissions policy 2027–29'], [K.rep, 'IIM Kozhikode Final Placements Report 2025'], [K.fee, 'IIM Kozhikode fee payment page'], [K.feeRep, 'IIMHQ: IIM Kozhikode fees'], [K.cut, 'Careers360: changes in IIM Kozhikode selection']]
 },
 {
   slug: 'iim-indore', name: 'IIM Indore', full: 'Indian Institute of Management Indore', published: '2026-11-10', official: [I.pgp],
@@ -229,7 +230,7 @@ const COLLEGES = [
   lead: 'The fee is higher than many students expect. Here is what it buys and what the last batch earned.',
   facts: [['Fee, 2026–28', '₹25.16 lakh'], ['Median pay, 2024–26', '₹25 lakh'], nirfFact(8), ['Set up', '1996']],
   verdict: 'IIM Indore holds all three global accreditations and is eighth in NIRF 2025. But its fee is not low: ₹25.16 lakh against a 2024–26 median of ₹25 lakh. Compare with IIM Lucknow before you choose.',
-  feeIntro: `From the official ${l(I.fee, 'fee structure')} for Indian students, 2026–28.`,
+  feeIntro: `From the official ${l(I.fee, 'fee structure')} for Indian students, 2026–28. We found no 2027–29 fee (checked 2 January 2027).`,
   feeBar: 'Fee for two years', feeNum: 25.16,
   fees: [['Course fee (₹12 lakh a year)', '₹24,00,000'], ['Alumni fee, with GST', '₹11,800'], ['Caution deposit, refundable', '₹50,000'], ['Mess deposit', '₹54,000'], ['Grand total in the schedule', '₹25,15,800'], ['First year / second year', '₹13,04,000 / ₹12,11,800']],
   placeIntro: `The ${l(I.rep, 'Final Placement Report 2026')} counts the two-year PGP and the five-year IPM together. It gives no separate IPM figure.`,

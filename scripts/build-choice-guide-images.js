@@ -5,7 +5,7 @@ const { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
 const OUT = path.join(__dirname, '..', 'images/guides');
 // college, total fee, median yearly pay (₹ lakh), note
-const MBA = [['IIM Calcutta', 27, 35, 'reported'], ['IIM Bangalore', 26, 34.75], ['IIM Ahmedabad', 27.5, 34.6], ['IIM Lucknow', 20.75, 32.9], ['XLRI', 30.6, 29, 'pay reported'], ['SPJIMR', 24.86, 34, 'fee indicative'], ['MDI Gurgaon', 25.99, 29, '2025 fee'], ['SIBM Pune', 26.2, 27, 'academic fee'], ['IIM Kozhikode', 23.5, 27.5, 'fee reported'], ['IIM Indore', 25.16, 25]];
+const MBA = [['IIM Calcutta', 27, 35, 'reported'], ['IIM Bangalore', 26, 34.75], ['IIM Ahmedabad', 27.5, 37, 'pay reported'], ['IIM Lucknow', 20.75, 32.9], ['XLRI', 30.6, 29, 'pay reported'], ['SPJIMR', 24.86, 34, 'fee indicative'], ['MDI Gurgaon', 26.55, 29], ['SIBM Pune', 26.2, 27, 'academic fee'], ['IIM Kozhikode', 23.5, 27.5, 'fee reported'], ['IIM Indore', 25.16, 25]];
 const bar = (label, v, max, cls) => `<div class="t"><i class="${cls}" style="width:${v / max * 100}%"></i><b>${label}</b></div>`;
 const name = m => `<h2>${m[0]}${m[3] ? ` <em>(${m[3]})</em>` : ''}</h2>`;
 const steps = list => list.map((t, i) => `<div class="s"><b>${i + 1}</b><span><strong>${t[0]}</strong>${t[1]}</span></div>`).join('');
@@ -24,7 +24,7 @@ const CSS = 'body{margin:0;width:1200px;padding:52px 56px;box-sizing:border-box;
   const b = await chromium.launch(), pg = await b.newPage({ viewport: { width: 1200, height: 400 } });
   fs.mkdirSync(OUT, { recursive: true });
   for (const [file, title, note, body] of pictures) {
-    await pg.setContent(`<!doctype html><meta charset="utf-8"><style>${CSS}</style><h1>${title}</h1><p>${note}</p>${body}<small>studenttoolkit.online · checked 31 December 2026</small>`);
+    await pg.setContent(`<!doctype html><meta charset="utf-8"><style>${CSS}</style><h1>${title}</h1><p>${note}</p>${body}<small>studenttoolkit.online · checked 2 January 2027</small>`);
     const png = path.join(os.tmpdir(), file + '.png'), webp = path.join(OUT, file + '.webp');
     await pg.screenshot({ path: png, fullPage: true });
     execFileSync('convert', [png, '-quality', '82', webp]);
