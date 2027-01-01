@@ -5,6 +5,8 @@ const fs = require('fs'), path = require('path'), { execFileSync } = require('ch
 const ROOT = path.join(__dirname, '..'), SITE = 'https://studenttoolkit.online';
 const pages = require('./bba-review-data.js');
 const DATE = '2026-12-31', SHOWN = '31 December 2026';
+// a page checked again later carries its own date in the data file
+const longDate = d => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const home = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const header = home.match(/<header class="top"[\s\S]*?<\/header>/)[0].replace(' id="top"', '');
 const footer = home.match(/<footer class="foot">[\s\S]*?<\/footer>/)[0]
@@ -48,7 +50,7 @@ function page(d) {
   const toc = [['view', 'Our view'], ...d.sections.map(([t]) => [id(t), t]), ['faq', 'Questions']];
   const sections = d.sections.map(([t, html, tables]) => `<h2 id="${id(t)}">${t}</h2>\n${html.replace('{chart}', fig).replace(/\{table:(\w+)\}/g, (_, k) => table(tables[k]))}`).join('\n');
   const ld = [
-    { '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.desc, image: SITE + img, datePublished: '2026-03-13', dateModified: DATE, mainEntityOfPage: url, author: { '@type': 'Organization', name: 'Student Toolkit', url: SITE + '/' }, publisher: { '@type': 'Organization', name: 'Student Toolkit' }, about: { '@type': 'CollegeOrUniversity', name: d.name } },
+    { '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.desc, image: SITE + img, datePublished: '2026-03-13', dateModified: d.checked || DATE, mainEntityOfPage: url, author: { '@type': 'Organization', name: 'Student Toolkit', url: SITE + '/' }, publisher: { '@type': 'Organization', name: 'Student Toolkit' }, about: { '@type': 'CollegeOrUniversity', name: d.name } },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: d.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', SITE + '/'], ['College reviews', SITE + '/colleges/'], [d.short, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
   ];
@@ -88,7 +90,7 @@ ${header}
 <div class="crumbs"><a href="/">Home</a> › <a href="/colleges/">College reviews</a> › ${d.short}</div>
 <h1>${d.h1}</h1>
 <p class="dek">${d.lead}</p>
-<div class="byline"><span>By <b>Student Toolkit</b></span><span>Last checked: <b>${SHOWN}</b></span><span>No college pays for a review</span><span><a href="/editorial-policy.html">How we check</a></span></div>
+<div class="byline"><span>By <b>Student Toolkit</b></span><span>Last checked: <b>${d.checked ? longDate(d.checked) : SHOWN}</b></span><span>No college pays for a review</span><span><a href="/editorial-policy.html">How we check</a></span></div>
 </div></div>
 <div class="sheet">
 <div class="layout">
