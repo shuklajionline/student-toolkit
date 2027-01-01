@@ -8,8 +8,8 @@ module.exports = {
   section: "Career",
   keywords: "internship with no experience India, internship for freshers, internship for college students, cold email for internship, PM Internship Scheme",
   published: "2026-03-11",
-  modified: "2026-12-31",
-  checked: "2026-12-31",
+  modified: "2027-01-02",
+  checked: "2027-01-02",
   image: "/images/guides/first-internship-30-day-plan.webp",
   tldr: ["One skill and one public project with a link count as proof.", "Apply in volume: 25 specific applications and 10 cold emails in week three.", "Never pay a registration fee, deposit or certificate charge.", "Follow up once after 5 to 7 days, then keep applying."],
   head: "<style>.read .chips{display:flex;flex-wrap:wrap;gap:8px}.read .chips button{border:1px solid var(--rule);background:var(--card);color:var(--text-d);border-radius:99px;padding:9px 16px;font:700 15px var(--text);cursor:pointer}.read .chips button[aria-pressed=true]{background:var(--deep);color:#fff}\n.read #out dt{font-weight:700;color:var(--text-d);margin-top:12px}.read .tpl{background:var(--deep);color:var(--ink);border-radius:14px;padding:58px 20px 18px;position:relative;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;margin:12px 0 18px}\n.read .tpl .copy{position:absolute;top:8px;right:8px;background:var(--blue);color:#fff;border:0;border-radius:10px;min-height:36px;padding:0 14px;font:700 14px var(--text);cursor:pointer}.read .go{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:6px}.sheet .go a{border:1px solid var(--rule);border-radius:12px;padding:9px 14px;font-weight:700;text-decoration:none}</style>",
@@ -23,9 +23,9 @@ module.exports = {
 <p>Every internship post says "experience preferred" and every fresher has none. The way out is not waiting for permission: companies hiring interns expect a student, so they screen for <strong>proof you can do a small piece of work</strong> and a clear, specific message. Both can be built in a few weeks.</p>
 
 <h2 id="data">What the data says about internships in India</h2>
-<p>These numbers come from <a href="https://news.careers360.com/internshala-internship-trends-report-2024-25-percent-rise-in-internship-opportunities-observed-in-2024" rel="noopener">Internshala's Annual Internship Trends Report 2024</a>, the newest full-year report we could verify on 31 December 2026. Treat them as direction, not promises.</p>
-<div class="stat-row"><div class="stat"><b>₹8,000</b><span>average monthly stipend (top offers reached ₹1,00,000)</span></div><div class="stat"><b>22%</b><span>of internships carried a pre-placement offer (PPO) option</span></div><div class="stat"><b>49%</b><span>were work-from-home, so your city matters less</span></div><div class="stat"><b>3.7 mo</b><span>average duration, with a range of one week to six months</span></div><div class="stat"><b>42%</b><span>were management roles: marketing, sales, finance, HR</span></div></div>
-<p>Source: Internshala Annual Internship Trends Report 2024. Internships grew 25% over 2023. Delhi-NCR (31%), Mumbai (17%) and Bengaluru (11%) led on location.</p>
+<p>These numbers come from <a href="https://news.careers360.com/internshala-internship-trends-report-2024-25-percent-rise-in-internship-opportunities-observed-in-2024" rel="noopener">Internshala's Annual Internship Trends Report 2024</a>, the newest full-year report we found (searched again on 2 January 2027; no report for 2025 or 2026 found). Treat them as old direction, not today’s rates: check the stipend on each listing.</p>
+<div class="stat-row"><div class="stat"><b>₹8,000</b><span>average monthly stipend (top offers reached ₹1,00,000)</span></div><div class="stat"><b>22%</b><span>of internships carried a pre-placement offer (PPO) option</span></div><div class="stat"><b>49%</b><span>were work-from-home, so your city matters less</span></div></div>
+<p>Source: Internshala Annual Internship Trends Report 2024.</p>
 <p><strong>What this means for you:</strong> most first internships are marketing, sales, content, operations or entry-level tech, and nearly half are remote. A student in Vadodara, Patna or Vijayawada competes for the same listings as one in Delhi.</p>
 
 <h2 id="myths">Four myths that keep freshers stuck</h2>
@@ -79,7 +79,7 @@ module.exports = {
 <tr><td>Unstop</td><td>Competitions and case challenges</td><td>A competition certificate is strong proof for a zero-experience resume.</td></tr>
 <tr><td>Company career pages</td><td>Less crowded, better quality</td><td>List 20 companies you like and check their careers page every week.</td></tr>
 <tr><td>Cold email</td><td>Small startups and agencies</td><td>Lowest competition of all. Short, specific and with a link.</td></tr>
-<tr><td>PM Internship Scheme</td><td>Government-backed corporate internships</td><td>₹9,000 a month plus a one-time ₹6,000 joining grant (<a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2263832&amp;reg=48&amp;lang=2" rel="noopener">PIB, 2026</a>); age 18 to 25, and new internships run 6 or 9 months. Final-year students can apply with an NOC (<a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2254498&amp;reg=3&amp;lang=1" rel="noopener">PIB</a>). Check the current round on <a href="https://pminternship.mca.gov.in" rel="noopener">the portal</a>.</td></tr></table></div>
+<tr><td>PM Internship Scheme</td><td>Government-backed corporate internships</td><td>₹9,000 a month plus a one-time ₹6,000 joining grant (<a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2263832&amp;reg=48&amp;lang=2" rel="noopener">PIB, 2026</a>); age 18 to 25, and new internships run 6 or 9 months. Final-year students can apply with an NOC (<a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2254498&amp;reg=3&amp;lang=1" rel="noopener">PIB</a>); students in earlier years cannot. You also cannot apply if you, a parent or your spouse earned above ₹12 lakh in the last financial year, or one of you is a permanent government employee (portal FAQ, checked 2 January 2027). Check the current round on <a href="https://pminternship.mca.gov.in" rel="noopener">the portal</a>.</td></tr></table></div>
 
 <h2 id="scripts">Copy-paste scripts</h2>
 <h3>Cold email to a founder</h3>

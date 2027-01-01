@@ -9,7 +9,7 @@ module.exports = {
   section: 'Colleges',
   keywords: 'how to check college is genuine, fake university list ugc, is my college aicte approved, how to verify naac grade, nirf placement data, fake placement claims college, college admission fraud india, ugc refund policy, pgdm vs mba aicte, college checklist before admission',
   head: '\n<style>.sheet .check label{overflow-wrap:anywhere}</style>',
-  published: '2026-11-07', modified: '2026-12-31', checked: '2026-12-31',
+  published: '2026-11-07', modified: '2027-01-02', checked: '2027-01-02',
   image: '/images/guides/college-check-in-6-steps.webp',
   cta: ['/colleges/', 'College Directory →'],
   tldr: [
@@ -128,7 +128,7 @@ module.exports = {
 
     <h2 id="refund">Fees, refunds and getting your documents back</h2>
     <ul>
-      <li><b>Refunds:</b> UGC issues a fee refund notice for the academic year. The latest we found is for <a href="https://www.ugc.gov.in/pdfnews/1857727_Fee-Refund-Policy-2025-26.pdf" rel="noopener" target="_blank">2025-26</a>; we found none for 2026-27. Open it for the cut-off dates and the processing fee that can be kept (₹1,000 at most in the notices we have seen), and read your institution’s own refund rule too. AICTE and state counselling bodies have their own rules for their admissions.</li>
+      <li><b>Refunds:</b> UGC issues a fee refund notice for the academic year. The latest we found is for <a href="https://www.ugc.gov.in/pdfnews/1857727_Fee-Refund-Policy-2025-26.pdf" rel="noopener" target="_blank">2025-26</a>; we found no separate notice for 2026-27 (checked 2 January 2027). Open it for the cut-off dates and the processing fee that can be kept (₹1,000 at most in the notices we have seen), and read your institution’s own refund rule too. AICTE and state counselling bodies have their own rules for their admissions.</li>
       <li><b>Original certificates:</b> institutions should not retain your original documents. Submit attested copies and show originals for verification.</li>
       <li><b>Get everything in writing:</b> fee receipts, refund policy, scholarship or fee-waiver promises, hostel terms.</li>
     </ul>
