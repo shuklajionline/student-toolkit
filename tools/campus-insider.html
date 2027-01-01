@@ -109,18 +109,27 @@ function draw(){
 $('weights').innerHTML=AREAS.map((a,i)=>'<div><label for="w'+i+'">'+a+': importance</label><select id="w'+i+'" data-w="'+i+'">'+[[1,'A little'],[2,'Quite a lot'],[3,'Very much']].map(([v,l])=>'<option value="'+v+'"'+(data.weights[i]==v?' selected':'')+'>'+l+'</option>').join('')+'</select></div>').join('');
 $('cards').innerHTML=data.colleges.map((c,n)=>{
 const box=(k,label,v,extra)=>'<div><label for="'+k+n+'">'+label+'</label><input id="'+k+n+'" data-n="'+n+'" data-k="'+k+'" type="number" inputmode="decimal" '+extra+' value="'+num(v)+'"></div>';
-return '<div class="panel" data-card="'+n+'"><label for="name'+n+'">College</label><input id="name'+n+'" data-n="'+n+'" data-k="name" maxlength="80" value="'+esc(c.name||'')+'"><div class="pair">'+AREAS.map((a,i)=>box('s'+i,a,c.scores[i],'min="1" max="10" step="1"')).join('')+box('fee','Total fee, ₹ lakh',c.fee,'min="0" step="0.1"')+box('pay','Median pay, ₹ lakh a year',c.pay,'min="0" step="0.1"')+'</div><label for="note'+n+'" style="margin-top:10px">Your notes</label><textarea id="note'+n+'" data-n="'+n+'" data-k="note" maxlength="600">'+esc(c.note||'')+'</textarea><p class="total" id="t'+n+'"></p><p class="dim" id="y'+n+'"></p><div class="row"><button type="button" class="btn alt" data-x="'+n+'">Remove</button></div></div>';
+return '<div class="panel" data-card="'+n+'"><label for="name'+n+'">College</label><input id="name'+n+'" data-n="'+n+'" data-k="name" maxlength="80" value="'+esc(c.name||'')+'"><div class="pair">'+AREAS.map((a,i)=>box('s'+i,a,c.scores[i],'min="1" max="10" step="1"')).join('')+box('fee','Total fee, ₹ lakh',c.fee,'min="0" step="0.1"')+box('pay','Median pay, ₹ lakh a year',c.pay,'min="0" step="0.1"')+'</div><label for="note'+n+'" style="margin-top:10px">Your notes</label><textarea id="note'+n+'" data-n="'+n+'" data-k="note" maxlength="600">'+esc(c.note||'')+'</textarea><p class="total" id="t'+n+'"></p><p class="dim" id="y'+n+'"></p><p class="dim" id="p'+n+'" style="margin-top:8px"></p><div class="row"><button type="button" class="btn alt" data-x="'+n+'">Remove</button></div></div>';
 }).join('');
 sums();
 }
 const totals=()=>data.colleges.map(c=>Compare.total(c.scores.map(Number),data.weights.map(Number)));
 const label=(c,n)=>(c.name||'').trim()||'College '+(n+1);
+// ticks saved by Check My College (key payCheck1), matched on the college name
+const norm=v=>String(v).toLowerCase().replace(/&/g,' and ').replace(/['’.]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+function pay(c,n){
+const name=(c.name||'').trim();let e=null;
+try{e=(JSON.parse(localStorage.getItem('payCheck1'))||{})[norm(name)]}catch(x){}
+const seen=e&&Array.isArray(e.marks)?e.marks.filter(v=>v===1).length:0;
+$('p'+n).innerHTML=!name||data.example?'':(e?seen+' of 7 fee proofs seen. ':'Before you pay: ')+'<a href="/tools/check-my-college.html?q='+encodeURIComponent(name)+'#proofs">Check this college</a>';
+}
 function sums(){
 const t=totals(),top=Math.max(0,...t.filter(x=>x!==null)),lead=[];
 data.colleges.forEach((c,n)=>{
 $('t'+n).textContent=t[n]===null?'–':t[n]+' / 10';
 const y=Compare.years(+c.fee,+c.pay);
 $('y'+n).textContent=y===null?'':'The fee equals '+y+(y===1?' year':' years')+' of that median pay.';
+pay(c,n);
 const best=t.filter(x=>x!==null).length>1&&t[n]===top;
 document.querySelector('[data-card="'+n+'"]').classList.toggle('best',best);
 if(best)lead.push(label(c,n));
