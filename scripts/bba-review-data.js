@@ -1,4 +1,4 @@
-// Facts for the BBA reviews, checked 31 December 2026. Edit here, then run: node scripts/build-bba-reviews.js
+// Facts for the BBA reviews, checked 31 December 2026 and 2 January 2027. Edit here, then run: node scripts/build-bba-reviews.js
 // Rule: every figure has a source. "Unofficial" figures say so in the text next to them.
 const DU_R1 = 'https://admission.uod.ac.in/userfiles/17072026-CutOff_UG_Round_One_compressed.pdf';
 const SS = 'https://sscbs.du.ac.in/';
@@ -7,7 +7,7 @@ const link = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
 
 module.exports = [
 {
-  slug: 'sscbs-delhi', short: 'SSCBS Delhi', name: 'Shaheed Sukhdev College of Business Studies', url: SS,
+  slug: 'sscbs-delhi', checked: '2027-01-02', short: 'SSCBS Delhi', name: 'Shaheed Sukhdev College of Business Studies', url: SS,
   h1: 'SSCBS Delhi: BBA (FIA) and BMS review',
   title: 'SSCBS Delhi BBA (FIA) and BMS: Cutoff, Fees, Placements',
   desc: 'SSCBS Delhi review: BBA (FIA) and BMS, DU 2026 round 1 CUET scores, maths rule, hostel seats and the 2023-24 placement report, with sources.',
@@ -23,7 +23,7 @@ module.exports = [
 {table:cut}
 <p>BBA (FIA) row: ${link(DU_R1, 'University of Delhi round 1 list, 17 July 2026')}, read through a search extract. BMS row: ${link(C360_BBA, 'Careers360 (not official)')}. Compare other colleges in our <a href="/tools/college-predictor.html">college predictor</a>.</p>{chart}`,
       { cut: [['Course', 'General', 'EWS', 'OBC-NCL', 'SC', 'ST'], ['BBA (FIA)', '806.46', '742.57', '684.94', '585.68', '475.23'], ['BMS', '783.39', '710.71', '638.63', '563.96', '440.51']] }],
-    ['Placements', `{table:pl}<p>These are college-wide figures from the ${link('http://placements.sscbs.du.ac.in/wp-content/uploads/2024/08/Placement_Report_2023-24.pdf', 'SSCBS placement report 2023-24')}. It does not mean every student gets this: ask how many sought placement and how many were placed. A newer official figure could not be read on the day we checked; look on the ${link('https://placements.sscbs.du.ac.in/', 'Career Development Centre site')}.</p>`,
+    ['Placements', `{table:pl}<p>These are college-wide figures from the ${link('http://placements.sscbs.du.ac.in/wp-content/uploads/2024/08/Placement_Report_2023-24.pdf', 'SSCBS placement report 2023-24')}. It does not mean every student gets this: ask how many sought placement and how many were placed. This is the latest official report we could open (checked 2 January 2027). Figures for 2024-25 are being shared on social media, but we could not open an official report for that year, so we do not show them. Look on the ${link('https://placements.sscbs.du.ac.in/', 'Career Development Centre site')}.</p>`,
       { pl: [['Measure', '2023-24'], ['Average package', '₹10.97 lakh a year'], ['Median package', '₹10.20 lakh a year'], ['Highest package', '₹28 lakh a year'], ['Companies', 'More than 80'], ['Largest recruiter', 'Alvarez & Marsal, 24 offers']] }],
     ['Fees and hostel', `<p>We could not read the amount on the official notice. Unofficial college listings put the three-year course fee at roughly ₹75,000, about ₹25,000 to ₹28,000 a year (${link('https://www.careers360.com/colleges/shaheed-sukhdev-college-of-business-studies-delhi/fees', 'Careers360')}, not official). Confirm it on the ${link(SS + 'course-fee-for-2026-27/', 'official course fee notice 2026-27')}.</p>
 <p>The college <strong>does have a hostel</strong>: 93 seats for boys and 84 for girls, shared across all years and courses, given for one academic year at a time. Read the charges in the ${link(SS + 'wp-content/uploads/2026/07/SSCBS-Hostel-Information-Bulletin-2026-27-1.pdf', 'hostel information bulletin 2026-27')}. Plan for private accommodation if you do not get a seat.</p>`],
@@ -76,7 +76,7 @@ module.exports = [
   faq: [['What is the Christ University BBA fee for 2027?', '₹2,66,000 a year for Karnataka students and ₹2,86,000 a year for other Indian states at the Central Campus, plus a registration fee.'], ['Does Christ University accept CUET for BBA?', 'The BBA selection is Christ’s own: Entrance Test, Skill Assessment, Micro Presentation and Personal Interview.'], ['What is the last date to apply?', 'The course page shows applications open until 24 March 2027 for limited seats. Apply early.']],
 },
 {
-  slug: 'nmims-bba', short: 'NMIMS Mumbai BBA', name: 'NMIMS Anil Surendra Modi School of Commerce', url: 'https://commerce.nmims.edu/',
+  slug: 'nmims-bba', checked: '2027-01-02', short: 'NMIMS Mumbai BBA', name: 'NMIMS Anil Surendra Modi School of Commerce', url: 'https://commerce.nmims.edu/',
   h1: 'NMIMS Mumbai BBA (ASMSOC) review',
   title: 'NMIMS Mumbai BBA: Fees, NPAT, Placements and NIRF Rank',
   desc: 'NMIMS Mumbai BBA: the two official 2026-27 fee figures, NPAT eligibility, highest and average package from the school, and NIRF 2025 rank.',
@@ -87,6 +87,7 @@ module.exports = [
     bars: [['3-year fee (lower figure)', 13.5], ['3-year fee (higher figure)', 14.25], ['Average package a year', 6.66], ['Highest package a year', 24.3]] },
   sections: [
     ['Fees', `<p>NMIMS’s own documents show two amounts for the 2026-27 batch: <strong>₹4,75,000 a year</strong> for BBA in the ${link('https://nmims.edu/docs/2027/NPAT_NCET_MST_NLAT-2027.pdf', 'NPAT 2027 brochure')} and <strong>₹4,50,000 a year</strong> on the ${link('https://npat.nmims.edu/commerce.php', 'NPAT commerce page')}. The brochure says fees for the 2027 batch are told at admission. Over three years that is ₹13.5 to 14.25 lakh before any rise, hostel or food.</p>`],
+    ['NPAT 2027 registration', `<p>Registration for the 2027 tests opened on 30 November 2026. It runs in two phases: the first closes in February 2027 and the second on <strong>30 April 2027</strong>. Test windows differ by campus and school, so read the exact dates for Mumbai in the ${link('https://nmims.edu/docs/2027/NPAT_NCET_MST_NLAT-2027.pdf', 'NPAT 2027 brochure')} before you register (read through search extracts, checked 2 January 2027).</p>`],
     ['Eligibility and entrance', `<p>For BBA you need at least 50% in 10+2 and must take NPAT; final-year Class 12 students can apply. Mathematics or Statistics is compulsory only for BBA (FinTech) and B.Sc. Finance. Source: ${link('https://npat.nmims.edu/commerce.php', 'NPAT commerce page')}. Other undergraduate courses at the school are listed on its ${link('https://commerce.nmims.edu/program/', 'programme page')}.</p>`],
     ['Placements', `{table:pl}<p>From the school’s ${link('https://commerce.nmims.edu/placements/', 'placements page')}, which calls the current BBA figures “ongoing placements”, so they are not a final report. The average here means a few very high offers can pull the figure up; ask for the median.</p>{chart}`,
       { pl: [['BBA', 'A year'], ['Average package', '₹6.66 lakh'], ['Highest package', '₹24.30 lakh']] }],
@@ -118,7 +119,7 @@ module.exports = [
   faq: [['What is the SCMS Pune BBA fee?', '₹4,43,000 a year academic fee for the 2027-28 batch, plus a ₹20,000 refundable deposit. Hostel and mess are extra.'], ['Which entrance exam is needed?', 'SET, followed by an online personal interview. SET 2027 registration ends on 15 April 2027.'], ['What is the median package?', '₹7 lakh a year for 2025-26, as published by the college.']],
 },
 {
-  slug: 'kiit-bba', short: 'KIIT BBA', name: 'KIIT School of Management', url: 'https://ksom.ac.in/programs/bba-full-time/',
+  slug: 'kiit-bba', checked: '2027-01-02', short: 'KIIT BBA', name: 'KIIT School of Management', url: 'https://ksom.ac.in/programs/bba-full-time/',
   h1: 'KIIT Bhubaneswar BBA review',
   title: 'KIIT BBA 2027: Eligibility, Selection, Fees and Checks',
   desc: 'KIIT School of Management BBA: 50% in Class 10 and 12, KIITEE or UGAT with interview, NAAC A++, and an honest note on fees and placements.',
@@ -129,6 +130,8 @@ module.exports = [
     steps: ['Score at least 50% in Class 10 and Class 12', 'Take KIITEE, or use a valid UGAT score', 'Attend the personal interview', 'Before paying: ask for the full fee and BBA placement figures in writing'] },
   sections: [
     ['Who can apply', `<p>You need at least 50% aggregate in both Class 10 and Class 12; students waiting for their Class 12 result can apply. Selection uses your KIITEE score, or a UGAT score with career marks, and a personal interview. KIIT’s brochure also asks for one of Mathematics, Business Mathematics, Economics or Statistics in 10+2. Sources: ${link('https://ksom.ac.in/programs/bba-full-time/process-and-eligibility/', 'eligibility and selection')}, ${link('https://kiitee.kiit.ac.in/', 'KIITEE site')}.</p>{chart}`],
+    ['KIITEE 2027 dates', `{table:d}<p>The brochure says there is no application or examination fee for KIITEE 2027, and that dates can change. Source: ${link('https://kiitee.kiit.ac.in/wp-content/uploads/2026/11/Information-Brochure-17th-November-2027.pdf', 'KIITEE 2027 information brochure')} (read through search extracts, checked 2 January 2027).</p>`,
+      { d: [['Phase', 'Apply by', 'Test'], ['Phase 1', '8 April 2027', '16 to 20 April 2027'], ['Phase 2', '30 May 2027', '4 to 6 June 2027']] }],
     ['Fees', `<p>We could not read a current official BBA fee. Unofficial listings put the three-year tuition at about <strong>₹10.5 to 11.4 lakh</strong>, before hostel (${link('https://www.shiksha.com/college/kiit-school-of-management-kalinga-institute-of-industrial-technology-bhubaneswar-32416/courses/bba-bc', 'Shiksha')}, ${link('https://collegedunia.com/college/18279-kiit-school-of-management-ksom-bhubaneswar/courses-fees', 'Collegedunia')}; not official). That is much more than the ₹7.5 lakh our earlier page showed. Ask KIIT for the fee sheet of your year.</p>`],
     ['Placements and accreditation', `<p>We found no official BBA placement figure. Averages published for the school’s MBA do not apply to BBA students, so we do not show them. KIIT states that it holds a NAAC <strong>A++</strong> grade (${link('https://kiit.ac.in/faq-items/what-is-the-accreditation-of-kiit/', 'KIIT accreditation page')}). A grade for the university says nothing about BBA salaries.</p>`],
   ],
@@ -137,7 +140,7 @@ module.exports = [
   faq: [['What is the eligibility for KIIT BBA?', 'At least 50% aggregate in Class 10 and Class 12, then KIITEE or UGAT and a personal interview.'], ['What is the KIIT BBA fee?', 'We could not read an official current figure. Unofficial listings show about ₹10.5 to 11.4 lakh tuition for three years; confirm with KIIT.'], ['How long is the course?', 'Three years, with a fourth year for an Honours or Research degree.']],
 },
 {
-  slug: 'loyola-college-bba', short: 'Loyola College BBA', name: 'Loyola College, Chennai', url: 'https://www.loyolacollege.edu/bba/home',
+  slug: 'loyola-college-bba', checked: '2027-01-02', short: 'Loyola College BBA', name: 'Loyola College, Chennai', url: 'https://www.loyolacollege.edu/bba/home',
   h1: 'Loyola College Chennai BBA review',
   title: 'Loyola College Chennai BBA: Admission, Fees and Checks',
   desc: 'Loyola College Chennai BBA runs in Shift II. How admission works, why published fee figures disagree, and what to ask the college before you join.',
@@ -147,7 +150,7 @@ module.exports = [
   chart: { file: 'loyola-chennai-bba-admission-steps', title: 'Loyola BBA: steps and checks', note: 'Based on the college’s admission pages.',
     steps: ['Watch for the UG portal: it opened just before the Tamil Nadu Class 12 result', 'Apply online on the college’s own portal', 'Check the selection list on the college site', 'Before paying: confirm fee, shift timing and BBA placement figures'] },
   sections: [
-    ['Admission', `<p>Applications are made online on the college’s ${link('https://admission.loyolacollege.edu/ugonlineapplication/application/home/', 'UG application portal')}, and ${link('https://www.loyolacollege.edu/selection-lists', 'selection lists')} are published by the college. For 2025-26 the portal opened two days before the Tamil Nadu Class 12 results. The college says it takes <strong>no donation</strong> for admission: be careful of anyone who offers a seat for money. Department page: ${link('https://www.loyolacollege.edu/bba/home', 'BBA')}.</p>
+    ['Admission', `<p>Applications are made online on the college’s ${link('https://admission.loyolacollege.edu/ugonlineapplication/application/home/', 'UG application portal')}, and ${link('https://www.loyolacollege.edu/selection-lists', 'selection lists')} are published by the college. The college’s pages say the portal opens two days before the Tamil Nadu Class 12 results; we found no 2027-28 dates yet (checked 2 January 2027). The college says it takes <strong>no donation</strong> for admission: be careful of anyone who offers a seat for money. Department page: ${link('https://www.loyolacollege.edu/bba/home', 'BBA')}.</p>
 <p>We could not read the current minimum marks for this course on an official page. Read the 2027 prospectus when it is out.</p>{chart}`],
     ['Fees', `<p>We found no official BBA fee. Third-party sites show figures from under ₹50,000 to over ₹3 lakh for the whole course, often without saying which seat or which year. Because they disagree so much, we show none as fact. Ask the college for the Shift II BBA fee sheet.</p>`],
     ['Placements', `<p>The college has a ${link('https://www.loyolacollege.edu/placement/home', 'Training and Placement Cell')}. We found no official BBA-only package figure, so the earlier ₹4 to 5 lakh figure has been removed. Ask how many BBA students sought placement, how many were placed and the median package.</p>`],
@@ -157,7 +160,7 @@ module.exports = [
   faq: [['Is the Loyola BBA in Shift II?', 'Yes. The college’s BBA page lists the department under Shift II, started in 1999.'], ['What is the Loyola College BBA fee?', 'We found no official figure and third-party figures disagree widely. Ask the college.'], ['Is there a management quota or donation?', 'The college says it accepts no donation for admission.']],
 },
 {
-  slug: 'st-xaviers-mumbai', short: 'St. Xavier’s Mumbai BMS', name: 'St. Xavier’s College, Mumbai', url: 'https://xaviers.edu/admissions/degree/under-graduate/bms/',
+  slug: 'st-xaviers-mumbai', checked: '2027-01-02', short: 'St. Xavier’s Mumbai BMS', name: 'St. Xavier’s College, Mumbai', url: 'https://xaviers.edu/admissions/degree/under-graduate/bms/',
   h1: 'St. Xavier’s Mumbai: B.Com in Management Studies (BMS) review',
   title: 'St. Xavier’s Mumbai BMS: Fees, XET Pattern and Merit Rule',
   desc: 'St. Xavier’s College Mumbai BMS is now B.Com (Management Studies): ₹90,000 a year, XET 2026 paper pattern, 60:40 merit rule and eligibility.',
@@ -167,7 +170,7 @@ module.exports = [
   chart: { file: 'st-xaviers-mumbai-bms-xet-pattern', title: 'XET 2026 paper for BMS: share of marks', note: 'Out of 100 marks. From the college’s 2026 admission notice.', max: 40,
     bars: [['General knowledge and current affairs', 30], ['Maths and data interpretation', 30], ['Logical and visual reasoning', 20], ['English', 20]] },
   sections: [
-    ['Fees', `<p>The college lists <strong>₹90,000 a year</strong> for each year of the 2026-2029 batch and says fees can be revised: about ₹2.7 lakh for three years. Source: ${link('https://xaviers.edu/admissions/degree/under-graduate/bms/', 'official BMS page')}. The 2027 batch notice is not out yet.</p>`],
+    ['Fees', `<p>The college lists <strong>₹90,000 a year</strong> for each year of the 2026-2029 batch and says fees can be revised: about ₹2.7 lakh for three years. Source: ${link('https://xaviers.edu/admissions/degree/under-graduate/bms/', 'official BMS page')}. We found no 2027 batch notice (checked 2 January 2027).</p>`],
     ['XET and merit (2026 cycle)', `<p>The 2026 test had 100 marks. Final merit was 60% test score and 40% Class 12 marks, category wise. Maths questions were at Class 10 level. You must have cleared Class 12 at the first attempt, and the 2026 notice also set a date-of-birth limit.</p>{chart}
 <p>Source: ${link('https://xaviers.edu/files/admission%202026/xet/notices/BAMCJ%20(BMM)%20BCom%20MS%20(BMS)%20Admission%20Notice%202026.pdf', '2026 admission notice')}. In 2026 applications ran from 24 February and the Mumbai test was in early May. Those dates are over; watch ${link('https://xaviers.edu/', 'xaviers.edu')} early in 2027.</p>`],
     ['Placements', `<p>We found no official placement report for this course, so we have removed the earlier ₹5 to 6 lakh average. Ask the college how many students were placed and at what median package.</p>`],
