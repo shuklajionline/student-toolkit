@@ -225,3 +225,6 @@ Every page that is not a redirect stub now loads `ui.css` (checked by script). L
 ## Study abroad data (2 January 2027, PR #42; web search only)
 - FMGE: latest overall is the October 2026 session (22.9%); country figures stop at December 2025. Finland fee 670/900 euros, Netherlands 263 euros for 2027.
 - Recheck: FMGE 2026 country figures (yearly NBEMS report, date not announced); Denmark 2027 self-support level; Norway permit fee; Swiss work hours and 6-month search; Korea money for India; Sweden on migrationsverket.se (host blocked here); US visa integrity fee start; Germany blocked amount for late 2027.
+
+## Recheck
+- College predictor (2 Jan, PR #45): 2027 closing figures not out. Recheck CLAT after the 7 Jan hearing, AILET merit lists (8 Jan reported), CUET 2027 bulletin (January), JEE Session 2 window, MAH-CET form; dates live in tools/cp/plan.js. DU 2026 rounds 2-3 and CLAT 2026 final ranks not loaded (unreadable / sources disagree).
