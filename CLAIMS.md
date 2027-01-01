@@ -66,4 +66,4 @@ Next, for every other shift at 03:00 or 08:00
 38. TOOL check my college and campus insider: guided check before paying fees with a clear result and the missing proofs, ready questions to the college, refund and complaint steps by official rules: reserved for night team H, 2 January 03:00
 39. TOOL letter writer (`tools/letter-writer.html`): reply and reminder letters, tone choice, date and attachment check, saved student details on the device: reserved for night team D, 2 January 03:00
 40. TOOL tools hub (`tools/index.html`, allowed here): "My week": a card on the student's own device that shows the saved attendance, CGPA target, shortlist dates and plans from the other tools with the next thing to do; useful also when nothing is saved yet: open
-41. STRATEGY roadmap of the next upgrades, `ROADMAP.md` on this branch, see "Strategy team" in RULES.md: reserved for night team I, 2 January 03:00
+41. STRATEGY roadmap of the next upgrades, `ROADMAP.md` on this branch, see "Strategy team" in RULES.md: reserved for night team I, 2 January 03:00; claimed 2 Jan 03:02 IST claude/company-log
