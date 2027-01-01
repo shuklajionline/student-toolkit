@@ -238,15 +238,8 @@
   <div id="status">◉ SCANNER ACTIVE</div>
 </div>
 
-<script type="importmap">
-{
-  "imports": {
-    "@mediapipe/tasks-vision": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.18/vision_bundle.mjs"
-  }
-}
-</script>
-<script type="module">
-import { FaceLandmarker, FilesetResolver } from "@mediapipe/tasks-vision";
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.18/vision_bundle.js"></script>
+<script>
 
 const video = document.getElementById('video');
 const canvas = document.getElementById('overlay');
@@ -485,9 +478,22 @@ function loop() {
   updateSim(); updateWave(); updateUI();
 }
 
+function waitForVision() {
+  return new Promise((resolve, reject) => {
+    if (window.vision) return resolve(window.vision);
+    let tries = 0;
+    const id = setInterval(() => {
+      tries++;
+      if (window.vision) { clearInterval(id); resolve(window.vision); }
+      else if (tries > 60) { clearInterval(id); reject(new Error('MediaPipe library failed to load. Check your internet connection and reload.')); }
+    }, 250);
+  });
+}
+
 async function init() {
-  const fr = await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.18/wasm");
-  faceLandmarker = await FaceLandmarker.create(fr, {
+  const v = await waitForVision();
+  const fr = await v.FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.18/wasm");
+  faceLandmarker = await v.FaceLandmarker.create(fr, {
     baseOptions: { modelAssetPath: "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.18/face_landmarker.task", delegate: "GPU" },
     runningMode: "VIDEO", numFaces: 1,
     outputFaceBlendshapes: false,
