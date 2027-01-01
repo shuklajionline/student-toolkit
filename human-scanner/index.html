@@ -473,8 +473,11 @@ function loop() {
       const r = faceLandmarker.detectForVideo(video, now);
       drawFace(r.faceLandmarks);
     } catch(e) {}
+  } else {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    faceBox.style.display = 'none';
   }
-  if (sim.faceDetected) { maybeChangeEmotion(); maybeLieFlash(); }
+  maybeChangeEmotion(); maybeLieFlash();
   updateSim(); updateWave(); updateUI();
 }
 
@@ -501,35 +504,57 @@ async function init() {
   });
 }
 
+function showErr(msg) {
+  errMsg.textContent = msg;
+  errMsg.style.display = 'block';
+  startBtn.textContent = 'INITIALIZE';
+  startBtn.disabled = false;
+}
+
 startBtn.addEventListener('click', async () => {
-  startBtn.textContent = 'LOADING...';
+  startBtn.textContent = 'OPENING CAMERA...';
   startBtn.disabled = true;
+  errMsg.style.display = 'none';
+
+  // Step 1: get camera
+  let stream;
   try {
-    const stream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } },
-      audio: false
-    });
-    video.srcObject = stream;
-    await video.play();
-    await init();
-    splash.classList.add('hide');
-    setTimeout(() => {
-      splash.style.display = 'none';
-      container.style.display = 'block';
-      scanline.style.display = 'block';
-      statusEl.style.display = 'block';
-      document.getElementById('panelLeft').classList.add('active');
-      document.getElementById('panelRight').classList.add('active');
-      running = true;
-      loop();
-    }, 500);
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
   } catch (e) {
-    errMsg.textContent = e.name === 'NotAllowedError' ? 'Camera access denied. Tap the lock icon in your browser address bar, allow camera, and reload.'
-      : 'Could not start camera: ' + e.message;
-    errMsg.style.display = 'block';
-    startBtn.textContent = 'INITIALIZE';
-    startBtn.disabled = false;
+    if (e.name === 'NotAllowedError' || e.name === 'PermissionDeniedError') {
+      return showErr('Camera blocked. Tap the lock/site-settings icon in Chrome address bar → allow Camera → reload the page.');
+    }
+    if (e.name === 'NotFoundError') {
+      return showErr('No front camera found on this device.');
+    }
+    return showErr('Camera error: ' + e.name + ' — ' + e.message);
   }
+
+  video.srcObject = stream;
+  try { await video.play(); } catch(e) { return showErr('Could not play camera feed: ' + e.message); }
+
+  // Step 2: load AI model (camera already running)
+  startBtn.textContent = 'LOADING AI...';
+  try {
+    await init();
+  } catch (e) {
+    // Camera works, model failed — still show camera with simulated data
+    console.warn('MediaPipe failed, running without face tracking:', e);
+    sim.faceDetected = true; // pretend face is always detected
+    faceLandmarker = null;
+  }
+
+  splash.classList.add('hide');
+  setTimeout(() => {
+    splash.style.display = 'none';
+    container.style.display = 'block';
+    scanline.style.display = 'block';
+    statusEl.style.display = 'block';
+    document.getElementById('panelLeft').classList.add('active');
+    document.getElementById('panelRight').classList.add('active');
+    running = true;
+    loop();
+  }, 500);
 });
 </script>
 </body>
