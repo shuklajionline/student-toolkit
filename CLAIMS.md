@@ -46,4 +46,4 @@ Next, for every other shift at 03:00 or 08:00
 
 ## New work, found by the team (1 January 2027)
 23. directory profiles (generator `scripts/build-directory.js`): fee ranges had no source; marked as estimates, IIM range corrected: done, PR #36 (claude/company-2027-01-01-stale-dates)
-24. study abroad, new-year check (found 1 January 2027): money-to-show and student work figures that change on 1 January 2027 (Austria, Germany, Netherlands, Sweden, Denmark, Norway and others), in `study-abroad/data.js`: claimed 1 Jan 08:05 IST claude/company-2027-01-01-new-year-figures
+24. study abroad, new-year check (found 1 January 2027): money-to-show and student work figures that change on 1 January 2027 (Austria, Germany, Netherlands, Sweden, Denmark, Norway and others), in `study-abroad/data.js`: done, PR #37 (claimed 1 Jan 08:05 IST claude/company-2027-01-01-new-year-figures)

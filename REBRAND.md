@@ -213,3 +213,7 @@ All 22 pages in `colleges/mba/` are moved (iit-bombay.html is a redirect). Topic
 
 ## Rebranding finished (1 January 2027)
 Every page that is not a redirect stub now loads `ui.css` (checked by script). Last two: colleges hub (PR #34) and Earn With AI guide (PR #35, noindex, no new SEO research; estimates labelled).
+
+## Study abroad, new-year figures (1 January 2027, PR #37; no new keyword research)
+- Austria 2027 rates (pv.at), Sweden 2027 = our sum 18% x SEK 59,600, Spain IPREM still 600, Norway rate ends July 2027, Finland language rule from 4 October 2027.
+- Recheck: Sweden on migrationsverket.se; Denmark 2027 level (nyidanmark still showed 2026); Germany after the BAfoeG vote due 14 January 2027.
