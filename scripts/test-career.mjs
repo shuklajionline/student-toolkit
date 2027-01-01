@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 const html = fs.readFileSync(new URL('../tools/career-path-finder.html', import.meta.url), 'utf8');
 const code = html.slice(html.indexOf('/* career data and matching'), html.indexOf("if(typeof document!=='undefined'){"));
-const D = vm.runInNewContext(code + ';({CAREERS,SOURCES,STREAMS,LIKES,SUBJECTS,VALUES,access,shortlist})', {});
+const D = vm.runInNewContext(code + ';({CAREERS,SOURCES,STREAMS,LIKES,SUBJECTS,VALUES,access,shortlist,TASKS,DATES,NODATE,FEES,nextDate,total,verdict})', {});
 const career = id => D.CAREERS.find(c => c.id === id);
 const state = (id, stream) => D.access(career(id), stream)[0];
 const ids = list => list.map(m => m.c.id);
@@ -43,4 +43,27 @@ assert(!ids(r.list).includes('doctor') && ids(r.closed).includes('doctor'));
 r = D.shortlist({ stream: 'commerce', marks: 42, likes: ['writing', 'social'], subjects: ['English'], value: 'respect' });
 assert.equal(r.list.find(m => m.c.id === 'lawyer').low, true);
 assert.equal(D.shortlist({ stream: 'pcm', marks: 90, likes: [], subjects: ['Maths'], value: 'stable' }).list.length, 0);
+// one-week trial: every career has five tasks; dates, fees and verdicts point at real careers and sources
+for (const c of D.CAREERS) assert.equal(D.TASKS[c.id].length, 5, c.id + ' tasks');
+for (const [id, list] of Object.entries(D.DATES)) { assert(career(id), id); list.forEach((e, i) => { assert(D.SOURCES[e[2]], id + ' ' + e[2]); if (i) assert(e[0] > list[i - 1][0], id + ' date order'); }); }
+for (const [id, f] of Object.entries(D.FEES)) { assert(career(id), id); assert(D.SOURCES[f[2]], id + ' ' + f[2]); }
+// by hand: 2 January to 3 February 2027 = 29 days left in January + 3 = 32
+assert.equal(D.nextDate('software', '2027-01-02').days, 32);
+// after registration closes the exam is next: 4 February to 2 April = 24 + 31 + 2 = 57
+assert.equal(D.nextDate('software', '2027-02-04').days, 57);
+// NDA (I) has passed on 12 April, so NDA (II) on 19 September: 18+31+30+31+31+19 = 160
+assert.equal(D.nextDate('officer', '2027-04-12').days, 160);
+assert.equal(D.nextDate('software', '2027-05-01'), null);
+assert.equal(D.nextDate('doctor', '2027-01-02'), null);
+// course fee plus one application: 400000+1000, 0+1700, no sourced fee for a web designer
+assert.equal(D.total('software', 400000), 401000);
+assert.equal(D.total('doctor', 0), 1700);
+assert.equal(D.total('webdev', 25000), 25000);
+assert.equal(D.total('software', ''), null);
+assert.equal(D.total('software', -5), null);
+const v = (a, b, s, ...r) => D.verdict(career(a), career(b), s, ...r);
+assert.match(v('doctor', 'software', 'pcm', 0, 0), /Doctor \(MBBS\) needs other subjects/);
+assert.match(v('software', 'data', 'pcm', 5, 5, 'no', 'like'), /better about Data analyst/);
+assert.match(v('software', 'data', 'pcm', 2, 0), /Finish the tasks for Data analyst/);
+assert.match(v('software', 'software', 'pcm', 0, 0), /different/);
 console.log('career tests passed: ' + D.CAREERS.length + ' careers');
