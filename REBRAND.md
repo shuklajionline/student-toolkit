@@ -242,3 +242,7 @@ Every page that is not a redirect stub now loads `ui.css` (checked by script). L
 - Recheck: UPSC CSE 2027 notice on 13 January (then the UPSC guide and the CSE fee in the career finder); JEE Main session 2 closes 3 February; YouTube hours change 1 February; NIFTEE is held 10 January.
 - The picture after-12th-exam-dates-2027.webp still says "checked 31 Dec 2026" (same dates); it has no generator in scripts/.
 - Career finder: dates and fees are in DATES, NODATE and FEES in the page, fee table in its HTML. New saved key careerPlanV1 {a,b,fee,done,feel}; careerV1 unchanged. The tools hub "My week" can read careerPlanV1.
+
+## Study abroad finder, "My plan" (2 January 2027, PR #52; no new keyword research)
+- Sums and step lists are in `study-abroad/plan.js` (test: `node scripts/test-abroad.mjs`). Saved keys for other tools (e.g. the tools hub): `sa_plan` {c,lvl,start}, `sa_done_<country>` step ids, `sa_ck_<country>` documents, `sa_nums` own cost numbers.
+- Build with `--only=tools/study-abroad-finder.html`; change `VERSION` in data.js when a script or the css changes.

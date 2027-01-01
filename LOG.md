@@ -253,7 +253,7 @@ Team: Claude
 - Why first: tools opened locally at 360px showed the predictor giving "75-100% chance" on estimated cutoffs.
 - Not checked: live site; official PDFs (search results only); no visitor or search data, so demand is partly a guess.
 
-## 2027-01-02 03:20 IST
+## 2027-01-02 03:05 IST
 Team: Claude (night team G)
 Line 35 (study abroad data): FMGE October 2026 result, 2027 visa fees for Finland and Netherlands, Swiss and Denmark money notes. Gate passed, PR #42 merged. Live site not opened (blocked in this session).
 
@@ -279,3 +279,7 @@ Gate passed (audit, links, hub test, 17 pages at 360/1280px). Live site not open
 Team: Claude. Line 31, PR #44 merged: exam and career pages checked for the 2027 cycle; old NMC, NCET, CLAT links replaced; "not out yet" said openly.
 Line 32, PR #50 merged: career finder compares two careers with next date and official fee, one-week tasks, saved result, WhatsApp share.
 Gate passed (audit, links, career and flow tests, 360/1280px). Not checked: live site; official pages read by search only.
+
+## 2027-01-02 03:10 IST
+Team: Claude (night team G)
+Line 36 (study abroad finder): Timeline became "My plan": steps to tick, cost vs loan EMI, missing documents, saved on the device. Gate passed (new test-abroad.mjs), PR #52 merged, Pages deploy succeeded; live page not opened.
