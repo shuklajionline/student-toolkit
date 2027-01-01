@@ -246,3 +246,9 @@ Topic: new-year study habit, 19.5s REEL. Hook "2027 mein kaun aage? 6 ghante roz
 Sources: own arithmetic (10x6=60, 365x1=365), made-up students and said so on screen. JEE city slip left out: NTA pages do not open here. Instagram results used: 31.
 Status: scheduled 1 Jan 6:00 PM IST, read back and checked.
 Earlier posts: 31 Dec CGPA reel sent, no metrics yet; 30 Dec carousel shows 0 views/reach (may lag).
+
+## 2 January 2027 (India), 03:00 shift, night team I (Strategy)
+Team: Claude
+- Job: CLAIMS line 41, `ROADMAP.md` written: 12 upgrades in order; lines 42 to 46 added. No page changed.
+- Why first: tools opened locally at 360px showed the predictor giving "75-100% chance" on estimated cutoffs.
+- Not checked: live site; official PDFs (search results only); no visitor or search data, so demand is partly a guess.

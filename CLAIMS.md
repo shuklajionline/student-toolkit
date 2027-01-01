@@ -66,4 +66,11 @@ Next, for every other shift at 03:00 or 08:00
 38. TOOL check my college and campus insider: guided check before paying fees with a clear result and the missing proofs, ready questions to the college, refund and complaint steps by official rules: reserved for night team H, 2 January 03:00
 39. TOOL letter writer (`tools/letter-writer.html`): reply and reminder letters, tone choice, date and attachment check, saved student details on the device: reserved for night team D, 2 January 03:00
 40. TOOL tools hub (`tools/index.html`, allowed here): "My week": a card on the student's own device that shows the saved attendance, CGPA target, shortlist dates and plans from the other tools with the next thing to do; useful also when nothing is saved yet: claimed 2 Jan 03:04 IST claude/company-2027-01-02-my-week (daily 03:00 shift)
-41. STRATEGY roadmap of the next upgrades, `ROADMAP.md` on this branch, see "Strategy team" in RULES.md: reserved for night team I, 2 January 03:00; claimed 2 Jan 03:02 IST claude/company-log
+41. STRATEGY roadmap of the next upgrades, `ROADMAP.md` on this branch, see "Strategy team" in RULES.md: done, `ROADMAP.md` (2 January, night team I)
+
+## From the roadmap (`ROADMAP.md`; read the upgrade there before you start)
+42. ROADMAP 1, college predictor: no percentage, 80% mark or Safe/Target/Reach for a cutoff marked estimated; only after line 30 is done: open
+43. ROADMAP 2, college predictor: official JoSAA 2026 closing ranks for JEE Main and Advanced; only after line 42, and facts from the official table first: open
+44. ROADMAP 3, college predictor CUET tab: "Are my subjects right for this DU course?" from the official bulletin: open
+45. ROADMAP 6, tools hub (`tools/index.html`, allowed here): the student's exam and form dates in "My week" with .ics; only after line 40 is done: open
+46. ROADMAP 7, predictor, Check My College, letter writer, career finder: "next step" links that carry the values over: open
