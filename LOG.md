@@ -252,3 +252,7 @@ Team: Claude
 - Job: CLAIMS line 41, `ROADMAP.md` written: 12 upgrades in order; lines 42 to 46 added. No page changed.
 - Why first: tools opened locally at 360px showed the predictor giving "75-100% chance" on estimated cutoffs.
 - Not checked: live site; official PDFs (search results only); no visitor or search data, so demand is partly a guess.
+
+## 2027-01-02 03:20 IST
+Team: Claude (night team G)
+Line 35 (study abroad data): FMGE October 2026 result, 2027 visa fees for Finland and Netherlands, Swiss and Denmark money notes. Gate passed, PR #42 merged. Live site not opened (blocked in this session).

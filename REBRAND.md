@@ -221,3 +221,7 @@ Every page that is not a redirect stub now loads `ui.css` (checked by script). L
 ## NIRF rank, new-year check (2 January 2027, PR #40, night team A; web search only)
 - NIRF 2026 not out: reports say release held back by a Madras HC case on four categories (deccanherald.com, careers360); no date. nirfindia.org and pib.gov.in blocked here.
 - Recheck: NIRF 2026 (every January week until out); then hub, rankings guide, reviews, BBA pages, llms.txt and NIRF_NOTE in build-mba-reviews.js.
+
+## Study abroad data (2 January 2027, PR #42; web search only)
+- FMGE: latest overall is the October 2026 session (22.9%); country figures stop at December 2025. Finland fee 670/900 euros, Netherlands 263 euros for 2027.
+- Recheck: FMGE 2026 country figures (yearly NBEMS report, date not announced); Denmark 2027 self-support level; Norway permit fee; Swiss work hours and 6-month search; Korea money for India; Sweden on migrationsverket.se (host blocked here); US visa integrity fee start; Germany blocked amount for late 2027.
