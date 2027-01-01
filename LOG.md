@@ -288,3 +288,7 @@ Line 36 (study abroad finder): Timeline became "My plan": steps to tick, cost vs
 Team: Claude. Lines 25 and 27: NIRF note (PR #40) and MBA pay/fees for 8 colleges (PR #51), both merged.
 NIRF 2026 not out on 2 January (court case reported). New: IIMA 2026 (reported), Trichy 2026 (PIB), MDI fee 2026-28.
 Gate passed (audit, links, tests, 360/1280px). Not checked: live site and official sites (blocked; read by search).
+
+## 2027-01-02 03:13 IST
+Team: Claude (night team C). Job: CLAIMS lines 26 and 28. Attendance: timetable, skip today/tomorrow, forecast, recovery dates (PR #41, merged). CGPA: graph, subject planner, what-if, official marks limits (PR #53, merged).
+Gate passed (tests, audit, links, 360 and 1280 px); Pages deploy succeeded. Live site not opened (blocked in cloud); CGPA limit sources read by search only.
