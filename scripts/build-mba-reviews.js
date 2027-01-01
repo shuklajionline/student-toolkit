@@ -6,6 +6,8 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
+// Reviews that carry the "2026 list not out" line under the figures (add a slug after checking it).
+const NIRF_NOTE = ['iim-bangalore', 'iim-calcutta', 'iim-lucknow', 'iim-kozhikode', 'iim-indore'];
 const { CHECKED, ISO, COLLEGES, COMPARE } = require('./data/mba-reviews.js');
 const SITE = 'https://studenttoolkit.online';
 if (!fs.existsSync(path.join(ROOT, 'reading.css'))) throw new Error('reading.css is missing: merge main first');
@@ -90,7 +92,7 @@ ${HEADER}
 <section class="tldr" aria-label="Short answer"><h2>Short answer</h2><p>${c.verdict}</p></section>
 <div class="stat-row">${c.facts.map(([k, v]) => `<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('')}</div>
 
-<h2 id="fees">${c.name} fees</h2>
+${NIRF_NOTE.includes(c.slug) ? '<p><small>NIRF 2025 is the latest published ranking: the 2026 list is not out (checked 2 January 2027).</small></p>\n\n' : ''}<h2 id="fees">${c.name} fees</h2>
 <p>${c.feeIntro}</p>
 ${table(['What you pay', 'Amount'], c.fees)}
 ${c.feeNote ? `<p>${c.feeNote}</p>` : ''}
@@ -121,7 +123,7 @@ ${table(['Institute', 'Fee', 'Median pay', 'Average pay'], (c.compare || COMPARE
 ${faq.map(([q, t]) => `<details><summary>${q}</summary><p>${t}</p></details>`).join('\n')}
 
 <h2 id="sources">Sources</h2>
-<ul class="sources">${[...c.sources, ['https://www.nirfindia.org/Rankings/2025/ManagementRanking.html', 'NIRF 2025 management ranking (we found no 2026 management list)']].filter(s => !((c.slug === 'isb-hyderabad' || c.noNirf) && /nirf/.test(s[0]))).map(s => `<li>${a(s)}</li>`).join('')}</ul>
+<ul class="sources">${[...c.sources, ['https://www.nirfindia.org/Rankings/2025/ManagementRanking.html', NIRF_NOTE.includes(c.slug) ? 'NIRF 2025 management ranking (latest published; the 2026 list is not out, checked 2 January 2027)' : 'NIRF 2025 management ranking (we found no 2026 management list)']].filter(s => !((c.slug === 'isb-hyderabad' || c.noNirf) && /nirf/.test(s[0]))).map(s => `<li>${a(s)}</li>`).join('')}</ul>
 <p>These pages were read on 30 and 31 December 2026, some only through search results. Open the official file before you pay anything. Found a mistake? <a href="/contact.html">Tell us</a>. See <a href="/editorial-policy.html">how we check information</a>.</p>
 </article>
 </div></div>
