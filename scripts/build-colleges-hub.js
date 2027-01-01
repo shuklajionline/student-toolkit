@@ -90,7 +90,7 @@ const FAQ = [
   ['Which MBA college here has the lowest fee compared with pay?', 'FMS Delhi. Its semester fees for 2027–29 come to about ₹2.60 lakh and its 2024–26 median pay is ₹29.59 lakh a year. JBIMS Mumbai comes next, but its fee is our estimate and its pay figure is a third-party report.'],
   ['What is the MBA fee at IIM Ahmedabad, Bangalore and Calcutta?', `About ${byFee.map(r => `₹${num(r[6]).toFixed(2)} lakh at ${r[1]}`).join(', ')}. The batch and what the fee covers differ, so open each review for the source.`],
   ['Should I compare median pay or average pay?', 'Median pay where you can. It is the middle offer, so a few very high offers cannot lift it. An average can look much better than what a typical student got.'],
-  ['Is there an official “tier 1” list of colleges?', 'No. “Tier” on this page is our own grouping to make the list easier to filter. The official ranking we show is NIRF 2025 for management.'],
+  ['Is there an official “tier 1” list of colleges?', 'No. “Tier” on this page is our own grouping to make the list easier to filter. The official ranking we show is NIRF 2025 for management, the latest published: the 2026 list was not out on 2 January 2027.'],
   ['Which of these BBA or BMS colleges need maths in Class 12?', 'SSCBS Delhi and DDU College both need Mathematics or Applied Mathematics in Class 12 and in CUET. For the others, check the eligibility rule in the review and on the college site.']
 ];
 
@@ -191,7 +191,7 @@ ${header}
 <ul class="list" id="mba-list">
 ${MBA.map(mbaRow).join('\n')}
 </ul>
-<p class="meta">* Reported by a third-party site, or for an earlier batch. † Worked out by us: ISB fee with GST, JBIMS and TAPMI one year doubled. Fees do not all cover the same things. NIRF ranks: <a href="${NIRF_URL}" target="_blank" rel="noopener">NIRF 2025 management ranking</a>; – means we show no rank.</p>
+<p class="meta">* Reported by a third-party site, or for an earlier batch. † Worked out by us: ISB fee with GST, JBIMS and TAPMI one year doubled. Fees do not all cover the same things. NIRF ranks: <a href="${NIRF_URL}" target="_blank" rel="noopener">NIRF 2025 management ranking</a>; – means we show no rank. NIRF 2025 is the latest published ranking: the 2026 list is not out (checked 2 January 2027).</p>
 
 <h3>Fee compared with pay</h3>
 <figure><img src="${CHART}" width="1200" height="${h}" loading="lazy" alt="${chartAlt}"><figcaption>Total fee divided by one year’s median pay. A shorter bar means the fee is small next to the pay. Only colleges with a median are shown; this is not a promise of what you will earn.</figcaption></figure>

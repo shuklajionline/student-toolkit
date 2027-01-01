@@ -17,7 +17,7 @@ module.exports = {
   image: '/images/guides/mba-fee-vs-median-pay.webp',
   noPixel: true,
   tldr: [
-    '<b>NIRF 2025 management</b> ranks IIM Ahmedabad first, IIM Bangalore second and IIM Kozhikode third. We found no 2026 management list on 31 December 2026.',
+    '<b>NIRF 2025 management</b> ranks IIM Ahmedabad first, IIM Bangalore second and IIM Kozhikode third. It is the latest published list: the 2026 ranking is not out (checked 2 January 2027).',
     'Compare the <b>median</b> pay with the total fee, not the highest package.',
     'FMS Delhi (MBA) and the Delhi University colleges (BBA and BMS) cost far less than private courses.',
     'Figures are from different years and are not measured the same way. Read the review before you decide.'
@@ -47,7 +47,7 @@ module.exports = {
 
     <h2 id="nirf">NIRF 2025 management: the top 10</h2>
     <ol><li>IIM Ahmedabad</li><li>IIM Bangalore</li><li>IIM Kozhikode</li><li>IIT Delhi (DMS)</li><li>IIM Lucknow</li><li>IIM Mumbai</li><li>IIM Calcutta</li><li>IIM Indore</li><li>MDI Gurgaon</li><li>XLRI Jamshedpur</li></ol>
-    <p>Released in September 2025. Check the list on <a href="https://www.nirfindia.org/Rankings/2025/ManagementRanking.html" rel="noopener" target="_blank">nirfindia.org</a>. A rank is one signal; fee, median pay and the kind of job matter as much.</p>
+    <p>Released in September 2025. It is the latest published list: the 2026 ranking is not out (checked 2 January 2027). Check the list on <a href="https://www.nirfindia.org/Rankings/2025/ManagementRanking.html" rel="noopener" target="_blank">nirfindia.org</a>. A rank is one signal; fee, median pay and the kind of job matter as much.</p>
 
     <h2 id="bba">BBA and BMS colleges: fee, pay and how you get in</h2>
     ${table(['College', 'Fee', 'Pay a year', 'Way in'], [
@@ -78,7 +78,7 @@ module.exports = {
     <div class="box info"><span class="t">Warning signs, by course</span><p>Read <a href="/blog/fraud-bba-colleges-india-2026.html">BBA warning signs</a> or <a href="/blog/mba-scam-colleges-india-2026.html">MBA red flags and the UGC fake list</a> before you pay.</p></div>
 `,
   faqs: [
-    ['Which is India’s #1 MBA college in 2026?', 'IIM Ahmedabad is ranked first in NIRF 2025 (Management). Its audited 2025 placement report shows an average of ₹35.5 lakh and a median of ₹34.6 lakh including variable pay, with a median fixed pay of ₹25.3 lakh.'],
+    ['Which is India’s #1 MBA college in 2026?', 'IIM Ahmedabad is ranked first in NIRF 2025 (Management), the latest published list on 2 January 2027. Its audited 2025 placement report shows an average of ₹35.5 lakh and a median of ₹34.6 lakh including variable pay, with a median fixed pay of ₹25.3 lakh.'],
     ['What CAT percentile do I need for top MBA colleges?', 'Minimums and real calls are different. IIM Ahmedabad’s official minimum is 95 overall and 85 in each section for general applicants, but calls to IIM A, B, C and FMS usually need about 99 (an estimate). XLRI uses XAT, not CAT. Check each college’s current admission policy.'],
     ['Which BBA college is best?', 'There is no one answer. With maths and a high CUET score, SSCBS Delhi is very strong: a low fee and a published median of ₹10.20 lakh (2023-24, college-wide). Without maths, compare private colleges on fee and published median.'],
     ['How do I identify a fake or bad MBA college?', 'Check the university on UGC’s lists including the fake list, check AICTE approval for a PGDM, check the NAAC grade and its validity, and ask for the median salary and the number of students placed.']

@@ -9,13 +9,13 @@ module.exports = {
   section: "Academic",
   keywords: "cgpa vs percentage, cgpa to percentage rule university, minimum cgpa for placements",
   published: "2026-03-11",
-  modified: "2026-12-31",
-  checked: "2026-12-30",
+  modified: "2027-01-02",
+  checked: "2027-01-02",
   image: "/images/guides/cgpa-to-percentage-by-university.webp",
-  tldr: ["Most campus notices use marks as an eligibility line, often 60% or 6.0 CGPA.", "There is no single conversion for India: use the formula in your regulations.", "VTU (2022), Anna (R2021), VIT and KTU (2019) use CGPA × 10; × 9.5 is CBSE’s old Class 10 formula.", "Read the current notice for each company; do not round 59.6% up to 60%."],
+  tldr: ["Most campus notices use marks as an eligibility line, often 60% or 6.0 CGPA.", "There is no single conversion for India: use the formula in your regulations.", "VTU (2022 and 2025), Anna (R2021), VIT and KTU (2019) use CGPA × 10; × 9.5 is CBSE’s old Class 10 formula.", "Read the current notice for each company; do not round 59.6% up to 60%."],
   script: "const convMsg='Enter either CGPA or percentage above';\nfunction convRule(){return parseFloat(document.getElementById('convRule').value);}\nfunction convertCGPA(){\n  const v=parseFloat(document.getElementById('cgpaInput').value),out=document.getElementById('convResult'),pct=document.getElementById('pctInput');\n  if(isNaN(v)){out.textContent=convMsg;pct.value='';return;}\n  if(v<0||v>10){out.textContent='CGPA must be from 0 to 10.';pct.value='';return;}\n  const r=(v*convRule()).toFixed(1);\n  pct.value=r;out.textContent=v+' CGPA × '+convRule()+' = '+r+'%';\n}\nfunction convertPct(){\n  const v=parseFloat(document.getElementById('pctInput').value),out=document.getElementById('convResult'),cg=document.getElementById('cgpaInput');\n  if(isNaN(v)){out.textContent=convMsg;cg.value='';return;}\n  const r=v/convRule();\n  if(v<0||r>10){out.textContent='That percentage is outside this formula\\'s range.';cg.value='';return;}\n  cg.value=r.toFixed(2);out.textContent=v+'% ÷ '+convRule()+' = '+r.toFixed(2)+' CGPA';\n}",
   faqs: [["Do Indian companies care more about CGPA or percentage?", "Most campus notices accept either. They use it as an eligibility line, often 60% or 6.0 CGPA, and then test you in other ways. Government and PSU forms usually ask for a percentage, so keep your university's conversion rule ready."], ["What is the minimum CGPA for placements in India?", "There is no single number. 60% or 6.0 CGPA is a common line for large recruiters, and some roles ask for more. The line changes by company, role and year, so use the notice your placement cell shares, not an old list on a website."], ["How do I convert CGPA to percentage?", "Use the formula in your university's regulations. VTU (2022 scheme), Anna University (R2021), VIT and KTU (2019 scheme) use CGPA × 10. So 8.0 is 80%. The × 9.5 formula comes from CBSE's old Class 10 grading, not from a UGC rule for colleges."], ["Is a 7.0 CGPA good for placements?", "It clears the common 6.0 line, so you can apply to most large campus recruiters. For roles with a higher line, check the notice. After that, tests, projects and interviews decide."], ["Does CGPA matter after 5 years of work experience?", "Much less in private jobs, where recruiters look at your work. Government jobs, some PSUs, higher studies and visa or background checks can still ask for your marks, so keep your marksheets safe."]],
-  sources: [["VTU 2022 scheme regulations", "https://www.acsce.edu.in/acsce/wp-content/uploads/2025/08/View-2022-Scheme-Regulations.pdf"], ["Anna University 2021 regulations", "https://rcet.org.in/uploads/files/COE/Regulation/PG%20Regulation%202021.pdf"], ["VIT academic regulations", "https://vit.ac.in/sites/default/files/academic/Academic-Regulations.pdf"], ["KTU order on CGPA conversion", "https://ece.cet.ac.in/wp-content/uploads/2023/07/1584-2023-KTU_230701_195752.pdf"], ["Mumbai University rule (GradeKar, third party)", "https://gradekar.com/cgpa-to-percentage/mumbai-university"], ["IIM Ahmedabad admission policy", "https://www.iima.ac.in/sites/default/files/2026-09/AdmissionProcedure_PGP_1109_2026.pdf"]],
+  sources: [["VTU 2025 B.E./B.Tech regulations", "https://vtu.ac.in/wp-content/uploads/2026/05/B.E.B.Tech2025.pdf"], ["VTU 2022 scheme regulations", "https://www.acsce.edu.in/acsce/wp-content/uploads/2025/08/View-2022-Scheme-Regulations.pdf"], ["Anna University 2021 regulations", "https://rcet.org.in/uploads/files/COE/Regulation/PG%20Regulation%202021.pdf"], ["VIT academic regulations", "https://vit.ac.in/sites/default/files/academic/Academic-Regulations.pdf"], ["KTU order on CGPA conversion", "https://ece.cet.ac.in/wp-content/uploads/2023/07/1584-2023-KTU_230701_195752.pdf"], ["Mumbai University rule (GradeKar, third party)", "https://gradekar.com/cgpa-to-percentage/mumbai-university"], ["IIM Ahmedabad admission policy", "https://www.iima.ac.in/sites/default/files/2026-09/AdmissionProcedure_PGP_1109_2026.pdf"]],
   related: [["/tools/cgpa.html", "Tool", "CGPA calculator: SGPA, CGPA, percentage"], ["/blog/how-to-improve-cgpa-in-one-semester.html", "CGPA", "How to improve CGPA in one semester"], ["/blog/ats-resume-for-freshers-india.html", "Resume", "ATS-friendly resume for freshers"], ["/blog/first-internship-zero-experience.html", "Internships", "Internship with no experience"]],
   body: `
 
@@ -33,6 +33,7 @@ module.exports = {
 <div class="tbl"><table>
   <thead><tr><th>University</th><th>Formula</th><th>8.0 CGPA</th><th>Source</th></tr></thead>
   <tbody>
+    <tr><td><strong>VTU, 2025 scheme</strong> (joined 2025-26 or later)</td><td>CGPA × 10</td><td>80%</td><td><a href="https://vtu.ac.in/wp-content/uploads/2026/05/B.E.B.Tech2025.pdf" rel="noopener" target="_blank">25OB26.0</a></td></tr>
     <tr><td><strong>VTU, 2022 scheme</strong></td><td>CGPA × 10</td><td>80%</td><td><a href="https://www.acsce.edu.in/acsce/wp-content/uploads/2025/08/View-2022-Scheme-Regulations.pdf" rel="noopener" target="_blank">22OB 6.7</a></td></tr>
     <tr><td><strong>Anna University, R2021</strong></td><td>CGPA × 10</td><td>80%</td><td><a href="https://rcet.org.in/uploads/files/COE/Regulation/PG%20Regulation%202021.pdf" rel="noopener" target="_blank">Clause 15.5.1</a></td></tr>
     <tr><td><strong>VIT</strong></td><td>CGPA × 10</td><td>80%</td><td><a href="https://vit.ac.in/sites/default/files/academic/Academic-Regulations.pdf" rel="noopener" target="_blank">FFCS regulations</a></td></tr>
@@ -48,7 +49,7 @@ module.exports = {
   <div>
     <label for="convRule">Formula</label>
     <select id="convRule" onchange="convertCGPA()">
-      <option value="10">CGPA × 10 (VTU 2022, Anna, VIT, KTU)</option>
+      <option value="10">CGPA × 10 (VTU 2022 and 2025, Anna, VIT, KTU)</option>
       <option value="9.5">CGPA × 9.5 (old CBSE formula)</option>
     </select>
   </div>
