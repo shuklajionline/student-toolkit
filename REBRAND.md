@@ -236,3 +236,9 @@ Every page that is not a redirect stub now loads `ui.css` (checked by script). L
 ## MBA data, second half (2 January 2027, PR #47, night team B; web search only)
 - New: FMS 2027–29 fee and weights (bulletin 2027), IIM Udaipur 2027–29 fee, IMT provisional 2027–29 fee, SJMSOM applications 1–31 January, XLRI 2027 fee and official 2026 pay, MAH MBA CET 2027 tentative dates (third party).
 - Recheck: 2025–27 placement reports of all 14 (expected after spring placements, guess); 2027–29 fees of IIM Ranchi, IIM Mumbai, SJMSOM, SIBM, NMIMS, JBIMS, Great Lakes; 2027–29 criteria of IIM Ranchi and IIM Mumbai; MAH CET registration; Great Lakes and TAPMI new rounds; XLRI XAT 2027 cutoffs and BM seats; NIRF 2026.
+
+## Exams, careers and career finder (2 January 2027, PR #44 and #50, night team E; web search only)
+- Not out on 2 January: CUET UG 2027 and NEET UG 2027 notices, NCHM JEE 2027 brochure, NCET 2027 notice, NATA 2027 brochure (expected January to March), DU 2027-28 UG bulletin, CLAT 2028 date.
+- Recheck: UPSC CSE 2027 notice on 13 January (then the UPSC guide and the CSE fee in the career finder); JEE Main session 2 closes 3 February; YouTube hours change 1 February; NIFTEE is held 10 January.
+- The picture after-12th-exam-dates-2027.webp still says "checked 31 Dec 2026" (same dates); it has no generator in scripts/.
+- Career finder: dates and fees are in DATES, NODATE and FEES in the page, fee table in its HTML. New saved key careerPlanV1 {a,b,fee,done,feel}; careerV1 unchanged. The tools hub "My week" can read careerPlanV1.

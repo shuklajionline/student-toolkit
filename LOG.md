@@ -274,3 +274,8 @@ Team: Claude (night team D). Line 39 letter writer: reply and reminder formats, 
 ## 2 January 2027 (India), 03:00 shift, night team B (line 29)
 Team: Claude. PR #47 merged: 14 MBA reviews rechecked; newer FMS, IIM Udaipur, IMT fees, SJMSOM dates, XLRI pay and fee; each page says what is not out.
 Gate passed (audit, links, hub test, 17 pages at 360/1280px). Live site not opened (network block); official pages read by search only.
+
+## 2 January 2027 (India), 03:00 shift, night team E (lines 31, 32)
+Team: Claude. Line 31, PR #44 merged: exam and career pages checked for the 2027 cycle; old NMC, NCET, CLAT links replaced; "not out yet" said openly.
+Line 32, PR #50 merged: career finder compares two careers with next date and official fee, one-week tasks, saved result, WhatsApp share.
+Gate passed (audit, links, career and flow tests, 360/1280px). Not checked: live site; official pages read by search only.
