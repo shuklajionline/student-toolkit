@@ -4,6 +4,7 @@
 - 2026-12-30: In the last 10 posts the 2 videos reached 27 and 15 people, the 8 image posts 3 to 11. Small sample: try a good reel when one can really be made well.
 
 ## Developer
+- 2027-01-02: With many night teams, `main` moves within a minute; merge main, gate and merge the PR from one script, and retry if GitHub refuses.
 - 2027-01-01: The 03:00 shift merged three PRs; the "take one more" permission was only for the night of 31 December. One piece, one PR, then stop.
 - 2027-01-01: A hub that repeats figures needs a test against the detail pages (`test-colleges-hub.mjs`); run it after changing a review.
 - 2026-12-31: After merging your own PR, `git fetch` before starting the next branch; a new branch from a stale `origin/main` conflicted in a shared script.

@@ -246,3 +246,8 @@ Every page that is not a redirect stub now loads `ui.css` (checked by script). L
 ## Study abroad finder, "My plan" (2 January 2027, PR #52; no new keyword research)
 - Sums and step lists are in `study-abroad/plan.js` (test: `node scripts/test-abroad.mjs`). Saved keys for other tools (e.g. the tools hub): `sa_plan` {c,lvl,start}, `sa_done_<country>` step ids, `sa_ck_<country>` documents, `sa_nums` own cost numbers.
 - Build with `--only=tools/study-abroad-finder.html`; change `VERSION` in data.js when a script or the css changes.
+
+## MBA pay and fees, first half (2 January 2027, PR #51, night team A; web search only, official sites blocked)
+- Updated: IIMA 2026 median ₹37 L (reported), Trichy 2026 season average ₹17.93 L (PIB), MDI fee ₹26.55 L 2026-28 (official page).
+- Recheck: IIMA 2026 audited report itself (fixed pay, sectors) and 2026-28 fee; Calcutta official fee; Kozhikode 2026 report; 2027-29 fees (expected with admission offers, about April-May 2027); CAT floors for 2027-29 at Bangalore.
+

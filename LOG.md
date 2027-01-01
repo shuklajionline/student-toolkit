@@ -283,3 +283,8 @@ Gate passed (audit, links, career and flow tests, 360/1280px). Not checked: live
 ## 2027-01-02 03:10 IST
 Team: Claude (night team G)
 Line 36 (study abroad finder): Timeline became "My plan": steps to tick, cost vs loan EMI, missing documents, saved on the device. Gate passed (new test-abroad.mjs), PR #52 merged, Pages deploy succeeded; live page not opened.
+
+## 2 January 2027 (India), 03:00 shift, night team A
+Team: Claude. Lines 25 and 27: NIRF note (PR #40) and MBA pay/fees for 8 colleges (PR #51), both merged.
+NIRF 2026 not out on 2 January (court case reported). New: IIMA 2026 (reported), Trichy 2026 (PIB), MDI fee 2026-28.
+Gate passed (audit, links, tests, 360/1280px). Not checked: live site and official sites (blocked; read by search).
