@@ -33,7 +33,23 @@ function attendance(a, h, min) {
 const attLevel = r => !r.ok ? 'now' : r.skip ? 'ok' : 'soon';
 const attLine = r => r.pct + '%: ' + (r.ok ? (r.skip ? 'you can skip ' + classes(r.skip) : 'do not miss the next class') : r.need === Infinity ? '100% is no longer possible' : 'attend the next ' + classes(r.need));
 
-function attendanceItem(state, subjects) {
+// today's classes, from the timetable the attendance calculator saves (w: classes on Mon to Sun)
+function todayLine(raw, ranges, today) {
+  const hit = k => (Array.isArray(ranges) ? ranges : []).some(r => r && r.k === k && today >= r.f && today <= r.t);
+  if (hit('off') || hit('leave')) return null;
+  const dow = (new Date(day(today) * 864e5).getUTCDay() + 6) % 7, must = [], free = [];
+  (Array.isArray(raw) ? raw : []).forEach(s => {
+    if (!s || !text(s.name) || !Array.isArray(s.w)) return;
+    const n = (num(s.w[dow]) || 0) - (s.d === today ? num(s.n) || 0 : 0), h = num(s.h), a = num(s.a), min = num(s.min);
+    if (!(n > 0 && h >= 0 && a >= 0 && a <= h && min > 0 && min <= 100)) return;
+    const t = Math.abs(min - 66.67) < 0.005 ? 2 / 3 : min / 100;
+    (a >= t * (h + n) - 1e-9 ? free : must).push(text(s.name, 40));
+  });
+  if (!must.length && !free.length) return null;
+  return { must: must.length > 0, line: 'Today: ' + [must.length ? 'attend ' + must.join(', ') : '', free.length ? 'you can skip ' + free.join(', ') : ''].filter(Boolean).join('; ') };
+}
+
+function attendanceItem(state, subjects, plan, today) {
   const subs = (Array.isArray(subjects) ? subjects : []).map(s => {
     const r = s && text(s.name) && attendance(num(s.a), num(s.h), num(s.min));
     return r ? { name: text(s.name, 40), r } : null;
@@ -46,6 +62,8 @@ function attendanceItem(state, subjects) {
     item.lines = subs.slice(0, 3).map(s => s.name + ' ' + attLine(s.r));
     if (subs.length > 3) item.lines.push('+ ' + (subs.length - 3) + ' more saved');
     item.next = short_ ? 'Recover ' + (short_ === 1 ? subs[0].name : short_ + ' subjects') + ' first' : 'Mark today’s classes';
+    const now = todayLine(subjects, plan && plan.off, today);
+    if (now) { item.lines.unshift(now.line); if (now.must) item.level = 'now'; }
     return item;
   }
   if (!state) return null;
@@ -83,9 +101,55 @@ function cgpaItem(s, C) {
   return null;
 }
 
-function careerItem(p) {
-  if (!p || !Array.isArray(p.likes) || !p.likes.length) return null;
-  return { tool: 'career', title: 'Career shortlist', href: '/tools/career-path-finder.html', level: 'ok', lines: ['Your answers are saved'], next: 'See this week’s step' };
+function careerItem(p, plan) {
+  const answers = p && Array.isArray(p.likes) && p.likes.length;
+  const ticked = plan && plan.done && typeof plan.done === 'object' ? Object.values(plan.done).reduce((n, v) => n + (Array.isArray(v) ? v.length : 0), 0) : 0;
+  if (!answers && !ticked) return null;
+  return { tool: 'career', title: 'Career shortlist', href: '/tools/career-path-finder.html', level: 'ok',
+    lines: [answers ? 'Your answers are saved' : 'Your comparison is saved'].concat(ticked ? [ticked + (ticked === 1 ? ' try-out task' : ' try-out tasks') + ' done'] : []), next: ticked ? 'Do the next task' : 'See this week’s step' };
+}
+
+// college predictor shortlist; CP is tools/cp/plan.js, which holds the sourced dates
+function collegeItem(saved, meta, today, CP) {
+  if (!Array.isArray(saved) || !saved.length) return null;
+  const names = saved.map(id => text(meta && meta[id] && meta[id].name, 70)).filter(Boolean);
+  const item = { tool: 'predictor', title: 'College shortlist', href: '/tools/college-predictor.html', level: 'ok',
+    lines: [saved.length + (saved.length === 1 ? ' college saved' : ' colleges saved') + (names.length ? ': ' + names.slice(0, 2).join(', ') + (saved.length > 2 ? ' and more' : '') : '')], next: 'Open your plan and checklist' };
+  const nx = CP && CP.nextDate(CP.examsFor(saved, meta || {}), today);
+  if (nx) {
+    const left = day(nx.item.date) - day(today);
+    item.level = left <= 1 ? 'now' : left <= 7 ? 'soon' : 'ok';
+    item.lines.push('Next date: ' + CP.EXAMS[nx.key].label + ', ' + nx.item.label + ', ' + short(nx.item.date) + ' (' + when(nx.item.date, today) + (nx.item.src === 'reported' ? '; reported, confirm it' : '') + ')');
+  }
+  return item;
+}
+
+// study abroad "My plan"; SA is study-abroad/plan.js, which holds the steps and their months
+function abroadItem(plan, done, today, SA) {
+  if (!SA || !plan || !/^[a-z-]+$/.test(plan.c || '') || !/^\d{4}-\d\d$/.test(plan.start || '')) return null;
+  const mbbs = plan.c.indexOf('mbbs-in-') === 0;
+  const name = plan.c === 'usa' || plan.c === 'uk' || plan.c === 'uae' ? 'the ' + plan.c.toUpperCase() : plan.c.replace('mbbs-in-', '').split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+  const ticked = Array.isArray(done) ? done : [];
+  const next = SA.steps({ slug: plan.c, mbbs, name }, plan.start, today.slice(0, 7)).find(s => !ticked.includes(s.id));
+  if (!next) return null;
+  return { tool: 'abroad', title: 'Study plan: ' + name, href: '/tools/study-abroad-finder.html', level: next.away <= 0 ? 'soon' : 'ok',
+    lines: ['Next step (' + (next.away < 0 ? 'do it now' : MONTHS[+next.month.slice(5) - 1] + ' ' + next.month.slice(0, 4)) + '): ' + next.text], next: 'Tick it off in your plan' };
+}
+
+// "check before you pay" ticks on Check my college: 1 means the student has seen that proof
+function payItems(saved) {
+  if (!saved || typeof saved !== 'object') return null;
+  return Object.values(saved).filter(e => e && text(e.name) && Array.isArray(e.marks) && e.marks.some(m => m === 0 || m === 1 || m === 2)).slice(0, 2).map(e => {
+    const seen = e.marks.filter(m => m === 1).length, refused = e.marks.filter(m => m === 2).length, name = text(e.name, 60);
+    return { tool: 'pay', title: 'Before you pay', href: '/tools/check-my-college.html?q=' + encodeURIComponent(name) + '#proofs', level: refused ? 'soon' : 'ok',
+      lines: [name + ': ' + seen + (seen === 1 ? ' proof' : ' proofs') + ' seen' + (refused ? ', ' + refused + ' refused' : '')], next: 'See what is still missing' };
+  });
+}
+
+// no amounts here: a phone may be shared, and this card can be sent on WhatsApp
+function salaryItem(s) {
+  if (!s || !s.v || !(num(s.v.ctc) > 0)) return null;
+  return { tool: 'salary', title: 'Job offer', href: '/tools/salary-calculator.html', level: 'ok', lines: ['Your offer numbers are saved'], next: 'See what is left each month' };
 }
 
 function campusItem(d) {
@@ -122,14 +186,19 @@ function dateItems(dates, today) {
 }
 
 // data: what was read from storage. Returns the cards, most urgent first.
-function items(data, today, C) {
+function items(data, today, libs) {
+  const { C, CP, SA } = libs || {};
   const out = [];
   const add = f => { try { const v = f(); if (v) out.push(...[].concat(v)); } catch (e) { /* one damaged entry must not hide the rest */ } };
   add(() => dateItems(data.dates, today));
-  add(() => attendanceItem(data.attState, data.attSubjects));
+  add(() => attendanceItem(data.attState, data.attSubjects, data.attPlan, today));
   add(() => cgpaItem(data.cgpa, C));
   add(() => letterItem(data.letters, today));
-  add(() => careerItem(data.career));
+  add(() => collegeItem(data.saved, data.savedMeta, today, CP));
+  add(() => abroadItem(data.saPlan, data.saDone, today, SA));
+  add(() => payItems(data.pay));
+  add(() => careerItem(data.career, data.careerPlan));
+  add(() => salaryItem(data.salary));
   add(() => campusItem(data.campus));
   return out.sort((a, b) => LEVEL[a.level] - LEVEL[b.level]);
 }
@@ -141,8 +210,12 @@ const $ = i => document.getElementById(i);
 if (!$('week')) return;
 const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
-const read = () => ({ dates: get(DATES_KEY), attState: get('attStateV3'), attSubjects: get('attSubjects'), cgpa: get('stk_cgpa_v2'),
-  letters: get('lw_hist'), career: get('careerV1'), campus: get('campusCompare1') });
+const read = () => {
+  const saPlan = get('sa_plan');
+  return { dates: get(DATES_KEY), attState: get('attStateV3'), attSubjects: get('attSubjects'), attPlan: get('attPlanV1'), cgpa: get('stk_cgpa_v2'),
+    letters: get('lw_hist'), career: get('careerV1'), careerPlan: get('careerPlanV1'), campus: get('campusCompare1'),
+    saved: get('cp_saved'), savedMeta: get('cp_saved_meta'), saPlan, saDone: saPlan && get('sa_done_' + saPlan.c), pay: get('payCheck1'), salary: get('salaryV1') };
+};
 let dates = [], share = '', today = localIso(new Date());
 
 const STARTERS = [
@@ -159,7 +232,7 @@ function card(level, title, lines, next, href) {
 function draw() {
   today = localIso(new Date());
   dates = cleanDates(get(DATES_KEY));
-  const list = items(read(), today, root.CgpaCalc);
+  const list = items(read(), today, { C: root.CgpaCalc, CP: root.CPPlan, SA: root.SA_PLAN });
   const urgent = list.filter(i => i.level !== 'ok').length;
   const tag = { now: 'Do now: ', soon: 'Coming up: ', ok: '' };
   $('weekCards').replaceChildren(...(list.length ? list.map(i => card(i.level, tag[i.level] + i.title, i.lines, i.next, i.href))

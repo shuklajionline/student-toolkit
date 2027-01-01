@@ -4,6 +4,7 @@ import assert from 'node:assert';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const W = require('../tools/my-week.js'), C = require('../tools/cgpa-calc.js');
+const CP = require('../tools/cp/plan.js'), SA = require('../study-abroad/plan.js');
 
 // the attendance sums must be the same as the calculator's
 const page = fs.readFileSync(new URL('../tools/attendance.html', import.meta.url), 'utf8');
@@ -13,7 +14,7 @@ for (const min of [60, 66.67, 70, 75, 80, 85, 90, 100]) for (let h = 1; h <= 120
   assert.deepStrictEqual([w.ok, w.pct, w.skip, w.need], [r.ok, r.pct, r.skip, r.need], `${a}/${h} at ${min}`);
 }
 
-const today = '2027-01-02', get = d => W.items(d, today, C);
+const today = '2027-01-02', get = d => W.items(d, today, { C, CP, SA });
 assert.deepStrictEqual(get({}), []);
 // by hand: 30 of 45 is 66.66%; (0.75*45 - 30) / 0.25 = 15 in a row. 40 of 44: 40/0.75 - 44 = 9 to skip
 let [x] = get({ attSubjects: [{ name: 'Maths', a: 40, h: 44, min: 75 }, { name: 'Law', a: 30, h: 45, min: 75 }] });
@@ -43,6 +44,27 @@ assert.strictEqual(get({ letters: [{ title: 'Leave application', at }] })[0].nex
 assert.deepStrictEqual(get({ letters: [{ title: 'Old one', at: new Date(2026, 9, 1).getTime() }] }), []);
 assert.deepStrictEqual(get({ campus: { example: true, colleges: [{ name: 'College A' }] }, career: { likes: [] } }), []);
 assert.deepStrictEqual(get({ campus: { colleges: [{ name: 'Mine' }, { name: 'College B' }] } })[0].lines, ['Mine'], 'example name left out');
+// 2 January 2027 is a Saturday (index 5). By hand at 75%: 40/44 can miss 2 (40/46 = 87%); 30/40 cannot (30/42 = 71%)
+const tt = [{ name: 'Maths', a: 40, h: 44, min: 75, w: [0, 0, 0, 0, 0, 2, 0] }, { name: 'Law', a: 30, h: 40, min: 75, w: [0, 0, 0, 0, 0, 2, 0] }];
+[x] = get({ attSubjects: tt });
+assert.deepStrictEqual([x.level, x.lines[0]], ['now', 'Today: attend Law; you can skip Maths']);
+assert.doesNotMatch(get({ attSubjects: tt, attPlan: { off: [{ k: 'off', f: today, t: today }] } })[0].lines[0], /Today/);
+assert.doesNotMatch(get({ attSubjects: tt.map(s => ({ ...s, d: today, n: 2 })) })[0].lines[0], /Today/);
+// XAT is on 3 January in the predictor's own date list: tomorrow
+[x] = get({ saved: ['a'], savedMeta: { a: { name: 'XLRI', exam: 'xat' } } });
+assert.strictEqual(x.level, 'now');
+assert.deepStrictEqual(x.lines, ['1 college saved: XLRI', 'Next date: XAT 2027, XAT exam, 2 pm to 5 pm, 3 Jan (tomorrow)']);
+// course in September 2027: shortlist (15 months before) is ticked, the next is test preparation, August 2026
+[x] = get({ saPlan: { c: 'germany', start: '2027-09' }, saDone: ['shortlist'] });
+assert.deepStrictEqual([x.title, x.level], ['Study plan: Germany', 'soon']);
+assert.match(x.lines[0], /^Next step \(do it now\): Start English test/);
+assert.match(get({ saPlan: { c: 'germany', start: '2028-09' } })[0].lines[0], /^Next step \(Jun 2027\): Shortlist/);
+assert.strictEqual(get({ saPlan: { c: 'mbbs-in-russia', start: '2027-09' } })[0].title, 'Study plan: Russia');
+[x] = get({ pay: { abc: { name: 'ABC College', marks: [1, 1, 2, 0] } } });
+assert.deepStrictEqual([x.level, x.lines[0]], ['soon', 'ABC College: 2 proofs seen, 1 refused']);
+assert.strictEqual(x.href, '/tools/check-my-college.html?q=ABC%20College#proofs');
+assert.deepStrictEqual(get({ salary: { v: { ctc: '1200000' } } })[0].lines, ['Your offer numbers are saved']);
+assert.strictEqual(get({ careerPlan: { done: { software: [0, 1] } } })[0].lines[1], '2 try-out tasks done');
 // damaged storage never breaks the card
-for (const bad of [null, 5, 'x', {}, [null], [{}]]) get({ dates: bad, attState: bad, attSubjects: bad, cgpa: bad, letters: bad, career: bad, campus: bad });
+for (const bad of [null, 5, 'x', {}, [null], [{}]]) get({ dates: bad, attState: bad, attSubjects: bad, attPlan: bad, cgpa: bad, letters: bad, career: bad, careerPlan: bad, campus: bad, saved: bad, savedMeta: bad, saPlan: bad, saDone: bad, pay: bad, salary: bad });
 console.log('my week: all checks passed');
