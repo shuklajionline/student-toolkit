@@ -13,7 +13,7 @@
   // Exchange rates, the MONEY table and India money rules were checked separately (newer than REVIEWED).
   const CHECKED = '2026-12-30';
   // Cache-busting stamp for data.js and finder.js: change it whenever this file changes.
-  const VERSION = '20261231d';
+  const VERSION = '20270101a';
 
   // Approximate INR per 1 unit of currency, rounded from reference rates of 29 December 2026. Users can edit the rate inside the calculator.
   const FX = {
@@ -46,13 +46,13 @@
     { slug:'france', label:'France', amount:10530, note:'€877.50 a month, applications from 1 August 2026', tuition:true, official:true, url:'https://www.japon.campusfrance.org/fr/modification-du-montant-des-ressources-exigees-pour-les-demandes-de-visa-etudiant-a-compter-du-1er' }
   ,{ slug:'netherlands', label:'Netherlands', amount:14011.68, note:'€1,167.64 a month from 1 January 2027', tuition:true, official:true, url:'https://ind.nl/en/news/fees-and-required-amounts-for-2027-known' },
     { slug:'italy', label:'Italy', amount:10179.85, note:'one year, 2026-27 checklist for India', tuition:false, official:true, url:'https://conscalcutta.esteri.it/wp-content/uploads/2026/06/checklist-studio-2026-2027-2028-INDIA.pdf' },
-    { slug:'sweden', label:'Sweden', amount:127872, note:'SEK 10,656 a month, applications made in 2026', tuition:false, official:true, url:'https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html' },
-    { slug:'austria', label:'Austria, under 24', amount:8670.96, note:'€722.58 a month, 2026', tuition:true, official:true, url:'https://www.oesterreich.gv.at/de/themen/bildung_und_ausbildung/hochschulen/universitaet/1/1/Seite.160201' },
-    { slug:'austria', label:'Austria, 24 or older', amount:15700.68, note:'€1,308.39 a month, 2026', tuition:true, official:true, url:'https://www.oesterreich.gv.at/de/themen/bildung_und_ausbildung/hochschulen/universitaet/1/1/Seite.160201' },
+    { slug:'sweden', label:'Sweden', amount:128736, note:'SEK 10,728 a month in 2027: our sum, 18% of the official base amount', tuition:false, official:true, url:'https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html' },
+    { slug:'austria', label:'Austria, under 24', amount:8957.16, note:'€746.43 a month, 2027', tuition:true, official:true, url:'https://www.pv.at/web/aktuelle-werte' },
+    { slug:'austria', label:'Austria, 24 or older', amount:16218.84, note:'€1,351.57 a month, 2027', tuition:true, official:true, url:'https://www.pv.at/web/aktuelle-werte' },
     { slug:'denmark', label:'Denmark', amount:89112, note:'DKK 7,426 a month, 2026 level', tuition:true, official:true, url:'https://nyidanmark.dk/en-GB/Words-and-concepts/SIRI/Self-support---SIRI' },
     { slug:'finland', label:'Finland', amount:9600, note:'€800 a month', tuition:true, official:true, url:'https://migri.fi/en/income-requirement-for-students' },
-    { slug:'norway', label:'Norway', amount:170368, note:'NOK 15,488 a month', tuition:true, official:true, url:'https://www.udi.no/en/want-to-apply/studies/studietillatelse/' },
-    { slug:'spain', label:'Spain', amount:7200, note:'€600 a month, 2026', tuition:true, official:true, url:'https://www.exteriores.gob.es/Embajadas/nuevadelhi/en/ServiciosConsulares/Paginas/Consular/Visado-de-estudios.aspx' }
+    { slug:'norway', label:'Norway', amount:170368, note:'NOK 15,488 a month, August 2026 to July 2027', tuition:true, official:true, url:'https://www.udi.no/en/want-to-apply/studies/studietillatelse/' },
+    { slug:'spain', label:'Spain', amount:7200, note:'€600 a month; no new 2027 rate approved yet', tuition:true, official:true, url:'https://www.exteriores.gob.es/Embajadas/nuevadelhi/en/ServiciosConsulares/Paginas/Consular/Visado-de-estudios.aspx' }
   ];
 
   const COUNTRIES = [
@@ -302,7 +302,7 @@
     strong:['biz','hosp','design','hum','eng'],
     tuition:{ ug:[1000,10000], pg:[2000,25000], note:'Public universities are inexpensive (higher fees for non-EU in some regions). Business schools (IE, ESADE, IESE) are expensive.' },
     living:[800,1300], livingNote:'Madrid and Barcelona cost the most; Valencia, Seville, Granada are cheaper.',
-    funds:{ amount:7200, text:'100% of IPREM for each month of stay: €600 a month in 2026. Money already paid for accommodation can be deducted; tuition is separate.' },
+    funds:{ amount:7200, text:'100% of IPREM for each month of stay: €600 a month. On 1 January 2027 no new rate had been approved, so €600 still applies. Money already paid for accommodation can be deducted; tuition is separate.' },
     visa:{ name:'Student visa / stay permit', fee:80, feeText:'About €80, paid in rupees at the current rate, plus the BLS service charge and the TIE card after arrival.', time:'About 1–2 months.' },
     insurance:{ amount:500, text:'Private health insurance with no co-pays required.' },
     work:{ hours:30, text:'Up to 30 hours a week without a separate work permit, if it fits with your studies (rules in force since 20 May 2025).' },
@@ -317,7 +317,7 @@
     cons:['Spanish needed for most jobs','Higher unemployment than northern Europe'],
     safety:'Generally safe', climate:'Warm, sunny',
     flightInr:[40000,70000],
-    checked:'2026-12-31', checkedNote:'money to show, work hours and the job-search year (visa fee not re-confirmed)',
+    checked:'2027-01-01', checkedNote:'that no new IPREM rate is approved for 2027 (work hours and the job-search year checked on 31 December 2026; visa fee not re-confirmed)',
     links:[['Study visa (Embassy of Spain, New Delhi)','https://www.exteriores.gob.es/Embajadas/nuevadelhi/en/ServiciosConsulares/Paginas/Consular/Visado-de-estudios.aspx'],['New immigration regulation (Ministry of Inclusion)','https://www.inclusion.gob.es/en/w/el-gobierno-aprueba-un-nuevo-reglamento-de-extranjeria-para-mejorar-la-integracion-de-las-personas-migrantes-a-traves-de-tres-palancas-trabajo-formacion-y-familia'],['Permit to look for work (Migrations)','https://www.inclusion.gob.es/fr/web/migraciones/w/20.-autorizacion-de-residencia-para-busqueda-de-empleo-o-inicio-de-proyecto-empresarial'],['Study in Spain','https://www.studyinspain.info/']],
   },
   {
@@ -326,7 +326,7 @@
     strong:['eng','cs','data','sci','design'],
     tuition:{ ug:[80000,145000], pg:[90000,295000], note:'Tuition for non-EU students; varies by subject (architecture/medicine at the top).' },
     living:[9000,13000], livingNote:'Stockholm costs the most.',
-    funds:{ amount:127872, text:'At least SEK 10,656 a month for applications made in 2026 (SEK 127,872 for 12 months). The 2027 figure was not found yet. Tuition is paid before you apply and is extra.' },
+    funds:{ amount:128736, text:'For 2027, at least SEK 10,728 a month (SEK 128,736 for 12 months). This is our sum from the official rule, 18% of the price base amount, which the government set at SEK 59,600 for 2027. Applications made in 2026 needed SEK 10,656. Confirm on Migrationsverket’s page. Tuition is paid before you apply and is extra.' },
     visa:{ name:'Residence permit for studies', fee:1500, feeText:'SEK 1,500 application fee for adults.', time:'Apply as soon as you have paid the fee to your university; check the current waiting time.' },
     insurance:{ amount:0, text:'Students on permits of 1 year+ register for Swedish healthcare; universities provide basic cover.' },
     work:{ hours:15, text:'For permits granted on or after 11 June 2026: up to 15 hours a week for bachelor’s and master’s students. More may be allowed after two completed semesters, with conditions.' },
@@ -341,8 +341,8 @@
     cons:['High tuition for non-EU','Work limited to 15 hrs/week','Swedish needed for many jobs','Dark winters'],
     safety:'Very safe', climate:'Cold, dark winters',
     flightInr:[45000,75000],
-    links:[['Migrationsverket: permit for higher studies','https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html'],['Migrationsverket: look for work after studies','https://www.migrationsverket.se/en/you-want-to-extend/study/look-for-work-after-completing-your-studies-in-sweden.html'],['Swedish Institute: scholarship countries','https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/'],['University Admissions','https://www.universityadmissions.se/']],
-    checked:'2026-12-31', checkedNote:'maintenance amount for 2026 applications, application fee, the new work-hour limit, the job-seeking permit and scholarship eligibility'
+    links:[['Price base amount for 2027 (Swedish government)','https://regeringen.se/pressmeddelanden/2026/09/prisbasbeloppfor-2027-faststallt/'],['The 18% money rule (Migrationsverket, in Swedish)','https://www.migrationsverket.se/om-migrationsverket/migrationsverket-svarar/2024/2024-03-25-hur-manga-olika-forsorjningskrav-finns-det.html'],['Migrationsverket: permit for higher studies','https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html'],['Migrationsverket: look for work after studies','https://www.migrationsverket.se/en/you-want-to-extend/study/look-for-work-after-completing-your-studies-in-sweden.html'],['Swedish Institute: scholarship countries','https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/'],['University Admissions','https://www.universityadmissions.se/']],
+    checked:'2027-01-01', checkedNote:'the 2027 price base amount and the money rule (application fee, work-hour limit, job-seeking permit and scholarship eligibility checked on 31 December 2026)'
   },
   {
     slug:'finland', code:'fi', name:'Finland', short:'Finland', region:'Europe', cur:'EUR',
@@ -360,13 +360,13 @@
     lang:'English programs; Finnish/Swedish useful for jobs', intakes:['August/September — main (joint application in January)','January — some programs'],
     unis:[['University of Helsinki','Helsinki'],['Aalto University','Espoo'],['University of Turku','Turku'],['Tampere University','Tampere'],['University of Oulu','Oulu'],['LUT University','Lappeenranta']],
     scholarships:[['University tuition scholarships','UG/PG','50–100% fee waivers, renewable on progress'],['Finland Scholarship','UG/PG','Tuition + €5,000 relocation (selected universities)']],
-    special:['Joint applications happen once or twice a year — dates are strict.'],
+    special:['Joint applications happen once or twice a year — dates are strict.','New from 4 October 2027: to get a study permit you must show that your language skills are enough for your degree. It also covers applications still waiting on that date and extensions.'],
     pros:['Excellent education quality','Work 30 hrs/week','2-year post-study permit','Tuition scholarships common'],
     cons:['Small job market','Finnish needed for many roles','Long, dark winters'],
     safety:'Very safe', climate:'Very cold winters',
     flightInr:[45000,75000],
-    checked:'2026-12-31', checkedNote:'money to show, permit fee and the new permanent residence rules (work hours and the 2-year permit not re-checked)',
-    links:[['Money needed by students (Migri)','https://migri.fi/en/income-requirement-for-students'],['Residence permit for studies (Migri)','https://migri.fi/en/residence-permit-application-for-studies'],['Permanent residence rules from 8 January 2026 (Migri)','https://migri.fi/en/-/aliens-act-s-provisions-on-permanent-residence-permit-amended-as-of-8-january-2026'],['Study in Finland','https://www.studyinfinland.fi/']],
+    checked:'2027-01-01', checkedNote:'that the money to show is still €800 a month and the language rule from 4 October 2027 (permit fee and permanent residence rules checked on 31 December 2026; work hours and the 2-year permit not re-checked)',
+    links:[['Information for students, with the 2027 changes (Migri)','https://migri.fi/en/information-for-students'],['Money needed by students (Migri)','https://migri.fi/en/income-requirement-for-students'],['Residence permit for studies (Migri)','https://migri.fi/en/residence-permit-application-for-studies'],['Permanent residence rules from 8 January 2026 (Migri)','https://migri.fi/en/-/aliens-act-s-provisions-on-permanent-residence-permit-amended-as-of-8-january-2026'],['Study in Finland','https://www.studyinfinland.fi/']],
   },
   {
     slug:'denmark', code:'dk', name:'Denmark', short:'Denmark', region:'Europe', cur:'DKK',
@@ -398,7 +398,7 @@
     strong:['eng','sci'],
     tuition:{ ug:[150000,300000], pg:[150000,400000], note:'Since autumn 2023, public universities charge tuition to non-EU/EEA students. A small semester fee (NOK 600–1,000) also applies.' },
     living:[12000,16000], livingNote:'Oslo and Bergen are among Europe’s most expensive cities.',
-    funds:{ amount:170368, text:'UDI asks for at least NOK 15,488 a month, NOK 170,368 for a full year. Loans, grants and your own money can be combined. Check which study year the figure is for.' },
+    funds:{ amount:170368, text:'UDI asks for at least NOK 15,488 a month, NOK 170,368 for a full year. Loans, grants and your own money can be combined. This rate is for August 2026 to July 2027; for studies starting after that, the new figure is not out yet.' },
     visa:{ name:'Study permit (UDI)', fee:5400, feeText:'UDI charges an application fee; its fee list showed NOK 5,400, but we could not confirm the current amount.', time:'Up to 2 months.' },
     insurance:{ amount:0, text:'Covered by national insurance for stays of 12 months+.' },
     work:{ hours:20, text:'Up to 20 hours a week, including remote work, and full-time in holidays.' },
@@ -413,8 +413,8 @@
     cons:['No longer free for Indian students','Among the highest living costs in the world','Norwegian needed for most jobs'],
     safety:'Very safe', climate:'Cold winters',
     flightInr:[45000,80000],
-    checked:'2026-12-31', checkedNote:'money to show and work hours (the fee, job-seeker year and permanent residence not re-confirmed)',
-    links:[['Study permit and money needed (UDI)','https://www.udi.no/en/want-to-apply/studies/studietillatelse/'],['Fees (UDI)','https://www.udi.no/en/word-definitions/fees/'],['Study in Norway','https://studyinnorway.no/']],
+    checked:'2027-01-01', checkedNote:'the period the money rate covers (work hours checked on 31 December 2026; the fee, job-seeker year and permanent residence not re-confirmed)',
+    links:[['UDI recent changes: the 2026-27 rate','https://www.udiregelverk.no/en/recent-changes/'],['Study permit and money needed (UDI)','https://www.udi.no/en/want-to-apply/studies/studietillatelse/'],['Fees (UDI)','https://www.udi.no/en/word-definitions/fees/'],['Study in Norway','https://studyinnorway.no/']],
   },
   {
     slug:'poland', code:'pl', name:'Poland', short:'Poland', region:'Europe', cur:'EUR',
@@ -446,7 +446,7 @@
     strong:['eng','sci','design','biz'],
     tuition:{ ug:[1450,1500], pg:[1450,1500], note:'Public universities charge non-EU students about €726.72 per semester + a small student union fee. Private universities and MBA programs cost more.' },
     living:[950,1300], livingNote:'Vienna is the most expensive, but cheaper than Munich or Zurich.',
-    funds:{ amount:15701, text:'Students under 24 show €722.58 a month; from the 24th birthday €1,308.39 a month (2026 figures), for at most 12 months in advance. 2027 figures were not found yet.' },
+    funds:{ amount:16219, text:'In 2027, students under 24 show €746.43 a month and from the 24th birthday €1,351.57 a month (Austria’s 2027 reference rates; 2026 was €722.58 and €1,308.39), for at most 12 months in advance.' },
     visa:{ name:'Residence permit “Student”', fee:218, feeText:'€218 application fee for applications filed from 1 January 2026, not refunded if refused.', time:'Can take up to 3 months — apply early.' },
     insurance:{ amount:800, text:'Student self-insurance with ÖGK (about €70/month).' },
     work:{ hours:20, text:'Up to 20 hrs/week with a work permit arranged by the employer.' },
@@ -461,8 +461,8 @@
     cons:['German needed for most jobs and bachelor’s','Work permit needed for student jobs'],
     safety:'Very safe', climate:'Cold winters',
     flightInr:[40000,70000],
-    checked:'2026-12-31', checkedNote:'money to show for 2026 and the application fee (work hours and the post-study period not re-checked)',
-    links:[['Residence permit for students (OeAD)','https://oead.at/en/to-austria/entry-and-residence/residence-permit-student-no-mobility-programme'],['Student checklist with money amounts (oesterreich.gv.at)','https://www.oesterreich.gv.at/de/themen/bildung_und_ausbildung/hochschulen/universitaet/1/1/Seite.160201'],['Migration.gv.at','https://www.migration.gv.at/en/'],['OeAD — study in Austria','https://oead.at/en/']],
+    checked:'2027-01-01', checkedNote:'the 2027 monthly reference rates behind the money to show (application fee checked on 31 December 2026; work hours and the post-study period not re-checked)',
+    links:[['2027 monthly reference rates (Pensionsversicherung)','https://www.pv.at/web/aktuelle-werte'],['Residence permit for students (OeAD)','https://oead.at/en/to-austria/entry-and-residence/residence-permit-student-no-mobility-programme'],['Student checklist with money amounts (oesterreich.gv.at)','https://www.oesterreich.gv.at/de/themen/bildung_und_ausbildung/hochschulen/universitaet/1/1/Seite.160201'],['Migration.gv.at','https://www.migration.gv.at/en/'],['OeAD — study in Austria','https://oead.at/en/']],
   },
   {
     slug:'switzerland', code:'ch', name:'Switzerland', short:'Switzerland', region:'Europe', cur:'CHF',

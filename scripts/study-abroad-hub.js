@@ -223,9 +223,9 @@ ${moneyTable}
 <section class="band read"><div class="in">
 <h2>Yearly cost of a master’s by country</h2>
 <figure><img src="${IMG2}" width="${w2}" height="${h2}" loading="lazy" alt="Chart of the yearly cost range of a master’s in rupees for popular study abroad countries"><figcaption>Tuition, living and health insurance for one student, one year. Estimates; the full table follows.</figcaption></figure>
-<p>Ranges for tuition and living were reviewed on ${REVIEWED}; rupee values use the rates of 29 December 2026. Flights and visa fees are extra. The country guides may still show the older exchange rates.</p>
+<p>Ranges for tuition and living were reviewed on ${REVIEWED}; rupee values use the rates of 29 December 2026. Flights and visa fees are extra.</p>
 ${table}
-<p class="small">Money and rules for the USA, UK, Canada, Australia, Germany, Ireland, New Zealand, France, Singapore, the UAE, the Netherlands, Italy, Japan, Sweden and Malaysia were checked again on 31 December 2026 (see each country guide); other countries on ${REVIEWED}.</p>
+<p class="small">Each country guide shows the date its money and visa rules were last checked.</p>
 
 <h2>How to choose a country</h2>
 <h3>Start with total cost, not tuition</h3><p>Living costs, insurance, visa fees and flights can be more than the tuition. A German public university may charge little, but you still block ${loc(BY('germany').funds.amount, 'EUR')} a year for living.</p>
