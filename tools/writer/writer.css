@@ -30,6 +30,8 @@ input.miss,textarea.miss,select.miss{border-color:var(--warn)}
 .paper{padding:32px 36px;font:17px/1.7 Georgia,'Times New Roman',serif;white-space:pre-wrap;overflow-wrap:anywhere;outline-offset:-4px}
 .paper.mail{font-family:var(--text)}.paper.hi{font-family:'Noto Sans Devanagari','Nirmala UI','Mangal',sans-serif}
 .quality{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;font-size:15px;color:var(--dim)}.quality .warn{color:var(--warn)}.quality .ok{color:var(--good)}
+.attach{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px}.attach p{overflow-wrap:anywhere}.attach label{display:flex;align-items:center;gap:10px;min-height:44px;margin:0}.attach input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--blue-hi)}
+.hist li small{display:block;color:var(--dim);font-size:14px}.hbtns{display:flex;gap:6px;flex:none;flex-wrap:wrap;justify-content:flex-end}
 .edited{display:none;color:var(--warn);font-size:15px}.edited.on{display:inline}
 .hist li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.hist li button{min-height:44px;padding:0 14px;border:0;border-radius:10px;background:#0B1A3D;color:var(--ink);font:600 15px var(--text);cursor:pointer}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;background:var(--ink);color:#04123A;padding:10px 18px;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;width:max-content;max-width:90vw}.toast.on{opacity:1}

@@ -10,10 +10,10 @@ const ROOT = path.join(__dirname, '..');
 const L = require(path.join(ROOT, 'tools', 'writer', 'templates.js'));
 const SITE = 'https://studenttoolkit.online';
 const URL = `${SITE}/tools/letter-writer.html`;
-const UPDATED = '2026-12-30';
+const UPDATED = '2027-01-02';
 const CHECKED = '30 December 2026';
 const IMG = `${SITE}/images/tools/formal-application-format.webp`;
-const V = '20261231'; // cache buster for writer.js, templates.js, writer.css
+const V = '20270102'; // cache buster for writer.js, templates.js, writer.css
 const esc = s => String(s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
 const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 const N = L.TEMPLATES.length;
@@ -26,9 +26,10 @@ const desc = 'Write a leave application to your principal or HOD, plus bonafide,
 const faqs = [
   ['How do I write a leave application for college?', 'Address it to the Principal or HOD with “To,” and the college name, add the date and a clear subject line (for example “Application for sick leave from 10 to 12 November”), greet with “Respected Sir/Madam,”, state who you are (name, course, roll number), the reason and exact dates, mention any medical certificate, request leave, and close with “Thanking you, Yours obediently,” followed by your name, roll number and course. The sick leave format on this page fills all of this for you.'],
   ['How do I ask for half-day leave?', 'Name the date and which half you need, give the reason in one or two lines, say when you will leave or arrive, and hand it to your class teacher or HOD before you go. Choose “Half-day leave application” and the writer lays it out.'],
-  ['How do I ask my class teacher for leave on WhatsApp?', 'Keep it to a few lines: greet them, give your name and roll number, say which dates you will miss and why, and ask for leave. Under “Tone, length and recipient” choose the “Message” format, then press WhatsApp. If your college needs a signed application, submit that too.'],
+  ['How do I ask my class teacher for leave on WhatsApp?', 'Keep it to a few lines: greet them, give your name and roll number, say which dates you will miss and why, and ask for leave. Under “Format, length and recipient” choose the “Message” format, then press WhatsApp. If your college needs a signed application, submit that too.'],
   ['What is the format of a formal letter to a principal in India?', 'To, → The Principal, → College name, → City. Then Date, Subject, salutation (Respected Sir/Madam), body paragraphs, “Thanking you,”, “Yours obediently,” (or “Yours sincerely,”), your name, roll number, course and phone, and Place.'],
   ['How should I write an email to a professor?', 'Use a specific subject line, greet them by title and name (Dear Dr. Iyer), introduce yourself in one line with your course and roll number, make one clear request with dates, keep it under 150–200 words, and close politely with your full name and course.'],
+  ['How do I write a reminder letter when my application gets no reply?', 'Pick “Reminder letter for a pending application”, say what you applied for and the date you gave it, and attach a copy of the first application. If you wrote the first letter here, open “Recent letters” and press “Write reminder”: the date and subject are filled in for you.'],
   ['Can I write applications in Hindi?', `Yes. The writer includes ${HI} Hindi formats — sick leave, family function leave, fee concession, transfer certificate and bonafide certificate — with the standard “सेवा में” layout. Choose छात्र or छात्रा under “About you” and the letter uses that form throughout.`],
   ['Is my information saved or sent anywhere?', 'No. Everything runs in your browser. Your profile, drafts and history are saved only on your own device (local storage), and nothing is sent to our servers or to any AI service.'],
   ['Can I download the letter as Word or PDF?', 'Yes. Use “Word (.doc)” to download an editable Word file, “Print / PDF” to print or save as PDF from your browser, or open it directly in Gmail or Outlook with the subject and body filled in.']
@@ -131,9 +132,9 @@ ${schema.map(ld).join('\n')}
 <label for="pf-email">Email</label><input id="pf-email" type="email" autocomplete="email" placeholder="you@example.com"/>
 <label for="pf-link">Portfolio, LinkedIn or GitHub (for job emails)</label><input id="pf-link" placeholder="linkedin.com/in/your-name"/>
 </details>
-<details class="box"><summary>Tone, length and recipient</summary>
-<p class="lab">Format</p><div class="seg" id="fmt"><button data-v="auto" type="button">Auto</button><button data-v="letter" type="button">Letter</button><button data-v="email" type="button">Email</button><button data-v="message" type="button">Message</button></div>
 <p class="lab">Tone</p><div class="seg" id="tone"><button data-v="formal" type="button">Formal</button><button data-v="polite" type="button">Polite</button><button data-v="confident" type="button">Confident</button></div>
+<details class="box"><summary>Format, length and recipient</summary>
+<p class="lab">Format</p><div class="seg" id="fmt"><button data-v="auto" type="button">Auto</button><button data-v="letter" type="button">Letter</button><button data-v="email" type="button">Email</button><button data-v="message" type="button">Message</button></div>
 <p class="lab">Length</p><div class="seg" id="len"><button data-v="short" type="button">Short</button><button data-v="standard" type="button">Standard</button><button data-v="detailed" type="button">Detailed</button></div>
 <div id="toWrap"><label for="to">Addressed to (letters)</label><select id="to"></select><input id="toCustom" aria-label="Custom recipient" placeholder="The Dean of Student Welfare" style="display:none"/></div>
 <label for="toName">Recipient name (optional)</label><input id="toName" placeholder="Dr. R. K. Sharma"/>
@@ -154,6 +155,7 @@ ${schema.map(ld).join('\n')}
 <div class="paper" id="paper" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-label="Letter preview, click to edit"></div>
 </div>
 <div class="quality" id="quality" aria-live="polite"></div>
+<div class="attach" id="attach" hidden><p id="attachText"></p><label><input type="checkbox" id="attachOk"> <span>I have added this attachment</span></label></div>
 <div class="bar">
 <button class="btn" id="copyAll" type="button">Copy</button>
 <button class="btn" id="whatsapp" type="button">WhatsApp</button>
@@ -187,12 +189,13 @@ ${schema.map(ld).join('\n')}
 <ul>
 <li>Attach what the letter mentions: medical certificate, invitation, offer letter or fee receipt.</li>
 <li>Keep a photo of the signed copy and note the date you gave it.</li>
+<li>No reply? Open “Recent letters” in the writer and press “Write reminder”.</li>
 <li>Short of attendance? Work out your numbers first with the <a href="/tools/attendance.html">attendance calculator</a>.</li>
 </ul>
 
 <h2>Fees, certificates and ragging: check the official rule</h2>
 <ul>
-<li>UGC’s <a href="https://www.ugc.gov.in/pdfnews/1857727_Fee-Refund-Policy-2025-26.pdf" rel="noopener">fee refund notice for 2025-26</a> (October 2025) asks institutions to refund within 15 days of a written application and not to keep original certificates. Refund cut-off dates change by year, so ask for those of your batch.</li>
+<li>UGC’s <a href="https://www.ugc.gov.in/pdfnews/1857727_Fee-Refund-Policy-2025-26.pdf" rel="noopener">fee refund notice for 2025-26</a> (October 2025) asks institutions to refund within 15 days of a written application and not to keep original certificates. Refund cut-off dates change by year, so ask for those of your batch. This 2025-26 notice is the latest we found (checked 2 January 2027).</li>
 <li>Ragging: call the national anti-ragging helpline 1800-180-5522, listed on <a href="https://samadhaan.ugc.ac.in/" rel="noopener">UGC e-Samadhaan</a> and in <a href="https://www.ugc.gov.in/oldpdf/ragging/public_noitce_ragging110711.pdf" rel="noopener">UGC’s public notice</a>, or write to helpline@antiragging.in. In immediate danger, call 112.</li>
 </ul>
 <p>Last checked: ${CHECKED}.</p>
