@@ -31,7 +31,7 @@
   const RANK_MAX = { jee: 1500000, jeeadv: 60000, clat: 70000, ailet: 15000, nift: 20000 };
   const TIERS = {
     safe:     { label: 'Safe',     cls: 'safe',     group: 'Safe: likely admission' },
-    target:   { label: 'Target',   cls: 'target',   group: 'Target: realistic, apply' },
+    target:   { label: 'Match',    cls: 'target',   group: 'Match: realistic, apply' },
     reach:    { label: 'Reach',    cls: 'reach',    group: 'Reach: worth a try' },
     unlikely: { label: 'Unlikely',    cls: 'unlikely', group: 'Unlikely on current data' }
   };
@@ -149,7 +149,7 @@
   async function switchExam(key, opts) {
     opts = opts || {};
     if (!EXAMS[key]) return;
-    const seq = ++S.loadSeq; S.exam = key;
+    const seq = ++S.loadSeq; S.exam = key; planChanged();
     qsa('.exam-tab').forEach(t => { const on = t.dataset.exam === key; t.classList.toggle('active', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; });
     $('predictorPanel').setAttribute('aria-labelledby', 'tab-' + key);
     $('examInfo').innerHTML = EXAMS[key].info;
@@ -165,6 +165,7 @@
     renderModeSelect(); configureInputs(false); renderDataStatus(rec);
     return rec;
   }
+  function planChanged() { document.dispatchEvent(new CustomEvent('cp:change', { detail: { exam: S.exam } })); }
   function renderModeSelect() {
     const row = $('scoreModeRow'), sel = $('scoreMode');
     if (S.modes.length < 2) { row.hidden = true; sel.innerHTML = ''; return; }
@@ -243,7 +244,7 @@
     if (!opts.silent) {
       const c = t => S.results.filter(r => r.tier === t).length;
       track('predict_run', { exam: S.exam, mode: S.mode.type, safe: c('safe'), target: c('target'), reach: c('reach') });
-      say('Found ' + (c('safe') + c('target') + c('reach')) + ' colleges: ' + c('safe') + ' safe, ' + c('target') + ' target, ' + c('reach') + ' reach.');
+      say('Found ' + (c('safe') + c('target') + c('reach')) + ' colleges: ' + c('safe') + ' safe, ' + c('target') + ' match, ' + c('reach') + ' reach.');
     }
   }
   function showResultsArea(opts) {
@@ -309,7 +310,7 @@
     else ['safe', 'target', 'reach'].forEach(t => { const g = sorted.filter(r => r.tier === t); if (g.length) html += '<section class="tier-group" aria-label="' + esc(TIERS[t].group) + '"><h3 class="tier-label">' + esc(TIERS[t].group) + ' · ' + g.length + '</h3>' + g.map((r, i) => cardHTML(r, i + 1)).join('') + '</section>'; });
     const un = sorted.filter(r => r.tier === 'unlikely');
     if (S.view !== 'compact' && un.length) html += '<details class="tier-details"><summary>Unlikely on current data · ' + un.length + '</summary>' + un.map((r, i) => cardHTML(r, i + 1)).join('') + '</details>';
-    if (!sorted.some(r => r.tier !== 'unlikely') && un.length) html = '<p class="whatif-note">None of these are Safe, Target or Reach for your score. Raise the score slider to see what changes, or open the group below.</p>' + html;
+    if (!sorted.some(r => r.tier !== 'unlikely') && un.length) html = '<p class="whatif-note">None of these are Safe, Match or Reach for your score. Raise the score slider to see what changes, or open the group below.</p>' + html;
     if (inc.length) html += '<details class="tier-details"><summary>Different score scale · ' + inc.length + '</summary><p class="whatif-note">These colleges publish cutoffs on a scale other than the one you selected, and no documented conversion exists. Pick another score type above to include them.</p>' + inc.map(r => '<p class="cc-sub">' + esc(r.name) + ' · ' + esc(r.course) + '</p>').join('') + '</details>';
     list.innerHTML = html;
   }
@@ -329,7 +330,7 @@
     return { key: entry, name: m ? m.name : entry, sub: m ? [m.course, EXAMS[m.exam] ? EXAMS[m.exam].label : m.exam, m.city].filter(Boolean).join(' · ') : '', res: r }; }
   let dragFrom = -1;
   function renderSaved(focusSel) {
-    const panel = $('savedPanel'), list = $('savedList');
+    const panel = $('savedPanel'), list = $('savedList'); planChanged();
     if (!S.saved.length) { panel.classList.remove('show'); list.innerHTML = ''; return; }
     panel.classList.add('show'); $('savedCount').textContent = '(' + S.saved.length + ')';
     list.innerHTML = S.saved.map((e, i) => { const d = savedEntry(e);
@@ -541,7 +542,7 @@
   }
   function resultSummary() {
     const ok = S.results.filter(r => r.status === 'ok'), c = t => ok.filter(r => r.tier === t).length;
-    return 'My ' + EXAMS[S.exam].label + ' college prediction: ' + c('safe') + ' safe, ' + c('target') + ' target, ' + c('reach') + ' reach.\nEstimates only, check the official sites.';
+    return 'My ' + EXAMS[S.exam].label + ' college prediction: ' + c('safe') + ' safe, ' + c('target') + ' match, ' + c('reach') + ' reach.\nEstimates only, check the official sites.';
   }
 
   /* ───────── Wire up ───────── */
@@ -592,7 +593,6 @@
     $('recalcBtn').addEventListener('click', () => { $('resultsWrap').classList.remove('show'); $('shareRow').classList.remove('show'); S.ranOnce = false; S.compare = []; updateCompareBar(); scrollTo(document.querySelector('.pred-card')); $('scoreInput').focus({ preventScroll: true }); });
     qsa('.faq-q-seo').forEach(q => { const toggle = () => { const item = q.parentElement, open = item.classList.contains('open'); qsa('.faq-item-seo.open').forEach(i => { i.classList.remove('open'); i.querySelector('.faq-q-seo').setAttribute('aria-expanded', 'false'); }); if (!open) { item.classList.add('open'); q.setAttribute('aria-expanded', 'true'); } };
       q.addEventListener('click', toggle); q.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } }); });
-    window.addEventListener('scroll', () => { const n = document.querySelector('nav'); if (n) n.style.background = window.scrollY > 20 ? 'rgba(9,9,11,.98)' : 'rgba(9,9,11,.92)'; }, { passive: true });
     if (!aiReady()) { $('aiBtn').setAttribute('aria-describedby', 'aiNote'); $('aiNote').textContent += ' (Not switched on for this site yet.)'; }
   }
   function setView(v) { S.view = v; $('viewList').classList.toggle('active', v === 'list'); $('viewCompact').classList.toggle('active', v === 'compact'); $('viewList').setAttribute('aria-pressed', String(v === 'list')); $('viewCompact').setAttribute('aria-pressed', String(v === 'compact')); rerender(); }
