@@ -1,8 +1,8 @@
 /* Student Toolkit — Study Abroad Finder app (runs fully in the browser, no API calls). */
 (function () {
   'use strict';
-  const D = window.SA_DATA;
-  if (!D) return;
+  const D = window.SA_DATA, SP = window.SA_PLAN;
+  if (!D || !SP) return;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const BY = Object.fromEntries(D.COUNTRIES.map(c => [c.slug, c]));
@@ -39,6 +39,9 @@
     tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.tab === id)));
     $$('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
     if (push) history.replaceState(null, '', '#tab=' + id);
+    // cost numbers and ticks may have changed on another tab
+    if (id === 'plan') plan();
+    if (id === 'docs') checklist();
   }
   tabs.forEach(t => t.addEventListener('click', () => { showTab(t.dataset.tab, true); track('sa_tab', { tab: t.dataset.tab }); }));
 
@@ -142,48 +145,31 @@
 
   // ── 2. COST + LOAN CALCULATOR ─────────────────────────
   const cc = { c: $('#cCountry'), lvl: $('#cLevel'), city: $('#cCity'), yrs: $('#cYears'), tui: $('#cTuition'), liv: $('#cLiving'), rate: $('#cRate'), sch: $('#cSchol'), own: $('#cOwn'), int: $('#cInt'), ten: $('#cTenure'), sal: $('#cSalary'), apps: $('#cApps') };
+  const NUMS = ['yrs', 'tui', 'liv', 'sch', 'own', 'int', 'ten', 'sal', 'apps'];
   function prefill() {
     const c = BY[cc.c.value]; if (!c) return;
     if (c.mbbs) cc.lvl.value = 'ug';
-    const lvl = cc.lvl.value, li = lvlKey(lvl);
-    const pick = cc.city.value === 'budget' ? 0 : cc.city.value === 'expensive' ? 1 : null;
-    cc.tui.value = Math.round(pick === null ? mid(c.tuition[li]) : c.tuition[li][pick]);
-    cc.liv.value = Math.round(pick === null ? mid(c.living) : c.living[pick]);
-    cc.yrs.value = c.years[lvl === 'pg' ? 1 : 0];
+    const def = SP.defaults(c, cc.lvl.value, cc.city.value), mine = store.get('nums', {})[c.slug];
+    ['tui', 'liv', 'yrs'].forEach(k => (cc[k].value = def[k]));
+    if (mine && mine.lvl === cc.lvl.value && mine.city === cc.city.value) NUMS.forEach(k => (cc[k].value = mine.v[k]));
     cc.rate.value = fx[c.cur];
     $$('.curr').forEach(s => (s.textContent = c.cur));
     calc();
+  }
+  function keepNumbers() {
+    const c = BY[cc.c.value]; if (!c) return;
+    const all = store.get('nums', {});
+    all[c.slug] = { lvl: cc.lvl.value, city: cc.city.value, v: Object.fromEntries(NUMS.map(k => [k, cc[k].value])) };
+    store.set('nums', all);
+    store.set('loan', { own: cc.own.value, int: cc.int.value, ten: cc.ten.value });
   }
   function calc() {
     const c = BY[cc.c.value]; if (!c) return;
     const rate = +cc.rate.value || fx[c.cur];
     if (rate !== D.FX[c.cur]) { fx[c.cur] = rate; store.set('fx', Object.fromEntries(Object.entries(fx).filter(([k, v]) => v !== D.FX[k]))); }
-    const yrs = Math.max(0.5, +cc.yrs.value || 1);
-    const tuiY = (+cc.tui.value || 0) * rate;
-    const livY = (+cc.liv.value || 0) * 12 * rate;
-    const insY = (c.insurance.amount || 0) * rate;
-    const schY = (+cc.sch.value || 0) * 100000;
-    const visa = ((c.visa.fee || 0) + (c.visa.extra || 0)) * rate;
-    const flights = mid(c.flightInr) * 2;
-    const tests = c.mbbs ? 0 : 18000;
-    const apps = (+cc.apps.value || 0) * 8000;
-    const setup = (+cc.liv.value || 0) * rate * 1.5; // deposit + first-month setup
-    const oneTime = visa + flights + tests + apps + setup;
-    const perYear = Math.max(0, tuiY + livY + insY - schY);
-    const total = perYear * yrs + oneTime;
-    // Loan
-    const own = (+cc.own.value || 0) * 100000;
-    const P = Math.max(0, total - own);
-    const r = (+cc.int.value || 0) / 100;
-    const n = Math.max(1, +cc.ten.value || 10) * 12;
-    const morat = yrs + 0.5; // course + 6 months, simple interest accrues
-    const accrued = P * r * morat * 0.6; // loan is drawn in stages: average ~60% outstanding during study
-    const P2 = P + accrued;
-    const mr = r / 12;
-    const emi = mr ? P2 * mr * Math.pow(1 + mr, n) / (Math.pow(1 + mr, n) - 1) : P2 / n;
-    const totalPay = emi * n;
-    const sal = (+cc.sal.value || 0) * rate;
-    const emiShare = sal ? emi / sal * 100 : 0;
+    const e = SP.estimate(c, Object.fromEntries(NUMS.map(k => [k, cc[k].value])), rate);
+    const { yrs, tuiY, livY, insY, schY, visa, flights, tests, apps, setup, perYear, total, r, n, accrued, emi, totalPay, sal, emiShare } = e;
+    const P = e.loan;
     // Proof of funds
     // UK asks more for London; the "Big city" choice is treated as London
     const living = cc.city.value === 'expensive' && c.funds.amountHigh ? c.funds.amountHigh : c.funds.amount;
@@ -218,9 +204,9 @@
   }
   if (cc.c) {
     const saved = store.get('calc', null);
-    if (saved && BY[saved.c]) { cc.c.value = saved.c; cc.lvl.value = saved.lvl; } else cc.c.value = 'germany';
+    if (saved && BY[saved.c]) { cc.c.value = saved.c; cc.lvl.value = saved.lvl; const m = store.get('nums', {})[saved.c]; if (m) cc.city.value = m.city; } else cc.c.value = 'germany';
     ['c', 'lvl', 'city'].forEach(k => cc[k].addEventListener('change', prefill));
-    ['yrs', 'tui', 'liv', 'rate', 'sch', 'own', 'int', 'ten', 'sal', 'apps'].forEach(k => cc[k].addEventListener('input', calc));
+    ['yrs', 'tui', 'liv', 'rate', 'sch', 'own', 'int', 'ten', 'sal', 'apps'].forEach(k => cc[k].addEventListener('input', () => { calc(); keepNumbers(); }));
     prefill();
   }
 
@@ -270,7 +256,7 @@
     if (!b) return;
     if (b.dataset.cmp) toggleCmp(b.dataset.cmp);
     else if (b.dataset.uncmp) { e.preventDefault(); toggleCmp(b.dataset.uncmp); }
-    else if (b.dataset.calc) { cc.c.value = b.dataset.calc; prefill(); showTab('calc', true); $('#tool').scrollIntoView({ behavior: 'smooth' }); }
+    else if (b.dataset.calc) { cc.c.value = b.dataset.calc; if (b.dataset.lvl) { cc.lvl.value = b.dataset.lvl; const m = store.get('nums', {})[b.dataset.calc]; if (m) cc.city.value = m.city; } prefill(); showTab('calc', true); $('#tool').scrollIntoView({ behavior: 'smooth' }); }
     else if (b.dataset.star) toggleStar(b.dataset.star);
     else if (b.id === 'cbarGo') { showTab('compare', true); $('#tool').scrollIntoView({ behavior: 'smooth' }); }
   });
@@ -304,75 +290,6 @@
     $('#gMaxOut').textContent = max >= 80 ? 'Any' : '₹' + max + ' lakh/yr';
   }
   if (gf.q) Object.values(gf).forEach(el => el.addEventListener('input', filterGrid));
-
-  // ── 4. TIMELINE PLANNER ───────────────────────────────
-  const tC = $('#tCountry'), tStart = $('#tStart');
-  function addMonths(d, m) { const x = new Date(d); x.setMonth(x.getMonth() + m); return x; }
-  const fmtM = d => d.toLocaleString('en-IN', { month: 'short', year: 'numeric' });
-  const EXTRA = {
-    germany: [[-11, 'Apply for the APS certificate (APS India, New Delhi) — needed before the visa'], [-4, 'Open and fund the blocked account (€11,904 now; confirm the amount for your intake)'], [-4, 'Book your German visa appointment — slots fill fast']],
-    uk: [[-6, 'Apply via UCAS (bachelor’s, deadline usually late January) or directly (master’s)'], [-3, 'Keep funds in your account for 28 consecutive days'], [-2, 'Receive CAS, pay IHS and apply for the Student visa']],
-    usa: [[-10, 'Take GRE/GMAT/SAT if your programs need them'], [-4, 'Receive I-20, pay the $350 SEVIS fee'], [-4, 'Book the F-1 visa interview immediately']],
-    canada: [[-5, 'Get your Provincial Attestation Letter (PAL) from the institution'], [-4, 'Arrange proof of funds (C$23,448 + tuition) and apply for the study permit']],
-    australia: [[-4, 'Accept offer, pay deposit, receive CoE; buy OSHC'], [-3, 'Write your Genuine Student statement and lodge the subclass 500 visa']],
-    france: [[-7, 'Create your Campus France “Études en France” file and attend the interview'], [-3, 'Apply for the VLS-TS visa at VFS']],
-    italy: [[-6, 'Complete Universitaly pre-enrolment'], [-6, 'Apply for DSU regional scholarship (income documents from India)']],
-    ireland: [[-3, 'Show €10,000 funds + fees; apply for the study visa'], [0, 'Book the IRP registration appointment after arrival']],
-    netherlands: [[-8, 'Non-EU deadlines are early (often Jan–Apr)'], [-4, 'University files your MVV/residence permit']],
-    japan: [[-13, 'Apply for MEXT through the Embassy of Japan (around Apr–May)'], [-4, 'University applies for your Certificate of Eligibility']],
-    'south-korea': [[-12, 'Apply for the Global Korea Scholarship (GKS)']],
-    singapore: [[-3, 'Apply for the Student’s Pass through SOLAR']]
-  };
-  function plan() {
-    if (!tC || !tStart.value) return;
-    const c = BY[tC.value];
-    const start = new Date(tStart.value + '-01');
-    const steps = [
-      [-15, 'Shortlist countries & universities; check eligibility and budget (use the tabs above)'],
-      [-13, 'Start English test prep (IELTS/TOEFL/PTE/Duolingo); check if your board allows a waiver'],
-      [-11, 'Take the English test (and GRE/GMAT if needed). Collect transcripts, degree, CV'],
-      [-10, 'Write your SOP, ask 2–3 referees for LORs, prepare a portfolio if needed'],
-      [-9, 'Apply to universities (aim for 5–8: reach, match, safe). Apply for scholarships in parallel'],
-      [-6, 'Compare offers; check total cost and loan options; accept and pay deposit'],
-      [-5, 'Apply for education loan; get the sanction letter (needed for visa funds)'],
-      [-3, 'Apply for the student visa with financial documents, offer letter, insurance'],
-      [-2, 'Book accommodation, flights; buy forex card; get medical and vaccination records'],
-      [-1, 'Pre-departure: register on MADAD, carry original documents, copies and some cash'],
-      [0, `Arrive in ${c.name}, complete local registration and start classes`]
-    ].concat(EXTRA[c.slug] || []).sort((a, b) => a[0] - b[0]);
-    const now = new Date();
-    $('#tOut').innerHTML = `<ol class="tl">${steps.map(([m, t]) => { const d = addMonths(start, m); return `<li class="${d < now ? 'past' : ''}"><time>${fmtM(d)}${d < now ? ' · do this now' : ''}</time>${esc(t)}</li>`; }).join('')}</ol>
-      <p class="note">Intakes for ${esc(c.name)}: ${esc(c.intakes.join(' · '))}. Deadlines differ by university — always check the program page.</p>
-      <button class="btn ghost sm noprint" onclick="window.print()">Print / save as PDF</button>`;
-    track('sa_timeline', { country: c.slug });
-  }
-  if (tC) {
-    const now = new Date(), y = now.getFullYear();
-    const soon = y * 12 + now.getMonth() + 2; // at least two months ahead
-    const list = [];
-    for (let yy = y; yy <= y + 2; yy++) [[1, 'January'], [2, 'February'], [4, 'April'], [7, 'July'], [9, 'September'], [10, 'October']]
-      .forEach(([m, n]) => { if (yy * 12 + m - 1 >= soon && list.length < 10) list.push([`${yy}-${String(m).padStart(2, '0')}`, `${n} ${yy}`]); });
-    tStart.innerHTML = list.map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
-    tStart.value = (list.find(([v], i) => v.endsWith('-09') && i >= 2) || list[0])[0];
-    tC.value = 'germany';
-    tC.addEventListener('change', plan); tStart.addEventListener('change', plan); plan();
-  }
-
-  // ── 5. SCHOLARSHIPS ───────────────────────────────────
-  const sQ = $('#sQ'), sLvl = $('#sLvl');
-  function schol() {
-    if (!sQ) return;
-    const q = sQ.value.toLowerCase(), lv = sLvl.value;
-    const rows = [];
-    D.COUNTRIES.forEach(c => c.scholarships.forEach(s => {
-      if (/^rare$/i.test(s[0])) return;
-      if (lv && !s[1].toUpperCase().includes(lv)) return;
-      if (q && !(c.name + ' ' + s.join(' ')).toLowerCase().includes(q)) return;
-      rows.push(`<tr><td><b>${esc(s[0])}</b></td><td>${esc(c.short)}</td><td>${esc(s[1])}</td><td>${esc(s[2])}</td></tr>`);
-    }));
-    $('#sOut').innerHTML = rows.length ? `<div class="tbl-wrap"><table><thead><tr><th>Scholarship</th><th>Country</th><th>Level</th><th>What it covers</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>` : '<p class="note">No scholarships match.</p>';
-  }
-  if (sQ) { sQ.addEventListener('input', schol); sLvl.addEventListener('change', schol); schol(); }
 
   // ── 6. DOCUMENT CHECKLIST ─────────────────────────────
   const kC = $('#kCountry');
@@ -408,6 +325,111 @@
     checklist();
   }
 
+  // ── 4. MY PLAN: dated steps to tick, cost against the loan, documents still missing ──
+  const tC = $('#tCountry'), tStart = $('#tStart'), pL = $('#pLevel');
+  const pad = n => String(n).padStart(2, '0');
+  const ym = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}`;
+  const fmtM = v => new Date(+v.slice(0, 4), +v.slice(5) - 1, 1).toLocaleString('en-IN', { month: 'short', year: 'numeric' });
+  function planState() {
+    const c = BY[tC.value], lvl = c.mbbs ? 'ug' : pL.value;
+    const done = store.get('done_' + c.slug, []);
+    const steps = SP.steps(c, tStart.value, ym(new Date()));
+    const all = store.get('nums', {})[c.slug];
+    const mine = all && all.lvl === lvl ? all : null;
+    const v = mine ? mine.v : Object.assign(SP.defaults(c, lvl, 'typical'), store.get('loan', {}));
+    const rate = fx[c.cur], e = SP.estimate(c, v, rate);
+    const docs = BASE_DOCS.concat(XDOCS[c.slug] || []), have = store.get('ck_' + c.slug, []);
+    return { c, lvl, done, steps, v, mine, rate, e, docs, have, missing: docs.map((d, i) => [d, i]).filter(([, i]) => !have.includes(i)) };
+  }
+  const due = s => (s.away < 0 ? `was due ${fmtM(s.month)}` : s.away === 0 ? 'this month' : `by ${fmtM(s.month)}`);
+  function plan() {
+    if (!tC || !tStart.value) return;
+    // MBBS has one level; the student's own choice comes back for other countries
+    const med = !!BY[tC.value].mbbs;
+    if (med) { if (!pL.disabled) pL.dataset.own = pL.value; pL.value = 'ug'; } else if (pL.disabled) pL.value = pL.dataset.own || 'pg';
+    pL.disabled = med;
+    const p = planState(), { c, e, steps, done } = p;
+    const open = steps.filter(s => !done.includes(s.id)), late = open.filter(s => s.away < 0), next = open[0];
+    const more = SP.estimate(c, Object.assign({}, p.v, { own: (+p.v.own || 0) + 1 }), p.rate);
+    const ownPct = e.total ? Math.min(100, e.own / e.total * 100) : 0;
+    const months = [...new Set(steps.map(s => s.month))];
+    const wasOpen = $('#docsLeft') && $('#docsLeft').open;
+    $('#tOut').innerHTML = `
+      <div class="nextbox"><small>Do this next</small>${next ? `<p><b>${esc(next.text)}</b></p><p class="meta-line">${due(next)}${late.length > 1 ? ` · ${late.length} steps are already due: finish the oldest first` : ''}</p><button type="button" class="btn sm" data-step="${next.id}">Mark done</button>` : '<p><b>Every step is ticked. Have a good journey.</b></p>'}
+        <div class="bar" aria-hidden="true"><i style="width:${(steps.length - open.length) / steps.length * 100}%"></i></div><p class="meta-line">${steps.length - open.length} of ${steps.length} steps done · saved on this device</p></div>
+      <div class="out">
+        <div class="card"><small>Total course cost</small><b>${lakh(e.total)}</b><div class="meta-line">${e.yrs} years, ${p.mine ? 'your numbers' : 'typical figures'}</div></div>
+        <div class="card"><small>Loan EMI after study</small><b>${inr(e.emi)}</b><div class="meta-line">a month for ${e.n / 12} years at ${(e.r * 100).toFixed(1)}%</div></div>
+        <div class="card"><small>EMI vs take-home</small><b>${e.sal ? e.emiShare.toFixed(0) + '%' : '—'}</b><div class="meta-line">${e.sal ? (e.emiShare > 40 ? 'Risky: over 40%' : e.emiShare > 25 ? 'Tight: over 25%' : 'Manageable: 25% or less') : 'add expected pay in Cost and loan'}</div></div>
+        <div class="card"><small>Documents</small><b>${p.docs.length - p.missing.length} of ${p.docs.length}</b><div class="meta-line">${p.missing.length} still missing</div></div>
+      </div>
+      <div class="split-bar" aria-hidden="true"><i style="width:${ownPct}%"></i></div>
+      <p class="meta-line">Your own money ${lakh(Math.min(e.own, e.total))} · loan ${lakh(e.loan)}${e.loan ? ` · ₹1 lakh more of your own money lowers the EMI by about ${inr(e.emi - more.emi)}` : ''}</p>
+      <p><button type="button" class="btn sm ghost" data-calc="${c.slug}" data-lvl="${p.lvl}">Change cost numbers</button> <a class="btn sm ghost" href="/study-abroad/${c.page}">${esc(c.short)} guide</a></p>
+      <details id="docsLeft"${wasOpen ? ' open' : ''}><summary>Documents still missing (${p.missing.length})</summary>${p.missing.length ? `<ul class="ck">${p.missing.map(([d, i]) => `<li><input type="checkbox" id="pd${i}" data-pdoc="${i}"><label for="pd${i}">${esc(d)}</label></li>`).join('')}</ul>` : '<p class="note">All ticked. Check the official visa page once more before you apply.</p>'}</details>
+      <h3 class="mh">Month by month</h3>
+      <ol class="tl">${months.map(m => { const list = steps.filter(s => s.month === m), left = list.some(s => !done.includes(s.id)); return `<li class="${left && list[0].away < 0 ? 'past' : ''}"><time>${fmtM(m)}${left && list[0].away < 0 ? ' · do this now' : left && list[0].away === 0 ? ' · this month' : ''}</time><ul class="ck">${list.map(s => `<li><input type="checkbox" id="st-${s.id}" data-step="${s.id}" ${done.includes(s.id) ? 'checked' : ''}><label for="st-${s.id}">${esc(s.text)}</label></li>`).join('')}</ul></li>`; }).join('')}</ol>
+      <p class="note">These months are our usual planning order, not official deadlines. Intakes for ${esc(c.name)}: ${esc(c.intakes.join(' · '))}. Check every deadline on the university’s page. The loan figure is an estimate.</p>
+      <p class="noprint"><button type="button" class="btn sm" id="planShare">Share on WhatsApp</button> <button type="button" class="btn ghost sm" onclick="window.print()">Print / save as PDF</button></p>`;
+  }
+  function shareText() {
+    const p = planState(), open = p.steps.filter(s => !p.done.includes(s.id));
+    return `My ${p.c.name} study plan (course starts ${fmtM(tStart.value)})\nEstimated total cost: ${lakh(p.e.total)}\nLoan EMI estimate: ${inr(p.e.emi)} a month\nNext step: ${open[0] ? open[0].text + ' (' + due(open[0]) + ')' : 'all steps done'}\nMake yours: https://studenttoolkit.online/tools/study-abroad-finder.html#tab=plan&c=${p.c.slug}`;
+  }
+  // saved only once the student chooses or ticks something
+  const keepPlan = () => store.set('plan', { c: tC.value, lvl: pL.disabled ? pL.dataset.own || 'pg' : pL.value, start: tStart.value });
+  function tick(key, value, on) {
+    keepPlan();
+    let d = store.get(key, []);
+    d = on ? [...new Set([...d, value])] : d.filter(x => x !== value); store.set(key, d);
+  }
+  if (tC) {
+    const now = new Date(), y = now.getFullYear();
+    const soon = y * 12 + now.getMonth() + 2; // at least two months ahead
+    const list = [];
+    for (let yy = y; yy <= y + 2; yy++) [[1, 'January'], [2, 'February'], [4, 'April'], [7, 'July'], [9, 'September'], [10, 'October']]
+      .forEach(([m, n]) => { if (yy * 12 + m - 1 >= soon && list.length < 10) list.push([`${yy}-${pad(m)}`, `${n} ${yy}`]); });
+    const saved = store.get('plan', null);
+    // a saved start month stays in the list after it has come close, so the plan does not move by itself
+    if (saved && saved.start && !list.some(([v]) => v === saved.start)) list.unshift([saved.start, fmtM(saved.start)]);
+    tStart.innerHTML = list.map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
+    const calcSaved = store.get('calc', null);
+    const first = [saved && saved.c, calcSaved && calcSaved.c, store.get('stars', [])[0], 'germany'].find(s => s && BY[s]);
+    tC.value = first;
+    pL.value = (saved && saved.lvl) || 'pg';
+    tStart.value = (saved && saved.start) || (list.find(([v], i) => v.endsWith('-09') && i >= 2) || list[0])[0];
+    [tC, tStart, pL].forEach(el => el.addEventListener('change', () => { plan(); keepPlan(); track('sa_timeline', { country: tC.value }); }));
+    $('#tOut').addEventListener('click', ev => {
+      if (ev.target.closest('#planShare')) { window.open('https://wa.me/?text=' + encodeURIComponent(shareText()), '_blank', 'noopener'); track('sa_plan_share', { country: tC.value }); return; }
+      const b = ev.target.closest('button[data-step]');
+      if (b) { tick('done_' + tC.value, b.dataset.step, true); plan(); const n = $('#tOut .nextbox button'); if (n) n.focus(); }
+    });
+    $('#tOut').addEventListener('change', ev => {
+      const t = ev.target, id = t.id;
+      if (t.dataset.step) tick('done_' + tC.value, t.dataset.step, t.checked);
+      else if (t.dataset.pdoc !== undefined) tick('ck_' + tC.value, +t.dataset.pdoc, t.checked);
+      else return;
+      plan();
+      const again = document.getElementById(id) || $('#docsLeft summary'); if (again) again.focus({ preventScroll: true });
+    });
+  }
+
+  // ── 5. SCHOLARSHIPS ───────────────────────────────────
+  const sQ = $('#sQ'), sLvl = $('#sLvl');
+  function schol() {
+    if (!sQ) return;
+    const q = sQ.value.toLowerCase(), lv = sLvl.value;
+    const rows = [];
+    D.COUNTRIES.forEach(c => c.scholarships.forEach(s => {
+      if (/^rare$/i.test(s[0])) return;
+      if (lv && !s[1].toUpperCase().includes(lv)) return;
+      if (q && !(c.name + ' ' + s.join(' ')).toLowerCase().includes(q)) return;
+      rows.push(`<tr><td><b>${esc(s[0])}</b></td><td>${esc(c.short)}</td><td>${esc(s[1])}</td><td>${esc(s[2])}</td></tr>`);
+    }));
+    $('#sOut').innerHTML = rows.length ? `<div class="tbl-wrap"><table><thead><tr><th>Scholarship</th><th>Country</th><th>Level</th><th>What it covers</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>` : '<p class="note">No scholarships match.</p>';
+  }
+  if (sQ) { sQ.addEventListener('input', schol); sLvl.addEventListener('change', schol); schol(); }
+
   // ── Deep links: #tab=calc&c=germany | #tab=compare&c=uk,canada ──
   function route() {
     const h = new URLSearchParams(location.hash.slice(1));
@@ -419,6 +441,7 @@
   }
   window.addEventListener('hashchange', route);
   route();
+  plan();
   renderCompare();
   paintStars();
   if (gf.q) filterGrid();

@@ -38,7 +38,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..150,400..900&family=Hanken+Grotesk:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="/ui.css?v=1">
-<link rel="stylesheet" href="/study-abroad/finder.css?v=20270101a">
+<link rel="stylesheet" href="/study-abroad/finder.css?v=20270102c">
 </head>
 <body>
 <a class="skip" href="#tool">Skip to the finder</a>
@@ -55,9 +55,9 @@
 <noscript><p class="note">The finder needs JavaScript. The tables below work without it.</p></noscript>
 <div class="tabs" role="tablist" aria-label="Study abroad tools">
   <button type="button" class="tab" role="tab" data-tab="match" aria-selected="true">Find my country</button>
+  <button type="button" class="tab" role="tab" data-tab="plan" aria-selected="false">My plan</button>
   <button type="button" class="tab" role="tab" data-tab="calc" aria-selected="false">Cost and loan</button>
   <button type="button" class="tab" role="tab" data-tab="compare" aria-selected="false">Compare</button>
-  <button type="button" class="tab" role="tab" data-tab="plan" aria-selected="false">Timeline</button>
   <button type="button" class="tab" role="tab" data-tab="schol" aria-selected="false">Scholarships</button>
   <button type="button" class="tab" role="tab" data-tab="docs" aria-selected="false">Documents</button>
 </div>
@@ -115,9 +115,11 @@
 </div>
 
 <div class="panel box" id="p-plan" role="tabpanel">
-  <h2>Application timeline</h2>
+  <h2>My application plan</h2>
+  <p class="meta-line">Pick a country and a start month. Tick what you have done; the cost, loan EMI and missing documents come with it.</p>
   <div class="row">
     <div class="field"><label for="tCountry">Country</label><select id="tCountry" data-countries="all"></select></div>
+    <div class="field"><label for="pLevel">Level</label><select id="pLevel"><option value="pg">Master’s</option><option value="ug">Bachelor’s / MBBS</option></select></div>
     <div class="field"><label for="tStart">Course starts</label><select id="tStart"></select></div>
   </div>
   <div id="tOut"></div>
@@ -499,11 +501,11 @@
 <tr><th scope="row"><a href="/study-abroad/study-in-ireland.html">Ireland</a></th><td class="num">₹24.7 lakh – ₹50.8 lakh</td><td class="num">₹23.7 lakh – ₹45.9 lakh</td><td>2 years</td><td>20 hrs/wk</td><td>€60</td><td>6–6.5</td><td>Moderate</td></tr>
 <tr><th scope="row"><a href="/study-abroad/study-in-new-zealand.html">New Zealand</a></th><td class="num">₹24.0 lakh – ₹39.9 lakh</td><td class="num">₹22.5 lakh – ₹37.4 lakh</td><td>3 years</td><td>25 hrs/wk</td><td>NZ$850</td><td>6–6.5</td><td>Moderate</td></tr>
 <tr><th scope="row"><a href="/study-abroad/study-in-france.html">France</a></th><td class="num">₹13.5 lakh – ₹56.7 lakh</td><td class="num">₹12.5 lakh – ₹31.8 lakh</td><td>2 years</td><td>20 hrs/wk</td><td>€99</td><td>6–6.5</td><td>Moderate</td></tr>
-<tr><th scope="row"><a href="/study-abroad/study-in-netherlands.html">Netherlands</a></th><td class="num">₹24.6 lakh – ₹43.6 lakh</td><td class="num">₹21.6 lakh – ₹38.6 lakh</td><td>1 year</td><td>16 hrs/wk</td><td>€254</td><td>6–7</td><td>Moderate</td></tr>
+<tr><th scope="row"><a href="/study-abroad/study-in-netherlands.html">Netherlands</a></th><td class="num">₹24.6 lakh – ₹43.6 lakh</td><td class="num">₹21.6 lakh – ₹38.6 lakh</td><td>1 year</td><td>16 hrs/wk</td><td>€263</td><td>6–7</td><td>Moderate</td></tr>
 <tr><th scope="row"><a href="/study-abroad/study-in-italy.html">Italy</a></th><td class="num">₹9.0 lakh – ₹18.5 lakh</td><td class="num">₹9.0 lakh – ₹18.5 lakh</td><td>1 year</td><td>20 hrs/wk</td><td>€50</td><td>5.5–6.5</td><td>Possible</td></tr>
 <tr><th scope="row"><a href="/study-abroad/study-in-spain.html">Spain</a></th><td class="num">₹12.1 lakh – ₹41.1 lakh</td><td class="num">₹11.1 lakh – ₹26.1 lakh</td><td>1 year</td><td>30 hrs/wk</td><td>€80</td><td>5.5–6.5</td><td>Possible</td></tr>
 <tr><th scope="row"><a href="/study-abroad/study-in-sweden.html">Sweden</a></th><td class="num">₹17.6 lakh – ₹40.1 lakh</td><td class="num">₹16.7 lakh – ₹26.8 lakh</td><td>1 year</td><td>15 hrs/wk</td><td>SEK 1,500</td><td>6.5–6.5</td><td>Moderate</td></tr>
-<tr><th scope="row"><a href="/study-abroad/study-in-finland.html">Finland</a></th><td class="num">₹18.0 lakh – ₹34.8 lakh</td><td class="num">₹18.0 lakh – ₹32.8 lakh</td><td>2 years</td><td>30 hrs/wk</td><td>€600</td><td>6–6.5</td><td>Possible</td></tr>
+<tr><th scope="row"><a href="/study-abroad/study-in-finland.html">Finland</a></th><td class="num">₹18.0 lakh – ₹34.8 lakh</td><td class="num">₹18.0 lakh – ₹32.8 lakh</td><td>2 years</td><td>30 hrs/wk</td><td>€670</td><td>6–6.5</td><td>Possible</td></tr>
 <tr><th scope="row"><a href="/study-abroad/study-in-denmark.html">Denmark</a></th><td class="num">₹20.1 lakh – ₹37.8 lakh</td><td class="num">₹18.1 lakh – ₹33.8 lakh</td><td>1 year</td><td>20 hrs/wk</td><td>DKK 3,060</td><td>6.5–6.5</td><td>Possible</td></tr>
 <tr><th scope="row"><a href="/study-abroad/study-in-norway.html">Norway</a></th><td class="num">₹27.6 lakh – ₹55.6 lakh</td><td class="num">₹27.6 lakh – ₹46.2 lakh</td><td>1 year</td><td>20 hrs/wk</td><td>NOK 5,400</td><td>6–6.5</td><td>Possible</td></tr>
 <tr><th scope="row"><a href="/study-abroad/study-in-poland.html">Poland</a></th><td class="num">₹8.7 lakh – ₹17.4 lakh</td><td class="num">₹8.2 lakh – ₹16.4 lakh</td><td>9 months</td><td>No cap</td><td>€200</td><td>5.5–6.5</td><td>Possible</td></tr>
@@ -563,6 +565,7 @@
 <div><h3>Guides</h3><ul><li><a href="/blog/career-path-finder-india.html">Career paths by stream</a></li><li><a href="/blog/cgpa-vs-percentage-india.html">CGPA vs percentage</a></li><li><a href="/blog/mba-scam-colleges-india-2026.html">MBA scam colleges</a></li><li><a href="/blog/fraud-bba-colleges-india-2026.html">Fraud BBA colleges</a></li><li><a href="/blog/earn-with-ai-before-its-too-late.html">Earn with AI</a></li></ul></div>
 <div><h3>About</h3><ul><li><a href="/about.html">About us</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/editorial-policy.html">Editorial policy</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="https://instagram.com/studenttoolkit" rel="noopener">Instagram</a></li><li><a href="https://twitter.com/StudentToolkitIN" rel="noopener">X</a></li></ul></div>
 </div><div class="end"><span>© 2026 Student Toolkit</span></div></div></footer>
-<script src="/study-abroad/data.js?v=20270101a" defer></script>
-<script src="/study-abroad/finder.js?v=20270101a" defer></script>
+<script src="/study-abroad/data.js?v=20270102c" defer></script>
+<script src="/study-abroad/plan.js?v=20270102c" defer></script>
+<script src="/study-abroad/finder.js?v=20270102c" defer></script>
 </body></html>

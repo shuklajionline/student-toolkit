@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://studenttoolkit.online/images/tools/du-cuet-2026-round-1-scores.webp">
 <meta property="og:site_name" content="Student Toolkit">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"College Predictor 2027","url":"https://studenttoolkit.online/tools/college-predictor.html","description":"Enter your CUET score, CLAT or AILET rank or percentile and see likely colleges. DU 2026 round 1 scores out of 1000, every number labelled cited or estimated.","image":"https://studenttoolkit.online/images/tools/du-cuet-2026-round-1-scores.webp","applicationCategory":"EducationalApplication","dateModified":"2026-12-30","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"College Predictor 2027","url":"https://studenttoolkit.online/tools/college-predictor.html","description":"Enter your CUET score, CLAT or AILET rank or percentile and see likely colleges. DU 2026 round 1 scores out of 1000, every number labelled cited or estimated.","image":"https://studenttoolkit.online/images/tools/du-cuet-2026-round-1-scores.webp","applicationCategory":"EducationalApplication","dateModified":"2027-01-02","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What CUET score is needed for SRCC B.Com (Hons)?","acceptedAnswer":{"@type":"Answer","text":"In DU round 1 of 2026 the lowest General (UR) score allotted a B.Com (Hons) seat at SRCC was 924.30 out of 1000. The 2027 figure will be out only after CUET 2027 and can differ."}},{"@type":"Question","name":"Does Delhi University use CUET percentile?","acceptedAnswer":{"@type":"Answer","text":"No. DU ranks applicants on a CUET score out of 1000 for these programmes, so a percentile from a scorecard cannot be compared with a DU cutoff."}},{"@type":"Question","name":"Can I get into NLU Delhi through CLAT?","acceptedAnswer":{"@type":"Answer","text":"No. National Law University Delhi admits through its own test, AILET. Choose the AILET tab for it."}},{"@type":"Question","name":"What was the AILET closing rank for NLU Delhi in 2026?","acceptedAnswer":{"@type":"Answer","text":"For the General category the closing rank was 60 in the first merit list, 70 in the second and 71 in the third, as reported by Collegedunia."}},{"@type":"Question","name":"When will CLAT 2027 counselling start?","acceptedAnswer":{"@type":"Answer","text":"No new date is known. On 21 December 2026 the Consortium told the Delhi High Court it would not go ahead with counselling for now, and the court listed the case for 7 January 2027."}},{"@type":"Question","name":"Do NMIMS, Christ and Symbiosis take CUET for BBA?","acceptedAnswer":{"@type":"Answer","text":"These three run their own tests for the BBA programmes reviewed on this site: NPAT for NMIMS, the Christ University Entrance Test and SET for Symbiosis. So this tool does not predict them from a CUET score."}}]}</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-J60HJ54DY0"></script>
@@ -104,6 +104,7 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--blue
 .share-row.show{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .tool-panels{margin-top:28px}.tool-panel{border-top:1px solid var(--line);padding:4px 0}.tool-body{padding:4px 0 18px}.tool-body .cc-action-btn{margin-top:12px}
 .calc-out{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;margin-top:12px}.calc-out dd{font-weight:700;text-align:right}.calc-out .calc-note{grid-column:1/-1;text-align:left;font-weight:400;color:var(--dim);font-size:14px}
+.plan-next{margin-top:16px;font-size:15px}.plan-next:empty{display:none}.plan-next a{text-decoration:underline;color:var(--ice)}.tool-body h3{margin-top:20px}.plan-wait{color:var(--warn);font-size:15px}.plan-dates li{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.plan-dates span{flex:1 1 240px;min-width:0}.plan-dates small{color:var(--dim);display:block}.plan-dates .past{opacity:.6}.plan-list label{display:flex;align-items:center;gap:10px;min-height:44px;margin:0}.plan-list input{flex:none}.plan-list span{min-width:0;overflow-wrap:anywhere}
 .rem-list li{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-top:10px}.ai-out{margin-top:10px;white-space:pre-wrap}
 .sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 .drawer-backdrop{position:fixed;inset:0;z-index:30;background:#000A}
@@ -315,6 +316,8 @@ figure{margin:22px 0}figure img{border-radius:16px;width:100%}figcaption{font-si
     </div>
   </section>
 
+  <p class="plan-next" id="planNext"></p>
+
   <!-- RESULTS -->
   <section class="results-wrap" id="resultsWrap" aria-labelledby="resultsTitle" tabindex="-1">
     <div class="results-header">
@@ -356,6 +359,11 @@ figure{margin:22px 0}figure img{border-radius:16px;width:100%}figcaption{font-si
 
   <!-- TOOLS -->
   <div class="tool-panels">
+    <details class="tool-panel" id="toolPlan">
+      <summary>My plan: application dates and checklist</summary>
+      <div class="tool-body" id="planBody"></div>
+    </details>
+
     <details class="tool-panel" id="toolCalc">
       <summary>ROI &amp; education-loan EMI calculator</summary>
       <div class="tool-body">
@@ -417,15 +425,17 @@ figure{margin:22px 0}figure img{border-radius:16px;width:100%}figcaption{font-si
 <h2>DU CUET cutoff scores, 2026 round 1</h2>
 <p>Delhi University allots seats on CUET scores, not percentiles. These are the lowest scores (out of 1000) that got a seat in the first round, from the <a href="https://admission.uod.ac.in/userfiles/17072026-CutOff_UG_Round_One_compressed.pdf" target="_blank" rel="noopener">University of Delhi list of 17 July 2026</a>. We read them from a search extract of that PDF and could not open the file itself, so check your own row there. Later rounds can go lower. BMS and BBA (FIA) applicants sit four CUET papers (<a href="https://sscbs.du.ac.in/faqs-for-bms-bba-fia-b-sc-c-s-admissions-2026/" target="_blank" rel="noopener">SSCBS FAQ</a>).</p>
 <div class="scroll" tabindex="0" role="region" aria-label="DU cutoff table, scrolls sideways"><table><thead><tr><th scope="col">College and programme</th><th scope="col">UR</th><th scope="col">OBC-NCL</th><th scope="col">SC</th><th scope="col">ST</th><th scope="col">EWS</th></tr></thead><tbody><tr><th scope="row">Shri Ram College of Commerce, B.Com (Hons)</th><td>924.30</td><td>–</td><td>–</td><td>–</td><td>–</td></tr><tr><th scope="row">Hindu College, B.Com (Hons)</th><td>919.87</td><td>843.60</td><td>786.90</td><td>713.71</td><td>885.51</td></tr><tr><th scope="row">Hansraj College, B.Com (Hons)</th><td>907.50</td><td>828.84</td><td>764.50</td><td>672.03</td><td>874.69</td></tr><tr><th scope="row">Kirori Mal College, B.Com (Hons)</th><td>903.73</td><td>824.10</td><td>756.58</td><td>661.09</td><td>871.49</td></tr><tr><th scope="row">Ramjas College, B.Com (Hons)</th><td>895.60</td><td>817.19</td><td>747.35</td><td>642.67</td><td>862.69</td></tr><tr><th scope="row">Gargi College (women), B.Com (Hons)</th><td>831.16</td><td>729.36</td><td>650.61</td><td>509.84</td><td>786.71</td></tr><tr><th scope="row">SSCBS, BBA (FIA)</th><td>806.46</td><td>684.94</td><td>585.68</td><td>475.23</td><td>742.57</td></tr></tbody></table></div>
-<p class="small">– means we have not loaded that score. Last checked: 30 December 2026.</p>
+<p class="small">– means we have not loaded that score. These are the latest published cycle we could read: 2027 scores will exist only after CUET UG 2027. DU also published <a href="https://admission.uod.ac.in/userfiles/downloads/2026/09082026_Minimum_Allocation_Score_RoundThree.pdf" target="_blank" rel="noopener">later 2026 rounds</a>, which can be lower; they are not loaded because we could not read their columns reliably. Checked for newer figures: 2 January 2027.</p>
 <figure><img src="/images/tools/du-cuet-2026-round-1-scores.webp" width="1200" height="1090" loading="lazy" alt="Bar chart of DU 2026 round 1 General CUET scores out of 1000: SRCC B.Com 924.30, Hindu 919.87, Hansraj 907.50, Kirori Mal 903.73, Ramjas 895.60, Gargi 831.16, SSCBS BBA (FIA) 806.46"><figcaption>General (UR) round 1 scores from the table above.</figcaption></figure>
 <h2>How to read your result</h2>
 <ul>
 <li><strong>Safe:</strong> the model puts your chance at 80% or more, with a margin to spare. A college with only an estimated cutoff is never called safe.</li>
-<li><strong>Target:</strong> a chance of about 35% or more. <strong>Reach:</strong> about 8% or more.</li>
+<li><strong>Match:</strong> a chance of about 35% or more. <strong>Reach:</strong> about 8% or more.</li>
 <li><strong>Cited:</strong> the number has a source linked in “Details &amp; history”. <strong>Estimated:</strong> it is carried over from our earlier version with no source, so treat it as a rough guide only.</li>
 <li>With one year of data the range is wide on purpose. A chance is not a promise of a seat.</li>
 </ul>
+<h2>Application dates and checklist</h2>
+<p>Save colleges to your shortlist and open “My plan” in the tool. It shows the dates we could find for those exams, marks each one as from the official site or only reported, and keeps your ticked checklist on this device. You can add a date to your phone calendar.</p>
 <h2>What is loaded for each exam</h2>
 <ul>
 <li><strong>CUET:</strong> the DU seats in the table above. Other universities are not loaded.</li>
@@ -471,12 +481,11 @@ figure{margin:22px 0}figure img{border-radius:16px;width:100%}figcaption{font-si
 </div>
 
 <div id="printArea" aria-hidden="true"></div>
-
-<div id="printArea" aria-hidden="true"></div>
-<script src="cp/engine.js?v=2"></script>
+<script src="cp/engine.js?v=3"></script>
 <script src="cp/finance.js?v=2"></script>
+<script src="cp/plan.js?v=1"></script>
 <script>window.CP_CONFIG={dataBase:'cp/data/',groqKey:'YOUR_GROQ_KEY_HERE',cycle:2027};</script>
-<script src="cp/app.js?v=2"></script>
+<script src="cp/app.js?v=3"></script>
 <script>
 {const t=document.getElementById('top'),m=t.querySelector('.menu');document.addEventListener('click',e=>{if(!m.contains(e.target)||e.target.closest('.menu a'))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape')m.open=false});
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/service-worker.js?v=4').catch(()=>{}))}

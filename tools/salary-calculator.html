@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://studenttoolkit.online/images/tools/salary-ctc-10-lakh-breakup.webp">
 <meta property="og:site_name" content="Student Toolkit">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CTC to In-Hand Salary Calculator 2026-27","url":"https://studenttoolkit.online/tools/salary-calculator.html","description":"Turn a CTC offer into monthly in-hand salary for 2026-27: new ₹25,000 PF ceiling, new and old tax regime, variable pay, state professional tax. Free.","image":"https://studenttoolkit.online/images/tools/salary-ctc-10-lakh-breakup.webp","applicationCategory":"FinanceApplication","dateModified":"2026-12-30","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CTC to In-Hand Salary Calculator 2026-27","url":"https://studenttoolkit.online/tools/salary-calculator.html","description":"Turn a CTC offer into monthly in-hand salary for 2026-27: new ₹25,000 PF ceiling, new and old tax regime, variable pay, state professional tax. Free.","image":"https://studenttoolkit.online/images/tools/salary-ctc-10-lakh-breakup.webp","applicationCategory":"FinanceApplication","dateModified":"2027-01-02","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much is 6 LPA in hand per month?","acceptedAnswer":{"@type":"Answer","text":"About ₹42,589 if all of it is fixed pay, basic is 50% and you work in Karnataka. There is no income tax at this level. Variable pay or a joining bonus inside the ₹6 lakh lowers the monthly figure."}},{"@type":"Question","name":"How much is 12 LPA in hand per month?","acceptedAnswer":{"@type":"Answer","text":"About ₹91,387 with PF on ₹25,000 and about ₹85,387 with PF on full basic, if all of it is fixed pay. Income tax is nil because taxable income stays under ₹12 lakh."}},{"@type":"Question","name":"Is salary up to ₹12.75 lakh tax-free?","acceptedAnswer":{"@type":"Answer","text":"For a resident with only salary income, yes under the new regime: the ₹75,000 standard deduction brings ₹12.75 lakh down to ₹12 lakh of taxable income, where the rebate makes the tax nil. Just above that, marginal relief limits the tax."}},{"@type":"Question","name":"Why did my PF deduction go up in 2026?","acceptedAnswer":{"@type":"Answer","text":"The EPF wage ceiling rose from ₹15,000 to ₹25,000 a month on 17 September 2026. An employee on a basic of ₹25,000 or more, with PF limited to the ceiling, now pays ₹3,000 a month instead of ₹1,800, and the employer matches it."}},{"@type":"Question","name":"Why is my in-hand salary much lower than CTC divided by 12?","acceptedAnswer":{"@type":"Answer","text":"CTC also contains the employer PF, money set aside for gratuity and often variable pay. Your own PF, professional tax and income tax then come out of the gross salary."}},{"@type":"Question","name":"Should a fresher choose the old or new tax regime?","acceptedAnswer":{"@type":"Answer","text":"The new regime is the default and usually costs less for a fresher. The old one can win if you pay high rent and have large deductions. Enter yours in the calculator and compare both."}}]}</script>
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-J60HJ54DY0"></script>
@@ -49,9 +49,15 @@ dl div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-
 .read p{margin-bottom:12px}.read a{text-decoration:underline;color:#0B46B8}.read th,.read td{border-color:#C5D4F2}.read ul{list-style:disc;padding-left:20px}.read li{margin-bottom:6px}
 figure{margin:22px 0}figure img{border-radius:16px;width:100%}figcaption{font-size:15px;margin-top:8px}
 .pt th,.pt td{text-align:left}
+.money{padding-top:48px;padding-bottom:24px}.money h2{font-size:clamp(26px,3vw,40px);margin-bottom:8px}.money .two{margin-top:22px}.money ul{list-style:disc;padding-left:20px}.money li{margin-bottom:8px}
+#leftA.short{color:#FFB4A8}
+.bar{display:flex;height:22px;border-radius:6px;overflow:hidden;background:var(--line);margin:4px 0 12px}.bar i{display:block;height:100%}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin-bottom:8px}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}
+.money table{font-size:15px}
+#hr label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}#hr input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px}
 @media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr);grid-template-areas:"main" "out" "more";grid-template-rows:none}.out{position:static}.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.pt thead{display:none}.pt tr{display:block;padding:10px 0;border-bottom:1px solid #C5D4F2}.pt th,.pt td{display:block;border:0;padding:2px 0}}
-@media print{.top,.foot,.tool form,.row,.read{display:none}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.first{padding-top:0}.tool{display:block}.out{position:static}}
+@media print{.top,.foot,.tool form,.money form,.row,.read{display:none}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.first{padding-top:0}.tool{display:block}.out{position:static}}
 </style>
 </head>
 <body>
@@ -77,6 +83,7 @@ figure{margin:22px 0}figure img{border-radius:16px;width:100%}figcaption{font-si
 <p id="note">New tax regime. Income tax: nil.</p>
 <dl id="breakup" style="margin-top:14px"></dl>
 <p class="verdict" id="verdict"></p>
+<p style="margin-top:10px"><a href="#left" id="leftLine">What is left after rent, food and EMI?</a></p>
 <div class="row"><button type="button" class="btn" id="wa">Share on WhatsApp</button><button type="button" class="btn alt" id="copy">Copy</button><button type="button" class="btn alt" id="print">Save as PDF</button></div>
 <p id="done" role="status" style="margin-top:8px"></p>
 </div>
@@ -101,10 +108,56 @@ figure{margin:22px 0}figure img{border-radius:16px;width:100%}figcaption{font-si
 </div>
 </div></section>
 
+<section class="band money" id="left"><div class="in">
+<h2>What is left each month?</h2>
+<p class="lead">The amounts below are an example, not city data. Put in your own: they stay saved on this device.</p>
+<div class="two">
+<form id="fLeft" class="fields" onsubmit="return false">
+<h3 class="wide">Offer A (the salary above)</h3>
+<div><label for="lRent">Rent or PG a month (₹)</label><input id="lRent" type="number" inputmode="numeric" min="0" value="12000"></div>
+<div><label for="lFood">Food a month (₹)</label><input id="lFood" type="number" inputmode="numeric" min="0" value="6000"></div>
+<div><label for="lOther">Travel, phone, bills, fun (₹)</label><input id="lOther" type="number" inputmode="numeric" min="0" value="6000"></div>
+<div><label for="lHome">Sent home a month (₹)</label><input id="lHome" type="number" inputmode="numeric" min="0" value="0"></div>
+<div><label for="lEmi">Loan EMI a month (₹)</label><input id="lEmi" type="number" inputmode="numeric" min="0" value="0"></div>
+<div><label for="lGoal">You want to save a month (₹)</label><input id="lGoal" type="number" inputmode="numeric" min="0" value="10000"></div>
+<div class="wide"><label for="lMove">One-time cost to join: deposit, travel, setup (₹)</label><input id="lMove" type="number" inputmode="numeric" min="0" value="40000"></div>
+<details class="wide"><summary class="btn alt">Work out the EMI from the loan</summary><div class="fields" style="margin-top:14px">
+<div><label for="loan">Loan amount (₹)</label><input id="loan" type="number" inputmode="numeric" min="0"></div>
+<div><label for="loanRate">Interest a year (%)</label><input id="loanRate" type="number" inputmode="decimal" min="0" step="0.05"></div>
+<div><label for="loanYears">Years to repay</label><input id="loanYears" type="number" inputmode="numeric" min="0"><small>Use the figures in your sanction letter</small></div>
+</div></details>
+<h3 class="wide">Offer B (CTC in “Compare a second offer” below)</h3>
+<div class="wide"><label for="cityB">City of offer B</label><select id="cityB"><option value="">Same city and state as A</option><option value="bengaluru">Bengaluru</option><option value="mumbai">Mumbai</option><option value="pune">Pune</option><option value="delhi">Delhi</option><option value="gurugram">Gurugram</option><option value="noida">Noida</option><option value="hyderabad">Hyderabad</option><option value="chennai">Chennai</option><option value="kolkata">Kolkata</option><option value="ahmedabad">Ahmedabad</option><option value="other">Another city</option></select></div>
+<div><label for="lRentB">Rent there (₹)</label><input id="lRentB" type="number" inputmode="numeric" min="0" placeholder="same as A"></div>
+<div><label for="lFoodB">Food there (₹)</label><input id="lFoodB" type="number" inputmode="numeric" min="0" placeholder="same as A"></div>
+<div class="wide"><label for="lOtherB">Travel and other there (₹)</label><input id="lOtherB" type="number" inputmode="numeric" min="0" placeholder="same as A"></div>
+</form>
+<div class="panel" aria-live="polite">
+<p>Left every month with offer A</p>
+<p class="big" id="leftA">₹18,589</p>
+<div id="bars"></div>
+<div class="scroll"><table><thead><tr><th scope="col">A month</th><th scope="col">Offer A</th><th scope="col">Offer B</th></tr></thead><tbody id="leftRows"></tbody></table></div>
+<p class="verdict" id="leftSay"></p>
+<h3 style="margin-top:18px">What to do now</h3>
+<ul id="leftDo"></ul>
+<label for="whatRent" style="margin-top:16px">What if rent for A changes? <b id="whatRentOut">No change</b></label>
+<input id="whatRent" type="range" min="-5000" max="10000" step="500" value="0">
+<p id="whatSay"></p>
+<div class="row"><button type="button" class="btn" id="waLeft">Share on WhatsApp</button><button type="button" class="btn alt" id="copyLeft">Copy</button></div>
+<p id="doneLeft" role="status" style="margin-top:8px"></p>
+</div>
+</div>
+<h3 style="margin-top:34px">Questions to ask HR before you say yes</h3>
+<p>Picked from your entries. Tick each one when you have the answer in writing. <b id="hrCount"></b></p>
+<div id="hr"></div>
+<div class="row"><button type="button" class="btn alt" id="copyHr">Copy the open questions</button><a class="btn alt" href="/tools/letter-writer.html">Write the email to HR</a></div>
+<p id="doneHr" role="status" style="margin-top:8px"></p>
+</div></section>
+
 <section class="band more"><div class="in two">
 <div><h2>New or old regime?</h2><div class="scroll"><table><thead><tr><th scope="col">A year</th><th scope="col">New</th><th scope="col">Old</th></tr></thead><tbody id="regimes"></tbody></table></div></div>
 <div><h2>Tax, slab by slab</h2><div class="scroll"><table><thead><tr><th scope="col">Taxable income</th><th scope="col">Rate</th><th scope="col">Tax</th></tr></thead><tbody id="slabs"></tbody></table></div><p id="slabNote" style="margin-top:10px;color:var(--dim)"></p></div>
-<div><h2>Compare a second offer</h2><p class="lead" style="margin:0 0 14px">Offer A is the one above. The same state, basic % and settings are used for B.</p>
+<div><h2>Compare a second offer</h2><p class="lead" style="margin:0 0 14px">Offer A is the one above. B uses the same basic % and settings; pick its city under “What is left each month?”.</p>
 <div class="fields"><div><label for="ctcB">Offer B: yearly CTC</label><input id="ctcB" type="number" inputmode="numeric" min="0" value="720000"></div><div><label for="insideB">Variable inside it</label><input id="insideB" type="number" inputmode="numeric" min="0" value="120000"></div></div></div>
 <div><h2>Which pays more?</h2><div class="scroll"><table><thead><tr><th scope="col"></th><th scope="col">Offer A</th><th scope="col">Offer B</th></tr></thead><tbody id="offers"></tbody></table></div><p class="verdict" id="offerSay"></p></div>
 <div class="wide" style="grid-column:1/-1" id="tipBox" hidden><h3>Worth checking</h3><ul id="tips"></ul></div>
@@ -128,6 +181,9 @@ figure{margin:22px 0}figure img{border-radius:16px;width:100%}figcaption{font-si
 <tr><th scope="row">₹30 lakh</th><td>₹2,00,941</td><td>₹1,80,685</td><td>₹4,42,057</td></tr>
 <tr><th scope="row">₹50 lakh</th><td>₹3,12,850</td><td>₹2,75,714</td><td>₹10,51,050</td></tr>
 </tbody></table></div>
+<h2>What is left after rent, food and loan EMI</h2>
+<p><strong>Left a month</strong> = monthly in-hand from fixed pay − rent − food − travel and other spending − money sent home − loan EMI. Variable pay is kept out, because it may not come in full.</p>
+<p>Example: on a ₹6 lakh CTC, all fixed, in Karnataka, about ₹42,589 comes in hand. With ₹12,000 rent, ₹6,000 food and ₹6,000 other spending, ₹18,589 is left. With a ₹8,598 EMI (₹4 lakh at 10.5% for 5 years) it is ₹9,991.</p>
 <h2>How CTC becomes in-hand pay</h2>
 <p><strong>Gross salary</strong> = CTC − variable pay inside CTC − employer PF − gratuity set aside.<br><strong>Monthly in-hand</strong> = (gross salary − your PF − professional tax − income tax on it) ÷ 12.</p>
 <figure><img src="/images/tools/salary-ctc-10-lakh-breakup.webp" width="1200" height="1120" loading="lazy" alt="Chart of a ₹10 lakh CTC: employer PF ₹36,000, gratuity ₹24,050, your PF ₹36,000, professional tax ₹2,500, no income tax, ₹9,01,450 reaching the bank"><figcaption>A ₹10 lakh CTC with no variable pay, basic 50%, PF up to ₹25,000 basic, Karnataka, new regime.</figcaption></figure>
@@ -164,7 +220,7 @@ figure{margin:22px 0}figure img{border-radius:16px;width:100%}figcaption{font-si
 <h3>Should a fresher choose the old or new tax regime?</h3><p>The new regime is the default and usually costs less for a fresher. The old one can win if you pay high rent and have large deductions. Enter yours in the calculator and compare both.</p>
 <h2>Sources</h2>
 <ul><li><a href="https://www.indiabudget.gov.in/doc/memo.pdf" rel="noopener">Finance Bill 2026, memorandum</a></li><li><a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2098406&amp;reg=48&amp;lang=2" rel="noopener">Income Tax Department: no tax up to ₹12 lakh, marginal relief</a></li><li><a href="https://www.incometaxindia.gov.in/w/individual-and-huf-benefits-allowable" rel="noopener">Income Tax Department: deductions for individuals</a></li><li><a href="https://www.incometaxindia.gov.in/w/%E2%80%8Btax-rates-1" rel="noopener">Income Tax Department: tax rates and surcharge</a></li><li><a href="https://wm.incometaxindia.gov.in/web/guest/w/rule-279-1" rel="noopener">Income-tax Rules 2026, rule 279 (HRA)</a></li><li><a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2314111&amp;reg=48&amp;lang=2" rel="noopener">PIB: EPF wage ceiling is ₹25,000 from 17 September 2026</a></li><li><a href="https://www.labour.gov.in/static/uploads/2026/11/da640b1558a315e81e22ce5ac12f463f.pdf" rel="noopener">Labour Ministry FAQ on wages, PF and gratuity</a></li></ul>
-<p>Last checked: 30 December 2026. Payroll differs between employers, so match the result with your offer letter and first payslip.</p>
+<p>Last checked: 2 January 2027. The tax rules are for 2026-27; the Budget expected in February 2027 may change them from 1 April 2027. Payroll differs between employers, so match the result with your offer letter and first payslip.</p>
 <h2>Read next</h2>
 <ul><li><a href="/blog/ctc-vs-in-hand-salary-freshers.html">CTC vs in-hand salary: how to read your first job offer</a></li><li><a href="/blog/ats-resume-for-freshers-india.html">ATS-friendly resume for freshers</a></li><li><a href="/tools/letter-writer.html">Write an email to HR with the letter writer</a></li></ul>
 </div></section>
@@ -176,10 +232,12 @@ figure{margin:22px 0}figure img{border-radius:16px;width:100%}figcaption{font-si
 <div><h3>Guides</h3><ul><li><a href="/blog/career-path-finder-india.html">Career paths by stream</a></li><li><a href="/blog/cgpa-vs-percentage-india.html">CGPA vs percentage</a></li><li><a href="/blog/mba-scam-colleges-india-2026.html">MBA scam colleges</a></li><li><a href="/blog/fraud-bba-colleges-india-2026.html">Fraud BBA colleges</a></li><li><a href="/blog/earn-with-ai-before-its-too-late.html">Earn with AI</a></li></ul></div>
 <div><h3>About</h3><ul><li><a href="/about.html">About us</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/editorial-policy.html">Editorial policy</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="https://instagram.com/studenttoolkit" rel="noopener">Instagram</a></li><li><a href="https://twitter.com/StudentToolkitIN" rel="noopener">X</a></li></ul></div>
 </div><div class="end"><span>© 2026 Student Toolkit</span></div></div></footer>
-<script src="/tools/salary-calc.js?v=1"></script>
+<script src="/tools/salary-calc.js?v=2"></script>
 <script>
 {const $=i=>document.getElementById(i),C=SalaryCalc,R=n=>(n<0?'−':'')+'₹'+Math.abs(Math.round(n)).toLocaleString('en-IN');
 const ids=['ctc','inside','extra','state','metro','pfMode','regime','basicPct','pt','rent','c80','d80','nps','home'];
+const lids=['ctcB','insideB','lRent','lFood','lOther','lHome','lEmi','lGoal','lMove','loan','loanRate','loanYears','cityB','lRentB','lFoodB','lOtherB','whatRent'];
+const KEY='salaryV1';let asked=[],leftText='',openQ=[];
 const read=()=>Object.fromEntries(ids.map(i=>[i,$(i).value]));
 const row=(a,...b)=>'<tr><th scope="row">'+a+'</th>'+b.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
 let text='';
@@ -187,7 +245,7 @@ function show(){
 const o=read();o.basicPct=+o.basicPct;$('pctOut').textContent=o.basicPct+'%';
 document.querySelectorAll('[data-ctc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ctc===o.ctc));
 const r=C.compute(o),ok=r.ctc>0,s=r[o.regime];
-if(!ok){$('monthly').textContent='–';$('note').textContent='Enter your yearly CTC.';$('breakup').innerHTML=$('regimes').innerHTML=$('slabs').innerHTML=$('offers').innerHTML='';$('verdict').textContent=$('slabNote').textContent=$('offerSay').textContent='';$('tipBox').hidden=true;text='';return}
+if(!ok){$('monthly').textContent='–';$('note').textContent='Enter your yearly CTC.';$('breakup').innerHTML=$('regimes').innerHTML=$('slabs').innerHTML=$('offers').innerHTML='';$('verdict').textContent=$('slabNote').textContent=$('offerSay').textContent='';$('tipBox').hidden=true;text='';money(null);return}
 $('monthly').textContent=R(s.monthly);
 $('note').textContent=(o.regime==='new'?'New':'Old')+' tax regime. Income tax: '+(s.tax.total?R(s.tax.total)+' a year':'nil')+'.';
 const lines=[['CTC a year',r.ctc],['Variable or bonus inside CTC',-r.inside],['Employer PF',-r.employerPF],['Gratuity set aside',-r.gratuity],['Gross fixed salary',r.gross],['Your PF',-r.employeePF],['Professional tax',-r.pt],['Income tax on fixed salary',-s.fixedTax],['Fixed pay in hand, a year',r.gross-r.employeePF-r.pt-s.fixedTax]];
@@ -198,7 +256,7 @@ $('verdict').textContent=d?'The '+(n.tax.total<p.tax.total?'new':'old')+' regime
 $('regimes').innerHTML=row('Taxable income',R(n.tax.taxable),R(p.tax.taxable))+row('Income tax with cess',R(n.tax.total),R(p.tax.total))+row('Fixed pay a month',R(n.monthly),R(p.monthly))+row('Total in hand',R(n.annual),R(p.annual));
 $('slabs').innerHTML=s.slabs.filter(x=>x.amount>0).map(x=>row(R(x.from)+(x.to===Infinity?' and above':' to '+R(x.to)),x.rate*100+'%',R(x.tax))).join('')||row('Nothing taxable','–','₹0');
 const t=s.tax;$('slabNote').textContent=[t.relief?'Rebate or marginal relief: −'+R(t.relief):'',t.surcharge?'Surcharge: '+R(t.surcharge):'',t.cess?'Cess: '+R(t.cess):'','Tax payable: '+R(t.total)].filter(Boolean).join(' · ');
-const b=C.compute({...o,ctc:$('ctcB').value,inside:$('insideB').value,extra:0}),bs=b[o.regime];
+const b=C.compute({...C.inCity(o,$('cityB').value),ctc:$('ctcB').value,inside:$('insideB').value,extra:0}),bs=b[o.regime];
 $('offers').innerHTML=row('Fixed pay a month',R(s.monthly),R(bs.monthly))+row('Total in hand a year',R(s.annual),R(bs.annual))+row('PF saved a year, both shares',R(r.employeePF+r.employerPF),R(b.employeePF+b.employerPF));
 const m=bs.monthly-s.monthly,y=bs.annual-s.annual;
 const by=(v)=>v?R(Math.abs(v))+(v<0?' less':' more'):'the same';
@@ -210,11 +268,56 @@ if(o.regime==='old'&&r.c80<150000)tips.push(R(150000-r.c80)+' of the 80C limit i
 if(o.regime==='old'&&!+o.rent)tips.push('If you pay rent, enter it to count the HRA exemption.');
 $('tipBox').hidden=!tips.length;$('tips').innerHTML=tips.map(x=>'<li>'+x+'</li>').join('');
 text='CTC '+R(r.ctc)+' a year is about '+R(s.monthly)+' a month in hand (2026-27 estimate, '+o.regime+' regime).\nhttps://studenttoolkit.online/tools/salary-calculator.html';
+money({o,r,s,b,bs});
 }
-[...ids,'ctcB','insideB'].forEach(i=>$(i).addEventListener('input',show));
+const PARTS=[['Rent','#7FB2FF'],['Food','#F5B85B'],['Travel and other','#C39BF5'],['Sent home','#F08CA8'],['Loan EMI','#FF7A66'],['Left','#6FD6A0']];
+const val=i=>Math.max(0,Math.round(+$(i).value||0));
+const costs=x=>[val(x&&$('lRentB').value!==''?'lRentB':'lRent'),val(x&&$('lFoodB').value!==''?'lFoodB':'lFood'),val(x&&$('lOtherB').value!==''?'lOtherB':'lOther'),val('lHome'),val('lEmi')];
+const sum=a=>a.reduce((x,y)=>x+y,0);
+function money(d){
+const w=+$('whatRent').value;$('whatRentOut').textContent=w?R(Math.abs(w))+(w<0?' less':' more'):'No change';
+if(!d){$('leftA').textContent='–';$('leftA').classList.remove('short');$('bars').innerHTML=$('leftRows').innerHTML=$('leftDo').innerHTML=$('hr').innerHTML='';$('leftSay').textContent=$('whatSay').textContent=$('hrCount').textContent='';$('leftLine').textContent='What is left after rent, food and EMI?';leftText='';openQ=[];return}
+const {o,r,s,b,bs}=d,hasB=b.ctc>0,cA=costs(),cB=costs(true),left=s.monthly-sum(cA),leftB=bs.monthly-sum(cB),goal=val('lGoal'),move=val('lMove');
+$('leftA').textContent=R(left);$('leftA').classList.toggle('short',left<0);
+$('leftLine').textContent=(left<0?'Your costs are '+R(-left)+' a month more than this pay':R(left)+' left after your costs')+' – see the split';
+const bar=(name,pay,c,l)=>{const p=[...c,Math.max(0,l)],t=Math.max(pay,sum(c))||1;return '<p>'+name+'</p><div class="bar" role="img" aria-label="'+name+': '+PARTS.map((x,i)=>x[0]+' '+R(p[i])).join(', ')+'">'+p.map((v,i)=>'<i style="width:'+(v/t*100)+'%;background:'+PARTS[i][1]+'"></i>').join('')+'</div>'};
+$('bars').innerHTML=bar('Offer A',s.monthly,cA,left)+(hasB?bar('Offer B',bs.monthly,cB,leftB):'')+'<div class="key" aria-hidden="true">'+PARTS.map(x=>'<span><i style="background:'+x[1]+'"></i>'+x[0]+'</span>').join('')+'</div>';
+const two=(n,a,bv)=>row(n,a,hasB?bv:'–');
+$('leftRows').innerHTML=two('In hand, fixed pay',R(s.monthly),R(bs.monthly))+PARTS.slice(0,5).map((x,i)=>two(x[0],R(cA[i]),R(cB[i]))).join('')+two('<b>Left a month</b>','<b>'+R(left)+'</b>','<b>'+R(leftB)+'</b>')+two('Left in 12 months',R(left*12),R(leftB*12))+(r.variable||b.variable?two('Variable after tax, if paid, a year',R(s.variableInHand),R(bs.variableInHand)):'');
+const diff=leftB-left;
+$('leftSay').textContent=!hasB?'Enter a second CTC below to compare what is left.':diff?'Offer '+(diff>0?'B':'A')+' leaves '+R(Math.abs(diff))+' more every month after costs, '+R(Math.abs(diff)*12)+' in a year.':'Both offers leave the same amount after costs.';
+const todo=[],need=C.needed(o,o.regime,sum(cA)+goal);
+if(left<0)todo.push('Do not plan on this salary with these costs: you are short by '+R(-left)+' a month. Find a cheaper room or a flatmate, or ask for more fixed pay.');
+if(left<goal&&need!==null)todo.push('To save '+R(goal)+' a month with these costs you need a fixed CTC of about '+R(need)+' a year, without variable pay. Use this number when you negotiate, or cut costs by '+R(goal-left)+' a month.');
+else if(goal)todo.push('Your saving goal of '+R(goal)+' fits, with '+R(left-goal)+' to spare. Move the goal amount out on salary day.');
+if(s.monthly&&cA[4]>s.monthly*.3)todo.push('The EMI takes '+Math.round(cA[4]/s.monthly*100)+'% of your pay. Above 30% is heavy (our rule of thumb): ask the lender about a longer term and what it costs in total.');
+if(move)todo.push(left>0?'Keep '+R(move)+' ready for joining. Offer A pays it back in about '+Math.ceil(move/left)+' month'+(Math.ceil(move/left)>1?'s':'')+'.':'Keep '+R(move)+' ready for joining: with nothing left over, it does not come back.');
+$('leftDo').innerHTML=todo.map(x=>'<li>'+x+'</li>').join('');
+$('whatSay').textContent=w?'Offer A would then leave '+R(left-(Math.max(0,cA[0]+w)-cA[0]))+' a month.':'Slide to see a costlier or cheaper room.';
+const q=[['inhand','What is the monthly in-hand in the first payslip? Please share the full CTC break-up.'],['pf','Is PF deducted on ₹25,000 or on the full basic salary?'],
+['leave','What are the notice period, probation and any training bond, with the amount?']];
+if(r.variable||b.variable)q.push(['variable','What share of the variable pay was paid out last year, and when is it paid?']);
+if(r.inside||b.inside)q.push(['bonus','Is any joining or retention bonus to be returned if I leave early?']);
+if(move)q.push(['move','Is there a joining or relocation allowance, or a stay for the first days?']);
+if(cA[0]||cB[0])q.push(['place','Which office and shift will I work in, and how many days from office?']);
+openQ=q.filter(x=>!asked.includes(x[0])).map(x=>x[1]);
+const html=q.map(x=>'<label><input type="checkbox" data-q="'+x[0]+'"'+(asked.includes(x[0])?' checked':'')+'><span>'+x[1]+'</span></label>').join('');
+if($('hr').dataset.html!==html){const at=document.activeElement&&document.activeElement.dataset.q;$('hr').innerHTML=html;$('hr').dataset.html=html;if(at){const e=$('hr').querySelector('[data-q="'+at+'"]');if(e)e.focus()}}
+$('hrCount').textContent=(q.length-openQ.length)+' of '+q.length+' answered.';
+leftText='After rent, food and EMI my salary offer leaves about '+R(left)+' a month'+(hasB?'; the second offer leaves '+R(leftB):'')+' (2026-27 estimate).\nhttps://studenttoolkit.online/tools/salary-calculator.html#left';
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({v:Object.fromEntries([...ids,...lids].map(i=>[i,$(i).value])),asked}))}catch(e){}}
+try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved&&saved.v){for(const i of [...ids,...lids])if(typeof saved.v[i]==='string')$(i).value=saved.v[i];asked=Array.isArray(saved.asked)?saved.asked:[];if($('regime').value==='old')$('oldBox').open=true}}catch(e){}
+['loan','loanRate','loanYears'].forEach(i=>$(i).addEventListener('input',()=>{const e=C.emi($('loan').value,$('loanRate').value,$('loanYears').value);if(e)$('lEmi').value=e}));
+[...ids,...lids].forEach(i=>$(i).addEventListener('input',()=>{show();save()}));
+$('hr').addEventListener('change',e=>{const k=e.target.dataset.q;asked=asked.filter(x=>x!==k);if(e.target.checked)asked.push(k);$('hr').dataset.html='';show();save();const n=$('hr').querySelector('[data-q="'+k+'"]');if(n)n.focus()});
+const copy=(t,id)=>{if(t)navigator.clipboard.writeText(t).then(()=>$(id).textContent='Copied.').catch(()=>$(id).textContent='Copy did not work in this browser.')};
+$('waLeft').addEventListener('click',()=>{if(leftText)open('https://wa.me/?text='+encodeURIComponent(leftText),'_blank','noopener')});
+$('copyLeft').addEventListener('click',()=>copy(leftText,'doneLeft'));
+$('copyHr').addEventListener('click',()=>{if(openQ.length)copy(openQ.map((x,i)=>(i+1)+'. '+x).join('\n'),'doneHr');else $('doneHr').textContent='No open questions.'});
 $('regime').addEventListener('change',()=>{if($('regime').value==='old')$('oldBox').open=true});
-document.querySelectorAll('[data-ctc]').forEach(b=>b.addEventListener('click',()=>{$('ctc').value=b.dataset.ctc;show()}));
-$('clear').addEventListener('click',()=>{$('fMain').reset();$('fMore').reset();$('oldBox').open=false;$('ctcB').value=720000;$('insideB').value=120000;show()});
+document.querySelectorAll('[data-ctc]').forEach(b=>b.addEventListener('click',()=>{$('ctc').value=b.dataset.ctc;show();save()}));
+$('clear').addEventListener('click',()=>{$('fMain').reset();$('fMore').reset();$('fLeft').reset();$('oldBox').open=false;$('ctcB').value=720000;$('insideB').value=120000;asked=[];$('hr').dataset.html='';show();try{localStorage.removeItem(KEY)}catch(e){}});
 $('wa').addEventListener('click',()=>{if(text)open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener')});
 $('copy').addEventListener('click',()=>{if(text)navigator.clipboard.writeText(text).then(()=>$('done').textContent='Copied.').catch(()=>$('done').textContent='Copy did not work in this browser.')});
 $('print').addEventListener('click',()=>print());

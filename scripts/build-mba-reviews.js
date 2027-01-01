@@ -6,6 +6,8 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
+// Reviews that carry the "2026 list not out" line under the figures (add a slug after checking it).
+const NIRF_NOTE = ['iim-bangalore', 'iim-calcutta', 'iim-lucknow', 'iim-kozhikode', 'iim-indore'];
 const { CHECKED, ISO, COLLEGES, COMPARE } = require('./data/mba-reviews.js');
 const SITE = 'https://studenttoolkit.online';
 if (!fs.existsSync(path.join(ROOT, 'reading.css'))) throw new Error('reading.css is missing: merge main first');
@@ -90,7 +92,7 @@ ${HEADER}
 <section class="tldr" aria-label="Short answer"><h2>Short answer</h2><p>${c.verdict}</p></section>
 <div class="stat-row">${c.facts.map(([k, v]) => `<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('')}</div>
 
-<h2 id="fees">${c.name} fees</h2>
+${NIRF_NOTE.includes(c.slug) ? '<p><small>NIRF 2025 is the latest published ranking: the 2026 list is not out (checked 2 January 2027).</small></p>\n\n' : ''}<h2 id="fees">${c.name} fees</h2>
 <p>${c.feeIntro}</p>
 ${table(['What you pay', 'Amount'], c.fees)}
 ${c.feeNote ? `<p>${c.feeNote}</p>` : ''}
@@ -102,7 +104,7 @@ ${c.feeNote ? `<p>${c.feeNote}</p>` : ''}
 ${table(['Measure', 'Figure'], c.placements)}
 <figure><img src="${img(c)}" width="1200" height="${c.median ? 760 : 640}" loading="lazy" alt="${esc(altText(c))}"><figcaption>${c.caption}</figcaption></figure>
 ${c.sectors ? `<h3>${c.sectors.title}</h3>\n${table(['Sector', 'Share'], c.sectors.rows)}` : ''}
-${c.placeNote ? `<p>${c.placeNote}</p>` : ''}
+${c.placeNote ? `<p>${c.placeNote}</p>` : ''}${c.latest ? `\n<p><strong>How new is this?</strong> ${c.latest}${c.noNirf || c.slug === 'isb-hyderabad' ? '' : ' The NIRF 2025 rank is the latest we could confirm; we found no 2026 management list.'}</p>` : ''}
 
 <h2 id="admission">${c.cutHead}</h2>
 ${c.admission.map(x => typeof x === 'string' ? `<p>${x}</p>` : table(x.head, x.rows)).join('\n')}
@@ -121,8 +123,8 @@ ${table(['Institute', 'Fee', 'Median pay', 'Average pay'], (c.compare || COMPARE
 ${faq.map(([q, t]) => `<details><summary>${q}</summary><p>${t}</p></details>`).join('\n')}
 
 <h2 id="sources">Sources</h2>
-<ul class="sources">${[...c.sources, ['https://www.nirfindia.org/Rankings/2025/ManagementRanking.html', 'NIRF 2025 management ranking (we found no 2026 management list)']].filter(s => !((c.slug === 'isb-hyderabad' || c.noNirf) && /nirf/.test(s[0]))).map(s => `<li>${a(s)}</li>`).join('')}</ul>
-<p>These pages were read on 30 and 31 December 2026, some only through search results. Open the official file before you pay anything. Found a mistake? <a href="/contact.html">Tell us</a>. See <a href="/editorial-policy.html">how we check information</a>.</p>
+<ul class="sources">${[...c.sources, ['https://www.nirfindia.org/Rankings/2025/ManagementRanking.html', NIRF_NOTE.includes(c.slug) || c.latest ? 'NIRF 2025 management ranking (latest published; the 2026 list is not out, checked 2 January 2027)' : 'NIRF 2025 management ranking (we found no 2026 management list)']].filter(s => !((c.slug === 'isb-hyderabad' || c.noNirf) && /nirf/.test(s[0]))).map(s => `<li>${a(s)}</li>`).join('')}</ul>
+<p>These pages were read ${c.checked ? `between 30 December 2026 and ${c.checked[0]}` : 'on 30 and 31 December 2026'}, some only through search results. Open the official file before you pay anything. Found a mistake? <a href="/contact.html">Tell us</a>. See <a href="/editorial-policy.html">how we check information</a>.</p>
 </article>
 </div></div>
 </main>
@@ -146,7 +148,7 @@ async function images() {
     await p.setContent(`<!DOCTYPE html><meta charset="utf-8"><style>body{margin:0;width:1200px;height:${h}px;background:#041341;color:#F2F7FF;font-family:"Hanken Grotesk",system-ui,Arial,sans-serif;padding:52px 56px;box-sizing:border-box}
 h1{font-size:60px;line-height:1.1;margin:0 0 8px}p{margin:0 0 36px;font-size:36px;color:#AFC1E0}.r{margin-bottom:34px}.t{display:flex;justify-content:space-between;gap:20px;font-size:42px;margin-bottom:12px}.t b{color:#8FD0FF}
 .b{height:44px;background:#020B2A;border-radius:12px}.b i{display:block;height:100%;background:#4C8BFF;border-radius:12px}.r:first-of-type i{background:#FFC27A}footer{font-size:30px;color:#AFC1E0}</style>
-<h1>${c.name}: fee and pay</h1><p>${c.chartSub}</p>${bars(c).map(([n, v]) => `<div class="r"><div class="t"><span>${n}</span><b>${lakh(v)}</b></div><div class="b"><i style="width:${v / max * 100}%"></i></div></div>`).join('')}<footer>studenttoolkit.online · checked ${CHECKED}</footer>`);
+<h1>${c.name}: fee and pay</h1><p>${c.chartSub}</p>${bars(c).map(([n, v]) => `<div class="r"><div class="t"><span>${n}</span><b>${lakh(v)}</b></div><div class="b"><i style="width:${v / max * 100}%"></i></div></div>`).join('')}<footer>studenttoolkit.online · checked ${c.checked ? c.checked[0] : CHECKED}</footer>`);
     const png = (await p.screenshot()).toString('base64');
     const webp = await p.evaluate(async src => { const i = new Image(); i.src = 'data:image/png;base64,' + src; await i.decode(); const k = document.createElement('canvas'); k.width = i.width; k.height = i.height; k.getContext('2d').drawImage(i, 0, 0); return k.toDataURL('image/webp', 0.86).split(',')[1]; }, png);
     fs.writeFileSync(path.join(ROOT, img(c)), Buffer.from(webp, 'base64'));

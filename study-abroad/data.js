@@ -13,7 +13,7 @@
   // Exchange rates, the MONEY table and India money rules were checked separately (newer than REVIEWED).
   const CHECKED = '2026-12-30';
   // Cache-busting stamp for data.js and finder.js: change it whenever this file changes.
-  const VERSION = '20270101a';
+  const VERSION = '20270102c';
 
   // Approximate INR per 1 unit of currency, rounded from reference rates of 29 December 2026. Users can edit the rate inside the calculator.
   const FX = {
@@ -255,7 +255,7 @@
     tuition:{ ug:[9000,20000], pg:[12000,25000], note:'Research universities and universities of applied sciences set their own non-EU fees. The government has been cutting back some English-taught bachelor’s programs.' },
     living:[1000,1500], livingNote:'Amsterdam and Utrecht are expensive; housing shortage is serious.',
     funds:{ amount:14011.68, text:'€1,167.64 a month from 1 January 2027 (about €14,012 for 12 months), set by the IND. Tuition is not included. The amount can change again on 1 July.' },
-    visa:{ name:'MVV + residence permit (applied by your university)', fee:254, feeText:'€254 in 2026, paid through the university. The IND says fees rise by 3.6% from 1 January 2027.', time:'The university files the application; ask it for the current waiting time.' },
+    visa:{ name:'MVV + residence permit (applied by your university)', fee:263, feeText:'€263 (IND fee list, read on 2 January 2027), paid through the university. IND fees change every 1 January.', time:'The university files the application; ask it for the current waiting time.' },
     insurance:{ amount:600, text:'Private student insurance about €40–60/month; Dutch basic insurance if you work.' },
     work:{ hours:16, text:'Up to 16 hours a week, or full-time in June, July and August. The employer must first get a work permit (TWV) for you.' },
     psw:{ months:12, text:'Orientation year permit: 1 year to look for work and work freely. You can apply within 3 years of finishing your studies.' },
@@ -270,7 +270,7 @@
     safety:'Very safe', climate:'Mild, windy and wet',
     flightInr:[40000,70000],
     links:[['IND: required amounts for 2027','https://ind.nl/en/news/fees-and-required-amounts-for-2027-known'],['IND: student residence permit','https://ind.nl/en/residence-permits/study/student-residence-permit-for-university-or-higher-professional-education'],['IND: orientation year','https://ind.nl/en/residence-permits/work/residence-permit-for-orientation-year'],['Study in NL: NL Scholarship','https://www.studyinnl.org/finances/nl-scholarship']],
-    checked:'2026-12-31', checkedNote:'money to show for 2027, permit fee, work rules and the orientation year'
+    checked:'2027-01-02', checkedNote:'the IND study permit fee (money to show, work rules and the orientation year were checked on 31 December 2026)'
   },
   {
     slug:'italy', code:'it', name:'Italy', short:'Italy', region:'Europe', cur:'EUR',
@@ -351,7 +351,7 @@
     tuition:{ ug:[8000,18000], pg:[8000,20000], note:'Most universities offer tuition scholarships (25–100%) to strong non-EU applicants.' },
     living:[800,1200], livingNote:'Helsinki costs the most.',
     funds:{ amount:9600, text:'At least €800 a month; for studies of a year or more show €9,600 for the first year when you apply, on top of any tuition fee a scholarship does not cover.' },
-    visa:{ name:'Residence permit for studies', fee:600, feeText:'€600 online, €750 on paper (Migri). Check the fee table again for 2027.', time:'Usually 1–2 months.' },
+    visa:{ name:'Residence permit for studies', fee:670, feeText:'€670 online, €900 on paper for applications filed from 1 January 2027 (Migri; it was €600 and €750 in 2026).', time:'Usually 1–2 months.' },
     insurance:{ amount:400, text:'Private health insurance required for permits; students also pay the FSHS fee.' },
     work:{ hours:30, text:'Up to 30 hrs/week in term; full-time in holidays.' },
     psw:{ months:24, text:'Residence permit up to 2 years to look for work or start a business.' },
@@ -365,8 +365,8 @@
     cons:['Small job market','Finnish needed for many roles','Long, dark winters'],
     safety:'Very safe', climate:'Very cold winters',
     flightInr:[45000,75000],
-    checked:'2027-01-01', checkedNote:'that the money to show is still €800 a month and the language rule from 4 October 2027 (permit fee and permanent residence rules checked on 31 December 2026; work hours and the 2-year permit not re-checked)',
-    links:[['Information for students, with the 2027 changes (Migri)','https://migri.fi/en/information-for-students'],['Money needed by students (Migri)','https://migri.fi/en/income-requirement-for-students'],['Residence permit for studies (Migri)','https://migri.fi/en/residence-permit-application-for-studies'],['Permanent residence rules from 8 January 2026 (Migri)','https://migri.fi/en/-/aliens-act-s-provisions-on-permanent-residence-permit-amended-as-of-8-january-2026'],['Study in Finland','https://www.studyinfinland.fi/']],
+    checked:'2027-01-02', checkedNote:'the 2027 application fee (money to show checked on 1 January 2027)',
+    links:[['Migri: processing fees from 1 January 2027','https://migri.fi/en/-/changes-to-finnish-immigration-service-processing-fees-as-of-1-january-2027-1'],['Information for students, with the 2027 changes (Migri)','https://migri.fi/en/information-for-students'],['Money needed by students (Migri)','https://migri.fi/en/income-requirement-for-students'],['Residence permit for studies (Migri)','https://migri.fi/en/residence-permit-application-for-studies'],['Permanent residence rules from 8 January 2026 (Migri)','https://migri.fi/en/-/aliens-act-s-provisions-on-permanent-residence-permit-amended-as-of-8-january-2026'],['Study in Finland','https://www.studyinfinland.fi/']],
   },
   {
     slug:'denmark', code:'dk', name:'Denmark', short:'Denmark', region:'Europe', cur:'DKK',
@@ -374,7 +374,7 @@
     strong:['eng','design','biz','sci','cs'],
     tuition:{ ug:[45000,120000], pg:[60000,150000], note:'Fees for non-EU students, in DKK per year.' },
     living:[7500,11000], livingNote:'Copenhagen costs the most.',
-    funds:{ amount:89112, text:'DKK 7,426 a month (2026 level), up to DKK 89,112 for 12 months. If you have already paid tuition for at least the first semester you generally do not need to show it.' },
+    funds:{ amount:89112, text:'DKK 7,426 a month (2026 level), up to DKK 89,112 for 12 months. This is the latest published level: the 2027 one was not out when we checked on 2 January 2027. If you have already paid tuition for at least the first semester you generally do not need to show it.' },
     visa:{ name:'Residence permit for higher education', fee:3060, feeText:'DKK 3,060 processing fee.', time:'Normal processing time about 2 months.' },
     insurance:{ amount:0, text:'Public healthcare once registered (CPR number); travel cover before that.' },
     work:{ hours:20, text:'90 hours a month from September to May, and full-time in June, July and August, in a state-approved programme.' },
@@ -389,7 +389,7 @@
     cons:['High living costs','Only 1 year to look for a job now','Partners cannot join student visa holders any more','Danish needed for many jobs','Strict PR rules'],
     safety:'Very safe', climate:'Cool, windy',
     flightInr:[45000,75000],
-    checked:'2026-12-31', checkedNote:'the 1 October 2026 rules, money to show, processing fee and work limits',
+    checked:'2027-01-02', checkedNote:'that no 2027 self-support level is published yet (visa fee, work hours and job-seeking permit checked on 31 December 2026)',
     links:[['New rules for students from 1 October 2026 (SIRI)','https://www.nyidanmark.dk/en-GB/News-Front-Page/2026/09/SIRI---Nye-regler-for-studerende'],['Residence permit for higher education (SIRI)','https://www.nyidanmark.dk/en-GB/You-want-to-apply/Study/Higher-Education'],['Money you must have (SIRI)','https://nyidanmark.dk/en-GB/Words-and-concepts/SIRI/Self-support---SIRI'],['Student work limits (SIRI)','https://www.nyidanmark.dk/de-DE/Words-and-concepts/SIRI/Work-permits-for-students-in-higher-educational-programmes'],['Study in Denmark','https://studyindenmark.dk/']],
   },
   {
@@ -470,7 +470,7 @@
     strong:['eng','cs','sci','fin','hosp'],
     tuition:{ ug:[1500,8000], pg:[1500,8000], note:'Public universities charge CHF 1,500–8,000 per year; ETH Zurich raised fees for international students from autumn 2025. Hotel schools and private institutions cost far more.' },
     living:[1800,2600], livingNote:'Zurich and Geneva are among the world’s most expensive cities.',
-    funds:{ amount:21000, text:'The canton sets the amount. About CHF 21,000 a year is commonly quoted, but we could not confirm it on an official page; ask your university.' },
+    funds:{ amount:21000, text:'The canton sets the amount. ETH Zurich’s 2026 information gives about CHF 21,000 a year for Zurich and CHF 24,000 for Basel, in your own name at an accepted bank. Other cantons differ, so ask your university.' },
     visa:{ name:'National visa (D) + residence permit B', fee:84, feeText:'The Swiss mission in India lists €90 on its 2026 student checklist, plus cantonal permit fees. Confirm before paying.', time:'8–12 weeks.' },
     insurance:{ amount:1200, text:'Mandatory Swiss health insurance (student plans about CHF 80–120/month).' },
     work:{ hours:15, text:'Up to 15 hrs/week in term (after 6 months of residence).' },
@@ -485,8 +485,8 @@
     cons:['Highest living costs','Only 6-month job search','Non-EU work permits are limited'],
     safety:'Very safe', climate:'Alpine; cold winters',
     flightInr:[45000,75000],
-    checked:'2026-12-31', checkedNote:'ETH tuition fee, visa fee and sponsor documents (money amount, work hours and the 6-month job search not re-confirmed)',
-    links:[['Documents for a national visa (Swiss mission in India)','https://www.schweiz-indien.eda.admin.ch/en/documents-national-visa'],['Tuition fees (swissuniversities)','https://www.swissuniversities.ch/en/themen/lehre-studium/information-on-studies/tuition-fees/tuition-fees-at-universities'],['Tuition fees (ETH Zurich)','https://ethz.ch/students/en/studies/financial/tuition-fees.html'],['State Secretariat for Migration','https://www.sem.admin.ch/sem/en/home.html']],
+    checked:'2027-01-02', checkedNote:'the Zurich and Basel money amounts in ETH Zurich’s information (ETH tuition, visa fee and sponsor documents checked on 31 December 2026)',
+    links:[['ETH Zurich: immigration to Switzerland (PDF)','https://ethz.ch/content/dam/ethz/main/education/internationales/pdf-en/immigration-to-switzerland.pdf'],['Documents for a national visa (Swiss mission in India)','https://www.schweiz-indien.eda.admin.ch/en/documents-national-visa'],['Tuition fees (swissuniversities)','https://www.swissuniversities.ch/en/themen/lehre-studium/information-on-studies/tuition-fees/tuition-fees-at-universities'],['Tuition fees (ETH Zurich)','https://ethz.ch/students/en/studies/financial/tuition-fees.html'],['State Secretariat for Migration','https://www.sem.admin.ch/sem/en/home.html']],
   },
   {
     slug:'singapore', code:'sg', name:'Singapore', short:'Singapore', region:'Asia', cur:'SGD',
@@ -634,7 +634,7 @@
   },
   /* ─── MBBS abroad destinations (medicine focus) ─── */
   {
-    slug:'mbbs-in-russia', code:'ru', name:'Russia', short:'Russia (MBBS)', region:'Europe', cur:'USD', mbbs:true, checked:'2026-12-31',
+    slug:'mbbs-in-russia', code:'ru', name:'Russia', short:'Russia (MBBS)', region:'Europe', cur:'USD', mbbs:true, checked:'2027-01-02',
     tagline:'A 6-year medicine degree with a long record of Indian students. Check the university against the NMC rules first',
     strong:['med'],
     tuition:{ ug:[3500,7500], pg:[3500,7500], note:'Yearly tuition in USD at state medical universities (6-year program). Hostel extra (US$400–1,000/year).' },
@@ -654,10 +654,10 @@
     cons:['Russian needed with patients','Banking/sanctions complications','Very cold winters','About 3 in 10 passed FMGE in December 2025'],
     safety:'Check the Indian Embassy and MEA advisories', climate:'Very cold winters',
     flightInr:[30000,60000],
-    checkedNote:'NMC rules, FMGE results and advisories, read through web search', links:[['NMC: FAQ on the FMGL Regulations, 2021 (PDF)','https://www.nmc.org.in/wp-content/uploads/2026/07/5.2-Frequently-Asked-Questions-on-FMGL-Regulations-dated-22nd-February-2022.pdf'],['NMC: portal for recognition of foreign medical institutions','https://upir.nmc.org.in/fmqr/'],['Medical Dialogues: NMC opens that portal (December 2026)','https://medicaldialogues.in/health-news/nmc/nmc-launches-online-portal-for-recognition-of-foreign-medical-qualifications-invites-applications-from-foreign-authorities-185417'],['Medical Dialogues: NExT not in force yet, FMGE continues (draft rule)','https://medicaldialogues.in/health-news/nmc/nmc-draft-keeps-fmge-for-provisional-nmr-registration-of-foreign-medical-graduates-until-next-exam-rollout-177477'],['GetOnCourse: FMGE December 2025 pass figures by country, from NBEMS','https://getoncourse.ai/fmge/passing-marks-and-pass-percentage/'],['Medical Dialogues: FMGE June 2026 overall result','https://medicaldialogues.in/news/education/88-percent-fmge-june-2026-candidates-were-repeaters-freshers-had-35-percent-pass-rate-govt-176210'],['NBEMS, the body that holds FMGE','https://natboard.edu.in/'],['Study in Russia','https://studyinrussia.ru/en/']]
+    checkedNote:'NMC rules, FMGE results and advisories, read through web search', links:[['NMC: FAQ on the FMGL Regulations, 2021 (PDF)','https://www.nmc.org.in/wp-content/uploads/2026/07/5.2-Frequently-Asked-Questions-on-FMGL-Regulations-dated-22nd-February-2022.pdf'],['NMC: portal for recognition of foreign medical institutions','https://upir.nmc.org.in/fmqr/'],['Medical Dialogues: NMC opens that portal (December 2026)','https://medicaldialogues.in/health-news/nmc/nmc-launches-online-portal-for-recognition-of-foreign-medical-qualifications-invites-applications-from-foreign-authorities-185417'],['Medical Dialogues: NExT not in force yet, FMGE continues (draft rule)','https://medicaldialogues.in/health-news/nmc/nmc-draft-keeps-fmge-for-provisional-nmr-registration-of-foreign-medical-graduates-until-next-exam-rollout-177477'],['GetOnCourse: FMGE December 2025 pass figures by country, from NBEMS','https://getoncourse.ai/fmge/passing-marks-and-pass-percentage/'],['Medical Dialogues: FMGE October 2026 overall result','https://medicaldialogues.in/news/education/fmge-october-2026-9354-pass-31539-fail-pass-rate-nearly-doubles-to-2286-183053'],['NBEMS, the body that holds FMGE','https://natboard.edu.in/'],['Study in Russia','https://studyinrussia.ru/en/']]
   },
   {
-    slug:'mbbs-in-georgia', code:'ge', name:'Georgia', short:'Georgia (MBBS)', region:'Europe', cur:'USD', mbbs:true, checked:'2026-12-31',
+    slug:'mbbs-in-georgia', code:'ge', name:'Georgia', short:'Georgia (MBBS)', region:'Europe', cur:'USD', mbbs:true, checked:'2027-01-02',
     tagline:'6-year English-medium MD programmes. Check what licence the degree gives you in Georgia',
     strong:['med'],
     tuition:{ ug:[4500,8000], pg:[4500,8000], note:'Yearly tuition in USD for 6-year MD (MBBS-equivalent) programs.' },
@@ -677,10 +677,10 @@
     cons:['Higher tuition than Central Asia','Clinical exposure varies by university'],
     safety:'Check the Indian Embassy and MEA advisories', climate:'Mild in Tbilisi',
     flightInr:[25000,50000],
-    checkedNote:'NMC rules, FMGE results and advisories, read through web search', links:[['Careers360: NMC on the Georgia licence question (October 2026)','https://news.careers360.com/fmge-nmc-says-independent-practice-licence-in-georgia-not-junior-doctor-role-allows-candidates-take'],['NMC: FAQ on the FMGL Regulations, 2021 (PDF)','https://www.nmc.org.in/wp-content/uploads/2026/07/5.2-Frequently-Asked-Questions-on-FMGL-Regulations-dated-22nd-February-2022.pdf'],['NMC: portal for recognition of foreign medical institutions','https://upir.nmc.org.in/fmqr/'],['Medical Dialogues: NMC opens that portal (December 2026)','https://medicaldialogues.in/health-news/nmc/nmc-launches-online-portal-for-recognition-of-foreign-medical-qualifications-invites-applications-from-foreign-authorities-185417'],['Medical Dialogues: NExT not in force yet, FMGE continues (draft rule)','https://medicaldialogues.in/health-news/nmc/nmc-draft-keeps-fmge-for-provisional-nmr-registration-of-foreign-medical-graduates-until-next-exam-rollout-177477'],['GetOnCourse: FMGE December 2025 pass figures by country, from NBEMS','https://getoncourse.ai/fmge/passing-marks-and-pass-percentage/'],['Medical Dialogues: FMGE June 2026 overall result','https://medicaldialogues.in/news/education/88-percent-fmge-june-2026-candidates-were-repeaters-freshers-had-35-percent-pass-rate-govt-176210'],['NBEMS, the body that holds FMGE','https://natboard.edu.in/']]
+    checkedNote:'NMC rules, FMGE results and advisories, read through web search', links:[['Careers360: NMC on the Georgia licence question (October 2026)','https://news.careers360.com/fmge-nmc-says-independent-practice-licence-in-georgia-not-junior-doctor-role-allows-candidates-take'],['NMC: FAQ on the FMGL Regulations, 2021 (PDF)','https://www.nmc.org.in/wp-content/uploads/2026/07/5.2-Frequently-Asked-Questions-on-FMGL-Regulations-dated-22nd-February-2022.pdf'],['NMC: portal for recognition of foreign medical institutions','https://upir.nmc.org.in/fmqr/'],['Medical Dialogues: NMC opens that portal (December 2026)','https://medicaldialogues.in/health-news/nmc/nmc-launches-online-portal-for-recognition-of-foreign-medical-qualifications-invites-applications-from-foreign-authorities-185417'],['Medical Dialogues: NExT not in force yet, FMGE continues (draft rule)','https://medicaldialogues.in/health-news/nmc/nmc-draft-keeps-fmge-for-provisional-nmr-registration-of-foreign-medical-graduates-until-next-exam-rollout-177477'],['GetOnCourse: FMGE December 2025 pass figures by country, from NBEMS','https://getoncourse.ai/fmge/passing-marks-and-pass-percentage/'],['Medical Dialogues: FMGE October 2026 overall result','https://medicaldialogues.in/news/education/fmge-october-2026-9354-pass-31539-fail-pass-rate-nearly-doubles-to-2286-183053'],['NBEMS, the body that holds FMGE','https://natboard.edu.in/']]
   },
   {
-    slug:'mbbs-in-kazakhstan', code:'kz', name:'Kazakhstan', short:'Kazakhstan (MBBS)', region:'Asia', cur:'USD', mbbs:true, checked:'2026-12-31',
+    slug:'mbbs-in-kazakhstan', code:'kz', name:'Kazakhstan', short:'Kazakhstan (MBBS)', region:'Asia', cur:'USD', mbbs:true, checked:'2027-01-02',
     tagline:'A lower-cost medicine degree. Check that your course has 54 months plus the internship',
     strong:['med'],
     tuition:{ ug:[3500,6000], pg:[3500,6000], note:'Yearly tuition in USD. Some programs restructured to meet NMC rules — verify.' },
@@ -700,10 +700,10 @@
     cons:['Compliance issues in some programs','Language barrier in clinics'],
     safety:'Check the Indian Embassy and MEA advisories', climate:'Very cold winters',
     flightInr:[25000,50000],
-    checkedNote:'NMC rules, FMGE results and advisories, read through web search', links:[['NMC: FAQ on the FMGL Regulations, 2021 (PDF)','https://www.nmc.org.in/wp-content/uploads/2026/07/5.2-Frequently-Asked-Questions-on-FMGL-Regulations-dated-22nd-February-2022.pdf'],['NMC: portal for recognition of foreign medical institutions','https://upir.nmc.org.in/fmqr/'],['Medical Dialogues: NMC opens that portal (December 2026)','https://medicaldialogues.in/health-news/nmc/nmc-launches-online-portal-for-recognition-of-foreign-medical-qualifications-invites-applications-from-foreign-authorities-185417'],['Medical Dialogues: NExT not in force yet, FMGE continues (draft rule)','https://medicaldialogues.in/health-news/nmc/nmc-draft-keeps-fmge-for-provisional-nmr-registration-of-foreign-medical-graduates-until-next-exam-rollout-177477'],['GetOnCourse: FMGE December 2025 pass figures by country, from NBEMS','https://getoncourse.ai/fmge/passing-marks-and-pass-percentage/'],['Medical Dialogues: FMGE June 2026 overall result','https://medicaldialogues.in/news/education/88-percent-fmge-june-2026-candidates-were-repeaters-freshers-had-35-percent-pass-rate-govt-176210'],['NBEMS, the body that holds FMGE','https://natboard.edu.in/']]
+    checkedNote:'NMC rules, FMGE results and advisories, read through web search', links:[['NMC: FAQ on the FMGL Regulations, 2021 (PDF)','https://www.nmc.org.in/wp-content/uploads/2026/07/5.2-Frequently-Asked-Questions-on-FMGL-Regulations-dated-22nd-February-2022.pdf'],['NMC: portal for recognition of foreign medical institutions','https://upir.nmc.org.in/fmqr/'],['Medical Dialogues: NMC opens that portal (December 2026)','https://medicaldialogues.in/health-news/nmc/nmc-launches-online-portal-for-recognition-of-foreign-medical-qualifications-invites-applications-from-foreign-authorities-185417'],['Medical Dialogues: NExT not in force yet, FMGE continues (draft rule)','https://medicaldialogues.in/health-news/nmc/nmc-draft-keeps-fmge-for-provisional-nmr-registration-of-foreign-medical-graduates-until-next-exam-rollout-177477'],['GetOnCourse: FMGE December 2025 pass figures by country, from NBEMS','https://getoncourse.ai/fmge/passing-marks-and-pass-percentage/'],['Medical Dialogues: FMGE October 2026 overall result','https://medicaldialogues.in/news/education/fmge-october-2026-9354-pass-31539-fail-pass-rate-nearly-doubles-to-2286-183053'],['NBEMS, the body that holds FMGE','https://natboard.edu.in/']]
   },
   {
-    slug:'mbbs-in-uzbekistan', code:'uz', name:'Uzbekistan', short:'Uzbekistan (MBBS)', region:'Asia', cur:'USD', mbbs:true, checked:'2026-12-31',
+    slug:'mbbs-in-uzbekistan', code:'uz', name:'Uzbekistan', short:'Uzbekistan (MBBS)', region:'Asia', cur:'USD', mbbs:true, checked:'2027-01-02',
     tagline:'Low fees, but read the NMC advisory of April 2026 before you pay anyone',
     strong:['med'],
     tuition:{ ug:[3000,5500], pg:[3000,5500], note:'Yearly tuition in USD for 6-year programs.' },
@@ -723,7 +723,7 @@
     cons:['Newer destination, mixed track record','Language barrier in clinics'],
     safety:'Check the Indian Embassy and MEA advisories', climate:'Hot summers, cold winters',
     flightInr:[20000,45000],
-    checkedNote:'NMC rules, FMGE results and advisories, read through web search', links:[['NMC advisory of 1 April 2026 (PDF)','https://www.nmc.org.in/MCIRest/open/getDocument?path=%2FDocuments%2FPublic%2FPortal%2FLatestNews%2FAdveisry_merged_admninforeignUniv.pdf'],['Medical Dialogues: the advisory explained','https://medicaldialogues.in/health-news/nmc/mbbs-abroad-nmc-warns-students-against-admission-to-foreign-medical-institutes-in-uzbekistan-flags-fmgl-violations-167792'],['Medical Dialogues: Indian Embassy says it is not a ban','https://medicaldialogues.in/news/education/mbbs-abroad-no-admission-ban-on-uzbekistan-medical-universities-haryana-medical-council-indian-embassy-clarify-on-nmc-advisory-176868'],['NMC: FAQ on the FMGL Regulations, 2021 (PDF)','https://www.nmc.org.in/wp-content/uploads/2026/07/5.2-Frequently-Asked-Questions-on-FMGL-Regulations-dated-22nd-February-2022.pdf'],['NMC: portal for recognition of foreign medical institutions','https://upir.nmc.org.in/fmqr/'],['Medical Dialogues: NMC opens that portal (December 2026)','https://medicaldialogues.in/health-news/nmc/nmc-launches-online-portal-for-recognition-of-foreign-medical-qualifications-invites-applications-from-foreign-authorities-185417'],['Medical Dialogues: NExT not in force yet, FMGE continues (draft rule)','https://medicaldialogues.in/health-news/nmc/nmc-draft-keeps-fmge-for-provisional-nmr-registration-of-foreign-medical-graduates-until-next-exam-rollout-177477'],['GetOnCourse: FMGE December 2025 pass figures by country, from NBEMS','https://getoncourse.ai/fmge/passing-marks-and-pass-percentage/'],['Medical Dialogues: FMGE June 2026 overall result','https://medicaldialogues.in/news/education/88-percent-fmge-june-2026-candidates-were-repeaters-freshers-had-35-percent-pass-rate-govt-176210'],['NBEMS, the body that holds FMGE','https://natboard.edu.in/']]
+    checkedNote:'NMC rules, FMGE results and advisories, read through web search', links:[['NMC advisory of 1 April 2026 (PDF)','https://www.nmc.org.in/MCIRest/open/getDocument?path=%2FDocuments%2FPublic%2FPortal%2FLatestNews%2FAdveisry_merged_admninforeignUniv.pdf'],['Medical Dialogues: the advisory explained','https://medicaldialogues.in/health-news/nmc/mbbs-abroad-nmc-warns-students-against-admission-to-foreign-medical-institutes-in-uzbekistan-flags-fmgl-violations-167792'],['Medical Dialogues: Indian Embassy says it is not a ban','https://medicaldialogues.in/news/education/mbbs-abroad-no-admission-ban-on-uzbekistan-medical-universities-haryana-medical-council-indian-embassy-clarify-on-nmc-advisory-176868'],['NMC: FAQ on the FMGL Regulations, 2021 (PDF)','https://www.nmc.org.in/wp-content/uploads/2026/07/5.2-Frequently-Asked-Questions-on-FMGL-Regulations-dated-22nd-February-2022.pdf'],['NMC: portal for recognition of foreign medical institutions','https://upir.nmc.org.in/fmqr/'],['Medical Dialogues: NMC opens that portal (December 2026)','https://medicaldialogues.in/health-news/nmc/nmc-launches-online-portal-for-recognition-of-foreign-medical-qualifications-invites-applications-from-foreign-authorities-185417'],['Medical Dialogues: NExT not in force yet, FMGE continues (draft rule)','https://medicaldialogues.in/health-news/nmc/nmc-draft-keeps-fmge-for-provisional-nmr-registration-of-foreign-medical-graduates-until-next-exam-rollout-177477'],['GetOnCourse: FMGE December 2025 pass figures by country, from NBEMS','https://getoncourse.ai/fmge/passing-marks-and-pass-percentage/'],['Medical Dialogues: FMGE October 2026 overall result','https://medicaldialogues.in/news/education/fmge-october-2026-9354-pass-31539-fail-pass-rate-nearly-doubles-to-2286-183053'],['NBEMS, the body that holds FMGE','https://natboard.edu.in/']]
   }
   ];
 
@@ -731,6 +731,9 @@
   // as reproduced by secondary sites (natboard.edu.in could not be opened when this was checked, 31 December 2026).
   const FMGE = { all:[42868,10264], 'mbbs-in-russia':[6878,2128], 'mbbs-in-georgia':[2899,938],
     'mbbs-in-kazakhstan':[3655,1072], 'mbbs-in-uzbekistan':[976,394] };
+
+  // The newest overall result, all countries together. No country figures are published for the 2026 sessions (checked 2 January 2027).
+  const FMGE_LATEST = { session:'October 2026', appeared:40893, passed:9354 };
 
   // India-side money rules every student should know (no API — reviewed manually).
   const INDIA_NOTES = [
@@ -765,7 +768,7 @@
   const ENGLISH_LIFE = ['usa','uk','canada','australia','ireland','new-zealand','singapore','uae','malaysia','hong-kong'];
   COUNTRIES.forEach(c => { c.englishLife = ENGLISH_LIFE.includes(c.slug); });
 
-  const DATA = { REVIEWED, CHECKED, VERSION, MONEY, FMGE, FX, SYM, FIELDS, COUNTRIES, INDIA_NOTES, ENGLISH_TABLE };
+  const DATA = { REVIEWED, CHECKED, VERSION, MONEY, FMGE, FMGE_LATEST, FX, SYM, FIELDS, COUNTRIES, INDIA_NOTES, ENGLISH_TABLE };
   if (typeof module !== 'undefined' && module.exports) module.exports = DATA;
   else root.SA_DATA = DATA;
 })(typeof window !== 'undefined' ? window : this);
