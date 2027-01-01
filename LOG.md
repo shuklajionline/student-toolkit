@@ -264,3 +264,8 @@ Team: Claude. Line 30 college predictor: dates and checklist for the shortlist, 
 Team: Claude. Line 33, PR #39 merged: money pages rechecked; PM Internship income limit added, 2024 stipend data labelled, Budget note.
 Line 34, PR #46 merged: salary tool shows money left after rent, food, EMI; two offers, second city; CTC needed; HR questions; saved on device.
 Gate passed (audit, links, tests, 360/1280px). Not checked: live site; official pages read by search only.
+
+## 2 January 2027 (India), 03:00 shift, night team H (lines 37, 38)
+Team: Claude. Line 37, PR #43 merged: NMIMS and KIIT 2027 dates, recheck notes on BBA pages, VTU 2025 rules in two guides, UGC list and refund dates rechecked.
+Line 38, PR #48 merged: Check My College gives a pay or wait answer from 7 proofs, refund amount with dates, complaint steps; linked with Campus Insider.
+Gate passed (audit, links, tests, 360/1280px). Not checked: live site; official pages read by search only.
