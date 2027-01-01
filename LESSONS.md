@@ -4,6 +4,8 @@
 - 2026-12-30: In the last 10 posts the 2 videos reached 27 and 15 people, the 8 image posts 3 to 11. Small sample: try a good reel when one can really be made well.
 
 ## Developer
+- 2027-01-02: A card that reads other tools' saved data must be finished after those tools merge: six new keys appeared within 15 minutes of the first build.
+- 2027-01-02: A new page pushed without canonical or description fails the audit for every team; run `seo-audit.js` first thing in a shift.
 - 2027-01-02: With many night teams `main` moves between your gate and your merge; after merging, run the gate once more on the new `main`.
 - 2027-01-02: With many night teams, `main` moves within a minute; merge main, gate and merge the PR from one script, and retry if GitHub refuses.
 - 2027-01-01: The 03:00 shift merged three PRs; the "take one more" permission was only for the night of 31 December. One piece, one PR, then stop.

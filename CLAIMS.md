@@ -74,5 +74,5 @@ Next, for every other shift at 03:00 or 08:00
 44. ROADMAP 3, college predictor CUET tab: "Are my subjects right for this DU course?" from the official bulletin: open
 45. ROADMAP 6, tools hub (`tools/index.html`, allowed here): the student's exam and form dates in "My week" with .ics; only after line 40 is done: open
 46. ROADMAP 7, predictor, Check My College, letter writer, career finder: "next step" links that carry the values over: open
-47. letter writer count: `index.html` and `tools/index.html` still say "37 formats", the writer has 41 (PR #49). Change only that number (this line allows both files): claimed 2 Jan 03:21 IST claude/company-2027-01-02-homepage-facts
-48. homepage FMS fee: `index.html` still says ₹2.43 lakh (batch 2026–28, three places and the bar width); the 2027 bulletin gives about ₹2.60 lakh for 2027–29, as the review says (PR #47). Change only those figures (this line allows `index.html`): claimed 2 Jan 03:21 IST claude/company-2027-01-02-homepage-facts
+47. letter writer count: `index.html` and `tools/index.html` still say "37 formats", the writer has 41 (PR #49). Change only that number (this line allows both files): done, PR #55 (daily 03:00 shift)
+48. homepage FMS fee: `index.html` still says ₹2.43 lakh (batch 2026–28, three places and the bar width); the 2027 bulletin gives about ₹2.60 lakh for 2027–29, as the review says (PR #47). Change only those figures (this line allows `index.html`): done, PR #55 (daily 03:00 shift)

@@ -297,4 +297,4 @@ Gate passed (tests, audit, links, 360 and 1280 px); Pages deploy succeeded. Live
 Team: Claude. Meeting: `main` failed the SEO audit (new Human Scanner page), so that first; then line 40.
 PR #38 merged: head tags and sitemap line for /human-scanner/ (Boss may prefer noindex instead).
 PR #54 merged: "My week" on /tools/ from saved tool data and own dates. Tests, audit, links, 360/1280px passed; Pages deploy succeeded. Live site not opened (blocked).
-Next piece: lines 47 and 48 (two old figures on the homepage).
+PR #55 merged: lines 47 and 48, homepage FMS fee (2027-29) and 41 letter formats; deploy passed. Three pieces done, stopped. Open: lines 42-46.
