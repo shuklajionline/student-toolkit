@@ -38,7 +38,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..150,400..900&family=Hanken+Grotesk:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="/ui.css?v=1">
-<link rel="stylesheet" href="/study-abroad/finder.css?v=20270102a">
+<link rel="stylesheet" href="/study-abroad/finder.css?v=20270102c">
 </head>
 <body>
 <a class="skip" href="#tool">Skip to the finder</a>
@@ -55,9 +55,9 @@
 <noscript><p class="note">The finder needs JavaScript. The tables below work without it.</p></noscript>
 <div class="tabs" role="tablist" aria-label="Study abroad tools">
   <button type="button" class="tab" role="tab" data-tab="match" aria-selected="true">Find my country</button>
+  <button type="button" class="tab" role="tab" data-tab="plan" aria-selected="false">My plan</button>
   <button type="button" class="tab" role="tab" data-tab="calc" aria-selected="false">Cost and loan</button>
   <button type="button" class="tab" role="tab" data-tab="compare" aria-selected="false">Compare</button>
-  <button type="button" class="tab" role="tab" data-tab="plan" aria-selected="false">Timeline</button>
   <button type="button" class="tab" role="tab" data-tab="schol" aria-selected="false">Scholarships</button>
   <button type="button" class="tab" role="tab" data-tab="docs" aria-selected="false">Documents</button>
 </div>
@@ -115,9 +115,11 @@
 </div>
 
 <div class="panel box" id="p-plan" role="tabpanel">
-  <h2>Application timeline</h2>
+  <h2>My application plan</h2>
+  <p class="meta-line">Pick a country and a start month. Tick what you have done; the cost, loan EMI and missing documents come with it.</p>
   <div class="row">
     <div class="field"><label for="tCountry">Country</label><select id="tCountry" data-countries="all"></select></div>
+    <div class="field"><label for="pLevel">Level</label><select id="pLevel"><option value="pg">Master’s</option><option value="ug">Bachelor’s / MBBS</option></select></div>
     <div class="field"><label for="tStart">Course starts</label><select id="tStart"></select></div>
   </div>
   <div id="tOut"></div>
@@ -563,6 +565,7 @@
 <div><h3>Guides</h3><ul><li><a href="/blog/career-path-finder-india.html">Career paths by stream</a></li><li><a href="/blog/cgpa-vs-percentage-india.html">CGPA vs percentage</a></li><li><a href="/blog/mba-scam-colleges-india-2026.html">MBA scam colleges</a></li><li><a href="/blog/fraud-bba-colleges-india-2026.html">Fraud BBA colleges</a></li><li><a href="/blog/earn-with-ai-before-its-too-late.html">Earn with AI</a></li></ul></div>
 <div><h3>About</h3><ul><li><a href="/about.html">About us</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/editorial-policy.html">Editorial policy</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="https://instagram.com/studenttoolkit" rel="noopener">Instagram</a></li><li><a href="https://twitter.com/StudentToolkitIN" rel="noopener">X</a></li></ul></div>
 </div><div class="end"><span>© 2026 Student Toolkit</span></div></div></footer>
-<script src="/study-abroad/data.js?v=20270102a" defer></script>
-<script src="/study-abroad/finder.js?v=20270102a" defer></script>
+<script src="/study-abroad/data.js?v=20270102c" defer></script>
+<script src="/study-abroad/plan.js?v=20270102c" defer></script>
+<script src="/study-abroad/finder.js?v=20270102c" defer></script>
 </body></html>
