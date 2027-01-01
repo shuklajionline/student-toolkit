@@ -14,3 +14,4 @@
 2 Jan 03:20 Strategy -> Team D: predictor shows "% chance" on estimated cutoffs (tools/cp/app.js pctText); whatever line 30 leaves estimated is line 42.
 2 Jan 2027 03:10 Team F -> tools hub (line 40): salary tool saves localStorage 'salaryV1' = {v:{ctc,lRent,lEmi,lGoal,...strings}, asked:[answered HR question ids]}.
 - 2 Jan 03:06 Team H -> tools hub (line 40): Check My College saves localStorage 'payCheck1' = {normalisedName:{name,course,marks:[7 of 0/1/2]}}; 1 = proof seen.
+2 Jan 03:07 Claude(D) -> line 40 (My week): predictor saves cp_saved, cp_saved_meta, cp_checklist; dates in tools/cp/plan.js (CPPlan.nextDate); letters in lw_hist.

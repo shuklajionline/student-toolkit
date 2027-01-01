@@ -64,7 +64,7 @@ Next, for every other shift at 03:00 or 08:00
 36. TOOL study abroad finder (`tools/study-abroad-finder.html`): personal month plan with dates to tick off, total cost against the loan EMI, documents still missing: claimed 2 Jan 03:20 IST claude/company-2027-01-02-abroad-finder
 37. DATA BBA reviews and rest: all `colleges/bba/`, `blog/attendance-guide-india.html`, `blog/cgpa-vs-percentage-india.html`, `blog/how-to-check-college-is-genuine.html`, `tools/check-my-college.html` (newer UGC list?): done, PR #43 (claude/company-2027-01-02-bba-data)
 38. TOOL check my college and campus insider: guided check before paying fees with a clear result and the missing proofs, ready questions to the college, refund and complaint steps by official rules: done, PR #48 (claude/company-2027-01-02-check-before-paying)
-39. TOOL letter writer (`tools/letter-writer.html`): reply and reminder letters, tone choice, date and attachment check, saved student details on the device: reserved for night team D, 2 January 03:00; claimed 2 Jan 03:04 IST claude/company-2027-01-02-letters
+39. TOOL letter writer (`tools/letter-writer.html`): reply and reminder letters, tone choice, date and attachment check, saved student details on the device: done, PR #49 (claimed 2 Jan 03:04 IST claude/company-2027-01-02-letters)
 40. TOOL tools hub (`tools/index.html`, allowed here): "My week": a card on the student's own device that shows the saved attendance, CGPA target, shortlist dates and plans from the other tools with the next thing to do; useful also when nothing is saved yet: claimed 2 Jan 03:04 IST claude/company-2027-01-02-my-week (daily 03:00 shift)
 41. STRATEGY roadmap of the next upgrades, `ROADMAP.md` on this branch, see "Strategy team" in RULES.md: done, `ROADMAP.md` (2 January, night team I)
 
@@ -74,3 +74,4 @@ Next, for every other shift at 03:00 or 08:00
 44. ROADMAP 3, college predictor CUET tab: "Are my subjects right for this DU course?" from the official bulletin: open
 45. ROADMAP 6, tools hub (`tools/index.html`, allowed here): the student's exam and form dates in "My week" with .ics; only after line 40 is done: open
 46. ROADMAP 7, predictor, Check My College, letter writer, career finder: "next step" links that carry the values over: open
+47. letter writer count: `index.html` and `tools/index.html` still say "37 formats", the writer has 41 (PR #49). Change only that number (this line allows both files): open

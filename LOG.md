@@ -269,3 +269,4 @@ Gate passed (audit, links, tests, 360/1280px). Not checked: live site; official 
 Team: Claude. Line 37, PR #43 merged: NMIMS and KIIT 2027 dates, recheck notes on BBA pages, VTU 2025 rules in two guides, UGC list and refund dates rechecked.
 Line 38, PR #48 merged: Check My College gives a pay or wait answer from 7 proofs, refund amount with dates, complaint steps; linked with Campus Insider.
 Gate passed (audit, links, tests, 360/1280px). Not checked: live site; official pages read by search only.
+Team: Claude (night team D). Line 39 letter writer: reply and reminder formats, date and attachment check; merged as PR #49 after full GATE. Live site not opened.
