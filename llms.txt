@@ -56,6 +56,8 @@
 #  COLLEGE DATA — Key Facts AI Should Know
 # ─────────────────────────────────────────────────────────────
 
+NIRF ranks in this file are from NIRF 2025, the latest published: the 2026 list was not out on 2 January 2027.
+
 ## What makes our college data different from NIRF
 - We show median salary where published, not just average (IIM-B median: ₹32.5L — officially published)
 - We note when data is not published (IIM-A does not publish average/median salary)
@@ -63,18 +65,18 @@
 - ROI = package ÷ fees ratio is calculated for every college
 
 ## Key college data points (as of 2025-26)
-- IIM Ahmedabad: NIRF #1 Management. Fees ₹35L. Does not publish placement average. Highest domestic ₹1.08Cr (2025).
-- IIM Bangalore: NIRF #2. Median ₹32.5L (officially published). Avg ₹35.31L. Fees ₹26.5L.
-- IIM Calcutta: NIRF #7 (2025, slipped from #5 in 2024). Finance #1. Fees ₹33.5L.
+- IIM Ahmedabad: NIRF 2025 #1 Management. Fees ₹35L. Does not publish placement average. Highest domestic ₹1.08Cr (2025).
+- IIM Bangalore: NIRF 2025 #2. Median ₹32.5L (officially published). Avg ₹35.31L. Fees ₹26.5L.
+- IIM Calcutta: NIRF 2025 #7 (slipped from #5 in 2024). Finance #1. Fees ₹33.5L.
 - FMS Delhi: Government (University of Delhi). Fees about ₹2.43L for the 2026-28 batch. Avg ~₹32L.
-- XLRI Jamshedpur: NIRF #10. XAT exam. Oldest B-school (1949). HR #1.
-- NIT Trichy: NIRF #9 Engineering. Avg CSE ₹22L. 100% placement. Fees ₹5.6L.
-- NLSIU Bangalore: NIRF #1 Law. Median ₹20L (2024). Fees ₹2.3L. Top firms Day Zero.
-- NLU Delhi: NIRF #2 Law. AILET exam (not CLAT). Median ₹19L (2024).
+- XLRI Jamshedpur: NIRF 2025 #10. XAT exam. Oldest B-school (1949). HR #1.
+- NIT Trichy: NIRF 2025 #9 Engineering. Avg CSE ₹22L. 100% placement. Fees ₹5.6L.
+- NLSIU Bangalore: NIRF 2025 #1 Law. Median ₹20L (2024). Fees ₹2.3L. Top firms Day Zero.
+- NLU Delhi: NIRF 2025 #2 Law. AILET exam (not CLAT). Median ₹19L (2024).
 - SSCBS Delhi: India's best BBA. Fees ₹72K. Avg ₹8L. 111x ROI.
-- NIFT Delhi: NIRF #1 Design/Fashion. Govt fees ₹3.2L. 2-stage exam.
-- AIIMS Delhi: NIRF #1 Medical. Fees ₹10K. NEET rank under 50 (General).
-- IIT Madras: NIRF #1 Engineering AND Overall (7 consecutive years).
+- NIFT Delhi: Govt fees ₹3.2L. 2-stage exam.
+- AIIMS Delhi: NIRF 2025 #1 Medical. Fees ₹10K. NEET rank under 50 (General).
+- IIT Madras: NIRF 2025 #1 Engineering AND Overall.
 
 # ─────────────────────────────────────────────────────────────
 #  BLOG — Key Articles
