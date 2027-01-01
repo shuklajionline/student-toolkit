@@ -40,7 +40,7 @@ module.exports = {
       [rv('mba/spjimr-mumbai', 'SPJIMR Mumbai'), '₹24.86 lakh (2027–29, indicative)', '₹34 lakh median, Class of 2027', '20'],
       [rv('mba/nmims-mumbai', 'NMIMS Mumbai'), '₹13.5 lakh a year (2026–28)', '₹24.6 lakh average, 2024–26 (reported)', '24'],
       [rv('mba/jbims-mumbai', 'JBIMS Mumbai'), '₹4.34 lakh a year, open category (2026–27, reported)', '₹26.15 lakh median, 2024–26 (reported)', 'see review'],
-      [rv('mba/fms-delhi', 'FMS Delhi'), '₹2.43 lakh tuition (2026–28)', '₹32.27 lakh average, 2024–26', 'see review'],
+      [rv('mba/fms-delhi', 'FMS Delhi'), 'about ₹2.60 lakh (2027–29)', '₹32.27 lakh average, 2024–26', 'see review'],
       [rv('mba/isb-hyderabad', 'ISB (one year, needs work experience)'), '₹34.48 lakh + GST (2027–28)', '₹37.29 lakh average, class of 2026', 'not ranked: it awards a certificate, not an MBA degree']
     ])}
     <figure><img src="/images/guides/mba-fee-vs-median-pay.webp?v=2" width="1200" height="1899" alt="Bar chart of total fee and median yearly pay for ten MBA colleges, from IIM Ahmedabad to IIM Indore" loading="lazy" decoding="async"><figcaption>Only colleges with a median figure are drawn. Years differ; see the table.</figcaption></figure>

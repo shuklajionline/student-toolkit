@@ -80,7 +80,8 @@ const J = {
   fee: 'https://cracku.in/jbims-mba-fees-2027/',
   rep: 'https://placement.report/jbims-mumbai/pgp/2026/',
   cut: 'https://www.careers360.com/mba/articles/jbims-cet-cutoff',
-  cet: 'https://cetcell.mahacet.org/'
+  cet: 'https://cetcell.mahacet.org/',
+  dates: 'https://www.shiksha.com/news/mba-mah-mba-cet-2027-exam-dates-out-to-be-held-in-january-and-april-blogId-246752'
 };
 const Y = {
   fee: 'https://sibm.edu/mobile/assets/mobile/pdf/mbafee2026-28.pdf',
@@ -253,7 +254,7 @@ const COLLEGES = [
   sources: [[I.fee, 'IIM Indore PGP fee structure'], [I.rep, 'IIM Indore Final Placement Report 2026'], [I.adm, 'IIM Indore admission procedure 2027–29'], [I.news, 'Shiksha: IIM Indore 2027–29 criteria'], [I.hist, 'IIM Indore chronicle (accreditation)'], [I.camp, 'IIM Indore tender document (campus area)']]
 },
 {
-  slug: 'isb-hyderabad', name: 'ISB Hyderabad', full: 'Indian School of Business', published: '2026-11-10', official: [S.pgp],
+  slug: 'isb-hyderabad', checked: ['2 January 2027', '2027-01-02'], latest: 'Newest figures published: fee for 2027–28 and pay of the class of 2026. Pay of the class of 2027 was not out on 2 January 2027.', name: 'ISB Hyderabad', full: 'Indian School of Business', published: '2026-11-10', official: [S.pgp],
   title: 'ISB Hyderabad PGP: Fees, Placements and Eligibility (2027)',
   desc: 'ISB PGP fee of ₹34.48 lakh plus GST for 2027–28, average pay ₹37.29 lakh for the class of 2026, GMAT or GRE rules and PGP YL for freshers.',
   h1: 'ISB review: PGP fees, placements and who can apply',
@@ -273,7 +274,7 @@ const COLLEGES = [
   admission: [
     `The one-year ${l(S.pgp, 'PGP')} needs a bachelor’s degree and at least 24 months of full-time work. It takes GMAT or GRE scores from a test centre. CAT is not accepted for it.`,
     { head: ['Programme', 'For whom', 'Tests'], rows: [['PGP (one year)', '24 months of work or more', 'GMAT, GRE'], [l(S.yl, 'PGP YL') + ' (20 months)', 'Up to 24 months of work, freshers too', 'CAT, GMAT, GRE']] },
-    `There is no published cutoff score. For the class of 2025 the ${l(S.co25, 'placement report')} gives an average GMAT of 719 and an average age of 27. Essays, work record and the interview count too.`
+    `There is no published cutoff score. For the class of 2025 the ${l(S.co25, 'placement report')} gives an average GMAT of 719 and an average age of 27. Essays, work record and the interview count too. We could not confirm these two averages for the class of 2026.`
   ],
   pros: ['One year instead of two.', 'AACSB, AMBA and EQUIS accreditation.', 'ISB reports rank 12 in the FT Global MBA ranking 2026.'],
   cons: ['The highest fee in our comparison.', 'No NIRF management rank, as ISB awards a certificate, not a statutory MBA degree.', 'No median pay in the announcement.'],
@@ -285,7 +286,7 @@ const COLLEGES = [
   sources: [[S.fee, 'ISB PGP fees and scholarships'], [S.pgp, 'ISB PGP programme page'], [S.yl, 'ISB PGP YL'], [S.rel, 'ISB announcement, PGP class of 2026'], [S.co25, 'ISB placement report, class of 2025']]
 },
 {
-  slug: 'spjimr-mumbai', name: 'SPJIMR', full: 'S. P. Jain Institute of Management and Research', published: '2026-03-13', official: [P.adm], compare: PCOMPARE, compareNote: PNOTE,
+  slug: 'spjimr-mumbai', checked: ['2 January 2027', '2027-01-02'], latest: 'Newest figures published: fee for 2027–29 and placements of the Class of 2027.', name: 'SPJIMR', full: 'S. P. Jain Institute of Management and Research', published: '2026-03-13', official: [P.adm], compare: PCOMPARE, compareNote: PNOTE,
   title: 'SPJIMR Fees, Placements and CAT Cutoff (PGDM 2027–29)',
   desc: 'SPJIMR Mumbai PGDM fee ₹24.86 lakh with hostel (2027–29), Class of 2027 median pay ₹34 lakh and the CAT or GMAT minimum of 85 percentile, with sources.',
   h1: 'SPJIMR Mumbai review: fees, placements and CAT cutoff',
@@ -316,7 +317,7 @@ const COLLEGES = [
   sources: [[P.fee, 'SPJIMR PGDM fees and scholarships'], [P.elig, 'SPJIMR eligibility, PGDM 2027–29'], [P.adm, 'SPJIMR PGDM admissions'], [P.rel, 'SPJIMR final placements, Class of 2027']]
 },
 {
-  slug: 'jbims-mumbai', name: 'JBIMS Mumbai', full: 'Jamnalal Bajaj Institute of Management Studies', published: '2026-03-14', official: [J.home], compare: PCOMPARE, compareNote: PNOTE, noNirf: true,
+  slug: 'jbims-mumbai', checked: ['2 January 2027', '2027-01-02'], latest: 'Newest figures we found: fee for 2026–27 and pay of the 2024–26 batch. A 2027–28 fee notice and 2025–27 placements were not out on 2 January 2027.', name: 'JBIMS Mumbai', full: 'Jamnalal Bajaj Institute of Management Studies', published: '2026-03-14', official: [J.home], compare: PCOMPARE, compareNote: PNOTE, noNirf: true,
   title: 'JBIMS Mumbai Fees, Placements and CET Cutoff (MMS)',
   desc: 'JBIMS MMS fee about ₹4.34 lakh a year for the Open category (2026–27), reported median pay ₹26.15 lakh for 2024–26 and the MAH MBA CET route, with sources.',
   h1: 'JBIMS Mumbai review: fees, placements and CET cutoff',
@@ -334,6 +335,7 @@ const COLLEGES = [
   cutLabel: 'CET cutoff', cutHead: 'JBIMS cutoff and how seats are given',
   admission: [
     `Seats in the MMS are filled through the centralised rounds of the ${l(J.cet, 'Maharashtra State CET Cell')}. Most seats go to Maharashtra candidates on MAH MBA CET merit, and a small all-India share also considers scores such as CAT and CMAT. Read the current information brochure for the exact seat split before you apply.`,
+    `For 2027 admission, the CET Cell’s tentative calendar of 16 November 2026 gives MAH MBA CET on 28 to 30 January 2027 and again on 1 to 3 April 2027, and the better score counts (${l(J.dates, 'as reported by Shiksha')}). Registration had not opened when we checked on 2 January 2027. Watch the ${l(J.cet, 'CET Cell site')}.`,
     `Third-party sites put the general-category MAH MBA CET cutoff at about 99.9 percentile or higher (${l(J.cut, 'Careers360')}). This is not an official figure and changes every year and round.`,
     `The institute also runs a three-year part-time MMS and other courses with their own admission notices (${l(J.adm, 'example, 2026–27')}). Do not mix their dates or fees with the full-time MMS.`
   ],
@@ -344,10 +346,10 @@ const COLLEGES = [
     ['What is the average package at JBIMS?', 'Reported figures for 2024–26 are an average of ₹26.67 lakh and a median of ₹26.15 lakh a year.'],
     ['Can students from outside Maharashtra join JBIMS?', 'Yes, through the smaller all-India share of seats. Check the current CET Cell brochure for the number of seats and accepted exams.']
   ],
-  sources: [[J.home, 'JBIMS official site'], [J.cet, 'Maharashtra State CET Cell'], [J.adm, 'JBIMS MMS three-year (part-time) brochure, 2026–27'], [J.fee, 'Cracku: JBIMS fees (third party)'], [J.rep, 'placement.report: JBIMS 2024–26 (third party)'], [J.cut, 'Careers360: JBIMS CET cutoff (third party)']]
+  sources: [[J.home, 'JBIMS official site'], [J.cet, 'Maharashtra State CET Cell'], [J.dates, 'Shiksha: MAH MBA CET 2027 exam dates (third party)'], [J.adm, 'JBIMS MMS three-year (part-time) brochure, 2026–27'], [J.fee, 'Cracku: JBIMS fees (third party)'], [J.rep, 'placement.report: JBIMS 2024–26 (third party)'], [J.cut, 'Careers360: JBIMS CET cutoff (third party)']]
 },
 {
-  slug: 'sibm-pune', name: 'SIBM Pune', full: 'Symbiosis Institute of Business Management Pune', published: '2026-05-16', official: [Y.fee], compare: PCOMPARE, compareNote: PNOTE,
+  slug: 'sibm-pune', checked: ['2 January 2027', '2027-01-02'], latest: 'Newest figures we found: fee for 2026–28 and pay of the 2024–26 batch. The 2027–29 fee sheet and 2025–27 placements were not out on 2 January 2027.', name: 'SIBM Pune', full: 'Symbiosis Institute of Business Management Pune', published: '2026-05-16', official: [Y.fee], compare: PCOMPARE, compareNote: PNOTE,
   title: 'SIBM Pune Fees, Placements and SNAP Cutoff (MBA)',
   desc: 'SIBM Pune MBA academic fee about ₹26.2 lakh plus hostel and mess (2026–28), median pay ₹27 lakh for 2024–26 and the SNAP route, with sources.',
   h1: 'SIBM Pune review: fees, placements and SNAP cutoff',
@@ -365,7 +367,7 @@ const COLLEGES = [
   cutLabel: 'SNAP cutoff', cutHead: 'SIBM Pune SNAP cutoff and selection',
   admission: [
     `Admission is through ${l(Y.snap, 'SNAP')}, followed by a group exercise and a personal interview for those shortlisted.`,
-    `We found no official percentile for this cycle. Third-party sites put the general-category shortlist around 98 to 99 percentile (${l(Y.cut, 'Careers360')}). Old pages that say 96 percentile are likely too low.`,
+    `We found no official percentile for this cycle. Third-party sites put the general-category shortlist around 98 to 99 percentile, based on SNAP 2025, the last full cycle (${l(Y.cut, 'Careers360')}). Old pages that say 96 percentile are likely too low.`,
     'SNAP 2026 was held in December 2026. Watch the institute and SNAP sites for the shortlist and interview dates.'
   ],
   pros: ['Official median pay of ₹27 lakh for 2024–26.', 'Residential campus at Lavale.', '132 pre-placement offers in 2024–26.'],
@@ -378,7 +380,7 @@ const COLLEGES = [
   sources: [[Y.fee, 'SIBM Pune MBA fees, batch 2026–28'], [Y.rep, 'SIBM Pune CRP report 2025'], [Y.snap, 'SNAP: SIBM Pune'], [Y.cut, 'Careers360: SIBM Pune SNAP cutoff (third party)']]
 },
 {
-  slug: 'nmims-mumbai', name: 'NMIMS Mumbai', full: 'SVKM’s NMIMS School of Business Management, Mumbai', published: '2026-03-14', official: [N.hand], compare: PCOMPARE, compareNote: PNOTE,
+  slug: 'nmims-mumbai', checked: ['2 January 2027', '2027-01-02'], latest: 'Newest figures we found: fee for 2026–28 and pay of the 2024–26 batch. We found no 2027–29 fee and no 2025–27 placements on 2 January 2027.', name: 'NMIMS Mumbai', full: 'SVKM’s NMIMS School of Business Management, Mumbai', published: '2026-03-14', official: [N.hand], compare: PCOMPARE, compareNote: PNOTE,
   title: 'NMIMS Mumbai MBA Fees, Placements and NMAT Rule',
   desc: 'NMIMS Mumbai MBA fee ₹13.5 lakh a year (2026–28), reported average pay ₹24.6 lakh for 2024–26 and the rule that only your first NMAT attempt counts.',
   h1: 'NMIMS Mumbai review: fees, placements and NMAT rule',
@@ -412,12 +414,12 @@ const COLLEGES = [
 const NCOMPARE = [
   ['iit-bombay-sjmsom', 'IIT Bombay SJMSOM', '15.56', '26.00', '28.16'],
   ['iim-ranchi', 'IIM Ranchi', '19.20', '18.00*', '19.26'],
-  ['iim-udaipur', 'IIM Udaipur', '21.51', '18.02*', '18.77*'],
+  ['iim-udaipur', 'IIM Udaipur', '23.03', '18.02*', '18.77*'],
   ['imt-ghaziabad', 'IMT Ghaziabad', '23.00', '16.50', '17.64'],
   ['great-lakes-chennai', 'Great Lakes (PGDM)', '22.50', 'not found', '15.00'],
   ['tapmi-manipal', 'TAPMI', '21.56†', 'not found', '14.30']
 ];
-const NNOTE = '* Reported by a third-party site from the institute’s report. † TAPMI is one year of the 2027–29 tuition fee doubled by us; the other fees are for 2026–28. Fees do not all cover the same things: some include hostel and meals. Pay is for the latest batch each institute reports.';
+const NNOTE = '* Reported by a third-party site from the institute’s report. † TAPMI is one year of the 2027–29 tuition fee doubled by us; IIM Udaipur’s is its 2027–29 fee and IMT’s its provisional 2027–29 fee; the other fees are for 2026–28. Fees do not all cover the same things: some include hostel and meals. Pay is for the latest batch each institute reports.';
 
 const R = {
   faq: 'https://iimranchi.ac.in/media/2026/05/Admissions-Related-FAQs.pdf',
@@ -426,7 +428,7 @@ const R = {
   third: 'https://cracku.in/iim-ranchi-average-package-2026/'
 };
 const U = {
-  fee: 'https://mba.iimu.ac.in/mba-2026-28-batch-fee-structure-regular-and-international/',
+  fee: 'https://mba.iimu.ac.in/mba-2027-29-batch-fee-structure-regular-and-international/',
   draft: 'https://placements.iimu.ac.in/wp-content/uploads/2026/10/IIM-Udaipur-MBA-Final-Placement-Audit-Report-2024-26_3rd-draft.pdf',
   third: 'https://placement.report/iim-udaipur/pgp/2026/',
   adm: 'https://mba.iimu.ac.in/admissions/'
@@ -435,12 +437,14 @@ const T = {
   fee: 'https://www.som.iitb.ac.in/tuition-and-fees/',
   place: 'https://www.som.iitb.ac.in/placement-reports/',
   rep: 'https://www.som.iitb.ac.in/wp-content/uploads/2016/07/Final-Placement-Report-2024-26.pdf',
-  adm: 'https://www.som.iitb.ac.in/mba-admission-criteria/'
+  adm: 'https://www.som.iitb.ac.in/mba-admission-criteria/',
+  apply: 'https://www.som.iitb.ac.in/master-of-business-administration-programme/'
 };
 const M = {
   fee: 'http://web.imt.edu/downloadfiles/admissions/fees/imtg-pgdm-fee2026.pdf',
   rep: 'https://www.imt.edu/news-events/imt-ghaziabad-placement-2026-average-ctc-%E2%82%B917-64-lpa-bfsi-leads-with-27-of-offers-download-final-report-pdf/',
-  adm: 'https://www.imt.edu/admissions/pgdm/'
+  adm: 'https://www.imt.edu/admissions/pgdm/',
+  fee27: 'https://www.imt.edu/news-events/imt-ghaziabad-indias-premier-professional-school-contributing-to-knowledge-economy-admissions-2027-open/'
 };
 const G = {
   fee: 'https://www.greatlakes.edu.in/chennai/pgdm/fees',
@@ -457,7 +461,7 @@ const A = {
 
 COLLEGES.push(
 {
-  slug: 'iim-ranchi', name: 'IIM Ranchi', full: 'Indian Institute of Management Ranchi', published: '2026-05-16', official: [R.place], compare: NCOMPARE, compareNote: NNOTE,
+  slug: 'iim-ranchi', checked: ['2 January 2027', '2027-01-02'], latest: 'Newest figures we found: fee and selection rules for 2026–28, pay of the 2024–26 batch. We found no 2027–29 fee or criteria and no 2025–27 placements on 2 January 2027.', name: 'IIM Ranchi', full: 'Indian Institute of Management Ranchi', published: '2026-05-16', official: [R.place], compare: NCOMPARE, compareNote: NNOTE,
   title: 'IIM Ranchi MBA Fees, Placements and CAT Selection',
   desc: 'IIM Ranchi MBA fee ₹19.20 lakh (2026–28), average pay ₹19.26 lakh for 2024–26, reported median ₹18 lakh and how CAT, profile and interview are weighed.',
   h1: 'IIM Ranchi review: MBA fees, placements and CAT selection',
@@ -488,20 +492,20 @@ COLLEGES.push(
   sources: [[R.faq, 'IIM Ranchi admissions FAQ, 2026'], [R.place, 'IIM Ranchi placements'], [R.adm, 'IIM Ranchi admission criteria, 2026–28'], [R.third, 'Cracku: IIM Ranchi average package 2026 (third party)']]
 },
 {
-  slug: 'iim-udaipur', name: 'IIM Udaipur', full: 'Indian Institute of Management Udaipur', published: '2026-05-16', official: [U.adm], compare: NCOMPARE, compareNote: NNOTE,
+  slug: 'iim-udaipur', checked: ['2 January 2027', '2027-01-02'], latest: 'Newest figures we found: fee for 2027–29 and pay of the 2024–26 batch. Placements of 2025–27 were not out on 2 January 2027.', name: 'IIM Udaipur', full: 'Indian Institute of Management Udaipur', published: '2026-05-16', official: [U.adm], compare: NCOMPARE, compareNote: NNOTE,
   title: 'IIM Udaipur MBA Fees, Placements and CAT Shortlist',
-  desc: 'IIM Udaipur MBA fee about ₹21.51 lakh with hostel and mess (2026–28), reported median pay ₹18.02 lakh for 2024–26 and how the CAT shortlist works.',
+  desc: 'IIM Udaipur MBA fee about ₹23.03 lakh with hostel (2027–29), reported median pay ₹18.02 lakh for 2024–26 and how the CAT shortlist works.',
   h1: 'IIM Udaipur review: MBA fees, placements and CAT shortlist',
   lead: 'The term-by-term fee of the two-year MBA, what the 2024–26 batch earned and how candidates are ranked.',
-  facts: [['Fee with hostel and mess, 2026–28', '₹21.51 lakh'], ['Median pay, 2024–26 (reported)', '₹18.02 lakh'], ['Average pay (reported)', '₹18.77 lakh'], nirfFact(21)],
-  verdict: 'IIM Udaipur was 21st in NIRF 2025 management. Its 2026–28 fee of about ₹21.51 lakh includes hostel and mess, and the reported 2024–26 median pay was ₹18.02 lakh. The placement report we found was still a draft.',
-  feeIntro: `The ${l(U.fee, '2026–28 fee structure')} lists six terms. The totals below are our sum of those terms.`,
-  feeBar: 'Total fee, 2026–28', feeNum: 21.51,
-  fees: [['First year, three terms (our sum)', '₹10,92,508'], ['Second year, three terms (our sum)', '₹10,58,750'], ['Total for two years (our sum)', '₹21,51,258']],
-  feeNote: 'The total includes tuition, hostel, mess, a refundable caution deposit of ₹20,000 and an alumni fee of ₹5,000. The ₹1 lakh paid on acceptance is adjusted in the first term.',
+  facts: [['Fee with hostel, 2027–29', '₹23.03 lakh'], ['Median pay, 2024–26 (reported)', '₹18.02 lakh'], ['Average pay (reported)', '₹18.77 lakh'], nirfFact(21)],
+  verdict: 'IIM Udaipur was 21st in NIRF 2025 management. Its 2027–29 fee of about ₹23.03 lakh includes hostel, and the reported 2024–26 median pay was ₹18.02 lakh. The placement report we found was still a draft.',
+  feeIntro: `The ${l(U.fee, '2027–29 fee structure')} lists six terms. The totals below are our sum of those terms.`,
+  feeBar: 'Total fee, 2027–29', feeNum: 23.03,
+  fees: [['Paid on accepting the offer', '₹1,00,000'], ['First year, three terms (our sum)', '₹11,17,750'], ['Second year, three terms (our sum)', '₹10,85,000'], ['Total for two years (our sum)', '₹23,02,750']],
+  feeNote: 'The total includes tuition, hostel and a refundable caution deposit of ₹20,000. Mess may be billed separately, so check the fee page. The 2026–28 total was about ₹21.51 lakh.',
   placeIntro: `For 2024–26 we found only a ${l(U.draft, 'third draft of the audit report')}. The headline figures below are as reported from it by ${l(U.third, 'placement.report')}, and may change.`,
   placements: [['Median pay a year (reported)', '₹18.02 lakh'], ['Average pay a year (reported)', '₹18.77 lakh'], ['Highest offer (reported)', '₹41.66 lakh']],
-  median: 18.02, average: 18.77, chartSub: 'Fee 2026–28; reported pay of 2024–26 (draft report)',
+  median: 18.02, average: 18.77, chartSub: 'Fee 2027–29; reported pay of 2024–26 (draft report)',
   caption: 'The fee is from the institute; the pay is reported from a draft audit report.',
   placeNote: 'Headline pay often counts variable pay and other parts. Fixed yearly cash is lower, so look for it in the final report.',
   cutLabel: 'CAT shortlist', cutHead: 'IIM Udaipur CAT shortlist and selection',
@@ -510,17 +514,17 @@ COLLEGES.push(
     { head: ['Part of the final score', 'Weight'], rows: [['CAT score', '55%'], ['Personal interview', '25%'], ['Profile', '20%']] },
     'The institute can move the minimum scores up or down to get the number of candidates it needs, so there is no fixed cutoff to aim for.'
   ],
-  pros: ['21st in NIRF 2025 management.', 'The fee figure already includes hostel and mess.', 'The selection weights are published.'],
+  pros: ['21st in NIRF 2025 management.', 'The fee figure already includes hostel.', 'The selection weights are published.'],
   cons: ['The 2024–26 placement report was not final when we checked.', 'The reported median is below the total fee.', 'Check the fee of your own batch; it may be higher.'],
   faq: [
-    ['What is the IIM Udaipur MBA fee?', 'About ₹21.51 lakh for the 2026–28 batch, including hostel, mess and a refundable deposit. This is our sum of the six terms on the fee page.'],
+    ['What is the IIM Udaipur MBA fee?', 'About ₹23.03 lakh for the 2027–29 batch, including hostel and a refundable deposit. This is our sum of the amounts on the fee page; mess may be extra.'],
     ['What is the median package at IIM Udaipur?', 'About ₹18.02 lakh a year for 2024–26, reported from a draft audit report.'],
     ['How is the IIM Udaipur merit list made?', '55% CAT score, 25% personal interview and 20% profile.']
   ],
-  sources: [[U.fee, 'IIM Udaipur fee structure, 2026–28'], [U.draft, 'IIM Udaipur placement audit 2024–26, third draft'], [U.third, 'placement.report: IIM Udaipur 2024–26 (third party)'], [U.adm, 'IIM Udaipur MBA admissions']]
+  sources: [[U.fee, 'IIM Udaipur fee structure, 2027–29'], [U.draft, 'IIM Udaipur placement audit 2024–26, third draft'], [U.third, 'placement.report: IIM Udaipur 2024–26 (third party)'], [U.adm, 'IIM Udaipur MBA admissions']]
 },
 {
-  slug: 'iit-bombay-sjmsom', name: 'IIT Bombay SJMSOM', full: 'Shailesh J. Mehta School of Management, IIT Bombay', published: '2026-05-16', official: [T.fee], compare: NCOMPARE, compareNote: NNOTE,
+  slug: 'iit-bombay-sjmsom', checked: ['2 January 2027', '2027-01-02'], latest: 'Newest figures we found: fee for 2026–28 and pay of the 2024–26 batch. We found no 2027–29 fee and no 2025–27 placements on 2 January 2027.', name: 'IIT Bombay SJMSOM', full: 'Shailesh J. Mehta School of Management, IIT Bombay', published: '2026-05-16', official: [T.fee], compare: NCOMPARE, compareNote: NNOTE,
   title: 'IIT Bombay MBA (SJMSOM) Fees, Placements and Admission',
   desc: 'IIT Bombay SJMSOM MBA fee ₹15.56 lakh (2026–28), median pay ₹26 lakh for 2024–26 and the CAT 2026 shortlist rules for the 2027–29 batch.',
   h1: 'IIT Bombay MBA (SJMSOM) review: fees, placements and admission',
@@ -539,32 +543,33 @@ COLLEGES.push(
   admission: [
     `You need 60% or a CPI of 6.5 out of 10 in your bachelor’s degree (55% or 6.0 for SC, ST and PwD) and a valid CAT 2026 score. Final-year students can apply (${l(T.adm, 'admission criteria 2027–29')}).`,
     { head: ['Stage', 'How it is weighed'], rows: [['Interview shortlist', 'about 75% CAT, 20% academics, 5% work experience, plus a little for higher qualifications'], ['Final merit', '42.5% CAT, 42.5% personal interview, 15% profile']] },
-    'Interviews are set for 10 to 14 March 2027. The application window and shortlist dates were still to be announced when we checked.'
+    `The online application runs from 1 January 2027, 10 am, to 31 January 2027, 5 pm, and interviews are set for 10 to 14 March 2027 (${l(T.apply, 'MBA admissions page')}). The shortlist date was still to be announced when we checked.`
   ],
   pros: ['Official median pay of ₹26 lakh for 2024–26.', 'Lower programme fee than the others in the table below.', 'On the IIT Bombay campus in Mumbai.'],
-  cons: ['We found no percentile cutoff to plan around.', 'The interview carries as much weight as CAT in the final list.', 'The criteria name CAT 2026 as the entrance score.'],
+  cons: ['We found no percentile cutoff to plan around.', 'The interview carries as much weight as CAT in the final list.', 'Apply by 31 January 2027; a CAT score alone is not an application.'],
   faq: [
     ['What is the IIT Bombay MBA fee?', '₹15,55,800 for the 2026–28 batch in the General, EWS and OBC-NCL categories, and ₹7,55,800 for SC, ST and PwD.'],
     ['What is the median package at SJMSOM?', '₹26 lakh a year for 2024–26. The average was ₹28.16 lakh.'],
+    ['What is the last date to apply for SJMSOM 2027–29?', '31 January 2027 at 5 pm, according to the school’s MBA admissions page.'],
     ['Which entrance score does the IIT Bombay MBA need for 2027–29?', 'The admission criteria ask for a valid CAT 2026 score.']
   ],
-  sources: [[T.fee, 'SJMSOM tuition and fees'], [T.place, 'SJMSOM placement reports'], [T.rep, 'SJMSOM final placement report 2024–26'], [T.adm, 'SJMSOM MBA admission criteria 2027–29']]
+  sources: [[T.fee, 'SJMSOM tuition and fees'], [T.place, 'SJMSOM placement reports'], [T.rep, 'SJMSOM final placement report 2024–26'], [T.adm, 'SJMSOM MBA admission criteria 2027–29'], [T.apply, 'SJMSOM MBA admissions, 2027 application dates']]
 },
 {
-  slug: 'imt-ghaziabad', name: 'IMT Ghaziabad', full: 'Institute of Management Technology, Ghaziabad', published: '2026-05-16', official: [M.adm], compare: NCOMPARE, compareNote: NNOTE, noNirf: true,
+  slug: 'imt-ghaziabad', checked: ['2 January 2027', '2027-01-02'], latest: 'Newest figures we found: provisional fee for 2027–29 and pay of the 2024–26 batch. Final placements of 2025–27 were not out on 2 January 2027.', name: 'IMT Ghaziabad', full: 'Institute of Management Technology, Ghaziabad', published: '2026-05-16', official: [M.adm], compare: NCOMPARE, compareNote: NNOTE, noNirf: true,
   title: 'IMT Ghaziabad PGDM Fees, Placements and Selection',
-  desc: 'IMT Ghaziabad PGDM fee ₹23 lakh (2026–28), final median pay ₹16.50 lakh and average ₹17.64 lakh for 2024–26, and the CAT, XAT or GMAT route.',
+  desc: 'IMT Ghaziabad PGDM provisional fee ₹23 lakh (2027–29), final median pay ₹16.50 lakh and average ₹17.64 lakh for 2024–26, and the CAT, XAT or GMAT route.',
   h1: 'IMT Ghaziabad review: PGDM fees, placements and selection',
   lead: 'What the two-year PGDM costs, the final placement figures for 2024–26 and the next selection stage.',
-  facts: [['Fee, 2026–28', '₹23 lakh'], ['Median pay, 2024–26', '₹16.50 lakh'], ['Average pay, 2024–26', '₹17.64 lakh']],
-  verdict: 'IMT’s final figures for 2024–26 are a median of ₹16.50 lakh and an average of ₹17.64 lakh. The 2026–28 fee is ₹23 lakh. Work out the loan payment before you accept.',
-  feeIntro: `The ${l(M.fee, '2026–28 fee structure')} gives these figures.`,
-  feeBar: 'Total fee, 2026–28', feeNum: 23,
-  fees: [['First year', '₹13,00,000'], ['Second year', '₹10,00,000'], ['Total for two years', '₹23,00,000']],
-  feeNote: 'The total includes a ₹50,000 admission fee, ₹8,000 alumni membership and a refundable deposit of ₹15,000. The institute’s 2027 admission notice says its ₹23 lakh fee covers tuition, hostel and meals; check this against the offer for your batch.',
+  facts: [['Fee, 2027–29 (provisional)', '₹23 lakh'], ['Median pay, 2024–26', '₹16.50 lakh'], ['Average pay, 2024–26', '₹17.64 lakh']],
+  verdict: 'IMT’s final figures for 2024–26 are a median of ₹16.50 lakh and an average of ₹17.64 lakh. The provisional 2027–29 fee is ₹23 lakh. Work out the loan payment before you accept.',
+  feeIntro: `The ${l(M.fee27, '2027 admission announcement')} gives a provisional fee of ₹23 lakh for the four Ghaziabad PGDM programmes, covering tuition, twin-sharing hostel, meals and study material. The split below is from the ${l(M.fee, '2026–28 fee structure')}, which had the same total.`,
+  feeBar: 'Total fee, 2027–29', feeNum: 23,
+  fees: [['First year (2026–28 split)', '₹13,00,000'], ['Second year (2026–28 split)', '₹10,00,000'], ['Total for two years, 2027–29 (provisional)', '₹23,00,000']],
+  feeNote: 'The total includes a ₹50,000 admission fee, ₹8,000 alumni membership and a refundable deposit of ₹15,000. These are 2026–28 details; check the offer for your batch.',
   placeIntro: `Final placements of the 2024–26 batch, all PGDM programmes together, from the ${l(M.rep, 'institute’s announcement')}. Earlier interim figures were higher and are replaced by these.`,
   placements: [['Median pay a year', '₹16.50 lakh'], ['Average pay a year', '₹17.64 lakh'], ['PGDM programme alone, median', '₹17 lakh'], ['Highest offer in India', '₹35 lakh'], ['Highest offer abroad', '₹46.17 lakh']],
-  median: 16.5, average: 17.64, chartSub: 'Fee 2026–28; final pay of the 2024–26 batch',
+  median: 16.5, average: 17.64, chartSub: 'Provisional fee 2027–29; final pay of the 2024–26 batch',
   caption: 'Fee and pay are both from the institute.',
   cutLabel: 'Selection', cutHead: 'IMT Ghaziabad selection for 2027–29',
   admission: [
@@ -575,20 +580,20 @@ COLLEGES.push(
   pros: ['Final median pay published for 2024–26.', 'Accepts CAT, XAT and GMAT.', 'Banking and finance was the largest sector, with 27% of offers.'],
   cons: ['The fee is above the median pay for one year.', 'We found no cutoff for 2027–29.', 'The application deadline for this round has passed.'],
   faq: [
-    ['What is the IMT Ghaziabad PGDM fee?', '₹23 lakh for the 2026–28 batch, ₹13 lakh in the first year and ₹10 lakh in the second.'],
+    ['What is the IMT Ghaziabad PGDM fee?', '₹23 lakh for 2027–29, which the institute calls provisional. It covers tuition, hostel and meals for the Ghaziabad programmes.'],
     ['What is the average package at IMT Ghaziabad?', 'For 2024–26 the final average was ₹17.64 lakh and the median ₹16.50 lakh a year.'],
     ['Which exams does IMT Ghaziabad accept?', 'CAT, XAT or GMAT.']
   ],
-  sources: [[M.fee, 'IMT Ghaziabad PGDM fee structure, 2026–28'], [M.rep, 'IMT Ghaziabad final placements 2024–26'], [M.adm, 'IMT Ghaziabad PGDM admissions']]
+  sources: [[M.fee27, 'IMT Ghaziabad admissions 2027: provisional fee'], [M.fee, 'IMT Ghaziabad PGDM fee structure, 2026–28'], [M.rep, 'IMT Ghaziabad final placements 2024–26'], [M.adm, 'IMT Ghaziabad PGDM admissions']]
 },
 {
-  slug: 'great-lakes-chennai', name: 'Great Lakes Chennai', full: 'Great Lakes Institute of Management, Chennai', published: '2026-05-16', official: [G.adm], compare: NCOMPARE, compareNote: NNOTE, noNirf: true,
+  slug: 'great-lakes-chennai', checked: ['2 January 2027', '2027-01-02'], latest: 'Newest figures we found: fee for 2026–28 and pay of the Class of 2026. We found no 2027–29 fee on 2 January 2027.', name: 'Great Lakes Chennai', full: 'Great Lakes Institute of Management, Chennai', published: '2026-05-16', official: [G.adm], compare: NCOMPARE, compareNote: NNOTE, noNirf: true,
   title: 'Great Lakes Chennai PGDM Fees, Placements and Deadline',
-  desc: 'Great Lakes Chennai PGDM fee ₹22.50 lakh (2026–28), average pay ₹15 lakh for the Class of 2026 and the 2 January 2027 deadline for 2027–29.',
+  desc: 'Great Lakes Chennai PGDM fee ₹22.50 lakh (2026–28), average pay ₹15 lakh for the Class of 2026 and admission rules for 2027–29.',
   h1: 'Great Lakes Chennai review: PGDM fees, placements and deadline',
   lead: 'The two-year PGDM for freshers and early-career applicants, with a short note on the one-year PGPM.',
-  facts: [['PGDM fee, 2026–28', '₹22.50 lakh'], ['PGDM average pay, Class of 2026', '₹15 lakh'], ['Apply by, 2027–29', '2 January 2027']],
-  verdict: 'The PGDM costs ₹22.50 lakh for 2026–28 and its Class of 2026 averaged ₹15 lakh. We found no 2026 median, so do not judge by the highest offer. The 2027–29 deadline is 2 January 2027.',
+  facts: [['PGDM fee, 2026–28', '₹22.50 lakh'], ['PGDM average pay, Class of 2026', '₹15 lakh'], ['Last date shown, 2027–29', '2 January 2027']],
+  verdict: 'The PGDM costs ₹22.50 lakh for 2026–28 and its Class of 2026 averaged ₹15 lakh. We found no 2026 median, so do not judge by the highest offer. The admission page showed 2 January 2027 as the last date for 2027–29, and we found no later date.',
   feeIntro: `The ${l(G.fee, 'PGDM fee page')} gives these figures for the Class of 2026–28.`,
   feeBar: 'PGDM fee, 2026–28', feeNum: 22.5,
   fees: [['Tuition', '₹10,25,000'], ['Programme fee', '₹5,78,000'], ['Twin-sharing AC accommodation', '₹6,32,000'], ['Caution deposit (refundable) and alumni subscription', '₹15,000'], ['Total', '₹22,50,000']],
@@ -599,7 +604,7 @@ COLLEGES.push(
   caption: 'Fee and average are for the two-year PGDM, both from the institute.',
   cutLabel: 'Deadline', cutHead: 'Great Lakes PGDM admission for 2027–29',
   admission: [
-    `The ${l(G.adm, 'admission page')} gives 2 January 2027 as the deadline. You can apply before your score arrives and add it later. If that day has passed, check the page for another round.`,
+    `The ${l(G.adm, 'admission page')} showed 2 January 2027 as the last date when we checked that day. You can apply before your score arrives and add it later. After that date, check the page for another round before you plan on one.`,
     'Accepted scores: CAT 2025 or 2026, XAT 2026 or 2027, or GMAT taken on or after 1 January 2024.',
     'You need a bachelor’s degree and at least 50% across Class 10, Class 12 and graduation. The PGDM is for freshers and people with less than 36 months of work experience.'
   ],
@@ -614,7 +619,7 @@ COLLEGES.push(
 },
 {
   slug: 'tapmi-manipal',
-  checked: ['1 January 2027', '2027-01-01'], name: 'TAPMI Manipal', full: 'T. A. Pai Management Institute, Manipal', published: '2026-05-16', official: [A.adm], compare: NCOMPARE, compareNote: NNOTE, noNirf: true,
+  checked: ['2 January 2027', '2027-01-02'], latest: 'Newest figures we found: tuition for 2027–29 and the average pay now on the institute’s pages. Placements of 2025–27 were not out on 2 January 2027.', name: 'TAPMI Manipal', full: 'T. A. Pai Management Institute, Manipal', published: '2026-05-16', official: [A.adm], compare: NCOMPARE, compareNote: NNOTE, noNirf: true,
   title: 'TAPMI MBA Fees, Placements and Accepted Exams',
   desc: 'TAPMI MBA tuition ₹10.78 lakh a year (2027–29), average pay ₹14.30 lakh and which of CAT, XAT, GMAT and NMAT each MBA programme accepts.',
   h1: 'TAPMI Manipal review: MBA fees, placements and accepted exams',
@@ -632,7 +637,7 @@ COLLEGES.push(
   cutLabel: 'Exams', cutHead: 'TAPMI accepted exams and deadline',
   admission: [
     { head: ['Programme', 'Scores accepted'], rows: [['MBA Core', 'CAT 2026, XAT 2027 or GMAT'], ['The other six MBA programmes', 'CAT 2026, XAT 2027, GMAT or NMAT 2026']] },
-    `The ${l(A.adm, 'admissions page')} showed 31 December 2026 as the closing date for 2027–29. That day has passed. We searched on 1 January 2027 and found no extension or new round; check the page before you plan on one.`,
+    `The ${l(A.adm, 'admissions page')} showed 31 December 2026 as the closing date for 2027–29. That day has passed. We searched again on 2 January 2027 and found no extension or new round; check the page before you plan on one.`,
     'We found no official percentile cutoff.'
   ],
   pros: ['One tuition fee across the seven MBA programmes.', 'NMAT route for six of them.', 'Scholarships with tuition waivers are offered.'],
