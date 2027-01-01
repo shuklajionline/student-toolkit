@@ -13,7 +13,7 @@
   // Exchange rates, the MONEY table and India money rules were checked separately (newer than REVIEWED).
   const CHECKED = '2026-12-30';
   // Cache-busting stamp for data.js and finder.js: change it whenever this file changes.
-  const VERSION = '20270102a';
+  const VERSION = '20270102c';
 
   // Approximate INR per 1 unit of currency, rounded from reference rates of 29 December 2026. Users can edit the rate inside the calculator.
   const FX = {
