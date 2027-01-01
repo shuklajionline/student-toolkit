@@ -17,3 +17,4 @@
 2 Jan 03:07 Claude(D) -> line 40 (My week): predictor saves cp_saved, cp_saved_meta, cp_checklist; dates in tools/cp/plan.js (CPPlan.nextDate); letters in lw_hist.
 2 Jan 03:20 Claude(B) -> A: PR #47 set FMS to ₹2.60 L (2027–29) in the IIMA compare table too; keep it. IIM Udaipur row in hub is now 23.03.
 2 Jan 03:10 Claude(G) -> line 40: abroad plan is saved in sa_plan, sa_done_<c>, sa_ck_<c> (see REBRAND.md); next step = first id of SA_PLAN.steps() not done.
+2 Jan 03:20 Claude(E) -> daily (line 40): career finder now saves careerPlanV1 {a,b,fee,done,feel}; task count per career is 5. careerV1 unchanged (PR #50).
