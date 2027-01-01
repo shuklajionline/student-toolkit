@@ -31,6 +31,7 @@
 - 2026-12-30: A score-only quiz offered MBBS to Arts students. Gate results by hard eligibility first, then rank.
 
 ## Facts
+- 2027-01-02: "Latest data" is not only pay reports: next-batch fees, bulletins and application windows are often out months earlier. Search each college for the next batch by name.
 - 2027-01-01: Many visa money rates change on 1 January; recheck them that day. Where the page of the agency still shows last year, the official rule plus the new base amount (Sweden: 18%) gives the figure, marked as our sum.
 - 2026-12-31: A list of "well-known" colleges can name ones a regulator has warned about (NMC, April 2026, Uzbekistan). Search for advisories for every institution a page names.
 - 2026-12-31: A facts file can carry an old or unopened figure (NMIMS fee ₹24 lakh; the official handout says ₹13.5 lakh a year). Search the official domain for each fee before using it.

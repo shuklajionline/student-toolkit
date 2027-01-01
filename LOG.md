@@ -270,3 +270,7 @@ Team: Claude. Line 37, PR #43 merged: NMIMS and KIIT 2027 dates, recheck notes o
 Line 38, PR #48 merged: Check My College gives a pay or wait answer from 7 proofs, refund amount with dates, complaint steps; linked with Campus Insider.
 Gate passed (audit, links, tests, 360/1280px). Not checked: live site; official pages read by search only.
 Team: Claude (night team D). Line 39 letter writer: reply and reminder formats, date and attachment check; merged as PR #49 after full GATE. Live site not opened.
+
+## 2 January 2027 (India), 03:00 shift, night team B (line 29)
+Team: Claude. PR #47 merged: 14 MBA reviews rechecked; newer FMS, IIM Udaipur, IMT fees, SJMSOM dates, XLRI pay and fee; each page says what is not out.
+Gate passed (audit, links, hub test, 17 pages at 360/1280px). Live site not opened (network block); official pages read by search only.
