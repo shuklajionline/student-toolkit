@@ -29,12 +29,12 @@ const MBA = [
   ['iim-trichy', 'IIM Trichy', 'Tiruchirappalli', 1, 2, 16, '19.50', null, '19.27', 'CAT', 'Fee for 2026–28; audited average of 2025.'],
   ['iim-ranchi', 'IIM Ranchi', 'Ranchi', 1, 2, 18, '19.20', '18.00*', '19.26', 'CAT', 'MBA fee for 2026–28; pay of 2024–26.'],
   ['spjimr-mumbai', 'SPJIMR Mumbai', 'Mumbai', 0, 1, 20, '24.86', '34.00', '34.96', 'CAT · GMAT and others', 'Pay is for the 2025–27 batch.'],
-  ['iim-udaipur', 'IIM Udaipur', 'Udaipur', 1, 2, 21, '21.51', '18.02*', '18.77*', 'CAT', 'Fee includes hostel and mess; pay is from a draft report.'],
+  ['iim-udaipur', 'IIM Udaipur', 'Udaipur', 1, 2, 21, '23.03', '18.02*', '18.77*', 'CAT', 'Fee 2027–29 with hostel; pay is from a draft report.'],
   ['nmims-mumbai', 'NMIMS Mumbai', 'Mumbai', 0, 2, 24, '27.00', null, '24.60*', 'NMAT', 'Only your first NMAT attempt counts.'],
-  ['fms-delhi', 'FMS Delhi', 'Delhi', 1, 1, null, '2.43', '29.59', '32.27', 'CAT', 'Under Delhi University. Fee is tuition for two years; pay of 2024–26.'],
+  ['fms-delhi', 'FMS Delhi', 'Delhi', 1, 1, null, '2.60', '29.59', '32.27', 'CAT', 'Under Delhi University. Semester fees of 2027–29 for two years; pay of 2024–26.'],
   ['isb-hyderabad', 'ISB Hyderabad (1 year)', 'Hyderabad', 0, 1, null, '40.69†', null, '37.29', 'GMAT and others', 'A one-year course for people with work experience. Fee includes GST.'],
   ['jbims-mumbai', 'JBIMS Mumbai', 'Mumbai', 1, 2, null, '8.69†', '26.15*', '26.67*', 'MAH MBA CET', 'Two-year fee is our estimate.'],
-  ['imt-ghaziabad', 'IMT Ghaziabad', 'Ghaziabad', 0, 2, null, '23.00', '16.50', '17.64', 'CAT · XAT · GMAT', 'Final pay figures of 2024–26.'],
+  ['imt-ghaziabad', 'IMT Ghaziabad', 'Ghaziabad', 0, 2, null, '23.00', '16.50', '17.64', 'CAT · XAT · GMAT', 'Provisional fee for 2027–29; final pay of 2024–26.'],
   ['great-lakes-chennai', 'Great Lakes Chennai', 'Chennai', 0, 2, null, '22.50', null, '15.00', 'CAT · XAT · GMAT', 'Two-year PGDM: fee for 2026–28, Class of 2026 average.'],
   ['tapmi-manipal', 'TAPMI Manipal', 'Manipal', 0, 2, null, '21.56†', null, '14.30', 'CAT · XAT · GMAT', 'Two years of 2027–29 tuition, doubled by us.']
 ];
@@ -87,7 +87,7 @@ ${head('bba', r)}${cell(r[6][1], r[6][0])}${cell(r[7][1], r[7][0])}
 
 const byFee = MBA.filter(r => r[5] && r[5] <= 8 && r[1].startsWith('IIM ') && ['iim-ahmedabad', 'iim-bangalore', 'iim-calcutta'].includes(r[0]));
 const FAQ = [
-  ['Which MBA college here has the lowest fee compared with pay?', 'FMS Delhi. Its two-year tuition is ₹2.43 lakh and its 2024–26 median pay is ₹29.59 lakh a year. JBIMS Mumbai comes next, but its fee is our estimate and its pay figure is a third-party report.'],
+  ['Which MBA college here has the lowest fee compared with pay?', 'FMS Delhi. Its semester fees for 2027–29 come to about ₹2.60 lakh and its 2024–26 median pay is ₹29.59 lakh a year. JBIMS Mumbai comes next, but its fee is our estimate and its pay figure is a third-party report.'],
   ['What is the MBA fee at IIM Ahmedabad, Bangalore and Calcutta?', `About ${byFee.map(r => `₹${num(r[6]).toFixed(2)} lakh at ${r[1]}`).join(', ')}. The batch and what the fee covers differ, so open each review for the source.`],
   ['Should I compare median pay or average pay?', 'Median pay where you can. It is the middle offer, so a few very high offers cannot lift it. An average can look much better than what a typical student got.'],
   ['Is there an official “tier 1” list of colleges?', 'No. “Tier” on this page is our own grouping to make the list easier to filter. The official ranking we show is NIRF 2025 for management, the latest published: the 2026 list was not out on 2 January 2027.'],

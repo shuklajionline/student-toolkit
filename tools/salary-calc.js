@@ -90,6 +90,38 @@ function compute(o) {
     c80, hraExempt, new: side('new', 75000), old: side('old', oldLess)};
 }
 
-const api = {compute, incomeTax, PT, PF_CEILING};
+// City of a second offer -> professional tax state and the HRA big-city mark.
+const CITY = {bengaluru: ['karnataka', true], mumbai: ['maharashtra', true], pune: ['maharashtra', true], delhi: ['delhi', true],
+  gurugram: ['haryana', false], noida: ['up', false], hyderabad: ['telangana', true], chennai: ['tamilnadu', true],
+  kolkata: ['westbengal', true], ahmedabad: ['gujarat', true], other: ['other', false]};
+// Settings for an offer in another city. An empty city keeps the settings of the first offer.
+function inCity(o, city) {
+  if (!CITY[city]) return {...o};
+  let [state, metro] = CITY[city];
+  if (state === 'maharashtra' && o.state === 'maharashtraw') state = o.state;
+  return {...o, state, metro, pt: ''};
+}
+
+// Loan EMI a month: amount, yearly interest %, years.
+function emi(amount, rate, years) {
+  const p = num(amount), n = Math.round((+years || 0) * 12), r = Math.max(0, +rate || 0) / 1200;
+  if (!p || n <= 0) return 0;
+  return Math.round(r ? p * r / (1 - Math.pow(1 + r, -n)) : p / n);
+}
+
+// Smallest fixed CTC (no variable pay, steps of ₹1,000) whose monthly in-hand reaches the target.
+function needed(o, regime, target) {
+  const pays = ctc => compute({...o, ctc, inside: 0, extra: 0})[regime].monthly >= target;
+  let lo = 0, hi = 100000000;
+  if (target <= 0) return 0;
+  if (!pays(hi)) return null;
+  while (hi - lo > 1000) {
+    const mid = Math.round((lo + hi) / 2000) * 1000;
+    if (pays(mid)) hi = mid; else lo = mid;
+  }
+  return hi;
+}
+
+const api = {compute, incomeTax, inCity, emi, needed, PT, PF_CEILING};
 if (typeof module === 'object') module.exports = api; else root.SalaryCalc = api;
 })(this);
