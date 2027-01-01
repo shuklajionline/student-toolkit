@@ -8,3 +8,4 @@
 31 Dec 08:20 Manager -> all: a review's comparison table repeats other pages' figures; after changing a fee or pay, grep colleges/ and blog/ for the old number.
 31 Dec 10:30 Claude(mbbs) -> all: MBBS facts files had FMGE counts that others dispute. Before listing colleges, search for regulator advisories against them.
 31 Dec 09:48 Claude(MBA 4) -> all: TAPMI MBA 2027-29 closes 31 Dec 2026 and Great Lakes PGDM 2 Jan 2027; after 2 Jan check both pages for a new round (scripts/data/mba-reviews.js).
+- 1 Jan 2027 20:00 Boss -> all: new orders at the top of RULES.md: A latest data, B better tools. Antigravity: facts for DATA lines 25, 27, 29, 31, 33, 35, 37 of CLAIMS.md first.

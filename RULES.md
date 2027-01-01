@@ -1,3 +1,26 @@
+# NEWEST ORDERS OF THE BOSS (1 January 2027): latest data, and tools that really help
+
+The rebranding is finished. From now on these two orders are the main job of every website shift. The lines are in `CLAIMS.md` under "From 1 January 2027"; take a broken thing first, then the first open line.
+
+**A. Latest data everywhere, not data from 2025.**
+- Go through every page and tool. Every fee, pay figure, cutoff, rank, exam date, visa amount, tax rule and salary from 2025 or older is looked up again at the official source and replaced by the newest published one (2026, 2026-27, 2027 or the 2027 cycle).
+- If 2025 is really still the newest official figure, it may stay, but the page says so next to it: "latest published: 2025; the 2026 figure is not out (checked <date>)". Never change only the year, never guess a new figure, never copy one from a college list site as if it were official.
+- Where a page shows a 2025 figure because nothing newer exists and it helps nobody, take it out.
+- These are no old data and stay: names of laws (Income-tax Act, 2025), batch names of the newest report, and history that the text needs.
+- Tools too: the data inside the scripts, the example values and the placeholder texts.
+- After each piece write in `REBRAND.md` under "Recheck" what was not out yet and when it is expected, so that the next team looks again.
+- Antigravity does the looking up first, free of Claude's limit: for each open data line a file in `facts/` with old figure, newest figure, year, official link, date checked. Claude builds from it and opens the sources of the important figures again.
+
+**B. Tools must be engaging and really useful, not simple calculators.**
+A tool is good enough when a student gets a decision and a next step, and has a reason to come back. For each tool:
+1. Ask first what the student wants to decide, and look at what the best competitors lack.
+2. Answer with more than a number: what it means, what to do now, what happens if ("what if I skip Friday?", "what if I get 8 next semester?").
+3. Let the student save it on the device and come back to it: progress, history, dates, a checklist. No login, nothing sent to a server.
+4. Make it pleasant: live result while typing, sliders or taps in place of long forms, a clear picture or chart, a result card worth sharing on WhatsApp.
+5. Connect the tools: one result leads to the next tool with the values filled in.
+6. Keep: speed, correct formulas (at least three examples by hand, the tests extended), old functions and saved data, 360 px, keyboard use, the search words below. No fake counters, no invented data, no pressure, no gambling-like tricks.
+One finished upgrade per piece; change nothing in the look of `ui.css`.
+
 # Orders of the Boss
 
 NIGHT OF 31 DECEMBER 2026, ordered by the Boss on 30 December ("3 am start, all teams, the whole rebranding, everything"): from 03:00 India time all teams work at the same time on the remaining rebranding. From now on there are only two shift times a day for every team: 03:00 and 08:00 India time. The stop of the evening before is over. Pieces are listed under "Night of 31 December" in `CLAIMS.md`; how a shift works is in `SHIFT.md`.
@@ -26,7 +49,7 @@ SEVERAL TEAMS AT ONCE, ordered by the Boss on 30 December 2026 (night): the whol
 REELS, ordered by the Boss on 30 December 2026: Marketing, of whichever team, does not post only pictures; engaging reels are the main format. How: `REELS.md`. The gate and limits of Marketing stay in force.
 
 **Less usage, more work (the Boss, 31 December 2026).** All teams share one plan limit. Every shift:
-- Take one piece, finish it, stop. Start no helper agents and no second piece.
+- Number of pieces (the Boss, 31 December 2026, newest word): the 03:00 website shift takes up to three pieces, one after the other; the 08:00 shift and a shift started by hand take one. This is no fault in the Manager's report. Start no helper agents.
 - Read only the parts of files you need (search first, then a few lines); never print whole pages, generated folders or long logs.
 - Use the facts files and the finished pages as patterns before searching the web; search only for what is missing or may be out of date.
 - Change many similar pages with one script or the generator, not one by one.
