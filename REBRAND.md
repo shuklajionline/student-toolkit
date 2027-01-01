@@ -217,3 +217,7 @@ Every page that is not a redirect stub now loads `ui.css` (checked by script). L
 ## Study abroad, new-year figures (1 January 2027, PR #37; no new keyword research)
 - Austria 2027 rates (pv.at), Sweden 2027 = our sum 18% x SEK 59,600, Spain IPREM still 600, Norway rate ends July 2027, Finland language rule from 4 October 2027.
 - Recheck: Sweden on migrationsverket.se; Denmark 2027 level (nyidanmark still showed 2026); Germany after the BAfoeG vote due 14 January 2027.
+
+## NIRF rank, new-year check (2 January 2027, PR #40, night team A; web search only)
+- NIRF 2026 not out: reports say release held back by a Madras HC case on four categories (deccanherald.com, careers360); no date. nirfindia.org and pib.gov.in blocked here.
+- Recheck: NIRF 2026 (every January week until out); then hub, rankings guide, reviews, BBA pages, llms.txt and NIRF_NOTE in build-mba-reviews.js.
