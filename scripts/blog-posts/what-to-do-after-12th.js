@@ -8,13 +8,13 @@ module.exports = {
   kicker: 'After Class 12',
   section: 'Careers',
   keywords: 'what to do after 12th, courses after 12th, career options after 12th, courses after 12th pcm, courses after 12th pcb, courses after 12th commerce, courses after 12th arts, entrance exams after 12th 2027, best course after 12th',
-  published: '2026-11-07', modified: '2026-12-31', checked: '2026-12-31',
+  published: '2026-11-07', modified: '2027-01-02', checked: '2027-01-02',
   image: '/images/guides/after-12th-exam-dates-2027.webp',
   cta: ['/tools/career-path-finder.html', 'Find my path →'],
   tldr: [
     'Your stream decides <b>which doors are open</b>, not which one you must walk through. Many top courses (law, design, management, economics, journalism, hotel management) accept every stream.',
     'Most admissions now run through <b>entrance exams</b>: JEE (engineering), NEET-UG (medicine), CUET-UG (central and many state/private universities), CLAT (law), IPMAT (5-year management), NIFT/NID/UCEED (design), NCHM JEE (hotel management), NDA (defence).',
-    'As of 31 December 2026, the next big dates are <b>NIFT on 10 January, UCEED on 17 January and JEE Main from 20 January 2027</b>. NEET-UG and CUET-UG 2027 dates are not announced yet.',
+    'As of 2 January 2027, the next big dates are <b>NIFT on 10 January, UCEED on 17 January and JEE Main from 20 January 2027</b>. NEET-UG and CUET-UG 2027 dates are not announced yet.',
     'Choose with four filters: <b>interest you can sustain</b>, <b>entry exam you can realistically crack</b>, <b>total cost vs likely salary</b>, and <b>a backup plan</b>.',
     'Use the <a href="/tools/career-path-finder.html">Career Path Finder</a> to shortlist, and the <a href="/tools/college-predictor.html">College Predictor</a> to see which colleges your score can get.'
   ],
@@ -30,7 +30,7 @@ module.exports = {
     <a class="tool-cta" href="/tools/career-path-finder.html"><div><b>Not sure where you fit?</b><span>Answer a few questions and compare careers for your stream, with their entry rules and exams.</span></div><em>Find my path →</em></a>
 
     <h2 id="exams">Entrance exam dates for 2027 admission</h2>
-    <p>Checked on 31 December 2026. Dates can be revised, so open the official notice before you plan travel or fees.</p>
+    <p>Checked on 2 January 2027. Dates can be revised, so open the official notice before you plan travel or fees.</p>
     <figure><img src="/images/guides/after-12th-exam-dates-2027.webp" width="1200" height="1320" alt="Timeline of 2027 entrance exam dates: NIFT 10 January, UCEED 17 January, JEE Main 20 to 28 January and 2 to 7 April, NDA 11 April, IPMAT Indore 24 April; NEET and CUET not announced" loading="lazy" decoding="async"><figcaption>The announced 2027 dates in order. Sources are linked in the table below.</figcaption></figure>
     <div class="tbl"><table>
       <thead><tr><th>Exam</th><th>Date and source</th><th>For</th><th>Who can take it</th></tr></thead>
@@ -46,7 +46,7 @@ module.exports = {
         <tr><td><b>AILET 2027</b></td><td>Held 13 December 2026<br><a href="https://nationallawuniversitydelhi.in/notification/Announcement%20of%20AILET%202027%20Result.pdf" rel="noopener" target="_blank">NLU Delhi</a></td><td>Law at NLU Delhi</td><td>All streams</td></tr>
       </tbody>
     </table></div>
-    <p><b>Other routes, check their own sites:</b> NID DAT (design), NCHM JEE (hotel management; no 2027 date found on 31 December 2026), BITSAT and private university tests, state CETs such as MHT CET, KCET and WBJEE, ICAI's CA Foundation.</p>
+    <p><b>Other routes, check their own sites:</b> NID DAT (design), NCHM JEE (hotel management; no 2027 date found on 2 January 2027), BITSAT and private university tests, state CETs such as MHT CET, KCET and WBJEE, ICAI's CA Foundation.</p>
     <p>For CUET in depth — exam pattern, subject rules and last year’s DU scores — read our <a href="/blog/cuet-ug-2026-complete-guide.html">CUET UG 2027 guide</a>.</p>
 
     <h2 id="pcm">After 12th PCM (Science with Maths)</h2>
