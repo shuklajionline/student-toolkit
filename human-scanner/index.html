@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<title>Human Scanner</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #000;
+    color: #fff;
+    font-family: 'Courier New', monospace;
+    overflow: hidden;
+    height: 100vh;
+    height: 100dvh;
+    width: 100vw;
+    touch-action: none;
+  }
+
+  /* Splash */
+  #splash {
+    position: fixed; inset: 0; z-index: 100;
+    background: #000;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    transition: opacity 0.6s;
+  }
+  #splash.hide { opacity: 0; pointer-events: none; }
+  #splash h1 {
+    font-size: clamp(28px, 8vw, 52px);
+    color: #00f0ff;
+    text-shadow: 0 0 30px #00f0ff55;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  #splash p { color: #556; font-size: 13px; margin-bottom: 24px; text-align: center; padding: 0 20px; }
+  #startBtn {
+    padding: 14px 40px;
+    font-size: 16px;
+    font-family: 'Courier New', monospace;
+    background: transparent;
+    color: #00f0ff;
+    border: 2px solid #00f0ff;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    border-radius: 4px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #startBtn:active { background: #00f0ff22; }
+  #errMsg { display: none; color: #ff4444; font-size: 13px; margin-top: 16px; text-align: center; padding: 0 20px; }
+
+  /* Main container */
+  #container { position: relative; width: 100vw; height: 100vh; height: 100dvh; display: none; }
+  video { position: absolute; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+  canvas#overlay { position: absolute; width: 100%; height: 100%; transform: scaleX(-1); pointer-events: none; }
+
+  /* HUD corners */
+  .corner { position: fixed; width: 40px; height: 40px; border-color: #00f0ff33; border-style: solid; z-index: 10; pointer-events: none; }
+  .tl { top: 8px; left: 8px; border-width: 2px 0 0 2px; }
+  .tr { top: 8px; right: 8px; border-width: 2px 2px 0 0; }
+  .bl { bottom: 8px; left: 8px; border-width: 0 0 2px 2px; }
+  .br { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; }
+
+  /* Scan line */
+  @keyframes scanline { 0% { top: -2px; } 100% { top: 100%; } }
+  #scanline {
+    position: fixed; left: 0; width: 100%; height: 2px;
+    background: linear-gradient(90deg, transparent, #00f0ff55, transparent);
+    z-index: 10; animation: scanline 4s linear infinite; display: none; pointer-events: none;
+  }
+
+  /* Right panel (main data) */
+  .panel {
+    position: fixed; z-index: 10;
+    padding: 10px 12px;
+    background: #000000cc;
+    border: 1px solid #00f0ff22;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    font-size: 11px;
+    display: none;
+    border-radius: 6px;
+    max-height: calc(100vh - 80px);
+    max-height: calc(100dvh - 80px);
+    overflow-y: auto;
+  }
+  .panel.active { display: block; }
+  .panel-right { right: 8px; top: 56px; width: 175px; }
+  .panel-left { left: 8px; bottom: 56px; width: 160px; }
+
+  .panel h3 {
+    color: #00f0ff;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #00f0ff22;
+    padding-bottom: 5px;
+  }
+  .stat-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .stat-label { color: #889; font-size: 10px; }
+  .stat-value { color: #00f0ff; font-size: 12px; font-weight: bold; }
+  .stat-value.warning { color: #ffaa00; }
+  .stat-value.danger { color: #ff3344; }
+
+  .bar-container { width: 100%; height: 5px; background: #112; border-radius: 3px; margin: 3px 0 8px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 3px; transition: width 0.5s, background 0.5s; }
+
+  .emotion-badge {
+    display: inline-block; padding: 3px 10px; border-radius: 16px;
+    font-size: 12px; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; margin: 4px 0;
+  }
+
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+  .heart-icon { animation: pulse 0.8s ease infinite; display: inline-block; }
+
+  /* Wave */
+  .wave-container { height: 24px; display: flex; align-items: center; gap: 1px; margin: 4px 0; }
+  .wave-bar { width: 2px; background: #00f0ff; border-radius: 1px; transition: height 0.15s; }
+
+  /* Lie flash */
+  @keyframes lieFlash { 0% { opacity: 0; } 50% { opacity: 1; } 100% { opacity: 0; } }
+  #lieFlash { position: fixed; inset: 0; border: 3px solid #ff3344; z-index: 9; opacity: 0; pointer-events: none; }
+  #lieFlash.active { animation: lieFlash 0.6s ease; }
+
+  /* Face target */
+  #faceBox { position: fixed; border: 1px solid #00f0ff44; z-index: 8; display: none; transition: all 0.15s; pointer-events: none; }
+  .crosshair { position: absolute; width: 10px; height: 10px; border-color: #00f0ff; border-style: solid; }
+  .ch-tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+  .ch-tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+  .ch-bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
+  .ch-br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+  #status {
+    position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+    z-index: 10; font-size: 8px; color: #00f0ff55; text-transform: uppercase;
+    letter-spacing: 3px; display: none; pointer-events: none; white-space: nowrap;
+  }
+
+  /* Desktop layout */
+  @media (min-width: 700px) {
+    .panel-right { width: 200px; right: 12px; }
+    .panel-left { width: 190px; left: 12px; }
+    .stat-value { font-size: 13px; }
+    .panel h3 { font-size: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="splash">
+  <h1>Scanner</h1>
+  <p>Real-time human analysis system<br>Allow camera access to begin</p>
+  <button id="startBtn">Initialize</button>
+  <p id="errMsg"></p>
+</div>
+
+<div id="container">
+  <video id="video" autoplay playsinline muted></video>
+  <canvas id="overlay"></canvas>
+
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+  <div id="scanline"></div>
+
+  <div class="panel panel-left" id="panelLeft">
+    <h3>♥ Biometrics</h3>
+    <div class="stat-row">
+      <span class="stat-label">Heart Rate</span>
+      <span class="stat-value" id="hrValue"><span class="heart-icon">♥</span> --</span>
+    </div>
+    <div class="wave-container" id="hrWave"></div>
+    <div class="stat-row">
+      <span class="stat-label">Blood Pressure</span>
+      <span class="stat-value" id="bpValue">--/--</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-label">SpO₂</span>
+      <span class="stat-value" id="spo2Value">--%</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-label">Skin Temp</span>
+      <span class="stat-value" id="tempValue">--°C</span>
+    </div>
+    <h3 style="margin-top:10px;">⚡ Neural</h3>
+    <div class="stat-row">
+      <span class="stat-label">Focus</span>
+      <span class="stat-value" id="focusValue">--%</span>
+    </div>
+    <div class="bar-container"><div class="bar-fill" id="focusBar" style="width:0%;background:#00f0ff"></div></div>
+  </div>
+
+  <div class="panel panel-right" id="panelRight">
+    <h3>◉ Emotion</h3>
+    <div style="text-align:center;">
+      <div class="emotion-badge" id="emotionBadge" style="background:#00f0ff22;color:#00f0ff;">SCANNING...</div>
+    </div>
+    <div class="stat-row" style="margin-top:6px;">
+      <span class="stat-label">Confidence</span>
+      <span class="stat-value" id="emConfidence">--%</span>
+    </div>
+    <div class="bar-container"><div class="bar-fill" id="emBar" style="width:0%;background:#00f0ff"></div></div>
+
+    <h3 style="margin-top:10px;">⚠ Stress</h3>
+    <div class="stat-row">
+      <span class="stat-label">Level</span>
+      <span class="stat-value" id="stressValue">--%</span>
+    </div>
+    <div class="bar-container"><div class="bar-fill" id="stressBar" style="width:0%;background:#00f0ff"></div></div>
+
+    <h3 style="margin-top:10px;">⊘ Deception</h3>
+    <div class="stat-row">
+      <span class="stat-label">Lie Probability</span>
+      <span class="stat-value" id="lieValue">--%</span>
+    </div>
+    <div class="bar-container"><div class="bar-fill" id="lieBar" style="width:0%;background:#00f0ff"></div></div>
+    <div class="stat-row">
+      <span class="stat-label">Micro-expr</span>
+      <span class="stat-value" id="microValue">--</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-label">Blink Rate</span>
+      <span class="stat-value" id="blinkValue">--/min</span>
+    </div>
+  </div>
+
+  <div id="faceBox">
+    <div class="crosshair ch-tl"></div>
+    <div class="crosshair ch-tr"></div>
+    <div class="crosshair ch-bl"></div>
+    <div class="crosshair ch-br"></div>
+  </div>
+  <div id="lieFlash"></div>
+  <div id="status">◉ SCANNER ACTIVE</div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "@mediapipe/tasks-vision": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.18/vision_bundle.mjs"
+  }
+}
+</script>
+<script type="module">
+import { FaceLandmarker, FilesetResolver } from "@mediapipe/tasks-vision";
+
+const video = document.getElementById('video');
+const canvas = document.getElementById('overlay');
+const ctx = canvas.getContext('2d');
+const startBtn = document.getElementById('startBtn');
+const container = document.getElementById('container');
+const splash = document.getElementById('splash');
+const scanline = document.getElementById('scanline');
+const faceBox = document.getElementById('faceBox');
+const lieFlash = document.getElementById('lieFlash');
+const statusEl = document.getElementById('status');
+const errMsg = document.getElementById('errMsg');
+
+let faceLandmarker = null;
+let running = false;
+let frameCount = 0;
+
+const sim = {
+  hr: 72, hrTarget: 72,
+  bp_s: 118, bp_d: 76,
+  spo2: 98, tempC: 36.5,
+  focus: 65, focusTarget: 65,
+  emotion: 'Neutral', emConf: 0, emConfTarget: 87,
+  stress: 20, stressTarget: 20,
+  lie: 8, lieTarget: 8,
+  micro: 0, blink: 15,
+  faceDetected: false,
+};
+
+const emotions = [
+  { name: 'Calm', color: '#00f0ff', bg: '#00f0ff22', stress: [10, 25], lie: [3, 12] },
+  { name: 'Happy', color: '#44ff88', bg: '#44ff8822', stress: [5, 15], lie: [2, 8] },
+  { name: 'Focused', color: '#aa88ff', bg: '#aa88ff22', stress: [20, 40], lie: [5, 15] },
+  { name: 'Nervous', color: '#ffaa00', bg: '#ffaa0022', stress: [50, 75], lie: [20, 45] },
+  { name: 'Surprised', color: '#ff66aa', bg: '#ff66aa22', stress: [30, 50], lie: [10, 25] },
+];
+
+const rand = (a, b) => a + Math.random() * (b - a);
+const lerp = (a, b, t) => a + (b - a) * t;
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+// Heart wave
+const waveBars = [];
+const waveC = document.getElementById('hrWave');
+for (let i = 0; i < 35; i++) {
+  const b = document.createElement('div');
+  b.className = 'wave-bar';
+  b.style.height = '3px';
+  waveC.appendChild(b);
+  waveBars.push(b);
+}
+
+function updateWave() {
+  const t = Date.now() / 1000;
+  const bps = sim.hr / 60;
+  waveBars.forEach((bar, i) => {
+    const phase = (i / waveBars.length) * Math.PI * 4 - t * bps * Math.PI * 2;
+    const v = Math.pow(Math.abs(Math.sin(phase)), 3);
+    bar.style.height = (3 + v * 21) + 'px';
+    bar.style.background = v > 0.5 ? '#ff4466' : '#00f0ff';
+  });
+}
+
+let lastEmChange = 0;
+function maybeChangeEmotion() {
+  if (frameCount - lastEmChange > 180 + Math.random() * 250) {
+    lastEmChange = frameCount;
+    const em = emotions[Math.floor(Math.random() * emotions.length)];
+    sim.emotion = em.name;
+    sim.emConfTarget = rand(72, 97);
+    sim.stressTarget = rand(em.stress[0], em.stress[1]);
+    sim.lieTarget = rand(em.lie[0], em.lie[1]);
+    sim.hrTarget = rand(65, 95);
+    sim.focusTarget = rand(40, 90);
+    const badge = document.getElementById('emotionBadge');
+    badge.textContent = em.name.toUpperCase();
+    badge.style.color = em.color;
+    badge.style.background = em.bg;
+  }
+}
+
+let lastLieFlash = 0;
+function maybeLieFlash() {
+  if (sim.lie > 30 && frameCount - lastLieFlash > 400 + Math.random() * 500) {
+    lastLieFlash = frameCount;
+    lieFlash.classList.add('active');
+    setTimeout(() => lieFlash.classList.remove('active'), 600);
+  }
+}
+
+function updateSim() {
+  sim.hr = lerp(sim.hr, sim.hrTarget, 0.02) + rand(-0.3, 0.3);
+  sim.focus = lerp(sim.focus, sim.focusTarget, 0.02) + rand(-0.5, 0.5);
+  sim.stress = lerp(sim.stress, sim.stressTarget, 0.02) + rand(-0.3, 0.3);
+  sim.lie = lerp(sim.lie, sim.lieTarget, 0.015) + rand(-0.2, 0.2);
+  sim.emConf = lerp(sim.emConf, sim.emConfTarget, 0.03);
+  sim.spo2 = clamp(98 + rand(-0.5, 0.5), 95, 100);
+  sim.tempC = clamp(36.5 + rand(-0.1, 0.1), 36.0, 37.2);
+  sim.bp_s = clamp(118 + rand(-2, 2), 110, 130);
+  sim.bp_d = clamp(76 + rand(-1, 1), 70, 85);
+  sim.blink = clamp(15 + rand(-3, 3), 8, 25);
+  sim.micro = Math.floor(rand(0, 4));
+  if (Math.random() < 0.005) sim.hrTarget = rand(60, 100);
+  if (Math.random() < 0.003) sim.stressTarget = rand(10, 70);
+  if (Math.random() < 0.003) sim.lieTarget = rand(3, 50);
+}
+
+function colorFor(v, lo, hi) { return v < lo ? '#00f0ff' : v < hi ? '#ffaa00' : '#ff3344'; }
+function classFor(v, lo, hi) { return v < lo ? '' : v < hi ? 'warning' : 'danger'; }
+
+function updateUI() {
+  const hr = Math.round(sim.hr);
+  document.getElementById('hrValue').innerHTML = `<span class="heart-icon">♥</span> ${hr}`;
+  document.getElementById('hrValue').className = 'stat-value ' + classFor(hr, 90, 110);
+  document.getElementById('bpValue').textContent = `${Math.round(sim.bp_s)}/${Math.round(sim.bp_d)}`;
+  document.getElementById('spo2Value').textContent = `${sim.spo2.toFixed(1)}%`;
+  document.getElementById('tempValue').textContent = `${sim.tempC.toFixed(1)}°C`;
+  const f = Math.round(sim.focus);
+  document.getElementById('focusValue').textContent = f + '%';
+  document.getElementById('focusBar').style.width = f + '%';
+  document.getElementById('focusBar').style.background = f > 60 ? '#aa88ff' : '#ffaa00';
+  document.getElementById('emConfidence').textContent = Math.round(sim.emConf) + '%';
+  document.getElementById('emBar').style.width = Math.round(sim.emConf) + '%';
+  const s = Math.round(sim.stress);
+  document.getElementById('stressValue').textContent = s + '%';
+  document.getElementById('stressValue').className = 'stat-value ' + classFor(s, 40, 65);
+  document.getElementById('stressBar').style.width = s + '%';
+  document.getElementById('stressBar').style.background = colorFor(s, 40, 65);
+  const l = Math.round(sim.lie);
+  document.getElementById('lieValue').textContent = l + '%';
+  document.getElementById('lieValue').className = 'stat-value ' + classFor(l, 25, 45);
+  document.getElementById('lieBar').style.width = l + '%';
+  document.getElementById('lieBar').style.background = colorFor(l, 25, 45);
+  document.getElementById('microValue').textContent = sim.micro + ' found';
+  document.getElementById('blinkValue').textContent = Math.round(sim.blink) + '/min';
+}
+
+function drawFace(landmarks) {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  if (!landmarks || !landmarks.length) {
+    faceBox.style.display = 'none';
+    sim.faceDetected = false;
+    return;
+  }
+  sim.faceDetected = true;
+  const pts = landmarks[0];
+
+  // Mesh lines
+  ctx.strokeStyle = '#00f0ff18';
+  ctx.lineWidth = 0.5;
+  const pairs = [
+    [10,338],[338,297],[297,332],[332,284],[284,251],[251,389],[389,356],[356,454],
+    [454,323],[323,361],[361,288],[288,397],[397,365],[365,379],[379,378],[378,400],
+    [400,377],[377,152],[152,148],[148,176],[176,149],[149,150],[150,136],[136,172],
+    [172,58],[58,132],[132,93],[93,234],[234,127],[127,162],[162,21],[21,54],
+    [54,103],[103,67],[67,109],[109,10],[10,151],[151,9],[9,8],[8,168],[168,6],[6,197],[197,195],[195,5],
+  ];
+  for (const [a, b] of pairs) {
+    if (pts[a] && pts[b]) {
+      ctx.beginPath();
+      ctx.moveTo(pts[a].x * canvas.width, pts[a].y * canvas.height);
+      ctx.lineTo(pts[b].x * canvas.width, pts[b].y * canvas.height);
+      ctx.stroke();
+    }
+  }
+
+  // Key dots
+  ctx.fillStyle = '#00f0ff55';
+  for (const i of [1,4,5,6,10,33,61,133,152,159,168,199,263,291,362,386]) {
+    if (pts[i]) {
+      ctx.beginPath();
+      ctx.arc(pts[i].x * canvas.width, pts[i].y * canvas.height, 2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // Eyes
+  ctx.strokeStyle = '#00f0ff44';
+  ctx.lineWidth = 1;
+  const eyes = [
+    [33,7,163,144,145,153,154,155,133,173,157,158,159,160,161,246],
+    [362,382,381,380,374,373,390,249,263,466,388,387,386,385,384,398]
+  ];
+  for (const eye of eyes) {
+    ctx.beginPath();
+    eye.forEach((idx, i) => {
+      const p = pts[idx];
+      if (p) i === 0 ? ctx.moveTo(p.x * canvas.width, p.y * canvas.height) : ctx.lineTo(p.x * canvas.width, p.y * canvas.height);
+    });
+    ctx.closePath();
+    ctx.stroke();
+  }
+
+  // Bounding box
+  let minX=1, minY=1, maxX=0, maxY=0;
+  for (const p of pts) { if(p.x<minX)minX=p.x; if(p.y<minY)minY=p.y; if(p.x>maxX)maxX=p.x; if(p.y>maxY)maxY=p.y; }
+  const pad=0.04, vw=window.innerWidth, vh=window.innerHeight;
+  faceBox.style.display = 'block';
+  faceBox.style.left = ((1-maxX-pad)*vw) + 'px';
+  faceBox.style.top = ((minY-pad)*vh) + 'px';
+  faceBox.style.width = ((maxX-minX+pad*2)*vw) + 'px';
+  faceBox.style.height = ((maxY-minY+pad*2)*vh) + 'px';
+
+  // Label
+  ctx.save();
+  ctx.scale(-1, 1);
+  ctx.translate(-canvas.width, 0);
+  const cx = (1-(minX+maxX)/2)*canvas.width;
+  const cy = (minY-0.05)*canvas.height;
+  ctx.font = '10px Courier New';
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#00f0ff';
+  ctx.fillText('SUBJECT DETECTED', cx, cy);
+  ctx.restore();
+}
+
+let lastTS = 0;
+function loop() {
+  if (!running) return;
+  requestAnimationFrame(loop);
+  frameCount++;
+  const now = performance.now();
+  if (now - lastTS < 40) return; // ~25fps for phone perf
+  lastTS = now;
+
+  canvas.width = video.videoWidth || 640;
+  canvas.height = video.videoHeight || 480;
+
+  if (faceLandmarker && video.readyState >= 2) {
+    try {
+      const r = faceLandmarker.detectForVideo(video, now);
+      drawFace(r.faceLandmarks);
+    } catch(e) {}
+  }
+  if (sim.faceDetected) { maybeChangeEmotion(); maybeLieFlash(); }
+  updateSim(); updateWave(); updateUI();
+}
+
+async function init() {
+  const fr = await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.18/wasm");
+  faceLandmarker = await FaceLandmarker.create(fr, {
+    baseOptions: { modelAssetPath: "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.18/face_landmarker.task", delegate: "GPU" },
+    runningMode: "VIDEO", numFaces: 1,
+    outputFaceBlendshapes: false,
+    outputFacialTransformationMatrixes: false,
+  });
+}
+
+startBtn.addEventListener('click', async () => {
+  startBtn.textContent = 'LOADING...';
+  startBtn.disabled = true;
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } },
+      audio: false
+    });
+    video.srcObject = stream;
+    await video.play();
+    await init();
+    splash.classList.add('hide');
+    setTimeout(() => {
+      splash.style.display = 'none';
+      container.style.display = 'block';
+      scanline.style.display = 'block';
+      statusEl.style.display = 'block';
+      document.getElementById('panelLeft').classList.add('active');
+      document.getElementById('panelRight').classList.add('active');
+      running = true;
+      loop();
+    }, 500);
+  } catch (e) {
+    errMsg.textContent = e.name === 'NotAllowedError' ? 'Camera access denied. Tap the lock icon in your browser address bar, allow camera, and reload.'
+      : 'Could not start camera: ' + e.message;
+    errMsg.style.display = 'block';
+    startBtn.textContent = 'INITIALIZE';
+    startBtn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
