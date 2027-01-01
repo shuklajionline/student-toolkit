@@ -49,7 +49,7 @@ figure{margin:22px 0}figure img{width:100%;max-width:640px;border-radius:16px;bo
 @media(max-width:900px){.ws{grid-template-columns:minmax(0,1fr)}.out{position:static}.paper-wrap{max-height:none;min-height:0}}
 @media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}.paper{padding:20px 18px;font-size:16px}}
 @media print{
-.top,.foot,.read,.form,.bar,.quality,.hist,.flag,#popular,#all,.first h1,.first .lead,.toast,#stale,.subj button{display:none!important}
+.top,.foot,.read,.form,.bar,.quality,.attach,.hist,.flag,#popular,#all,.first h1,.first .lead,.toast,#stale,.subj button{display:none!important}
 html,body{background:#fff;color:#000;color-scheme:light}.first{padding:0;background:none}.ws{display:block;margin:0}.out{position:static}
 .paper-wrap{max-height:none;min-height:0;overflow:visible;border-radius:0}.paper{padding:0;font-size:12.5pt}
 }
