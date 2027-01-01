@@ -21,6 +21,17 @@ A tool is good enough when a student gets a decision and a next step, and has a 
 6. Keep: speed, correct formulas (at least three examples by hand, the tests extended), old functions and saved data, 360 px, keyboard use, the search words below. No fake counters, no invented data, no pressure, no gambling-like tricks.
 One finished upgrade per piece; change nothing in the look of `ui.css`.
 
+**C. Strategy team: the roadmap of new upgrades (the Boss, 1 January 2027, evening).**
+`ROADMAP.md` on this branch is Strategy's own file. It says what the site builds next and why.
+- Look first at what students really need and where the site is weak: use every tool as a student would, read `LOG.md`, "Recheck" in `REBRAND.md`, `TRENDS.md`, and study with web search what the best competing sites and apps offer and what students complain about. Link the evidence. No invented numbers; mark guesses as guesses.
+- Three parts: next 2 weeks, next 2 months, later. At most 12 upgrades in all, in order. For each: the student's problem, the upgrade in two sentences, evidence, which page or tool, size (one shift or how many), risk, and how we see that it works.
+- Only what is free to run on a static site, with no login, no data of students on a server and no paid service. What needs money, an account, a new server or a change of direction stands apart under "For the Boss".
+- Improve the existing tools before adding new ones; at most one new page a week. Follow the year of Indian students: board exams, CUET, CAT, admissions, results, placements, visas.
+- Each upgrade is small enough that any team, Claude or Antigravity, can do it in one shift from the text alone.
+- The first five that change existing pages also become `open` lines at the end of `CLAIMS.md`. So teams never run out of useful work.
+- Top of the file: a summary for the Boss in simple Hinglish, at most ten lines.
+- Refreshed by the 08:00 website shift every Monday as its piece: what is done, what was learnt, what comes next.
+
 # Orders of the Boss
 
 NIGHT OF 31 DECEMBER 2026, ordered by the Boss on 30 December ("3 am start, all teams, the whole rebranding, everything"): from 03:00 India time all teams work at the same time on the remaining rebranding. From now on there are only two shift times a day for every team: 03:00 and 08:00 India time. The stop of the evening before is over. Pieces are listed under "Night of 31 December" in `CLAIMS.md`; how a shift works is in `SHIFT.md`.

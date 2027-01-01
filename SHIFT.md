@@ -39,7 +39,7 @@ All of these must be true before a merge:
 - Changed pages were looked at in a headless browser at 360 px and at desktop width, next to the homepage: same header, footer, type and colours, no sideways scroll, no script errors, every picture loads and has alt text. If no browser is available, say so and check the code twice.
 - The change touches at most 20 pages. Only phase 4, made by a generator, may touch more, in a pull request of its own with samples checked. No page is removed, newly noindexed or given a new URL, and nothing under LIMITS is touched.
 - You read the whole diff once more as the Manager and can say why it helps students.
-Then open a pull request to `main` and merge it yourself, at most one per shift. After a few minutes open the live page and check it. If something is broken, revert at once with a new pull request and merge that. If the gate is not passed, or this environment does not let you open or merge a pull request, leave the pull request or the pushed branch open and say so plainly; do not look for a way around it.
+Then open a pull request to `main` and merge it yourself, one per piece. After a few minutes open the live page and check it. If something is broken, revert at once with a new pull request and merge that. If the gate is not passed, or this environment does not let you open or merge a pull request, leave the pull request or the pushed branch open and say so plainly; do not look for a way around it.
 Pull request text in simple Hinglish: Kya badla, Kyun (with the evidence), Kaise check kiya, Kya check nahi hua, Risk, how to undo it.
 
 STEP 5, LEARN AND REPORT
