@@ -4,6 +4,7 @@
 - 2026-12-30: In the last 10 posts the 2 videos reached 27 and 15 people, the 8 image posts 3 to 11. Small sample: try a good reel when one can really be made well.
 
 ## Developer
+- 2027-01-01: The 03:00 shift merged three PRs; the "take one more" permission was only for the night of 31 December. One piece, one PR, then stop.
 - 2027-01-01: A hub that repeats figures needs a test against the detail pages (`test-colleges-hub.mjs`); run it after changing a review.
 - 2026-12-31: After merging your own PR, `git fetch` before starting the next branch; a new branch from a stale `origin/main` conflicted in a shared script.
 - 2026-12-31: A fact rebuilt on detail pages stays wrong on hub cards and lists; after rebuilding reviews, grep the hubs for the old figures.
@@ -43,6 +44,7 @@
 - 2026-12-30: A form control with id="reset" hides form.reset(); click every button in the browser check.
 
 ## Manager
+- 2027-01-01: The control ran as the 08:00 shift began and PR #37 merged in the middle of it; fetch again before judging `main` and before pushing the report.
 - 2027-01-01: `git fetch` before opening the next branch, also after your own merge; the second branch started from the old main and needed a merge.
 - 2026-12-31: Parallel shifts claim within seconds: fetch, claim and push in one command, and check that the push really went through before starting.
 - 2026-12-31: Read CLAIMS.md before the control: another session had claimed the night check, so the control only did what that check does not cover and left its branch alone.
