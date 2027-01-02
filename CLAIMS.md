@@ -69,7 +69,7 @@ Next, for every other shift at 03:00 or 08:00
 41. STRATEGY roadmap of the next upgrades, `ROADMAP.md` on this branch, see "Strategy team" in RULES.md: done, `ROADMAP.md` (2 January, night team I)
 
 ## From the roadmap (`ROADMAP.md`; read the upgrade there before you start)
-42. ROADMAP 1, college predictor: no percentage, 80% mark or Safe/Target/Reach for a cutoff marked estimated; only after line 30 is done: open
+42. ROADMAP 1, college predictor: no percentage, 80% mark or Safe/Target/Reach for a cutoff marked estimated; only after line 30 is done: claimed 2 Jan 08:03 IST claude/company-2027-01-02-predictor-honest
 43. ROADMAP 2, college predictor: official JoSAA 2026 closing ranks for JEE Main and Advanced; only after line 42, and facts from the official table first: open
 44. ROADMAP 3, college predictor CUET tab: "Are my subjects right for this DU course?" from the official bulletin: open
 45. ROADMAP 6, tools hub (`tools/index.html`, allowed here): the student's exam and form dates in "My week" with .ics; only after line 40 is done: open
