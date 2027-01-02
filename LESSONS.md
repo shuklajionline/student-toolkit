@@ -32,6 +32,7 @@
 - 2026-12-31: Moving a hand page into `build-blog.js` adds the analytics tags; compare tags with the old page and set `noTrackers` or `robots` to keep them.
 
 ## Product
+- 2027-01-02: An exam list with no official cutoff can also name a college that does not use that exam (VIT under JEE Main). Check the admission route, not only the number.
 - 2027-01-01: Labelling a number "estimated" is not enough if the tool still computes a chance from it; check what is derived from unsourced data.
 - 2026-12-31: Scholarship lists go wrong quietly: our Sweden page said the SI scholarship was open to Indians. Check India on the funder’s own eligible-country list.
 - 2026-12-30: A score-only quiz offered MBBS to Arts students. Gate results by hard eligibility first, then rank.

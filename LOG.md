@@ -312,3 +312,8 @@ Sources: 16 Feb 2027 from newsonair.gov.in report and cbse.gov.in date sheet lis
 Instagram results used: 36. Status: scheduled 2 Jan 6:00 PM IST.
 Earlier posts: 31 Dec CGPA reel 116 views, reach 100, 5 s average watch, 1 like; 1 Jan habit reel and 30 Dec carousel: no usable metrics yet.
 
+
+## 2 January 2027 (India), 08:00 shift
+Team: Claude. Line 42, PR #56 merged: predictor shows no chance or Safe/Match/Reach for a cutoff without a source; VIT off the JEE Main list (it uses VITEEE).
+Gate passed (audit, links, tests, every exam tab at 360/1280px); test-setups and test-upstox fail in cloud as on main. Pages deploy succeeded; live page not opened (blocked).
+Next: lines 43-46 and new line 49 (unsourced fees/pay on those lists). From 3 January fix the Great Lakes deadline (closed 2 January).

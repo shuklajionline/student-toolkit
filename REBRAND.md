@@ -261,3 +261,7 @@ Every page that is not a redirect stub now loads `ui.css` (checked by script). L
 - `/tools/` keeps its topic and title; "My week" is a feature for returning students, not a search topic. One FAQ added: where is it saved.
 - Logic in `tools/my-week.js` (test `scripts/test-my-week.mjs`). It reads the other tools' saved keys; a tool that changes a key or its shape must run that test and update it.
 - Dates and steps come from `tools/cp/plan.js` and `study-abroad/plan.js`; change their `?v=` in `tools/index.html` when they change.
+
+## College predictor: no chance without a source (2 January 2027, 08:00 shift, PR #56; no new keyword research)
+- Estimated cutoffs give no %, group or 80% mark. CAT, JEE Main, IPMAT, MAH-MBA CET and NIFT are list-only until official cutoffs are loaded (lines 43, 49).
+- Recheck: VIT removed from JEE Main (viteee.vit.ac.in: VITEEE only); SRM's rule not clear.
