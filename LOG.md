@@ -305,3 +305,10 @@ Team: Claude Manager
 - PRs #38 to #55 merged. Spot check by search: FMGE October 2026 and IIMA 2026 "reported" median match; not a full fact check.
 - Fault: `/human-scanner/` shows random health, emotion and lie readings without saying so; left for the Boss.
 - 08:00 shift is on line 42 (left alone). No new Antigravity work since 31 December.
+## 2 January 2027 (India), 08:00 shift, Marketing
+Team: Claude Marketing
+Topic: CBSE boards, 45 days left, three-part example plan, 20s REEL (countdown, My week tool demo). Hook "45 din bache. Pehle kya padhoge?": strongest of five (date number plus open question); others: kal se mat bolna, syllabus kitna bacha, 45 din 3 hisse, aakhri 8 din ki galti.
+Sources: 16 Feb 2027 from newsonair.gov.in report and cbse.gov.in date sheet listing, read by search only (both hosts blocked here); the plan is our own example, said on screen.
+Instagram results used: 36. Status: scheduled 2 Jan 6:00 PM IST.
+Earlier posts: 31 Dec CGPA reel 116 views, reach 100, 5 s average watch, 1 like; 1 Jan habit reel and 30 Dec carousel: no usable metrics yet.
+

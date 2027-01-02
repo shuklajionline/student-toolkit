@@ -1,6 +1,7 @@
 # Lessons
 
 ## Marketing
+- 2027-01-02: The 31 December CGPA reel reached 100 people (images: 3 to 11) but was watched 5 of 19.5 s on average: keep reels, and put a first payoff before second 5.
 - 2026-12-30: In the last 10 posts the 2 videos reached 27 and 15 people, the 8 image posts 3 to 11. Small sample: try a good reel when one can really be made well.
 
 ## Developer

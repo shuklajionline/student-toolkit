@@ -21,3 +21,10 @@
 - Dated plans work: a "47 days from 1 January" board plan had 169k plays and 4.5k likes (1 post): https://www.instagram.com/p/Dhe6seLsxYR/
 - One study brand's new-year "2027 mindset" reel had 674k plays on its first day (1 post): https://www.instagram.com/p/DhnQsr0oiFN/
 - Same brand page: office-style humour elsewhere stayed at 12k to 32k (6 posts on one career page).
+
+## 2027-01-02
+- Sample: 36 results: keyword reels "board exam 2027 tips" and "internship resume fresher" (20), recent or top reels of study brands (16).
+- A plain "why do toppers score more with the same book" board reel had 4.7M plays and 102k comments (1 post): https://www.instagram.com/p/DhcKtGVoNNG/
+- One study brand's "2027 mindset" reel went from 674k to 937k plays in a day (1 post): https://www.instagram.com/p/DhnQsr0oiFN/
+- Resume reels often ask for a comment to get a link by DM and draw 6k to 18k comments (3 posts); we send no DMs: https://www.instagram.com/p/DV6OTReAS7N/
+- Office humour on one careers page stayed at 13k to 32k plays (5 posts): still weak.
