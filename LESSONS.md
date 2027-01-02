@@ -4,6 +4,7 @@
 - 2026-12-30: In the last 10 posts the 2 videos reached 27 and 15 people, the 8 image posts 3 to 11. Small sample: try a good reel when one can really be made well.
 
 ## Developer
+- 2027-01-02: A passing audit does not mean a page is true: Human Scanner went into the sitemap while its readings are random numbers. Read what a page claims before making it findable.
 - 2027-01-02: A card that reads other tools' saved data must be finished after those tools merge: six new keys appeared within 15 minutes of the first build.
 - 2027-01-02: A new page pushed without canonical or description fails the audit for every team; run `seo-audit.js` first thing in a shift.
 - 2027-01-02: With many night teams `main` moves between your gate and your merge; after merging, run the gate once more on the new `main`.
@@ -52,6 +53,7 @@
 - 2026-12-30: A form control with id="reset" hides form.reset(); click every button in the browser check.
 
 ## Manager
+- 2027-01-02: Commits pushed straight to `main` (no PR) need the same reading as team work: open the script and see where shown numbers come from.
 - 2027-01-01: The control ran as the 08:00 shift began and PR #37 merged in the middle of it; fetch again before judging `main` and before pushing the report.
 - 2027-01-01: `git fetch` before opening the next branch, also after your own merge; the second branch started from the old main and needed a merge.
 - 2026-12-31: Parallel shifts claim within seconds: fetch, claim and push in one command, and check that the push really went through before starting.
