@@ -10,7 +10,6 @@
     clamp: [0.01, 0.99],
     sigmaFloor: { rank: 0.06, percentile: 0.08, relative: 0.015 }, // rank/percentile in axis units, score/marks as share of the scale
     singleYearMult: 1.5,      // only one year of data
-    estimatedMult: 2,         // unsourced numbers get double uncertainty
     approxExtra: 0.10,        // extra axis uncertainty when the user's value was converted between scales
     slopeDamping: 0.5,        // trend extrapolation is halved: three years is a weak basis
     pctEps: 0.05,             // percentile axis = -log10(100 + eps - p), so 99.9 and 99.0 are far apart, 80 and 81 are close
@@ -155,6 +154,10 @@
     opts = opts || {};
     const roundMode = opts.roundMode || 'final';
     const out = { id: college.id, name: college.name, course: college.course, status: 'ok' };
+    // A cutoff without a source gives no chance, group or target mark, whatever score the student typed.
+    const history = (college.cutoffHistory || []).filter(r => CFG.stages.includes(r.stage));
+    const unsourced = () => Object.assign(out, { status: 'unsourced', dataQuality: 'estimated', explanation: 'No official cutoff is loaded for this college, so we do not show your chance.' });
+    if (history.length && history.every(r => r.status === 'estimated')) return unsourced();
     const candidates = profile.scores.slice();
     let best = null;
     for (const s of candidates) {
@@ -169,20 +172,18 @@
       return out;
     }
     const { s, b } = best;
+    if (b.series.some(r => r.status === 'estimated')) return unsourced();
     const f = forecast(b.series, s.type, s.max, profile.targetYear);
     let mu = f.mu;
     if (s.type === 'rank' && college.seats > 0 && college.seatsPrev > 0) mu += Math.log10(college.seats / college.seatsPrev);   // more seats -> closing rank moves out
-    const estimated = b.series.some(r => r.status === 'estimated');
     const allOfficial = b.series.every(r => r.status === 'official' && r.verified);
-    let sigma = f.sigma * (estimated ? CFG.estimatedMult : 1);
+    let sigma = f.sigma;
     if (s.approx) sigma += CFG.approxExtra;
     const u = toAxis(s.value, s.type);
     const d = sign(s.type) * (u - mu);
     const z = d / sigma;
     const central = clampP(Phi(z)), low = clampP(Phi(z - 1)), high = clampP(Phi(z + 1));
     let tier = central >= CFG.tiers.safeCentral && low >= CFG.tiers.safeLow ? 'safe' : central >= CFG.tiers.targetCentral ? 'target' : central >= CFG.tiers.reachCentral ? 'reach' : 'unlikely';
-    let capped = false;
-    if (estimated && tier === 'safe') { tier = 'target'; capped = true; }
     const zNeed = PhiInv(0.80);
     const needAxis = s.type === 'rank' ? mu - zNeed * sigma : mu + zNeed * sigma;
     let need = fromAxis(needAxis, s.type), reachable = true;
@@ -191,8 +192,8 @@
     if (typeof s.max === 'number' && (s.type === 'score' || s.type === 'marks') && need > s.max) { reachable = false; need = s.max; }
     const cutoffNow = fromAxis(mu, s.type);
     Object.assign(out, {
-      tier, central, low, high, capped,
-      dataQuality: allOfficial ? 'official' : estimated ? 'estimated' : 'cited',
+      tier, central, low, high,
+      dataQuality: allOfficial ? 'official' : 'cited',
       scoreType: s.type, userValue: s.value, expectedCutoff: s.type === 'rank' ? Math.round(cutoffNow) : +cutoffNow.toFixed(2),
       series: b.series, method: f.method, flags: b.flags, approxInput: !!s.approx,
       marksNeeded: { value: s.type === 'rank' ? need : +need.toFixed(2), forChance: 0.80, reachable, gap: s.type === 'rank' ? Math.max(0, s.value - need) : +Math.max(0, need - s.value).toFixed(2) }
@@ -208,8 +209,7 @@
       ? (s.value <= o.expectedCutoff ? 'is better than' : 'is behind') + ' the expected closing rank of about ' + o.expectedCutoff
       : (s.value >= o.expectedCutoff ? 'is above' : 'is below') + ' the expected cutoff of about ' + o.expectedCutoff;
     const why = [];
-    if (o.dataQuality === 'estimated') why.push('this number is an unsourced estimate' + (o.capped ? ', so it is never shown as Safe' : ''));
-    else if (o.method === 'one year') why.push('it rests on a single year of data');
+    if (o.method === 'one year') why.push('it rests on a single year of data');
     if (o.flags.categoryFallback) why.push('no ' + 'category-specific row exists, so the ' + o.flags.categoryFallback + ' cutoff was used');
     if (o.flags.quotaAssumed) why.push('the college state is unknown, so the harder of home-state and other-state seats was used');
     if (o.approxInput) why.push('your ' + unit + ' was converted approximately');

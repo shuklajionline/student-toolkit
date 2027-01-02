@@ -4,7 +4,7 @@
 //  Auto-update: forces reload when new version detected
 // ═══════════════════════════════════════════════════
 
-const CACHE_VERSION = 'studenttoolkit-v8';
+const CACHE_VERSION = 'studenttoolkit-v9';
 const OFFLINE_PAGE  = '/offline.html';
 
 // Core files to pre-cache on install

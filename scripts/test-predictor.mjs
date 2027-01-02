@@ -28,4 +28,14 @@ assert.equal(P.daysText({ date: '2026-12-17' }, '2027-01-02'), 'over');
 assert.equal(P.nextDate(['jee', 'xat'], '2027-01-02').key, 'xat');
 assert.equal(P.nextDate(['cuet'], '2027-01-02'), null);
 assert.equal(P.checklist('cuet', 'obc').length, P.checklist('cuet', 'general').length + 1);
+// No estimated row ever gets a percentage, a group or a target mark, on any exam tab and for any score
+for (const f of ['cat', 'jee-main', 'ipmat', 'mah-mba-cet', 'nift', 'clat', 'ailet', 'cuet']) {
+  for (const c of load('legacy/' + f + '.json').colleges) {
+    for (const s of [{ type: 'percentile', value: 99.9, max: 100 }, { type: 'rank', value: 1 }, { type: 'score', value: 360, max: 360 }]) {
+      const r = E.predictCollege(c, { scores: [s], category: 'UR', targetYear: 2027 });
+      assert.equal(r.status, 'unsourced', f + ' ' + c.name);
+      for (const k of ['tier', 'central', 'low', 'high', 'marksNeeded', 'expectedCutoff']) assert.equal(r[k], undefined, c.name + ' ' + k);
+    }
+  }
+}
 console.log('predictor tests passed');
